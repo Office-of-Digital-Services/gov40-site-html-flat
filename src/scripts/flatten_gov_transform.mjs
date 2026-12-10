@@ -1,6 +1,6 @@
 import path from "node:path";
 
-export const transformationVersion = "pilot-4";
+export const transformationVersion = "pilot-5";
 
 export function outputPathForUrl(url) {
   const parsed = new URL(url);
@@ -84,10 +84,15 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
       if (!value || value.startsWith("#") || value.startsWith("?")) continue;
       const url = new URL(value, base);
       if (!isHttp(url) || !isGov(url)) continue;
+      const lastSegment = url.pathname.slice(url.pathname.lastIndexOf("/") + 1);
+      const hasExtension = lastSegment.lastIndexOf(".") > 0 && !lastSegment.endsWith(".");
+      const slashedPath = !url.pathname.endsWith("/") && !hasExtension ? `${url.pathname}/` : null;
+      const listedPath = allowed.has(url.pathname) ? url.pathname :
+        slashedPath && allowed.has(slashedPath) ? slashedPath : null;
       if (assetPath(url.pathname)) {
         anchor.setAttribute("href", assetUrl(value));
-      } else if (allowed.has(url.pathname)) {
-        anchor.setAttribute("href", relativePage(url.pathname) + url.search + url.hash);
+      } else if (listedPath) {
+        anchor.setAttribute("href", relativePage(listedPath) + url.search + url.hash);
       } else {
         url.protocol = "https:";
         url.hostname = "www.gov.ca.gov";

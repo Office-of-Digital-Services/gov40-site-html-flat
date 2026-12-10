@@ -68,6 +68,11 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     <form><button id="close_search"></button><input id="search-box"></form>
     </header>
     <a id="local" href="/about/?q=1#top">Local</a>
+    <a id="no-slash" href="http://gov.ca.gov/translate?q=hello#top">Translate</a>
+    <a id="dotted-parent" href="/version.2/page">Dotted parent</a>
+    <a id="file-extension" href="/other.html">HTML file</a>
+    <a id="unknown-no-slash" href="/unlisted">Unlisted</a>
+    <a id="external-no-slash" href="https://example.com/translate">External</a>
     <a id="unknown" href="/other/">Unknown</a>
     <a id="pdf" href="/wp-content/doc.pdf">PDF</a>
     <img src="/wp-content/a.png" srcset="/wp-content/a.png?resize=1280,960 1x, /wp-content/b.png 2x">
@@ -80,11 +85,17 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     <footer><p>Copyright <script>document.write(new Date().getFullYear())</script>2026</p></footer>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html"></iframe></noscript>
     </body></html>`;
-  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/about/cabinet/", ["/about/"]);
+  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/about/cabinet/",
+    ["/about/", "/translate/", "/version.2/page/", "/other.html/"]);
   const doc = await page.evaluate(html => {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     return {
       local: parsed.querySelector("#local").getAttribute("href"),
+      noSlash: parsed.querySelector("#no-slash").getAttribute("href"),
+      dottedParent: parsed.querySelector("#dotted-parent").getAttribute("href"),
+      fileExtension: parsed.querySelector("#file-extension").getAttribute("href"),
+      unknownNoSlash: parsed.querySelector("#unknown-no-slash").getAttribute("href"),
+      externalNoSlash: parsed.querySelector("#external-no-slash").getAttribute("href"),
       unknown: parsed.querySelector("#unknown").getAttribute("href"),
       pdf: parsed.querySelector("#pdf").getAttribute("href"),
       image: parsed.querySelector("img").getAttribute("src"),
@@ -99,6 +110,11 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     };
   }, result.html);
   assert.equal(doc.local, "../?q=1#top");
+  assert.equal(doc.noSlash, "../../translate/?q=hello#top");
+  assert.equal(doc.dottedParent, "../../version.2/page/");
+  assert.equal(doc.fileExtension, "https://www.gov.ca.gov/other.html");
+  assert.equal(doc.unknownNoSlash, "https://www.gov.ca.gov/unlisted");
+  assert.equal(doc.externalNoSlash, "https://example.com/translate");
   assert.equal(doc.unknown, "https://www.gov.ca.gov/other/");
   assert.equal(doc.pdf, "https://www.gov.ca.gov/wp-content/doc.pdf");
   assert.equal(doc.image, "https://www.gov.ca.gov/wp-content/a.png");
@@ -116,5 +132,9 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.ok(!result.assets.includes("https://www.gov.ca.gov/about/cabinet/"));
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/a.png?resize=1280,960"));
   assert.ok(!result.assets.some(url => url.endsWith("/960")));
-  assert.deepEqual(result.discoveries, ["https://www.gov.ca.gov/other/"]);
+  assert.deepEqual(result.discoveries, [
+    "https://www.gov.ca.gov/other.html",
+    "https://www.gov.ca.gov/other/",
+    "https://www.gov.ca.gov/unlisted",
+  ]);
 });

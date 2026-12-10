@@ -115,6 +115,9 @@ later.
   such as stylesheet, script, image, or font URLs local until they are copied.
 - Match `gov.ca.gov` and `www.gov.ca.gov` URLs by path, treating HTTP and HTTPS
   as the same site and ignoring query strings and fragments for the lookup.
+  If an extensionless path has no trailing slash and is not an exact match,
+  also try it with a trailing slash. Paths with a file extension are not
+  changed for matching.
 - For a listed page, use a relative route to the matching page under
   `gov-ca-gov-site/`. Map `/` to `index.html` and `/section/page/` to
   `section/page/index.html`; omit `index.html` from links. Preserve the

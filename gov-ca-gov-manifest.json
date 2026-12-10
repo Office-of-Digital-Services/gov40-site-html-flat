@@ -14,7 +14,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "Governor of California",
@@ -34,7 +34,7 @@
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
       ],
-      "outputSha256": "806401b627f052b55021acea6729a6816599fc819c1191fb4ec76e4d8d1af5e0",
+      "outputSha256": "e417167a54f737e8ec49c3aca0b660be503652e50a3702582af11b52aff9e400",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -52,9 +52,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/1/",
@@ -69,7 +68,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "note": "WordPress attachment page",
@@ -95,7 +94,7 @@
         "httpStatus": 403,
         "note": "Further discovery checks stopped after this response; unlisted links on captured pages still need review."
       },
-      "outputSha256": "b31859ab63621d3f9c47ce4161ae261346cc82555365d5a349e6396a478d766a",
+      "outputSha256": "6f597e2cdc1f58f3c1f8a0a3bb76b343884c49da738decbc29334eb3bdfaf03b",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -130,9 +129,9 @@
         "https://www.gov.ca.gov/tag/other/",
         "https://www.gov.ca.gov/tag/spanish/",
         "https://www.gov.ca.gov/tag/transportation-infrastructure/",
-        "https://www.gov.ca.gov/tag/water/",
-        "https://www.gov.ca.gov/translate"
-      ]
+        "https://www.gov.ca.gov/tag/water/"
+      ],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/",
@@ -147,7 +146,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "About Gavin Newsom | Governor of California",
@@ -167,7 +166,7 @@
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
       ],
-      "outputSha256": "937cf270a8f3188cc2846a172e2c3e548c286f93bcde3bc73a10c81ac2c36dc2",
+      "outputSha256": "5ca291eccc1ab790d48cc5c41009176841d5cada562cdf35aedaa480e22a79be",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -186,9 +185,9 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/first-partner/",
-        "https://www.gov.ca.gov/translate"
-      ]
+        "https://www.gov.ca.gov/first-partner/"
+      ],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/cabinet/",
@@ -203,7 +202,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "Governor’s cabinet | Governor of California",
@@ -225,7 +224,7 @@
       ],
       "editedCapturePath": "gov-ca-gov-captures/about/cabinet/index.html",
       "editedCaptureSha256": "308dd32b9b20d6e74ca7c303b68314a75696971af3d28741e676a4530c689ede",
-      "outputSha256": "c2319156baea019cef251232840c53e37b0ae1a60606a15886d58c2f79b78cca",
+      "outputSha256": "c21527f0bca0ffc9d532c97c855bc4b152ebb8fc068631b7973bfb3f648b0291",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -243,9 +242,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/",
@@ -260,7 +258,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "First Partner Jennifer Siebel Newsom | Governor of California",
@@ -280,7 +278,7 @@
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
       ],
-      "outputSha256": "03ab70122ed3912fefc2f434dcaa40f8ce1ed2feef812f7b4762055867d6ba1f",
+      "outputSha256": "b969e5f02e2a1e7e137007d0ecb6734c1c3a8ef88998968456e7f4d13eda8eb9",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -298,9 +296,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/about-first-partner/",
@@ -315,7 +312,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "About the First Partner | Governor of California",
@@ -335,7 +332,7 @@
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
       ],
-      "outputSha256": "fc8ae8d03bf7d03e3c89504c9cb0e5c3300a251e9eff923bdd4738b3a4cdd4f6",
+      "outputSha256": "89ef72772116af838cd42e7bff38fa1a65897f1213bbfd8139b3a39ba725053d",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -353,9 +350,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-kids/",
@@ -370,7 +366,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "California For All Kids | Governor of California",
@@ -390,7 +386,7 @@
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
       ],
-      "outputSha256": "4143c3e6faaf1a3c22b0dd109e7a51ebb98d00ff4831762d36888161c7156530",
+      "outputSha256": "030c112f21274311ae2b4c110217b4c6e1f122fea968e10b955b6788bf7ce776",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -408,9 +404,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-kids/cafarm2school/",
@@ -425,7 +420,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "California’s Farm to School Program | Governor of California",
@@ -445,7 +440,7 @@
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
       ],
-      "outputSha256": "c4a77f31e5ac07c199d21749e0213af3c36ab5d68006d7d8fe158f1989145d98",
+      "outputSha256": "a9ab1b986c779a59404a3df854e77264b23d0ff7e28590c4cca75287a2a2c187",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -463,9 +458,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-kids/cakidsread/",
@@ -480,7 +474,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "First Partner’s Book Club | Governor of California",
@@ -500,7 +494,7 @@
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
       ],
-      "outputSha256": "de972ce8cc41a88a300efe3209548f18f6f40516e3e36546103896fdb395aee8",
+      "outputSha256": "7f5935c1c1fb8835aa79ad125c097b7f580b32fe05069d99b6581e5c9fed80c0",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -518,9 +512,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-kids/outdooraccessforall/",
@@ -535,7 +528,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "Outdoor Access For All | Governor of California",
@@ -555,7 +548,7 @@
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
       ],
-      "outputSha256": "376a83d762498e79df87bf4d5672b8a04dc86cb8d96cf11035e3673cf867a064",
+      "outputSha256": "5608d20779c3f5697d4c03983190fbad5fd5b9e0bfd20ecf4b7259ca63ad6e8b",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -573,9 +566,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/priorities-and-progress/",
@@ -590,7 +582,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "Priorities & Progress | Governor of California",
@@ -610,7 +602,7 @@
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
       ],
-      "outputSha256": "54b88730726a374823f72bb2fbdb9451f11f2ce744213007fdca5cf0f5aa2c32",
+      "outputSha256": "011cd65eeb705934c1fb2d7077f2f165bbba50367aeca386e61d6100d1ea9445",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -628,9 +620,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-women/",
@@ -641,14 +632,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-women/",
       "captureDate": "2026-12-10T22:26:46.609Z",
       "captureSha256": "354cfdb2d2f645a93779f118f2d15ef98cc1877030b24b2e968ee234b15eea81",
       "title": "California For All Women | Governor of California",
-      "outputSha256": "2b35cc5fc12b723ef943f6c7b0fff8fed9dea2455920c98669739d7823a43ee3",
+      "outputSha256": "c9b7d1b8d7e207ca4202dfb8f8e71b0a82893baa1448eeebd261aa9852b6ef88",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -665,9 +656,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-women/equal-pay/",
@@ -678,14 +668,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-3"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-women/equal-pay/",
       "captureDate": "2026-12-10T22:26:57.659Z",
       "captureSha256": "2782e028dd152c0d98646bd1ace17a6ce2338e55087e1358c80a79a2375250c6",
       "title": "California Equal Pay Pledge | Governor of California",
-      "outputSha256": "307c2b9f3e5c3c5af9aa115cb22ec42830718534fab8f904f063de659a55a166",
+      "outputSha256": "ee6e671886564a4c51d4d937e7582067881e3fa0f9894c84ad2d7381591f7bcb",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -706,9 +696,8 @@
       "externalDependencies": [
         "YouTube privacy-enhanced video; provider telemetry may still be sent"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/me-to-we/",
@@ -719,14 +708,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/about/first-partner/me-to-we/",
       "captureDate": "2026-12-10T22:27:07.027Z",
       "captureSha256": "41b1723f5f99f69c6f68da4039a574371c561633ad23ae0023803a390537bac5",
       "title": "From Me to WE | Governor of California",
-      "outputSha256": "d43baa1108fe7a86439778c20be2e65be169ae9c63c526409c00477c3ebdc837",
+      "outputSha256": "6150f1c2592ddda48b650005c4e14c33d42860f3d37dc3e059a10b5139236063",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -743,9 +732,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/page/2/",
@@ -756,14 +744,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/about/first-partner/page/2/",
       "captureDate": "2026-12-10T22:27:15.049Z",
       "captureSha256": "3c7fd55482ba0df04176cb066ddb279e2b68b43645f31e22a9bbb84bc2973280",
       "title": "First Partner Jennifer Siebel Newsom | Governor of California",
-      "outputSha256": "8024ed0203da9f3ae8c1338ec50e25d695b7d58a45b6c700cf1a2a979103600b",
+      "outputSha256": "5a343e6485fa6116773ea5553e15ebe73f0ee9fc18bd7090872434a2c77fff50",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -781,9 +769,9 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/about/first-partner/page/3/",
-        "https://www.gov.ca.gov/translate"
-      ]
+        "https://www.gov.ca.gov/about/first-partner/page/3/"
+      ],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/orgchart/",
@@ -794,14 +782,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/about/orgchart/",
       "captureDate": "2026-12-10T22:27:22.742Z",
       "captureSha256": "44e09c13c07c88a225a74b09108988982c599e71b846bf3505192f86e49c3f7d",
       "title": "Governor’s Office Organizational Chart | Governor of California",
-      "outputSha256": "8cbe5249b2e24786df954a36c1f182a69d154144ebb83037dbb0941a842b46f7",
+      "outputSha256": "9882365ddbc9813eab484b1ad6e91bcf23b9db5597d06a8cd527a1db60ff159d",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -818,9 +806,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/accessibility/",
@@ -831,14 +818,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/accessibility/",
       "captureDate": "2026-12-10T22:27:29.196Z",
       "captureSha256": "3b0995775ce7499ab39e1ec77bf21bd9f08d058b07574cc47a3027d92aff1b98",
       "title": "Accessibility | Governor of California",
-      "outputSha256": "7f2679fc89c4d167d74b2377d93d885ba93434347a66f4cdce34caefa1cd9c96",
+      "outputSha256": "c48d7fe903568649c4b4bcba61d4895511953f26ae8fcef8553c76bd61f6b7a3",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -855,9 +842,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/all-stories/",
@@ -868,14 +854,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/all-stories/",
       "captureDate": "2026-12-10T22:27:36.607Z",
       "captureSha256": "61bc6b695c382d28b6cf1d1ba87c446dc7bb6df73ea6511e61c11ad51b34dddd",
       "title": "All Stories | Governor of California",
-      "outputSha256": "755081eed66b20d1dace2280d56c40dff71ffa96abd071e7a90dec6ede277ffe",
+      "outputSha256": "017cb9fc1e0d18d059dfaf0637c26a58811afefb432a0ad32e196350c5b20ba6",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -909,9 +895,9 @@
         "https://www.gov.ca.gov/tag/other/",
         "https://www.gov.ca.gov/tag/spanish/",
         "https://www.gov.ca.gov/tag/transportation-infrastructure/",
-        "https://www.gov.ca.gov/tag/water/",
-        "https://www.gov.ca.gov/translate"
-      ]
+        "https://www.gov.ca.gov/tag/water/"
+      ],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/all-stories/page/2/",
@@ -922,14 +908,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/all-stories/page/2/",
       "captureDate": "2026-12-10T22:27:45.344Z",
       "captureSha256": "48495911ea466c222411536bcfef23944f75c9c22272d23ec4cc58149bc43b43",
       "title": "All Stories | Governor of California",
-      "outputSha256": "be74f10a02e4d8902f504252b198b0292645e73fdcfa7c394646fc8d73dcc519",
+      "outputSha256": "5bf0a64b61a68516c0ad63bcc8430f55261b61d8728dc098082ac6d636f70257",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -964,9 +950,9 @@
         "https://www.gov.ca.gov/tag/other/",
         "https://www.gov.ca.gov/tag/spanish/",
         "https://www.gov.ca.gov/tag/transportation-infrastructure/",
-        "https://www.gov.ca.gov/tag/water/",
-        "https://www.gov.ca.gov/translate"
-      ]
+        "https://www.gov.ca.gov/tag/water/"
+      ],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/california/",
@@ -977,14 +963,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/california/",
       "captureDate": "2026-12-10T22:27:53.244Z",
       "captureSha256": "171b7dbb3e1381f96984d4c3c2c691fa9d5086478ad4bb5306433ce6e2a2c933",
       "title": "california | Governor of California",
-      "outputSha256": "483099a2d7167ed65e6de114c49b60edf1f9ff7072444de2bb8aecb727ef86e6",
+      "outputSha256": "9f3a8b4168edbbdcd2ae39667f7b47b26b6deaab5626b65be08faccbd0460d6f",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -1018,9 +1004,9 @@
         "https://www.gov.ca.gov/tag/other/",
         "https://www.gov.ca.gov/tag/spanish/",
         "https://www.gov.ca.gov/tag/transportation-infrastructure/",
-        "https://www.gov.ca.gov/tag/water/",
-        "https://www.gov.ca.gov/translate"
-      ]
+        "https://www.gov.ca.gov/tag/water/"
+      ],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/clemency/",
@@ -1031,14 +1017,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-2"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/clemency/",
       "captureDate": "2026-12-10T22:28:00.591Z",
       "captureSha256": "263e644cd00eb80990081d84c13636568edc68437c422b613228d9a69891c5aa",
       "title": "Clemency | Governor of California",
-      "outputSha256": "9466c95ad525bcc4e6c2f84002ebe35aba0052fa038c38f4017bf5dc011ebd1d",
+      "outputSha256": "8323fcddd51ee5c6ad14444adbeb3d8f482234ced9be9711b5193ff44332c829",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -1055,9 +1041,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/clemency/commutations/",
@@ -1068,14 +1053,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-3"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/clemency/commutations/",
       "captureDate": "2026-12-10T22:30:10.798Z",
       "captureSha256": "b0fdc66d9383c2ce03f8722ab00ef4c981b0acb61eb88a734074267b88227b38",
       "title": "Commutations | Governor of California",
-      "outputSha256": "66aa7d1f6c7e35a11ddbba8fd80a8613f9236c53f508975438b7e44cb20a297d",
+      "outputSha256": "6cc4b9f62393ea2a6a704393fb49b8a653e5552af9a7995c4b340afb63b2fef9",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -1092,9 +1077,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/clemency/embed/",
@@ -1105,7 +1089,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic embed sharing and known-tracker checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/clemency/embed/",
@@ -1126,14 +1110,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-3"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/clemency/pardons/",
       "captureDate": "2026-12-10T22:30:22.026Z",
       "captureSha256": "512df6bc960764f84dc7cb2ff7ffd0b6f69127067b9c4d14eed8162b6ea0f01d",
       "title": "Pardons | Governor of California",
-      "outputSha256": "8a28a6b017560e90f5bac0170dedbf53e4d3df9a5cb4c92482bc986c80b48603",
+      "outputSha256": "82a164f2525b481d7b2ea75117dbc22ac631551ff1b09498eaac670a946fd8d4",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -1150,9 +1134,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/clemency/parole/",
@@ -1163,14 +1146,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-3"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/clemency/parole/",
       "captureDate": "2026-12-10T22:30:29.054Z",
       "captureSha256": "570300ce7dd87d51b6d0cb3343eb3676f7d7c1ec7a2e0209f969421725de4787",
       "title": "Parole | Governor of California",
-      "outputSha256": "b35dc390258f05f18e551f51c85c3464f3e02223556a984e2051cbe3d1cedcbf",
+      "outputSha256": "5a2131f6152acfdd96e9742d4f31839fb811ec61b556575208beb24c67b1fc27",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -1187,9 +1170,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/clemency/rewards-for-unsolved-crimes/",
@@ -1200,14 +1182,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-3"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/clemency/rewards-for-unsolved-crimes/",
       "captureDate": "2026-12-10T22:30:35.682Z",
       "captureSha256": "e647676b852923923ff11eda4fcd562542e1765840928cc58dd892265f29131a",
       "title": "Rewards for unsolved cases | Governor of California",
-      "outputSha256": "f34e13ae9e23bf69731eac6c412f638fdb69102a07022f5930c3b13a734b4b8a",
+      "outputSha256": "269dca5df90105528ab3aecb5407c4a81c35e56d2263398c884d2b8a1c1a3ef1",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -1224,9 +1206,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/conditions-of-use/",
@@ -1237,14 +1218,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-3"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/conditions-of-use/",
       "captureDate": "2026-12-10T22:30:42.345Z",
       "captureSha256": "7b8f25e8b9ba5f8934a1b743579f42b4dde2e882021fbeab13146d048bcb1c39",
       "title": "Conditions of Use | Governor of California",
-      "outputSha256": "b4522985c54504d3d073858d966f3d94912bc9ea94adcdfcfe752de20a4686c5",
+      "outputSha256": "dbd269dcb7c3e4e7023452e33d2cfc51456bd882a224eab8f900ffc2adcb2cee",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -1261,9 +1242,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/contact-2/",
@@ -1274,14 +1254,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-3"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/contact-2/",
       "captureDate": "2026-12-10T22:30:50.643Z",
       "captureSha256": "5bb2660e7e781b6b4d0016d9e4c4cf85925346afa53f277dca825a00f5c8b53c",
       "title": "Protected: Contact | Governor of California",
-      "outputSha256": "471155d097d9f35e8b580400543d9ddb33fed2bb9cf4a92d239b04a3e850ac4b",
+      "outputSha256": "ada2b0cc534dfa72dcd6cec88e1000ff1378ef6d3c78c9b8e33b0f8ba9b876b7",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -1298,9 +1278,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/contact/",
@@ -1311,14 +1290,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-3"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/contact/",
       "captureDate": "2026-12-10T22:30:57.680Z",
       "captureSha256": "20cc1ab91c27ad24a75bc0231502d2e7d7ca690085f92ed25e58482ea43b8b0d",
       "title": "Contact the Governor | Governor of California",
-      "outputSha256": "96dcf6c855beb20dfd34d254770ec9685f3c3c30168d887b19f4e5a46ca9872d",
+      "outputSha256": "a5289cf8ab2837386b88ce17d82b2262252c9cb642f8bab7bc6690ffdb6c64d0",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -1335,9 +1314,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/contact/embed/",
@@ -1348,7 +1326,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic embed sharing and known-tracker checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/contact/embed/",
@@ -1369,14 +1347,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-3"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/contact/share-your-california-story/",
       "captureDate": "2026-12-10T22:31:08.648Z",
       "captureSha256": "39f6e85cab6c0552ad86490a7e45a331a8e14ba532951dfa765c35b77cc2fae6",
       "title": "Share your California story | Governor of California",
-      "outputSha256": "fb3a960d3a50fb50dc7db2552bc71422c1726a24a4033eca9979549fb21efe32",
+      "outputSha256": "7b7c526c02adc698cb65904177b50511d5aeb51c01dc3815e52668a17af19669",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -1393,9 +1371,8 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": [],
+      "pageType": "page"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/contest-galleries-ecommerce/",
@@ -1566,14 +1543,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/fact-sheet_-homeless-accountability/",
       "captureDate": "2026-12-10T22:33:24.455Z",
       "captureSha256": "9cabee1fd8bc852955037993a1b96a6beaf96669049470a4660e0a41dba9aee0",
       "title": "FACT SHEET_ Homeless Accountability | Governor of California",
-      "outputSha256": "50a11799352b56184cd129dfcffd47c93b3f077c666b7161bd20fecf4f8cb10a",
+      "outputSha256": "79afb51655c60f8d9fb938edae3a608c0e7938b20fd5acb44db5a76a9d208aa1",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -1608,8 +1585,7 @@
         "https://www.gov.ca.gov/tag/other/",
         "https://www.gov.ca.gov/tag/spanish/",
         "https://www.gov.ca.gov/tag/transportation-infrastructure/",
-        "https://www.gov.ca.gov/tag/water/",
-        "https://www.gov.ca.gov/translate"
+        "https://www.gov.ca.gov/tag/water/"
       ]
     },
     {
@@ -1633,14 +1609,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/join-the-administration/",
       "captureDate": "2026-12-10T22:33:31.552Z",
       "captureSha256": "f507a0f95524a3522e49b9770fb640611188f25b5995cf4ab8677988d353ee41",
       "title": "Join the Administration | Governor of California",
-      "outputSha256": "ec526c97a663473dc241aad78db321a551c7c15a3e77622389a7983e6c3ac312",
+      "outputSha256": "e41520340717e35d0887cb86b5a759fda4e31ae70d67dbd156534c3117fefc60",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -1658,9 +1634,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/join-the-administration/government-appointments/",
@@ -1671,14 +1645,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/join-the-administration/government-appointments/",
       "captureDate": "2026-12-10T22:33:38.094Z",
       "captureSha256": "d4b2aa663aaefea2178b3fb4457eac4a7cfb26ec58cadc86c938a13ca6b9cb9a",
       "title": "Appointments | Governor of California",
-      "outputSha256": "7855410073d4ffe8c70045fbc8d43052ff646403b982b89ba311be82c925f2e9",
+      "outputSha256": "0e5b0f2f047dae502de8bb3f071100a292cba2b20caa62cb8f031e2dc1633da7",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -1697,8 +1671,7 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/board-commission-appointees/",
-        "https://www.gov.ca.gov/translate"
+        "https://www.gov.ca.gov/board-commission-appointees/"
       ]
     },
     {
@@ -1710,14 +1683,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/join-the-administration/government-appointments/board-commission-appointees/",
       "captureDate": "2026-12-10T22:33:44.917Z",
       "captureSha256": "7a581baf308297890cde6fd50d6a9b9dbb299e9634cf11cf25c40ec2e11c510f",
       "title": "Board & commission appointees | Governor of California",
-      "outputSha256": "4e3fe581b8c8e568923624f16dad90641117047fb1b3a23bbef4de1c9bbf7e8b",
+      "outputSha256": "ef6c58c2430694a89729d2fa2f5450c2c3e0fbe20b0288d3cc83013c09c2505c",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -1735,9 +1708,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/join-the-administration/instructions-for-completing-judicial-appointment-applications/",
@@ -1748,14 +1719,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/join-the-administration/instructions-for-completing-judicial-appointment-applications/",
       "captureDate": "2026-12-10T22:33:51.467Z",
       "captureSha256": "50ebb41a974acf016e197b1d90d23c80e74aa56c53c5eaa2fa93253f5361b231",
       "title": "Application for judicial appointment | Governor of California",
-      "outputSha256": "76e666aa26b46619b25a43a3f3c190026d6e0547d615c486ba4136a20b5efe16",
+      "outputSha256": "f66ebf1a9880f4f80446e0830c555b3d1896340cc8bd520273a563784dd1178f",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -1773,9 +1744,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/newsroom/",
@@ -1786,14 +1755,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/newsroom/",
       "captureDate": "2026-12-10T22:33:58.091Z",
       "captureSha256": "10db1f0ba38875bfc808fe079703f29d1568970b542ffa60e1ad87b1a8b8df25",
       "title": "News | Governor of California",
-      "outputSha256": "94e3a71bd9ad0cb28a8c219869816a502ffb51b8a5a3a550412b3700725e1940",
+      "outputSha256": "19e815453e995145d93845a18a4c772df1c08b989644bea4bd7a2205c3acb713",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -1828,8 +1797,7 @@
         "https://www.gov.ca.gov/tag/other/",
         "https://www.gov.ca.gov/tag/spanish/",
         "https://www.gov.ca.gov/tag/transportation-infrastructure/",
-        "https://www.gov.ca.gov/tag/water/",
-        "https://www.gov.ca.gov/translate"
+        "https://www.gov.ca.gov/tag/water/"
       ]
     },
     {
@@ -1841,14 +1809,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/page/2/",
       "captureDate": "2026-12-10T22:34:06.235Z",
       "captureSha256": "124b4a336e6d59ef53e5bb6b10903bd0093b9b5368d403878753daca5d1adc75",
       "title": "Governor of California",
-      "outputSha256": "17e8c0a8a55770c131356465aeda5232abb85abdc9aba30462d75e5fb72da5a3",
+      "outputSha256": "e26907b2685646c8b96b5523a5555c312a4e3e4fee2bbe46cb4deaef8192deb0",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -1866,9 +1834,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/priorities-and-progress/priorities/",
@@ -1879,14 +1845,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/priorities-and-progress/priorities/",
       "captureDate": "2026-12-10T22:34:28.340Z",
       "captureSha256": "0e6fcb576dd959b6291623188f90ac89c42910d61f52824be7589c07d581518f",
       "title": "Priorities | Governor of California",
-      "outputSha256": "bab5fbc42144e855b535f23d65ee149f6478635578c0ad4f0f25a457f82e0195",
+      "outputSha256": "cb7a830efc4a4c91c44002289b351620500d32dd197cf5e7278321be8331e825",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -1904,9 +1870,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/priorities-and-progress/priorities/economy/",
@@ -1917,14 +1881,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/priorities-and-progress/priorities/economy/",
       "captureDate": "2026-12-10T22:34:35.728Z",
       "captureSha256": "01242c8ab9afcf7065928256567f04133bcf9b0c22de2942c74b1f3658506945",
       "title": "Economy | Governor of California",
-      "outputSha256": "c73b038db7bc80608961acba0ad87058043716a8c15400e76da0831f1ae35679",
+      "outputSha256": "1b4f8e8fe8da45b08b26263c8cbf3065cf450425177b5c7693a5175c6d61b31b",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -1943,8 +1907,7 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/priorities-and-progress/priorities/economy/page/2/",
-        "https://www.gov.ca.gov/translate"
+        "https://www.gov.ca.gov/priorities-and-progress/priorities/economy/page/2/"
       ]
     },
     {
@@ -1956,14 +1919,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/priorities-and-progress/priorities/health-care/",
       "captureDate": "2026-12-10T22:34:42.275Z",
       "captureSha256": "6a8bb1b224a0ff7748763bb70ea1d742daaa506919fe09b37bab53c165537343",
       "title": "Health care | Governor of California",
-      "outputSha256": "ddbe19fba5c7e630c7b081f31133f234eff76fcab88538ac81c6f84a2ff777d8",
+      "outputSha256": "4f4ec22df155a1e89fb62b55aa8eb69d24d4f3ea6295828f602280073ad7ad4a",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -1982,8 +1945,7 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/priorities-and-progress/priorities/health-care/page/2/",
-        "https://www.gov.ca.gov/translate"
+        "https://www.gov.ca.gov/priorities-and-progress/priorities/health-care/page/2/"
       ]
     },
     {
@@ -1995,14 +1957,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/priorities-and-progress/priorities/housing-homelessness/",
       "captureDate": "2026-12-10T22:34:49.893Z",
       "captureSha256": "36a35ca40a9eb3c998841dfda1e3e5cf9005cc3a806248a98d6950e3873f0237",
       "title": "Housing & homelessness | Governor of California",
-      "outputSha256": "e16d8a8809a86dc04d1d15344d331beed9819eab19b51f59701230a586ab3fa5",
+      "outputSha256": "b8d7a9a8b9fc6444a72dd64c070f66736c40182c975c535106cfc4a9dab60bbe",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -2021,8 +1983,7 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/priorities-and-progress/priorities/housing-homelessness/page/2/",
-        "https://www.gov.ca.gov/translate"
+        "https://www.gov.ca.gov/priorities-and-progress/priorities/housing-homelessness/page/2/"
       ]
     },
     {
@@ -2034,14 +1995,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/priorities-and-progress/priorities/public-safety/",
       "captureDate": "2026-12-10T22:34:57.291Z",
       "captureSha256": "8c50c22fcc7b393ee2e4cbb4ceeb177b63f624aebe1120ebd9d16e3aaef9a2cf",
       "title": "Public safety | Governor of California",
-      "outputSha256": "c4a995493cdabd8161606173c19772df83c6e119244a750213823a9d394ff6a6",
+      "outputSha256": "f06a913d87cfd6ac26a3976f0e591e893a8ab4938639fcef32d9bdf689e15ce0",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -2060,8 +2021,7 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/priorities-and-progress/priorities/public-safety/page/2/",
-        "https://www.gov.ca.gov/translate"
+        "https://www.gov.ca.gov/priorities-and-progress/priorities/public-safety/page/2/"
       ]
     },
     {
@@ -2073,14 +2033,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/priorities-and-progress/progress/",
       "captureDate": "2026-12-10T22:35:06.299Z",
       "captureSha256": "646a04d348ed0050707e1188b059629b58b969a9f795f05ba7fe012195e8e581",
       "title": "Progress | Governor of California",
-      "outputSha256": "539ca05b46a82e6547cd7d3264704251b69e584f90136bde08bfa1dd5baaa391",
+      "outputSha256": "fbcc370e486bec8fd5eec82053e636a931d4ce34989de58b1fe17db3d5169bcf",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -2098,10 +2058,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/priorities-and-progress/progress/all-progress",
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/priorities-and-progress/progress/all-progress/",
@@ -2112,14 +2069,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/priorities-and-progress/progress/all-progress/",
       "captureDate": "2026-12-10T22:35:14.903Z",
       "captureSha256": "7780290f80e234a90c0335c7de73381a35a0c38cd4b66b6d3da941a44b395836",
       "title": "All progress | Governor of California",
-      "outputSha256": "52293a2dd68599df91f576b22342faf2348044575e8280ae95368dc97fb37aac",
+      "outputSha256": "580d558d95393227c8ec180780e6ff7cd5c1771561e4f12f1f0594edb8a77f91",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -2137,9 +2094,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/privacy-policy/",
@@ -2150,14 +2105,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/privacy-policy/",
       "captureDate": "2026-12-10T22:35:21.856Z",
       "captureSha256": "ed4200e9a3bbbd5cf9cd09da5b7d2ff003c3f0627f25b0a63aa3d24086f8430a",
       "title": "Privacy Policy | Governor of California",
-      "outputSha256": "9aac4393079b4c23671578955622848c88491df28f4b0ea9af3f71c1c051f3ca",
+      "outputSha256": "aea704fbd1baec5b4a8e4767aaf889f2f97b3420671293f9715ce5db61072429",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -2175,9 +2130,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/sample-page/",
@@ -2188,14 +2141,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/sample-page/",
       "captureDate": "2026-12-10T22:35:30.677Z",
       "captureSha256": "323c96f4566009fd4b7ced8bd315448711f3cf536c37d1ffa0d27032b02dbd65",
       "title": "Office of California Governor Gavin Newsom",
-      "outputSha256": "70ca8ff32ab344437b172a4ab0be894b8d82b41bf9eb81cc26eb64ce961486f2",
+      "outputSha256": "9688930b456b0cd332f0e20ce4ab5ea5ba73ced6ce0c4b2fa0ec6a7ebf038b92",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -2215,8 +2168,7 @@
       ],
       "unlistedLinksForReview": [
         "https://www.gov.ca.gov/appointments/",
-        "https://www.gov.ca.gov/first-partner/",
-        "https://www.gov.ca.gov/translate"
+        "https://www.gov.ca.gov/first-partner/"
       ]
     },
     {
@@ -2228,14 +2180,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/serp/",
       "captureDate": "2026-12-10T22:35:38.038Z",
       "captureSha256": "b0688c39696947faf1cd3bdc132346b7b8418b65ea194ef460cf042ea8f28763",
       "title": "Search Results | Governor of California",
-      "outputSha256": "355c4263bccc85453dbb836412841237ac1fc47e8a25ddc9ba66093e1f364d10",
+      "outputSha256": "2a1f7d0c37193ec1484b207ae9c1c31a4db3a2273afa44cb706b5f5d05cda5dc",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -2253,9 +2205,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/sitemap/",
@@ -2266,14 +2216,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/sitemap/",
       "captureDate": "2026-12-10T22:35:44.613Z",
       "captureSha256": "3b70dcbfa95eb28ee4021e9ee04966c339be1e4ed6afdfd8643448f913f0ae90",
       "title": "SiteMap | Governor of California",
-      "outputSha256": "755a5f9f3446d8ec9f68ec7b176c6ac688c80871d9913c54ef8232b7cf6c39c5",
+      "outputSha256": "3136a5bb0d8fa56bba6188506a67d340005ec27f857357f894bcd067ac098e32",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -2291,9 +2241,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/translate/",
@@ -2304,14 +2252,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-4"
+        "pilot-5"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/translate/",
       "captureDate": "2026-12-10T22:35:51.094Z",
       "captureSha256": "afc777af68c5ef649e53a38608acc61b0274bb20affb01e37d508784ebb1574e",
       "title": "Translate this website | Governor of California",
-      "outputSha256": "f1f3cf7d0428dbdeb4c17f42c841e62089117fb50ce461daad750cb809f0c5c6",
+      "outputSha256": "56017e00b251018174ac9d5bba892a84d8b5944da8a96755695814ccd46bd112",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -2329,9 +2277,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/translate"
-      ]
+      "unlistedLinksForReview": []
     }
   ],
   "batchStatus": "50 of 61 recorded pages generated; review pending",
