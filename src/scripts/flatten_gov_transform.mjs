@@ -1,6 +1,6 @@
 import path from "node:path";
 
-export const transformationVersion = "pilot-6";
+export const transformationVersion = "pilot-7";
 
 export function outputPathForUrl(url) {
   const parsed = new URL(url);
@@ -90,6 +90,12 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
           (element.tagName === "SCRIPT" && /ca_google_analytic|caweb_multi_ga|ca_google_tag_manager/i.test(content))) {
         removed.add(reference || `${element.tagName.toLowerCase()}:inline-tracking`);
         element.remove();
+      }
+    }
+
+    for (const container of doc.querySelectorAll(".et_pb_ajax_pagination_container")) {
+      if (container.querySelector(".pagination a[href], .wp-pagenavi a[href]")) {
+        container.classList.remove("et_pb_ajax_pagination_container");
       }
     }
 

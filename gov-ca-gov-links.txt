@@ -5805,10 +5805,12 @@ https://www.gov.ca.gov/about/first-partner/ca-for-all-women/
 https://www.gov.ca.gov/about/first-partner/ca-for-all-women/equal-pay/
 https://www.gov.ca.gov/about/first-partner/me-to-we/
 https://www.gov.ca.gov/about/first-partner/page/2/
+https://www.gov.ca.gov/about/first-partner/page/3/
 https://www.gov.ca.gov/about/orgchart/
 https://www.gov.ca.gov/accessibility/
 https://www.gov.ca.gov/all-stories/
 https://www.gov.ca.gov/all-stories/page/2/
+https://www.gov.ca.gov/all-stories/page/3/
 https://www.gov.ca.gov/california/
 https://www.gov.ca.gov/category/agriculture/
 https://www.gov.ca.gov/category/agriculture/feed/
@@ -5976,9 +5978,13 @@ https://www.gov.ca.gov/page/2/
 https://www.gov.ca.gov/priorities-and-progress/
 https://www.gov.ca.gov/priorities-and-progress/priorities/
 https://www.gov.ca.gov/priorities-and-progress/priorities/economy/
+https://www.gov.ca.gov/priorities-and-progress/priorities/economy/page/2/
 https://www.gov.ca.gov/priorities-and-progress/priorities/health-care/
+https://www.gov.ca.gov/priorities-and-progress/priorities/health-care/page/2/
 https://www.gov.ca.gov/priorities-and-progress/priorities/housing-homelessness/
+https://www.gov.ca.gov/priorities-and-progress/priorities/housing-homelessness/page/2/
 https://www.gov.ca.gov/priorities-and-progress/priorities/public-safety/
+https://www.gov.ca.gov/priorities-and-progress/priorities/public-safety/page/2/
 https://www.gov.ca.gov/priorities-and-progress/progress/
 https://www.gov.ca.gov/priorities-and-progress/progress/all-progress/
 https://www.gov.ca.gov/privacy-policy/

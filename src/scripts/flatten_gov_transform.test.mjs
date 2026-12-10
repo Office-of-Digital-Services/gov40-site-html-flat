@@ -102,6 +102,35 @@ test("preserves captured archive initialization without replaying it", async t =
     "https://www.gov.ca.gov/category/featured/", []), /archive heading needs manual review/);
 });
 
+test("turns Divi AJAX pagination into ordinary links", async t => {
+  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const source = `<html><body><header><button class="nav-toggle"></button>
+    <div class="navigation"></div><input id="search-box"><button id="close_search"></button></header>
+    <div id="paged" class="et_pb_ajax_pagination_container other"><div class="pagination">
+      <a href="/newsroom/page/2/?et_blog#stories">Older Entries</a></div></div>
+    <div id="pagenavi" class="et_pb_ajax_pagination_container"><div class="wp-pagenavi">
+      <a href="/newsroom/?et_blog">Next Entries</a></div></div>
+    <div id="unpaged" class="et_pb_ajax_pagination_container"></div></body></html>`;
+  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/newsroom/", ["/newsroom/", "/newsroom/page/2/"]);
+  const actual = await page.evaluate(html => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    return {
+      pagedClass: doc.querySelector("#paged").className,
+      pagenaviClass: doc.querySelector("#pagenavi").className,
+      nextHref: doc.querySelector("#pagenavi a").getAttribute("href"),
+      unpagedClass: doc.querySelector("#unpaged").className,
+      href: doc.querySelector("#paged a").getAttribute("href"),
+    };
+  }, result.html);
+  assert.equal(actual.pagedClass, "other");
+  assert.equal(actual.pagenaviClass, "");
+  assert.equal(actual.nextHref, "./?et_blog");
+  assert.equal(actual.unpagedClass, "et_pb_ajax_pagination_container");
+  assert.equal(actual.href, "page/2/?et_blog#stories");
+});
+
 test("rewrites listed pages and live asset URLs while removing tracking", async t => {
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   t.after(() => browser.close());

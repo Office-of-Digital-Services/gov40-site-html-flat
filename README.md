@@ -156,6 +156,8 @@ later.
   `https://www.gov.ca.gov`. This includes redirect sources removed from the
   list; the validator's redirect results do not implicitly add rewrite rules.
 - Leave links to other domains and non-HTTP schemes unchanged.
+- Divi AJAX pagination controls become ordinary links; their query strings and
+  fragments are preserved.
 
 When flattening reveals an unlisted Gov.ca.gov HTML page, check the redirect
 records in `gov-ca-gov-validation/results.json` and investigate its final
