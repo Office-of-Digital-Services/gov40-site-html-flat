@@ -8,7 +8,7 @@ import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
 import { flattenCapture, outputPathForUrl, transformationVersion } from "./flatten_gov_transform.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const site = path.join(root, "gov-ca-gov-site");
+const site = path.join(root, "docs");
 const manifestFile = path.join(root, "gov-ca-gov-manifest.json");
 const assetFile = path.join(root, "gov-ca-gov-external-assets.txt");
 const tracking = /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i;
@@ -93,7 +93,7 @@ async function prepareSharedScripts(manifest) {
     records.push({
       capturePath: `gov-ca-gov-captures/assets/${name}`,
       captureSha256: sha256(source),
-      outputPath: `gov-ca-gov-site/assets/${name}`,
+      outputPath: `docs/assets/${name}`,
       outputSha256: sha256(output),
       transformation: "remove-analytics-from-pinned-shared-script-1",
     });
@@ -327,7 +327,7 @@ async function main() {
       let record = manifest.pages.find(page => page.sourceUrl === url);
       if (!record) {
         record = { sourceUrl: url, capturePath: `gov-ca-gov-captures/${relative}`,
-          outputPath: `gov-ca-gov-site/${relative}`, captureStatus: "pending", outputStatus: "pending",
+          outputPath: `docs/${relative}`, captureStatus: "pending", outputStatus: "pending",
           headerVariant: null, footerVariant: null, transformations: [], verification: "not performed" };
         manifest.pages.push(record);
       }
@@ -335,7 +335,7 @@ async function main() {
       if (typeof record.capturePath !== "string" ||
           path.posix.dirname(record.capturePath) !== captureDirectory ||
           !record.capturePath.endsWith(".html") || record.capturePath.includes("\\") ||
-          record.outputPath !== `gov-ca-gov-site/${relative}`) {
+          record.outputPath !== `docs/${relative}`) {
         throw new Error(`Manifest paths do not match the page URL: ${url}`);
       }
       try {

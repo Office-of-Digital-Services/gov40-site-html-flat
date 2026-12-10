@@ -8,7 +8,7 @@
       "captureDate": "2026-12-10T21:48:03.657Z",
       "capturePath": "gov-ca-gov-captures/index.html",
       "captureSha256": "ac56c9a5f93f80250b6cbf00495882b58e66881bfb607d9460bdc37807d4c0b9",
-      "outputPath": "gov-ca-gov-site/index.html",
+      "outputPath": "docs/index.html",
       "outputStatus": "generated",
       "existingOutputSha256": "eddd923ab41e7366867e119024744ef875c32fb986e3c92032a9b72bd4dbb759",
       "headerVariant": null,
@@ -62,7 +62,7 @@
       "captureDate": "2026-12-10T21:48:05.237Z",
       "capturePath": "gov-ca-gov-captures/1/index.html",
       "captureSha256": "781274aab45f2a15f100156ebc0e201342ce235a9a3cff979dbd7282c552397e",
-      "outputPath": "gov-ca-gov-site/1/index.html",
+      "outputPath": "docs/1/index.html",
       "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
@@ -140,7 +140,7 @@
       "captureDate": "2026-12-10T21:48:06.538Z",
       "capturePath": "gov-ca-gov-captures/about/index.html",
       "captureSha256": "2253812a96d7770f841f807e56950d047acfeb0bf6433d68d004ca532f153656",
-      "outputPath": "gov-ca-gov-site/about/index.html",
+      "outputPath": "docs/about/index.html",
       "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
@@ -196,7 +196,7 @@
       "captureDate": "2026-12-10T21:48:07.871Z",
       "capturePath": "gov-ca-gov-captures/about/cabinet/original-rendered.html",
       "captureSha256": "6adf1e004d5061d6bfdc0b1e187bb953641183d8d29ce4434df08e7dffad7161",
-      "outputPath": "gov-ca-gov-site/about/cabinet/index.html",
+      "outputPath": "docs/about/cabinet/index.html",
       "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
@@ -252,7 +252,7 @@
       "captureDate": "2026-12-10T21:48:09.517Z",
       "capturePath": "gov-ca-gov-captures/about/first-partner/index.html",
       "captureSha256": "984c4055d5e30a090eb2987d4f2949ad7bc4bdf2fc43d22ae3bb7c31506cdb92",
-      "outputPath": "gov-ca-gov-site/about/first-partner/index.html",
+      "outputPath": "docs/about/first-partner/index.html",
       "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
@@ -306,7 +306,7 @@
       "captureDate": "2026-12-10T21:48:11.505Z",
       "capturePath": "gov-ca-gov-captures/about/first-partner/about-first-partner/index.html",
       "captureSha256": "10ec8411a3e2ba3f0d31052e1e2ecc1315306be2e0a355be76260d456bf328be",
-      "outputPath": "gov-ca-gov-site/about/first-partner/about-first-partner/index.html",
+      "outputPath": "docs/about/first-partner/about-first-partner/index.html",
       "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
@@ -360,7 +360,7 @@
       "captureDate": "2026-12-10T21:48:15.500Z",
       "capturePath": "gov-ca-gov-captures/about/first-partner/ca-for-all-kids/index.html",
       "captureSha256": "c372f41d4a455f3a319faa52fec6846c241508239669946259b23ef53f265804",
-      "outputPath": "gov-ca-gov-site/about/first-partner/ca-for-all-kids/index.html",
+      "outputPath": "docs/about/first-partner/ca-for-all-kids/index.html",
       "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
@@ -414,7 +414,7 @@
       "captureDate": "2026-12-10T21:48:18.534Z",
       "capturePath": "gov-ca-gov-captures/about/first-partner/ca-for-all-kids/cafarm2school/index.html",
       "captureSha256": "06c476072131ab2cc122577528b0598e6b7c75e62aa75d0827b20cbddb4f4876",
-      "outputPath": "gov-ca-gov-site/about/first-partner/ca-for-all-kids/cafarm2school/index.html",
+      "outputPath": "docs/about/first-partner/ca-for-all-kids/cafarm2school/index.html",
       "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
@@ -468,7 +468,7 @@
       "captureDate": "2026-12-10T21:48:20.794Z",
       "capturePath": "gov-ca-gov-captures/about/first-partner/ca-for-all-kids/cakidsread/index.html",
       "captureSha256": "211485007fc6a59a273f637b73b558890ebabd678900d4050319ef143827547c",
-      "outputPath": "gov-ca-gov-site/about/first-partner/ca-for-all-kids/cakidsread/index.html",
+      "outputPath": "docs/about/first-partner/ca-for-all-kids/cakidsread/index.html",
       "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
@@ -522,7 +522,7 @@
       "captureDate": "2026-12-10T21:48:24.156Z",
       "capturePath": "gov-ca-gov-captures/about/first-partner/ca-for-all-kids/outdooraccessforall/index.html",
       "captureSha256": "fa1129e2bf3d5134e98f57e3cd181005ec3ddc9b0893fd044d98e99ddeebf293",
-      "outputPath": "gov-ca-gov-site/about/first-partner/ca-for-all-kids/outdooraccessforall/index.html",
+      "outputPath": "docs/about/first-partner/ca-for-all-kids/outdooraccessforall/index.html",
       "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
@@ -576,7 +576,7 @@
       "captureDate": "2026-12-10T21:48:25.438Z",
       "capturePath": "gov-ca-gov-captures/priorities-and-progress/index.html",
       "captureSha256": "bf4240a1e92e2003f476fbf3f33a32a73a3d96fb6ece7d09cd26f6222fd77488",
-      "outputPath": "gov-ca-gov-site/priorities-and-progress/index.html",
+      "outputPath": "docs/priorities-and-progress/index.html",
       "outputStatus": "generated",
       "existingOutputSha256": "6bd4f64e9a740ca5959c9bdbe89c53f5a7625d28d42a5ab31126b545d702e50d",
       "headerVariant": null,
@@ -626,7 +626,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-women/",
       "capturePath": "gov-ca-gov-captures/about/first-partner/ca-for-all-women/index.html",
-      "outputPath": "gov-ca-gov-site/about/first-partner/ca-for-all-women/index.html",
+      "outputPath": "docs/about/first-partner/ca-for-all-women/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -662,7 +662,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-women/equal-pay/",
       "capturePath": "gov-ca-gov-captures/about/first-partner/ca-for-all-women/equal-pay/index.html",
-      "outputPath": "gov-ca-gov-site/about/first-partner/ca-for-all-women/equal-pay/index.html",
+      "outputPath": "docs/about/first-partner/ca-for-all-women/equal-pay/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -702,7 +702,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/me-to-we/",
       "capturePath": "gov-ca-gov-captures/about/first-partner/me-to-we/index.html",
-      "outputPath": "gov-ca-gov-site/about/first-partner/me-to-we/index.html",
+      "outputPath": "docs/about/first-partner/me-to-we/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -738,7 +738,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/about/first-partner/page/2/",
       "capturePath": "gov-ca-gov-captures/about/first-partner/page/2/index.html",
-      "outputPath": "gov-ca-gov-site/about/first-partner/page/2/index.html",
+      "outputPath": "docs/about/first-partner/page/2/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -776,7 +776,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/about/orgchart/",
       "capturePath": "gov-ca-gov-captures/about/orgchart/index.html",
-      "outputPath": "gov-ca-gov-site/about/orgchart/index.html",
+      "outputPath": "docs/about/orgchart/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -812,7 +812,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/accessibility/",
       "capturePath": "gov-ca-gov-captures/accessibility/index.html",
-      "outputPath": "gov-ca-gov-site/accessibility/index.html",
+      "outputPath": "docs/accessibility/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -848,7 +848,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/all-stories/",
       "capturePath": "gov-ca-gov-captures/all-stories/index.html",
-      "outputPath": "gov-ca-gov-site/all-stories/index.html",
+      "outputPath": "docs/all-stories/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -902,7 +902,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/all-stories/page/2/",
       "capturePath": "gov-ca-gov-captures/all-stories/page/2/index.html",
-      "outputPath": "gov-ca-gov-site/all-stories/page/2/index.html",
+      "outputPath": "docs/all-stories/page/2/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -957,7 +957,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/california/",
       "capturePath": "gov-ca-gov-captures/california/index.html",
-      "outputPath": "gov-ca-gov-site/california/index.html",
+      "outputPath": "docs/california/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1011,7 +1011,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/clemency/",
       "capturePath": "gov-ca-gov-captures/clemency/index.html",
-      "outputPath": "gov-ca-gov-site/clemency/index.html",
+      "outputPath": "docs/clemency/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1047,7 +1047,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/clemency/commutations/",
       "capturePath": "gov-ca-gov-captures/clemency/commutations/index.html",
-      "outputPath": "gov-ca-gov-site/clemency/commutations/index.html",
+      "outputPath": "docs/clemency/commutations/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1083,7 +1083,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/clemency/embed/",
       "capturePath": "gov-ca-gov-captures/clemency/embed/index.html",
-      "outputPath": "gov-ca-gov-site/clemency/embed/index.html",
+      "outputPath": "docs/clemency/embed/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1104,7 +1104,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/clemency/pardons/",
       "capturePath": "gov-ca-gov-captures/clemency/pardons/index.html",
-      "outputPath": "gov-ca-gov-site/clemency/pardons/index.html",
+      "outputPath": "docs/clemency/pardons/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1140,7 +1140,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/clemency/parole/",
       "capturePath": "gov-ca-gov-captures/clemency/parole/index.html",
-      "outputPath": "gov-ca-gov-site/clemency/parole/index.html",
+      "outputPath": "docs/clemency/parole/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1176,7 +1176,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/clemency/rewards-for-unsolved-crimes/",
       "capturePath": "gov-ca-gov-captures/clemency/rewards-for-unsolved-crimes/index.html",
-      "outputPath": "gov-ca-gov-site/clemency/rewards-for-unsolved-crimes/index.html",
+      "outputPath": "docs/clemency/rewards-for-unsolved-crimes/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1212,7 +1212,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/conditions-of-use/",
       "capturePath": "gov-ca-gov-captures/conditions-of-use/index.html",
-      "outputPath": "gov-ca-gov-site/conditions-of-use/index.html",
+      "outputPath": "docs/conditions-of-use/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1248,7 +1248,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contact-2/",
       "capturePath": "gov-ca-gov-captures/contact-2/index.html",
-      "outputPath": "gov-ca-gov-site/contact-2/index.html",
+      "outputPath": "docs/contact-2/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1284,7 +1284,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contact/",
       "capturePath": "gov-ca-gov-captures/contact/index.html",
-      "outputPath": "gov-ca-gov-site/contact/index.html",
+      "outputPath": "docs/contact/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1320,7 +1320,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contact/embed/",
       "capturePath": "gov-ca-gov-captures/contact/embed/index.html",
-      "outputPath": "gov-ca-gov-site/contact/embed/index.html",
+      "outputPath": "docs/contact/embed/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1341,7 +1341,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contact/share-your-california-story/",
       "capturePath": "gov-ca-gov-captures/contact/share-your-california-story/index.html",
-      "outputPath": "gov-ca-gov-site/contact/share-your-california-story/index.html",
+      "outputPath": "docs/contact/share-your-california-story/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1377,7 +1377,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contest-galleries-ecommerce/",
       "capturePath": "gov-ca-gov-captures/contest-galleries-ecommerce/index.html",
-      "outputPath": "gov-ca-gov-site/contest-galleries-ecommerce/index.html",
+      "outputPath": "docs/contest-galleries-ecommerce/index.html",
       "captureStatus": "captured",
       "outputStatus": "pending",
       "headerVariant": null,
@@ -1393,7 +1393,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contest-galleries-ecommerce/contest-gallery-ecommerce-1/",
       "capturePath": "gov-ca-gov-captures/contest-galleries-ecommerce/contest-gallery-ecommerce-1/index.html",
-      "outputPath": "gov-ca-gov-site/contest-galleries-ecommerce/contest-gallery-ecommerce-1/index.html",
+      "outputPath": "docs/contest-galleries-ecommerce/contest-gallery-ecommerce-1/index.html",
       "captureStatus": "captured",
       "outputStatus": "pending",
       "headerVariant": null,
@@ -1409,7 +1409,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contest-galleries-no-voting/",
       "capturePath": "gov-ca-gov-captures/contest-galleries-no-voting/index.html",
-      "outputPath": "gov-ca-gov-site/contest-galleries-no-voting/index.html",
+      "outputPath": "docs/contest-galleries-no-voting/index.html",
       "captureStatus": "captured",
       "outputStatus": "pending",
       "headerVariant": null,
@@ -1425,7 +1425,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contest-galleries-no-voting/contest-gallery-no-voting-1/",
       "capturePath": "gov-ca-gov-captures/contest-galleries-no-voting/contest-gallery-no-voting-1/index.html",
-      "outputPath": "gov-ca-gov-site/contest-galleries-no-voting/contest-gallery-no-voting-1/index.html",
+      "outputPath": "docs/contest-galleries-no-voting/contest-gallery-no-voting-1/index.html",
       "captureStatus": "captured",
       "outputStatus": "pending",
       "headerVariant": null,
@@ -1441,7 +1441,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contest-galleries-user/",
       "capturePath": "gov-ca-gov-captures/contest-galleries-user/index.html",
-      "outputPath": "gov-ca-gov-site/contest-galleries-user/index.html",
+      "outputPath": "docs/contest-galleries-user/index.html",
       "captureStatus": "captured",
       "outputStatus": "pending",
       "headerVariant": null,
@@ -1457,7 +1457,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contest-galleries-user/contest-gallery-user-1/",
       "capturePath": "gov-ca-gov-captures/contest-galleries-user/contest-gallery-user-1/index.html",
-      "outputPath": "gov-ca-gov-site/contest-galleries-user/contest-gallery-user-1/index.html",
+      "outputPath": "docs/contest-galleries-user/contest-gallery-user-1/index.html",
       "captureStatus": "captured",
       "outputStatus": "pending",
       "headerVariant": null,
@@ -1473,7 +1473,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contest-galleries-winner/",
       "capturePath": "gov-ca-gov-captures/contest-galleries-winner/index.html",
-      "outputPath": "gov-ca-gov-site/contest-galleries-winner/index.html",
+      "outputPath": "docs/contest-galleries-winner/index.html",
       "captureStatus": "captured",
       "outputStatus": "pending",
       "headerVariant": null,
@@ -1489,7 +1489,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contest-galleries-winner/contest-gallery-winner-1/",
       "capturePath": "gov-ca-gov-captures/contest-galleries-winner/contest-gallery-winner-1/index.html",
-      "outputPath": "gov-ca-gov-site/contest-galleries-winner/contest-gallery-winner-1/index.html",
+      "outputPath": "docs/contest-galleries-winner/contest-gallery-winner-1/index.html",
       "captureStatus": "captured",
       "outputStatus": "pending",
       "headerVariant": null,
@@ -1505,7 +1505,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contest-galleries/",
       "capturePath": "gov-ca-gov-captures/contest-galleries/index.html",
-      "outputPath": "gov-ca-gov-site/contest-galleries/index.html",
+      "outputPath": "docs/contest-galleries/index.html",
       "captureStatus": "captured",
       "outputStatus": "pending",
       "headerVariant": null,
@@ -1521,7 +1521,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/contest-galleries/contest-gallery-1/",
       "capturePath": "gov-ca-gov-captures/contest-galleries/contest-gallery-1/index.html",
-      "outputPath": "gov-ca-gov-site/contest-galleries/contest-gallery-1/index.html",
+      "outputPath": "docs/contest-galleries/contest-gallery-1/index.html",
       "captureStatus": "captured",
       "outputStatus": "pending",
       "headerVariant": null,
@@ -1537,7 +1537,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/fact-sheet_-homeless-accountability/",
       "capturePath": "gov-ca-gov-captures/fact-sheet_-homeless-accountability/index.html",
-      "outputPath": "gov-ca-gov-site/fact-sheet_-homeless-accountability/index.html",
+      "outputPath": "docs/fact-sheet_-homeless-accountability/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1591,7 +1591,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/feed/",
       "capturePath": "gov-ca-gov-captures/feed/index.html",
-      "outputPath": "gov-ca-gov-site/feed/index.html",
+      "outputPath": "docs/feed/index.html",
       "captureStatus": "pending",
       "outputStatus": "pending",
       "headerVariant": null,
@@ -1603,7 +1603,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/join-the-administration/",
       "capturePath": "gov-ca-gov-captures/join-the-administration/index.html",
-      "outputPath": "gov-ca-gov-site/join-the-administration/index.html",
+      "outputPath": "docs/join-the-administration/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1639,7 +1639,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/join-the-administration/government-appointments/",
       "capturePath": "gov-ca-gov-captures/join-the-administration/government-appointments/index.html",
-      "outputPath": "gov-ca-gov-site/join-the-administration/government-appointments/index.html",
+      "outputPath": "docs/join-the-administration/government-appointments/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1677,7 +1677,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/join-the-administration/government-appointments/board-commission-appointees/",
       "capturePath": "gov-ca-gov-captures/join-the-administration/government-appointments/board-commission-appointees/index.html",
-      "outputPath": "gov-ca-gov-site/join-the-administration/government-appointments/board-commission-appointees/index.html",
+      "outputPath": "docs/join-the-administration/government-appointments/board-commission-appointees/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1713,7 +1713,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/join-the-administration/instructions-for-completing-judicial-appointment-applications/",
       "capturePath": "gov-ca-gov-captures/join-the-administration/instructions-for-completing-judicial-appointment-applications/index.html",
-      "outputPath": "gov-ca-gov-site/join-the-administration/instructions-for-completing-judicial-appointment-applications/index.html",
+      "outputPath": "docs/join-the-administration/instructions-for-completing-judicial-appointment-applications/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1749,7 +1749,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/newsroom/",
       "capturePath": "gov-ca-gov-captures/newsroom/index.html",
-      "outputPath": "gov-ca-gov-site/newsroom/index.html",
+      "outputPath": "docs/newsroom/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1803,7 +1803,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/page/2/",
       "capturePath": "gov-ca-gov-captures/page/2/index.html",
-      "outputPath": "gov-ca-gov-site/page/2/index.html",
+      "outputPath": "docs/page/2/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1839,7 +1839,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/priorities-and-progress/priorities/",
       "capturePath": "gov-ca-gov-captures/priorities-and-progress/priorities/index.html",
-      "outputPath": "gov-ca-gov-site/priorities-and-progress/priorities/index.html",
+      "outputPath": "docs/priorities-and-progress/priorities/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1875,7 +1875,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/priorities-and-progress/priorities/economy/",
       "capturePath": "gov-ca-gov-captures/priorities-and-progress/priorities/economy/index.html",
-      "outputPath": "gov-ca-gov-site/priorities-and-progress/priorities/economy/index.html",
+      "outputPath": "docs/priorities-and-progress/priorities/economy/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1913,7 +1913,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/priorities-and-progress/priorities/health-care/",
       "capturePath": "gov-ca-gov-captures/priorities-and-progress/priorities/health-care/index.html",
-      "outputPath": "gov-ca-gov-site/priorities-and-progress/priorities/health-care/index.html",
+      "outputPath": "docs/priorities-and-progress/priorities/health-care/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1951,7 +1951,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/priorities-and-progress/priorities/housing-homelessness/",
       "capturePath": "gov-ca-gov-captures/priorities-and-progress/priorities/housing-homelessness/index.html",
-      "outputPath": "gov-ca-gov-site/priorities-and-progress/priorities/housing-homelessness/index.html",
+      "outputPath": "docs/priorities-and-progress/priorities/housing-homelessness/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -1989,7 +1989,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/priorities-and-progress/priorities/public-safety/",
       "capturePath": "gov-ca-gov-captures/priorities-and-progress/priorities/public-safety/index.html",
-      "outputPath": "gov-ca-gov-site/priorities-and-progress/priorities/public-safety/index.html",
+      "outputPath": "docs/priorities-and-progress/priorities/public-safety/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -2027,7 +2027,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/priorities-and-progress/progress/",
       "capturePath": "gov-ca-gov-captures/priorities-and-progress/progress/index.html",
-      "outputPath": "gov-ca-gov-site/priorities-and-progress/progress/index.html",
+      "outputPath": "docs/priorities-and-progress/progress/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -2063,7 +2063,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/priorities-and-progress/progress/all-progress/",
       "capturePath": "gov-ca-gov-captures/priorities-and-progress/progress/all-progress/index.html",
-      "outputPath": "gov-ca-gov-site/priorities-and-progress/progress/all-progress/index.html",
+      "outputPath": "docs/priorities-and-progress/progress/all-progress/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -2099,7 +2099,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/privacy-policy/",
       "capturePath": "gov-ca-gov-captures/privacy-policy/index.html",
-      "outputPath": "gov-ca-gov-site/privacy-policy/index.html",
+      "outputPath": "docs/privacy-policy/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -2135,7 +2135,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/sample-page/",
       "capturePath": "gov-ca-gov-captures/sample-page/index.html",
-      "outputPath": "gov-ca-gov-site/sample-page/index.html",
+      "outputPath": "docs/sample-page/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -2174,7 +2174,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/serp/",
       "capturePath": "gov-ca-gov-captures/serp/index.html",
-      "outputPath": "gov-ca-gov-site/serp/index.html",
+      "outputPath": "docs/serp/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -2210,7 +2210,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/sitemap/",
       "capturePath": "gov-ca-gov-captures/sitemap/index.html",
-      "outputPath": "gov-ca-gov-site/sitemap/index.html",
+      "outputPath": "docs/sitemap/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -2246,7 +2246,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/translate/",
       "capturePath": "gov-ca-gov-captures/translate/index.html",
-      "outputPath": "gov-ca-gov-site/translate/index.html",
+      "outputPath": "docs/translate/index.html",
       "captureStatus": "captured",
       "outputStatus": "generated",
       "headerVariant": null,
@@ -2285,14 +2285,14 @@
     {
       "capturePath": "gov-ca-gov-captures/assets/caweb-core.min.js",
       "captureSha256": "4648e6c72a5cc99371d65663b73b0061be61d85dc217c9a9cad63d0be6620b64",
-      "outputPath": "gov-ca-gov-site/assets/caweb-core.min.js",
+      "outputPath": "docs/assets/caweb-core.min.js",
       "outputSha256": "e9c6a3d473629c2b5f1944ad6572f09abc35e962d096bee203f1d0be850cc8c0",
       "transformation": "remove-analytics-from-pinned-shared-script-1"
     },
     {
       "capturePath": "gov-ca-gov-captures/assets/gov-manual.js",
       "captureSha256": "22a3571e85079396a909ddb7036f615ee9c9a3b66e0e7a1455f4ab8571a66f53",
-      "outputPath": "gov-ca-gov-site/assets/gov-manual.js",
+      "outputPath": "docs/assets/gov-manual.js",
       "outputSha256": "d82d3902f2953ef30c3fb116c57d042d1bf12ee2d77b304b9b63aa207f128ba9",
       "transformation": "remove-analytics-from-pinned-shared-script-1"
     }

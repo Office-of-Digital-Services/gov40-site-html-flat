@@ -3,7 +3,7 @@
 ## Project
 
 This repository is building a flat HTML archive of Gov.ca.gov. Keep the
-generated flat HTML in `gov-ca-gov-site/` in the repository. The archive is
+generated flat HTML in `docs/` in the repository. The archive is
 currently a sample, not the full site. Read `README.md` for the repository
 layout, link-rewriting rules, validation commands, and local preview.
 

@@ -16,7 +16,7 @@ the rendered HTML pages, separate from the Eleventy source repository.
 - `gov-ca-gov-validation/` — resumable validation results and URL lists grouped
   by HTTP status. `results.json` retains redirect destinations and final
   statuses.
-- `gov-ca-gov-site/` — generated HTML and cleaned shared scripts for the
+- `docs/` — generated HTML and cleaned shared scripts for the
   pilot pages. This is a sample, not the full archive.
 - `gov-ca-gov-captures/` — original rendered captures for a pilot batch,
   kept separate from the rewritten site. These are not ready-to-serve pages
@@ -92,7 +92,7 @@ update the URL list and validation files.
 
 With Python 3 installed, open the VS Code Command Palette and choose
 **Tasks: Run Task**, then **Serve Gov.ca.gov flat site**. The server serves
-`gov-ca-gov-site/` at [http://localhost:8000](http://localhost:8000). Stop it
+`docs/` at [http://localhost:8000](http://localhost:8000). Stop it
 from the VS Code terminal with Ctrl+C.
 
 You can also press F5 and select **Preview Gov.ca.gov flat site** under
@@ -101,13 +101,13 @@ You can also press F5 and select **Preview Gov.ca.gov flat site** under
 The same preview can be started from a terminal:
 
 ```sh
-python3 -m http.server 8000 --directory gov-ca-gov-site
+python3 -m http.server 8000 --directory docs
 ```
 
 ## Publish with GitHub Pages
 
 In the repository's **Settings → Pages**, set **Build and deployment → Source**
-to **GitHub Actions**. The Pages workflow publishes `gov-ca-gov-site/` on
+to **GitHub Actions**. The Pages workflow publishes `docs/` on
 pushes to `main` and can also be started manually from the **Actions** tab.
 It publishes only the generated site, not the original captures.
 
@@ -131,7 +131,7 @@ later.
   also try it with a trailing slash. Paths with a file extension are not
   changed for matching.
 - For a listed page, use a relative route to the matching page under
-  `gov-ca-gov-site/`. Map `/` to `index.html` and `/section/page/` to
+  `docs/`. Map `/` to `index.html` and `/section/page/` to
   `section/page/index.html`; omit `index.html` from links. Preserve the
   original query string and fragment in the rewritten link.
 - If a Gov.ca.gov page link is not in the list, keep it as an absolute URL on

@@ -28,7 +28,7 @@ jobs:
       - name: Upload archive
         uses: actions/upload-pages-artifact@v3
         with:
-          path: gov-ca-gov-site
+          path: docs
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

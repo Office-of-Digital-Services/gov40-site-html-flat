@@ -6,18 +6,21 @@
       "type": "process",
       "command": "python3",
       "args": [
+        "-u",
         "-m",
         "http.server",
         "8000",
         "--directory",
-        "${workspaceFolder}/gov-ca-gov-site"
+        "${workspaceFolder}/docs"
       ],
       "isBackground": true,
       "problemMatcher": {
         "owner": "custom",
         "pattern": [
           {
-            "regexp": "^(Serving HTTP on .* port 8000.*)$",
+            "regexp": "^\\s*(File \"(.+)\", line (\\d+).*)$",
+            "file": 2,
+            "line": 3,
             "message": 1
           }
         ],
