@@ -6007,7 +6007,9 @@ https://www.gov.ca.gov/tag/education/
 https://www.gov.ca.gov/tag/education/page/2/
 https://www.gov.ca.gov/tag/education/page/3/
 https://www.gov.ca.gov/tag/elections/
+https://www.gov.ca.gov/tag/elections/page/2/
 https://www.gov.ca.gov/tag/first-partner/
+https://www.gov.ca.gov/tag/first-partner/page/2/
 https://www.gov.ca.gov/tag/football/
 https://www.gov.ca.gov/tag/football/feed/
 https://www.gov.ca.gov/tag/health-care/
@@ -6039,6 +6041,7 @@ https://www.gov.ca.gov/tag/public-safety/feed/
 https://www.gov.ca.gov/tag/public-safety/page/2/
 https://www.gov.ca.gov/tag/public-safety/page/3/
 https://www.gov.ca.gov/tag/spanish/
+https://www.gov.ca.gov/tag/spanish/page/2/
 https://www.gov.ca.gov/tag/technology/
 https://www.gov.ca.gov/tag/technology/feed/
 https://www.gov.ca.gov/tag/technology/page/2/
@@ -6048,4 +6051,5 @@ https://www.gov.ca.gov/tag/transportation-infrastructure/feed/
 https://www.gov.ca.gov/tag/transportation-infrastructure/page/2/
 https://www.gov.ca.gov/tag/water/
 https://www.gov.ca.gov/tag/water/feed/
+https://www.gov.ca.gov/tag/water/page/2/
 https://www.gov.ca.gov/translate/
