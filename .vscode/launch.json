@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Preview Gov.ca.gov flat site",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:8000",
+      "webRoot": "${workspaceFolder}/gov-ca-gov-site",
+      "preLaunchTask": "Serve Gov.ca.gov flat site"
+    }
+  ]
+}

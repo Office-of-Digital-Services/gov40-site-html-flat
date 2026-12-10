@@ -38,6 +38,46 @@ validation results.
 Run only one validator at a time. Review `git diff` after a run because it may
 update the URL list and validation files.
 
+## Preview locally
+
+With Python 3 installed, open the VS Code Command Palette and choose
+**Tasks: Run Task**, then **Serve Gov.ca.gov flat site**. The server serves
+`gov-ca-gov-site/` at [http://localhost:8000](http://localhost:8000). Stop it
+from the VS Code terminal with Ctrl+C.
+
+You can also press F5 and select **Preview Gov.ca.gov flat site** under
+**Run and Debug**. This starts the same server and opens the site in Chrome.
+
+The same preview can be started from a terminal:
+
+```sh
+python3 -m http.server 8000 --directory gov-ca-gov-site
+```
+
+## Flattening rules
+
+`gov-ca-gov-links.txt` is the allowlist for rewriting Gov.ca.gov page links.
+List membership decides whether a link becomes local, even when that page has
+not yet been captured; links may therefore point to pages that will be added
+later.
+
+- Rewrite page links in `<a href>` only. Do not rewrite asset references such
+  as stylesheet, script, image, or font URLs.
+- Match `gov.ca.gov` and `www.gov.ca.gov` URLs by path, treating HTTP and HTTPS
+  as the same site and ignoring query strings and fragments for the lookup.
+- For a listed page, use a relative route to the matching page under
+  `gov-ca-gov-site/`. Map `/` to `index.html` and `/section/page/` to
+  `section/page/index.html`; omit `index.html` from links. Preserve the
+  original query string and fragment in the rewritten link.
+- If a Gov.ca.gov page link is not in the list, keep it as an absolute URL on
+  `https://www.gov.ca.gov`. This includes redirect sources removed from the
+  list; the validator's redirect results do not implicitly add rewrite rules.
+- Leave links to other domains, assets, and non-HTTP schemes unchanged.
+
+Keep original rendered captures separate from rewritten output so rewriting
+can be repeated without losing the source. These rules are documented policy;
+the general batch rewriter/exporter has not been implemented yet.
+
 ## Archive status
 
 Only the two pages in `gov-ca-gov-site/` have been rendered and locally linked
