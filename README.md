@@ -59,10 +59,12 @@ allowlist automatically.
 Automated checks cover the restored search controls, skip-link presence,
 common script errors, and a short network check for known trackers. They do
 not replace visual, page-specific, accessibility, or comprehensive tracking
-review. The pilot uses locally cleaned, hash-pinned copies of two scripts
-that combine accessibility behavior with analytics; changes to their source
-require review before updating the cleaner. Search, translation, and other
-external dependencies remain.
+review. WordPress embeds receive separate sharing-dialog checks. The pilot
+uses locally cleaned, hash-pinned copies of two scripts that combine
+accessibility behavior with analytics; changes to their source require review
+before updating the cleaner. Search, translation, and other external
+dependencies remain. YouTube videos use privacy-enhanced embeds, but the
+provider may still send its own telemetry.
 
 Run the script tests with `npm test`. Review generated files, manifest changes,
 and the asset inventory after each batch.
@@ -140,8 +142,14 @@ than a general-purpose exporter.
 
 ## Archive status
 
-The first ten prototype URLs and the existing Priorities page have generated
-output and separate captures. Automated checks passed; visual and page-specific
-review remains pending. Most pages and assets are not yet archived, and
-listed links can point to pages not yet captured. Checking a newly discovered
-link returned HTTP 403, so further discovery checks were stopped.
+The prototype list currently has 61 URLs. Fifty have generated output and
+separate captures. Automated checks passed; visual and page-specific review
+remains pending. Ten contest-gallery pages have captures but no output: their
+interactive plugin removes initialization data from the rendered DOM, so
+replaying those captures fails. The remaining URL, `/feed/`, serves RSS rather
+than HTML and needs a separate archival approach.
+
+Most pages and assets are not yet archived, and listed links can point to pages
+not yet captured. Checking a newly discovered link returned HTTP 403, so
+further discovery checks were stopped. The manifest records unlisted links for
+follow-up.

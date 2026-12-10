@@ -150,7 +150,7 @@ async function previewServer() {
   };
 }
 
-async function verifyCandidate(browser, preview, sourceUrl, html) {
+async function verifyCandidate(browser, preview, sourceUrl, html, pageType) {
   const context = await browser.newContext({ viewport: { width: 800, height: 900 } });
   const page = await context.newPage();
   const trackingRequests = [];
@@ -194,42 +194,64 @@ async function verifyCandidate(browser, preview, sourceUrl, html) {
     });
     if (response.status() !== 200) throw new Error(`Preview returned HTTP ${response.status()}.`);
     await page.waitForTimeout(1200);
-    if (await page.locator('a[href="#main-content"]').count() !== 1 ||
-        await page.locator("#main-content").count() !== 1) {
-      throw new Error("The page must have one skip link and one main-content target.");
-    }
-    const footer = await page.locator("footer").innerText();
-    if (/(\d{4})\1/.test(footer)) throw new Error("The footer contains a duplicated year.");
-    const button = page.locator("header .nav-toggle");
-    const search = page.locator("header #search-box");
-    await button.click({ timeout: 5000 });
-    await search.click({ timeout: 5000 });
-    await page.waitForFunction(() => document.querySelector("header #search-box")?.classList.contains("focus-search-box"));
-    await page.locator("header #close_search").click({ timeout: 5000 });
-    if (await search.evaluate(element => element.classList.contains("focus-search-box"))) {
-      throw new Error("Search did not close.");
-    }
-    await search.click({ timeout: 5000 });
-    await page.keyboard.press("Escape");
-    if (await search.evaluate(element => element.classList.contains("focus-search-box"))) {
-      throw new Error("Search did not close with Escape.");
-    }
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.waitForTimeout(300);
-    await search.focus({ timeout: 5000 });
-    if (!await search.evaluate(element => element.classList.contains("focus-search-box"))) {
-      throw new Error("Desktop search did not open on focus.");
-    }
-    await page.keyboard.press("Escape");
-    if (await search.evaluate(element => element.classList.contains("focus-search-box"))) {
-      throw new Error("Desktop search did not close with Escape.");
+    if (pageType === "wordpress-embed") {
+      const dialog = page.locator(".wp-embed-share-dialog");
+      const open = page.locator(".wp-embed-share-dialog-open");
+      await open.click({ timeout: 5000 });
+      if (await dialog.evaluate(element => element.classList.contains("hidden"))) {
+        throw new Error("Embed sharing dialog did not open.");
+      }
+      const htmlTab = page.getByRole("tab", { name: "HTML Embed" });
+      await htmlTab.click({ timeout: 5000 });
+      if (await htmlTab.getAttribute("aria-selected") !== "true") {
+        throw new Error("Embed HTML sharing tab did not open.");
+      }
+      await page.keyboard.press("Escape");
+      if (!await dialog.evaluate(element => element.classList.contains("hidden")) ||
+          !await open.evaluate(element => document.activeElement === element)) {
+        throw new Error("Embed sharing dialog did not close and restore focus.");
+      }
+    } else {
+      if (await page.locator('a[href="#main-content"]').count() !== 1 ||
+          await page.locator("#main-content").count() !== 1) {
+        throw new Error("The page must have one skip link and one main-content target.");
+      }
+      const footer = await page.locator("footer").innerText();
+      if (/(\d{4})\1/.test(footer)) throw new Error("The footer contains a duplicated year.");
+      const button = page.locator("header .nav-toggle");
+      const search = page.locator("header #search-box");
+      await button.click({ timeout: 5000 });
+      await search.click({ timeout: 5000 });
+      await page.waitForFunction(() => document.querySelector("header #search-box")?.classList.contains("focus-search-box"));
+      await page.locator("header #close_search").click({ timeout: 5000 });
+      if (await search.evaluate(element => element.classList.contains("focus-search-box"))) {
+        throw new Error("Search did not close.");
+      }
+      await search.click({ timeout: 5000 });
+      await page.keyboard.press("Escape");
+      if (await search.evaluate(element => element.classList.contains("focus-search-box"))) {
+        throw new Error("Search did not close with Escape.");
+      }
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.waitForTimeout(300);
+      await search.focus({ timeout: 5000 });
+      if (!await search.evaluate(element => element.classList.contains("focus-search-box"))) {
+        throw new Error("Desktop search did not open on focus.");
+      }
+      await page.keyboard.press("Escape");
+      if (await search.evaluate(element => element.classList.contains("focus-search-box"))) {
+        throw new Error("Desktop search did not close with Escape.");
+      }
     }
     if (trackingRequests.length) {
       throw new Error(`Tracking requests were attempted: ${trackingRequests.join(", ")}; initiators: ${trackingInitiators.join(", ")}`);
     }
     if (scriptErrors.length) throw new Error(`Page script errors: ${scriptErrors.join("; ")}`);
     if (failedResources.length) throw new Error(`Scripts or stylesheets failed: ${failedResources.join("; ")}`);
-    return { status: "automatic checks passed; visual and page-specific review pending", resources: [...resources].sort() };
+    const status = pageType === "wordpress-embed"
+      ? "automatic embed sharing and known-tracker checks passed; visual and page-specific review pending"
+      : "automatic checks passed; visual and page-specific review pending";
+    return { status, resources: [...resources].sort() };
   } finally {
     await context.close();
   }
@@ -332,7 +354,7 @@ async function main() {
           await saveManifest(manifest);
         }
         const result = await flattenCapture(transformer, captured, record.finalUrl || url, allowedPaths);
-        const verification = await verifyCandidate(browser, preview, url, result.html);
+        const verification = await verifyCandidate(browser, preview, url, result.html, result.pageType);
         const latest = await existingBytes(outputFile);
         if ((latest === null) !== (existing === null) ||
             (latest && sha256(latest) !== sha256(existing))) {
@@ -341,9 +363,12 @@ async function main() {
         await atomicWrite(outputFile, result.html);
         record.outputSha256 = sha256(result.html);
         record.outputStatus = "generated";
+        record.pageType = result.pageType;
         record.transformations = [transformationVersion];
         record.verification = verification.status;
         record.removedTracking = result.removedTracking;
+        if (result.externalDependencies.length) record.externalDependencies = result.externalDependencies;
+        else delete record.externalDependencies;
         record.unlistedLinksForReview = result.discoveries;
         delete record.error;
         await addAssets([...result.assets, ...verification.resources]);

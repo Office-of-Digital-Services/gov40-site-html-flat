@@ -62,7 +62,9 @@ date archive folders.
 The prototype includes special cases such as `/serp/`, other paginated paths,
 `/feed/`, and embeds. Inspect and record exceptions instead of assuming every
 URL is a conventional HTML page. Work in manageable batches and preserve
-existing changes.
+existing changes. The contest-gallery rendered DOM loses plugin initialization
+data during capture; do not publish those captures as working interactive pages
+without addressing and verifying that replay issue. `/feed/` returns RSS.
 
 ## Agent-managed updates
 
@@ -97,6 +99,8 @@ Record removed tracking and remaining external dependencies as useful metadata.
 The pilot has an approved exception for locally cleaned, hash-pinned copies of
 mixed-purpose scripts where accessibility behavior would otherwise be lost.
 Review source changes before updating the cleaner.
+Privacy-enhanced YouTube embeds can still send provider telemetry; record that
+external dependency rather than claiming the page is tracking-free.
 
 ## Verification
 

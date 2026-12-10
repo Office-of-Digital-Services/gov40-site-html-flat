@@ -1,6 +1,6 @@
 import path from "node:path";
 
-export const transformationVersion = "pilot-2";
+export const transformationVersion = "pilot-4";
 
 export function outputPathForUrl(url) {
   const parsed = new URL(url);
@@ -34,6 +34,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
     const sourcePath = new URL(sourceUrl).pathname;
     const sourceSegments = sourcePath.split("/").filter(Boolean);
     const removed = new Set();
+    const externalDependencies = new Set();
     const assets = new Set();
     const discoveries = new Set();
     const isGov = url => ["gov.ca.gov", "www.gov.ca.gov"].includes(url.hostname);
@@ -56,6 +57,15 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
       if (record) assets.add(url.href);
       return url.href;
     };
+
+    if (doc.querySelector('script#wp-emoji-settings[type="application/json"]') &&
+        [...doc.querySelectorAll('script[type="module"]')].some(script =>
+          script.textContent.includes("script#wp-emoji-settings"))) {
+      for (const script of doc.querySelectorAll("script[src]")) {
+        const url = new URL(script.getAttribute("src"), base);
+        if (isGov(url) && url.pathname === "/wp-includes/js/wp-emoji-release.min.js") script.remove();
+      }
+    }
 
     for (const element of [...doc.querySelectorAll("script, iframe, img, link, noscript")]) {
       const reference = element.getAttribute("src") || element.getAttribute("href") || "";
@@ -95,6 +105,14 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
           element.setAttribute(attribute, coreScript);
         } else if (element.tagName === "SCRIPT" && /\/caweb-ext\/js\/gov-manual\.js(?:[?#]|$)/i.test(value)) {
           element.setAttribute(attribute, manualScript);
+        } else if (element.tagName === "IFRAME" && attribute === "src" &&
+                   ["youtube.com", "www.youtube.com"].includes(new URL(value, base).hostname) &&
+                   new URL(value, base).pathname.startsWith("/embed/")) {
+          const video = new URL(value, base);
+          video.hostname = "www.youtube-nocookie.com";
+          element.setAttribute(attribute, video.href);
+          removed.add("youtube:privacy-enhanced-embed");
+          externalDependencies.add("YouTube privacy-enhanced video; provider telemetry may still be sent");
         } else {
           const rel = (element.getAttribute("rel") || "").toLowerCase().split(/\s+/);
           const isAssetLink = element.tagName !== "LINK" ||
@@ -179,14 +197,20 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
     const search = doc.querySelector("header #search-box");
     const close = doc.querySelector("header #close_search");
     const toggle = doc.querySelector("header .nav-toggle");
-    if (!navigation || !search || !close || !toggle) {
+    const isEmbed = sourcePath.endsWith("/embed/") &&
+      !navigation && !search && !close && !toggle &&
+      !!doc.querySelector(".wp-embed-heading a") &&
+      !!doc.querySelector(".wp-embed-share-dialog-open") &&
+      !!doc.querySelector(".wp-embed-share-dialog");
+    if (!isEmbed && (!navigation || !search || !close || !toggle)) {
       throw new Error("Shared navigation or search is missing; manual review is required.");
     }
-    navigation.id = "site-navigation";
-    toggle.setAttribute("aria-controls", navigation.id);
-    close.setAttribute("type", "button");
-    const restoreSearch = doc.createElement("script");
-    restoreSearch.textContent = `
+    if (!isEmbed) {
+      navigation.id = "site-navigation";
+      toggle.setAttribute("aria-controls", navigation.id);
+      close.setAttribute("type", "button");
+      const restoreSearch = doc.createElement("script");
+      restoreSearch.textContent = `
 document.addEventListener("DOMContentLoaded", () => {
   const navigation = document.querySelector("#site-navigation");
   const toggle = document.querySelector("header .nav-toggle");
@@ -224,12 +248,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }, true);
 });`;
-    doc.body.append(restoreSearch);
+      doc.body.append(restoreSearch);
+    }
     return {
       html: "<!DOCTYPE html>\n" + doc.documentElement.outerHTML,
+      pageType: isEmbed ? "wordpress-embed" : "page",
       assets: [...assets].sort(),
       discoveries: [...discoveries].sort(),
       removedTracking: [...removed].sort(),
+      externalDependencies: [...externalDependencies].sort(),
     };
   }, { html, sourceUrl, allowedPaths, coreScript: localScript("caweb-core.min.js"),
     manualScript: localScript("gov-manual.js") });

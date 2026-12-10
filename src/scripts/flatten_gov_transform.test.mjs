@@ -35,6 +35,26 @@ test("maps paths safely", () => {
   assert.throws(() => outputPathForUrl("https://example.com/"), /Unsupported/);
 });
 
+test("recognizes WordPress embeds without requiring a site header", async t => {
+  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const source = `<html><head><script src="/wp-includes/js/wp-emoji-release.min.js?ver=1"></script>
+    <script id="wp-emoji-settings" type="application/json">{}</script>
+    <script type="module">document.querySelector("script#wp-emoji-settings");</script></head>
+    <body><div class="wp-embed-heading"><a href="/contact/">Contact</a></div>
+    <button class="wp-embed-share-dialog-open">Share</button>
+    <div class="wp-embed-share-dialog"></div></body></html>`;
+  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/contact/embed/", ["/contact/"]);
+  assert.equal(result.pageType, "wordpress-embed");
+  assert.match(result.html, /href="\.\.\/"/);
+  assert.doesNotMatch(result.html, /<script src="[^"]*wp-emoji-release/);
+  await assert.rejects(
+    flattenCapture(page, source, "https://www.gov.ca.gov/contact/", ["/contact/"]),
+    /Shared navigation or search is missing/,
+  );
+});
+
 test("rewrites listed pages and live asset URLs while removing tracking", async t => {
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   t.after(() => browser.close());
@@ -51,6 +71,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     <a id="unknown" href="/other/">Unknown</a>
     <a id="pdf" href="/wp-content/doc.pdf">PDF</a>
     <img src="/wp-content/a.png" srcset="/wp-content/a.png?resize=1280,960 1x, /wp-content/b.png 2x">
+    <iframe src="https://www.youtube.com/embed/example?rel=0#video" title="Video"></iframe>
     <script src="https://www.google-analytics.com/analytics.js"></script>
     <script src="/wp-content/uploads/caweb-ext/js/siteimprove.js"></script>
     <script src="/wp-content/themes/CAWeb/build/caweb-core.min.js?ver=1"></script>
@@ -68,6 +89,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
       pdf: parsed.querySelector("#pdf").getAttribute("href"),
       image: parsed.querySelector("img").getAttribute("src"),
       srcset: parsed.querySelector("img").getAttribute("srcset"),
+      video: parsed.querySelector('iframe[title="Video"]').getAttribute("src"),
       core: parsed.querySelector('script[src*="caweb-core"]').getAttribute("src"),
       style: parsed.querySelector("style").textContent,
       tracking: parsed.querySelectorAll('script[src*="analytics"],script[src*="siteimprove"],noscript,link[rel="preconnect"]').length,
@@ -81,12 +103,15 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.equal(doc.pdf, "https://www.gov.ca.gov/wp-content/doc.pdf");
   assert.equal(doc.image, "https://www.gov.ca.gov/wp-content/a.png");
   assert.equal(doc.srcset, "https://www.gov.ca.gov/wp-content/a.png?resize=1280,960 1x, https://www.gov.ca.gov/wp-content/b.png 2x");
+  assert.equal(doc.video, "https://www.youtube-nocookie.com/embed/example?rel=0#video");
   assert.equal(doc.core, "../../assets/caweb-core.min.js");
   assert.match(doc.style, /https:\/\/www\.gov\.ca\.gov\/wp-content\/a\.png\?x=1#y/);
   assert.equal(doc.tracking, 0);
   assert.doesNotMatch(doc.skipScript, /skipTo\('#main-content'\)/);
   assert.match(doc.translateScript, /gaTrack: false/);
   assert.ok(result.removedTracking.includes("google-translate:gaTrack"));
+  assert.ok(result.removedTracking.includes("youtube:privacy-enhanced-embed"));
+  assert.ok(result.externalDependencies.some(item => item.includes("provider telemetry")));
   assert.equal(doc.yearScript, false);
   assert.ok(!result.assets.includes("https://www.gov.ca.gov/about/cabinet/"));
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/a.png?resize=1280,960"));
