@@ -24,6 +24,14 @@ Use `gov-ca-gov-links.txt` as the allowlist for relative internal page links,
 following the matching and rewriting rules in `README.md`. Apply those rules
 even when the listed destination has not yet been captured.
 
+When flattening reveals an unlisted Gov.ca.gov HTML page, check the recorded
+redirects in `gov-ca-gov-validation/results.json` and investigate the final
+target before adding a new page. Add confirmed new page URLs to the sorted,
+deduplicated list; do not mistake an asset or an already-listed redirect target
+for a new page. Preserve the redirect records for future checks. The recorded
+redirects do not themselves make an unlisted source eligible for local link
+rewriting; follow the existing allowlist rules.
+
 Keep `gov-ca-gov-external-assets.txt` as a sorted, deduplicated inventory of
 Gov.ca.gov assets referenced by the archived pages but not yet archived
 locally. Include linked documents and assets used by the pages, such as images,
@@ -34,9 +42,15 @@ unlisted HTML pages as assets. Do not include production tracking removed from
 the output.
 
 Keep asset references pointing to their existing locations until the assets
-are copied and link updates are requested. The initial inventory covers
-Gov.ca.gov asset references found directly in the two existing HTML files; it
-is not yet a complete inventory of nested or runtime dependencies.
+are copied and link updates are requested. In flattened output, resolve
+relative Gov.ca.gov asset references against their source document or
+stylesheet URL and use the resulting absolute live URL. This includes
+root-relative paths, linked documents, `srcset`, and CSS `url()` references;
+preserve queries and fragments. Do not change the original captures.
+
+The initial inventory covers Gov.ca.gov asset references found directly in the
+two existing HTML files; it is not yet a complete inventory of nested or
+runtime dependencies.
 
 ## Prototype scope
 
@@ -55,13 +69,16 @@ existing changes.
 ## Agent-managed updates
 
 The intended workflow is to track page-level provenance and update status in
-metadata so agents can select and verify batches safely. A manifest format and
-tooling have not been implemented or finalized. Pilot them on representative
-prototype pages before scaling. Useful fields include source URL, output path,
-capture status and date, capture and output hashes, header and footer variant
-identifiers, applied transformation versions, and review or verification status.
-Keep existing HTTP validation results in `gov-ca-gov-validation/results.json`
-as the source for their recorded status and redirect information.
+metadata so agents can select and verify batches safely. The pilot manifest is
+`gov-ca-gov-manifest.json`; it records the first batch of captures in
+`gov-ca-gov-captures/`, but their output and verification remain pending. The
+manifest format is not finalized, and capture and rewriting tooling has not
+been implemented. Pilot these on representative prototype pages before
+scaling. Useful fields include source URL, output path, capture status and date,
+capture and output hashes, header and footer variant identifiers, applied
+transformation versions, and review or verification status. Keep existing HTTP
+validation results in `gov-ca-gov-validation/results.json` as the source for
+their recorded status and redirect information.
 
 Compare shared headers and footers before assigning variant identifiers; account
 for page-specific differences such as active navigation. Treat fingerprints as

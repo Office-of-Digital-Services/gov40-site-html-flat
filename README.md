@@ -19,6 +19,11 @@ the rendered HTML pages, separate from the Eleventy source repository.
   statuses.
 - `gov-ca-gov-site/` — rendered HTML for the homepage and
   `/priorities-and-progress/`. This is an initial sample, not the full archive.
+- `gov-ca-gov-captures/` — original rendered captures for a pilot batch,
+  kept separate from the rewritten site. These are not ready-to-serve pages
+  and can contain the source site's production tracking code.
+- `gov-ca-gov-manifest.json` — pilot capture provenance and pending output
+  status; the manifest format is not yet finalized.
 - `src/scripts/validate_gov_links.mjs` — resumable HEAD-request validator.
 - `src/scripts/validate_gov_links.test.mjs` — focused tests using a local curl
   stub; tests do not make network requests.
@@ -65,8 +70,8 @@ List membership decides whether a link becomes local, even when that page has
 not yet been captured; links may therefore point to pages that will be added
 later.
 
-- Rewrite page links in `<a href>` only. Do not rewrite asset references such
-  as stylesheet, script, image, or font URLs.
+- Rewrite listed page links in `<a href>` only. Do not make asset references
+  such as stylesheet, script, image, or font URLs local until they are copied.
 - Match `gov.ca.gov` and `www.gov.ca.gov` URLs by path, treating HTTP and HTTPS
   as the same site and ignoring query strings and fragments for the lookup.
 - For a listed page, use a relative route to the matching page under
@@ -76,11 +81,19 @@ later.
 - If a Gov.ca.gov page link is not in the list, keep it as an absolute URL on
   `https://www.gov.ca.gov`. This includes redirect sources removed from the
   list; the validator's redirect results do not implicitly add rewrite rules.
-- Leave links to other domains, assets, and non-HTTP schemes unchanged.
+- Leave links to other domains and non-HTTP schemes unchanged.
+
+When flattening reveals an unlisted Gov.ca.gov HTML page, check the redirect
+records in `gov-ca-gov-validation/results.json` and investigate its final
+target. Add confirmed new pages to the sorted, deduplicated page list; retain
+the redirect records for future checks. Redirect records alone do not add
+unlisted sources to the allowlist.
 
 Record Gov.ca.gov asset URLs in `gov-ca-gov-external-assets.txt` for eventual
-copying; keep their existing references until the assets are copied and links
-are updated.
+copying. Until then, resolve relative asset references against their source
+document or stylesheet URL so they point to the live site; preserve queries
+and fragments. This includes linked documents, `srcset`, and CSS `url()`
+references. Keep original captures unchanged.
 
 Keep original rendered captures separate from rewritten output so rewriting
 can be repeated without losing the source. These rules are documented policy;
@@ -91,3 +104,7 @@ the general batch rewriter/exporter has not been implemented yet.
 Only the two pages in `gov-ca-gov-site/` have been rendered and locally linked
 so far. Other pages and assets are not yet archived; links to pages outside
 that sample and assets continue to use their original remote URLs.
+
+The first ten prototype URLs and the existing Priorities page have separate
+rendered captures. Their flattened output is still pending. Checking a newly
+discovered link returned HTTP 403, so further discovery checks were stopped.
