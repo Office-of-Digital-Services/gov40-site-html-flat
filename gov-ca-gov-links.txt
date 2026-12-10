@@ -5819,9 +5819,11 @@ https://www.gov.ca.gov/category/content-types/economy/feed/
 https://www.gov.ca.gov/category/content-types/economy/page/2/
 https://www.gov.ca.gov/category/content-types/economy/page/3/
 https://www.gov.ca.gov/category/content-types/feed/
+https://www.gov.ca.gov/category/content-types/healthcare/
 https://www.gov.ca.gov/category/content-types/healthcare/feed/
 https://www.gov.ca.gov/category/content-types/healthcare/page/2/
 https://www.gov.ca.gov/category/content-types/healthcare/page/3/
+https://www.gov.ca.gov/category/content-types/housing-and-homelessness/
 https://www.gov.ca.gov/category/content-types/housing-and-homelessness/feed/
 https://www.gov.ca.gov/category/content-types/housing-and-homelessness/page/2/
 https://www.gov.ca.gov/category/content-types/page/2/

@@ -160,7 +160,7 @@ than a general-purpose exporter.
 ## Archive status
 
 The prototype list currently has 61 URLs. Fifty have generated output and
-separate captures. Three additional homepage-linked articles have also been
+separate captures. Ten additional homepage-linked articles have also been
 captured and generated. Automated checks passed; visual and page-specific
 review remains pending. Ten contest-gallery pages have captures but no output: their
 interactive plugin removes initialization data from the rendered DOM, so

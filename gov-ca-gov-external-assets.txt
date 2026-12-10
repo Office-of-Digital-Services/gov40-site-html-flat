@@ -1,5 +1,12 @@
 https://www.gov.ca.gov/wp-content/et-cache/3/1/115412/et-core-unified-deferred-115412.min.css?ver=1796923249
+https://www.gov.ca.gov/wp-content/et-cache/3/1/115841/et-core-unified-deferred-115841.min.css?ver=1796922959
+https://www.gov.ca.gov/wp-content/et-cache/3/1/115851/et-core-unified-deferred-115851.min.css?ver=1796923075
+https://www.gov.ca.gov/wp-content/et-cache/3/1/115857/et-core-unified-deferred-115857.min.css?ver=1796923249
+https://www.gov.ca.gov/wp-content/et-cache/3/1/115862/et-core-unified-deferred-115862.min.css?ver=1796923249
+https://www.gov.ca.gov/wp-content/et-cache/3/1/115868/et-core-unified-deferred-115868.min.css?ver=1796923249
+https://www.gov.ca.gov/wp-content/et-cache/3/1/115875/et-core-unified-deferred-115875.min.css?ver=1796923046
 https://www.gov.ca.gov/wp-content/et-cache/3/1/115894/et-core-unified-deferred-115894.min.css?ver=1796922949
+https://www.gov.ca.gov/wp-content/et-cache/3/1/115896/et-core-unified-deferred-115896.min.css?ver=1796922944
 https://www.gov.ca.gov/wp-content/et-cache/3/1/115901/et-core-unified-deferred-115901.min.css?ver=1796922927
 https://www.gov.ca.gov/wp-content/et-cache/3/1/13/et-core-unified-deferred-13.min.css?ver=1796923323
 https://www.gov.ca.gov/wp-content/et-cache/3/1/13/et-divi-dynamic-13-late.css
@@ -346,6 +353,7 @@ https://www.gov.ca.gov/wp-content/uploads/2024/10/cagov-favicon.ico
 https://www.gov.ca.gov/wp-content/uploads/2024/11/OFFICIAL_K.Johnson-Web.jpg
 https://www.gov.ca.gov/wp-content/uploads/2025/02/Annual-Executive-Report-on-Clemency-2024.pdf
 https://www.gov.ca.gov/wp-content/uploads/2025/02/Annual-Executive-Report-on-Parole-2024.pdf
+https://www.gov.ca.gov/wp-content/uploads/2025/04/2025-CA-Master-Plan-for-Career-Education.pdf
 https://www.gov.ca.gov/wp-content/uploads/2025/04/First-Partners-Book-Club-Updated-Logos-480x480.png
 https://www.gov.ca.gov/wp-content/uploads/2025/04/First-Partners-Book-Club-Updated-Logos-980x980.png
 https://www.gov.ca.gov/wp-content/uploads/2025/04/First-Partners-Book-Club-Updated-Logos.png
@@ -481,6 +489,10 @@ https://www.gov.ca.gov/wp-content/uploads/2026/11/ukr9-480x320.jpg
 https://www.gov.ca.gov/wp-content/uploads/2026/11/ukr9-980x653.jpg
 https://www.gov.ca.gov/wp-content/uploads/2026/11/ukr9.jpg
 https://www.gov.ca.gov/wp-content/uploads/2026/12/2026-12-SPECIAL-SESSION-CALENDAR-1.pdf
+https://www.gov.ca.gov/wp-content/uploads/2026/12/3.11.2026-Press-Conference-Slides_-Prop-1-Funding-1280x720.png
+https://www.gov.ca.gov/wp-content/uploads/2026/12/3.11.2026-Press-Conference-Slides_-Prop-1-Funding-480x270.png
+https://www.gov.ca.gov/wp-content/uploads/2026/12/3.11.2026-Press-Conference-Slides_-Prop-1-Funding-980x551.png
+https://www.gov.ca.gov/wp-content/uploads/2026/12/3.11.2026-Press-Conference-Slides_-Prop-1-Funding.png
 https://www.gov.ca.gov/wp-content/uploads/2026/12/EXPANDING-JOB-OPPORTUNITIES-Governor-Newsom-launches-Career-Passport-strengthening-Californians-job-pathways-regardless-of-college-degree-SEO-GFX-1080x675.jpeg
 https://www.gov.ca.gov/wp-content/uploads/2026/12/EXPANDING-JOB-OPPORTUNITIES-Governor-Newsom-launches-Career-Passport-strengthening-Californians-job-pathways-regardless-of-college-degree-SEO-GFX-480x270.jpeg
 https://www.gov.ca.gov/wp-content/uploads/2026/12/EXPANDING-JOB-OPPORTUNITIES-Governor-Newsom-launches-Career-Passport-strengthening-Californians-job-pathways-regardless-of-college-degree-SEO-GFX-980x551.jpeg
@@ -522,6 +534,14 @@ https://www.gov.ca.gov/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-4.46.
 https://www.gov.ca.gov/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-4.52.38-PM-480x317.png
 https://www.gov.ca.gov/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-4.52.38-PM-980x647.png
 https://www.gov.ca.gov/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-4.52.38-PM.png
+https://www.gov.ca.gov/wp-content/uploads/2026/12/ribbon-1280x960.jpg
+https://www.gov.ca.gov/wp-content/uploads/2026/12/ribbon-2-1280x960.jpg
+https://www.gov.ca.gov/wp-content/uploads/2026/12/ribbon-2-480x360.jpg
+https://www.gov.ca.gov/wp-content/uploads/2026/12/ribbon-2-980x735.jpg
+https://www.gov.ca.gov/wp-content/uploads/2026/12/ribbon-2.jpg
+https://www.gov.ca.gov/wp-content/uploads/2026/12/ribbon-480x360.jpg
+https://www.gov.ca.gov/wp-content/uploads/2026/12/ribbon-980x735.jpg
+https://www.gov.ca.gov/wp-content/uploads/2026/12/ribbon.jpg
 https://www.gov.ca.gov/wp-content/uploads/caweb-ext/css/global-2.95-37.css?ver=1.13.5
 https://www.gov.ca.gov/wp-content/uploads/caweb-ext/css/govapps2.1.css?ver=1.13.5
 https://www.gov.ca.gov/wp-content/uploads/caweb-ext/css/header-fix-43.css?ver=1.13.5
