@@ -71,6 +71,22 @@ provider may still send its own telemetry.
 Run the script tests with `npm test`. Review generated files, manifest changes,
 and the asset inventory after each batch.
 
+### Crawl outward from the homepage
+
+```sh
+npm run flatten -- --crawl-homepage
+```
+
+This selects up to ten not-yet-generated, allowlisted pages by following links
+breadth-first through hash-verified captures, starting at the homepage. Use
+`--limit 5` to change the batch size. Repeat the command to continue from
+the recorded captures and manifest; it does not overwrite existing output.
+Previously failed pages, contest galleries, and feeds are skipped for manual
+review. A batch stops on Gov.ca.gov HTTP 403 or 429 responses or capture
+connection errors. Unlisted links still require investigation; they are not
+automatically added to the allowlist. The automated checks do not replace
+visual, page-specific, or accessibility review.
+
 ## Validate links
 
 Requires Node.js and `curl`.
@@ -161,7 +177,8 @@ than a general-purpose exporter.
 
 The prototype list currently has 61 URLs. Fifty have generated output and
 separate captures. Ten additional homepage-linked articles have also been
-captured and generated. Automated checks passed; visual and page-specific
+captured and generated, along with ten category and tag listings selected by
+the homepage crawl. Automated checks passed; visual and page-specific
 review remains pending. Ten contest-gallery pages have captures but no output: their
 interactive plugin removes initialization data from the rendered DOM, so
 replaying those captures fails. The remaining URL, `/feed/`, serves RSS rather

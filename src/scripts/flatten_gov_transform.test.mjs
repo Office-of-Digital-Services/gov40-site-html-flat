@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { chromium } from "playwright-core";
 import { flattenCapture, outputPathForUrl } from "./flatten_gov_transform.mjs";
 import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
-import { assertOutputMayChange, options } from "./flatten_gov_site.mjs";
+import { assertOutputMayChange, options, selectCrawlBatch } from "./flatten_gov_site.mjs";
 
 test("supports explicitly selected pages without a prototype batch", () => {
   const url = "https://www.gov.ca.gov/2026/01/01/example/";
@@ -13,6 +13,27 @@ test("supports explicitly selected pages without a prototype batch", () => {
   assert.throws(() => options([]), /--limit or one or more --include/);
   assert.throws(() => options(["--include", url, "--limit", "0"]), /positive batch size/);
   assert.throws(() => options(["--include", url, "--offset", "1"]), /--offset requires --limit/);
+});
+
+test("selects homepage crawl pages breadth-first and skips recorded exceptions", async () => {
+  const origin = "https://www.gov.ca.gov";
+  const urls = ["/", "/a/", "/b/", "/new/", "/deeper/", "/feed/", "/contest-galleries/", "/failed/", "/retry/"]
+    .map(path => origin + path);
+  const records = ["/", "/a/", "/b/"].map(path => ({ sourceUrl: origin + path, outputStatus: "generated" }));
+  records.push({ sourceUrl: origin + "/failed/", error: "Needs review" });
+  records.push({ sourceUrl: origin + "/retry/", error: "STOP: HTTP 403" });
+  const links = {
+    [origin + "/"]: ["/a/", "/b/", "/new/", "/feed/", "/contest-galleries/", "/failed/", "/retry/"],
+    [origin + "/a/"]: ["/deeper/", "/new/"],
+    [origin + "/b/"]: ["/deeper/"],
+  };
+  const result = await selectCrawlBatch({ pages: records }, urls, 3, record => links[record.sourceUrl]);
+  assert.deepEqual(result.selected, [origin + "/new/", origin + "/retry/", origin + "/deeper/"]);
+  assert.deepEqual(result.skipped, [origin + "/feed/", origin + "/contest-galleries/", origin + "/failed/"]);
+  assert.equal(options(["--crawl-homepage"]).limit, 10);
+  assert.equal(options(["--crawl-homepage", "--limit", "3"]).limit, 3);
+  assert.throws(() => options(["--crawl-homepage", "--include", urls[0]]), /cannot be combined/);
+  await assert.rejects(selectCrawlBatch({ pages: [] }, urls, 1, () => []), /generated homepage/);
 });
 
 test("refuses to overwrite edited or unapproved output", () => {
@@ -64,6 +85,23 @@ test("recognizes WordPress embeds without requiring a site header", async t => {
   );
 });
 
+test("preserves captured archive initialization without replaying it", async t => {
+  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const source = `<html><body class="archive category"><header><button class="nav-toggle"></button>
+    <div class="navigation"></div><input id="search-box"><button id="close_search"></button></header>
+    <div id="et-main-area"><div class="category-title"><h1>Featured</h1></div></div>
+    <aside id="caweb-sidebar"><a class="active-sidebar" href="/category/featured/">Featured</a></aside>
+    <script src="/wp-content/uploads/caweb-ext/js/gov-category-archives.js?ver=1"></script></body></html>`;
+  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/category/featured/", ["/category/featured/"]);
+  assert.match(result.html, /class="category-title"/);
+  assert.match(result.html, /class="active-sidebar"/);
+  assert.doesNotMatch(result.html, /<script[^>]+gov-category-archives\.js/);
+  await assert.rejects(flattenCapture(page, source.replace('class="category-title"', 'class="other"'),
+    "https://www.gov.ca.gov/category/featured/", []), /archive heading needs manual review/);
+});
+
 test("rewrites listed pages and live asset URLs while removing tracking", async t => {
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   t.after(() => browser.close());
@@ -96,6 +134,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     </body></html>`;
   const result = await flattenCapture(page, source, "https://www.gov.ca.gov/about/cabinet/",
     ["/about/", "/translate/", "/version.2/page/", "/other.html/"]);
+  assert.deepEqual(result.linkedPaths, ["/about/", "/translate/", "/version.2/page/"]);
   const doc = await page.evaluate(html => {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     return {

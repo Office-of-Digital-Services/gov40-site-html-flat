@@ -1,6 +1,6 @@
 import path from "node:path";
 
-export const transformationVersion = "pilot-5";
+export const transformationVersion = "pilot-6";
 
 export function outputPathForUrl(url) {
   const parsed = new URL(url);
@@ -37,6 +37,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
     const externalDependencies = new Set();
     const assets = new Set();
     const discoveries = new Set();
+    const linkedPaths = new Set();
     const isGov = url => ["gov.ca.gov", "www.gov.ca.gov"].includes(url.hostname);
     const isHttp = url => ["http:", "https:"].includes(url.protocol);
     const tracker = value => /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i.test(value);
@@ -67,6 +68,19 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
       }
     }
 
+    // Archive headings and sidebar state were already injected before capture.
+    if (doc.body.matches(".archive.category, .archive.tag, .archive.date")) {
+      for (const script of doc.querySelectorAll("script[src]")) {
+        const url = new URL(script.getAttribute("src"), base);
+        if (isGov(url) && url.pathname === "/wp-content/uploads/caweb-ext/js/gov-category-archives.js") {
+          if (doc.querySelectorAll("#et-main-area > .category-title").length !== 1) {
+            throw new Error("The captured archive heading needs manual review.");
+          }
+          script.remove();
+        }
+      }
+    }
+
     for (const element of [...doc.querySelectorAll("script, iframe, img, link, noscript")]) {
       const reference = element.getAttribute("src") || element.getAttribute("href") || "";
       const content = element.tagName === "NOSCRIPT" ? element.innerHTML :
@@ -92,6 +106,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
       if (assetPath(url.pathname)) {
         anchor.setAttribute("href", assetUrl(value));
       } else if (listedPath) {
+        linkedPaths.add(listedPath);
         anchor.setAttribute("href", relativePage(listedPath) + url.search + url.hash);
       } else {
         url.protocol = "https:";
@@ -260,6 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
       pageType: isEmbed ? "wordpress-embed" : "page",
       assets: [...assets].sort(),
       discoveries: [...discoveries].sort(),
+      linkedPaths: [...linkedPaths],
       removedTracking: [...removed].sort(),
       externalDependencies: [...externalDependencies].sort(),
     };

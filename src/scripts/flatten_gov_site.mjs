@@ -14,18 +14,23 @@ const assetFile = path.join(root, "gov-ca-gov-external-assets.txt");
 const tracking = /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i;
 
 export function options(args) {
-  const parsed = { limit: null, offset: 0, include: [], overwrite: false };
+  const parsed = { limit: null, offset: 0, include: [], overwrite: false, crawlHomepage: false };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--limit") parsed.limit = Number(args[++i]);
     else if (args[i] === "--offset") parsed.offset = Number(args[++i]);
     else if (args[i] === "--include") parsed.include.push(args[++i]);
     else if (args[i] === "--overwrite-recorded") parsed.overwrite = true;
+    else if (args[i] === "--crawl-homepage") parsed.crawlHomepage = true;
     else throw new Error(`Unknown option: ${args[i]}`);
   }
   if (!Number.isSafeInteger(parsed.offset) || parsed.offset < 0) {
     throw new Error("--offset must be a non-negative integer.");
   }
   if (parsed.include.some(value => !value)) throw new Error("--include needs a URL.");
+  if (parsed.crawlHomepage && (parsed.offset !== 0 || parsed.include.length || parsed.overwrite)) {
+    throw new Error("--crawl-homepage cannot be combined with --offset, --include, or --overwrite-recorded.");
+  }
+  if (parsed.crawlHomepage && parsed.limit === null) parsed.limit = 10;
   if ((parsed.limit === null && parsed.include.length === 0) ||
       (parsed.limit !== null && (!Number.isSafeInteger(parsed.limit) || parsed.limit < 1))) {
     throw new Error("Specify a positive batch size with --limit or one or more --include URLs.");
@@ -34,6 +39,41 @@ export function options(args) {
     throw new Error("--offset requires --limit.");
   }
   return parsed;
+}
+
+export async function selectCrawlBatch(manifest, urls, limit, getLinks) {
+  const byPath = new Map(urls.map(url => [new URL(url).pathname, url]));
+  const homepage = byPath.get("/");
+  const records = new Map(manifest.pages.map(record => [record.sourceUrl, record]));
+  if (!homepage || records.get(homepage)?.outputStatus !== "generated") {
+    throw new Error("A generated homepage and its capture are required for crawling.");
+  }
+  const queue = [homepage];
+  const seen = new Set(queue);
+  const selected = [];
+  const skipped = [];
+  for (let i = 0; i < queue.length && selected.length < limit; i++) {
+    const url = queue[i];
+    const record = records.get(url);
+    const pathname = new URL(url).pathname;
+    if (/^\/contest-galleries(?:\/|-)/.test(pathname) || /\/feed\/?$/.test(pathname) ||
+        (record?.outputStatus !== "generated" && record?.error && !record.error.startsWith("STOP:"))) {
+      skipped.push(url);
+      continue;
+    }
+    if (record?.outputStatus !== "generated") {
+      selected.push(url);
+      continue;
+    }
+    for (const linkedPath of await getLinks(record)) {
+      const next = byPath.get(linkedPath);
+      if (next && !seen.has(next)) {
+        seen.add(next);
+        queue.push(next);
+      }
+    }
+  }
+  return { selected, skipped };
 }
 
 export function assertOutputMayChange(record, existing, overwrite) {
@@ -161,6 +201,7 @@ async function verifyCandidate(browser, preview, sourceUrl, html, pageType) {
   const trackingInitiators = [];
   const scriptErrors = [];
   const failedResources = [];
+  const blockedRequests = [];
   const resources = new Set();
   const cdp = await context.newCDPSession(page);
   await cdp.send("Network.enable");
@@ -186,6 +227,10 @@ async function verifyCandidate(browser, preview, sourceUrl, html, pageType) {
   page.on("pageerror", error => scriptErrors.push(error.message));
   page.on("response", response => {
     const request = response.request();
+    if ([403, 429].includes(response.status()) &&
+        ["gov.ca.gov", "www.gov.ca.gov"].includes(new URL(response.url()).hostname)) {
+      blockedRequests.push(`${response.status()} ${response.url()}`);
+    }
     if (response.status() >= 400 && ["script", "stylesheet"].includes(request.resourceType())) {
       failedResources.push(`${response.status()} ${response.url()}`);
     }
@@ -198,6 +243,7 @@ async function verifyCandidate(browser, preview, sourceUrl, html, pageType) {
     });
     if (response.status() !== 200) throw new Error(`Preview returned HTTP ${response.status()}.`);
     await page.waitForTimeout(1200);
+    if (blockedRequests.length) throw new Error(`STOP: Gov.ca.gov blocked requests: ${blockedRequests.join(", ")}`);
     if (pageType === "wordpress-embed") {
       const dialog = page.locator(".wp-embed-share-dialog");
       const open = page.locator(".wp-embed-share-dialog-open");
@@ -247,6 +293,7 @@ async function verifyCandidate(browser, preview, sourceUrl, html, pageType) {
         throw new Error("Desktop search did not close with Escape.");
       }
     }
+    if (blockedRequests.length) throw new Error(`STOP: Gov.ca.gov blocked requests: ${blockedRequests.join(", ")}`);
     if (trackingRequests.length) {
       throw new Error(`Tracking requests were attempted: ${trackingRequests.join(", ")}; initiators: ${trackingInitiators.join(", ")}`);
     }
@@ -256,6 +303,9 @@ async function verifyCandidate(browser, preview, sourceUrl, html, pageType) {
       ? "automatic embed sharing and known-tracker checks passed; visual and page-specific review pending"
       : "automatic checks passed; visual and page-specific review pending";
     return { status, resources: [...resources].sort() };
+  } catch (error) {
+    if (blockedRequests.length) throw new Error(`STOP: Gov.ca.gov blocked requests: ${blockedRequests.join(", ")}`);
+    throw error;
   } finally {
     await context.close();
   }
@@ -275,6 +325,13 @@ async function addAssets(urls) {
 async function capture(browser, url, record) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
+  const blockedRequests = [];
+  page.on("response", response => {
+    if ([403, 429].includes(response.status()) &&
+        ["gov.ca.gov", "www.gov.ca.gov"].includes(new URL(response.url()).hostname)) {
+      blockedRequests.push(`${response.status()} ${response.url()}`);
+    }
+  });
   await page.route("**/*", route => tracking.test(route.request().url()) ? route.abort() : route.continue());
   try {
     const response = await page.goto(url, { waitUntil: "load", timeout: 30000 });
@@ -287,6 +344,7 @@ async function capture(browser, url, record) {
     const type = response.headers()["content-type"] || "";
     if (!type.toLowerCase().includes("text/html")) throw new Error(`Not an HTML page: ${url} (${type}).`);
     await page.waitForTimeout(1000);
+    if (blockedRequests.length) throw new Error(`STOP: Gov.ca.gov blocked requests: ${blockedRequests.join(", ")}`);
     const html = await page.content();
     const target = path.join(root, record.capturePath);
     if (await existingBytes(target)) throw new Error(`Capture already exists without matching metadata: ${target}`);
@@ -315,8 +373,7 @@ async function main() {
   }
   const prototype = urls.filter(url => !/^\/(?:20|category\/|tag\/|newsroom\/page\/)/.test(new URL(url).pathname));
   const batch = config.limit === null ? [] : prototype.slice(config.offset, config.offset + config.limit);
-  const selected = [...new Set([...batch, ...config.include])];
-  if (!selected.length) throw new Error("No prototype URLs selected.");
+  let selected = [...new Set([...batch, ...config.include])];
   const allowedPaths = [...new Set(urls.map(url => new URL(url).pathname))];
   const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
   if (manifest.version !== 1 || !Array.isArray(manifest.pages)) throw new Error("Unsupported pilot manifest.");
@@ -324,9 +381,22 @@ async function main() {
   let preview;
   let failed = false;
   try {
+    const transformer = await browser.newPage();
+    if (config.crawlHomepage) {
+      const crawl = await selectCrawlBatch(manifest, urls, config.limit, async record => {
+        const captured = await readFile(path.join(root, record.capturePath));
+        if (!record.captureSha256 || sha256(captured) !== record.captureSha256) {
+          throw new Error(`Capture differs from manifest: ${record.capturePath}`);
+        }
+        return (await flattenCapture(transformer, captured.toString("utf8"), record.finalUrl || record.sourceUrl, allowedPaths)).linkedPaths;
+      });
+      selected = crawl.selected;
+      if (crawl.skipped.length) console.warn(`Skipped pages requiring review: ${crawl.skipped.join(", ")}`);
+    }
+    if (!selected.length) throw new Error("No eligible pages selected.");
+    console.log(`Selected ${selected.length} page(s):\n${selected.join("\n")}`);
     await prepareSharedScripts(manifest);
     preview = await previewServer();
-    const transformer = await browser.newPage();
     for (const url of selected) {
       const relative = outputPathForUrl(url);
       let record = manifest.pages.find(page => page.sourceUrl === url);
