@@ -104,6 +104,18 @@ The same preview can be started from a terminal:
 python3 -m http.server 8000 --directory gov-ca-gov-site
 ```
 
+## Publish with GitHub Pages
+
+In the repository's **Settings → Pages**, set **Build and deployment → Source**
+to **GitHub Actions**. The Pages workflow publishes `gov-ca-gov-site/` on
+pushes to `main` and can also be started manually from the **Actions** tab.
+It publishes only the generated site, not the original captures.
+
+The deployed archive is a public static site. Listed pages not yet captured
+will be unavailable, and forms and other dynamic features may require services
+that GitHub Pages does not provide. Some retained functionality and assets
+still depend on external sites.
+
 ## Flattening rules
 
 `gov-ca-gov-links.txt` is the allowlist for rewriting Gov.ca.gov page links.
