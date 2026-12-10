@@ -8,6 +8,10 @@ the rendered HTML pages, separate from the Eleventy source repository.
 
 - `gov-ca-gov-links.txt` — the current filtered, sorted list of Gov.ca.gov page
   URLs. It excludes URLs under `/wp-content/` and `/wp-includes/`.
+- `gov-ca-gov-external-assets.txt` — Gov.ca.gov assets referenced by archived
+  pages that have not yet been copied locally. The initial inventory covers
+  references in the two existing HTML files; nested and runtime dependencies
+  still need inspection.
 - `gov-ca-gov-no-trailing-slash.txt` — URLs from the list that do not end in a
   slash; some are truncated or otherwise need manual review.
 - `gov-ca-gov-validation/` — resumable validation results and URL lists grouped
@@ -73,6 +77,10 @@ later.
   `https://www.gov.ca.gov`. This includes redirect sources removed from the
   list; the validator's redirect results do not implicitly add rewrite rules.
 - Leave links to other domains, assets, and non-HTTP schemes unchanged.
+
+Record Gov.ca.gov asset URLs in `gov-ca-gov-external-assets.txt` for eventual
+copying; keep their existing references until the assets are copied and links
+are updated.
 
 Keep original rendered captures separate from rewritten output so rewriting
 can be repeated without losing the source. These rules are documented policy;
