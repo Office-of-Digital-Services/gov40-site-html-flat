@@ -9,24 +9,63 @@ the rendered HTML pages, separate from the Eleventy source repository.
 - `gov-ca-gov-links.txt` — the current filtered, sorted list of Gov.ca.gov page
   URLs. It excludes URLs under `/wp-content/` and `/wp-includes/`.
 - `gov-ca-gov-external-assets.txt` — Gov.ca.gov assets referenced by archived
-  pages that have not yet been copied locally. The initial inventory covers
-  references in the two existing HTML files; nested and runtime dependencies
-  still need inspection.
+  pages that have not yet been copied locally. The pilot has expanded this
+  inventory, but nested and runtime dependencies still need further inspection.
 - `gov-ca-gov-no-trailing-slash.txt` — URLs from the list that do not end in a
   slash; some are truncated or otherwise need manual review.
 - `gov-ca-gov-validation/` — resumable validation results and URL lists grouped
   by HTTP status. `results.json` retains redirect destinations and final
   statuses.
-- `gov-ca-gov-site/` — rendered HTML for the homepage and
-  `/priorities-and-progress/`. This is an initial sample, not the full archive.
+- `gov-ca-gov-site/` — generated HTML and cleaned shared scripts for the
+  pilot pages. This is a sample, not the full archive.
 - `gov-ca-gov-captures/` — original rendered captures for a pilot batch,
   kept separate from the rewritten site. These are not ready-to-serve pages
   and can contain the source site's production tracking code.
-- `gov-ca-gov-manifest.json` — pilot capture provenance and pending output
-  status; the manifest format is not yet finalized.
+- `gov-ca-gov-manifest.json` — pilot capture and output provenance, verification
+  status, and exceptions; the manifest format is not yet finalized.
+- `src/scripts/flatten_gov_site.mjs` — pilot capture, rewriting, and
+  automated verification runner.
 - `src/scripts/validate_gov_links.mjs` — resumable HEAD-request validator.
 - `src/scripts/validate_gov_links.test.mjs` — focused tests using a local curl
   stub; tests do not make network requests.
+
+## Flatten a prototype batch
+
+Install Node.js dependencies with `npm ci` and have Microsoft Edge installed.
+The runner uses Edge through Playwright without opening a browser prompt for
+each page. Set `FLATTEN_BROWSER_CHANNEL` to another installed Playwright
+Chromium channel if needed. Internet access is required for captures and
+remote assets.
+
+```sh
+npm run flatten -- --offset 10 --limit 10
+```
+
+The offset is zero-based in the current sorted prototype list: paths beginning
+with `/20`, `/category/`, `/tag/`, or `/newsroom/page/` are excluded. Because
+the list can change, check the selected URLs and the manifest between batches.
+Add `--include https://www.gov.ca.gov/priorities-and-progress/` to include a
+specific listed page. To regenerate existing output, add `--overwrite-recorded`;
+the runner still refuses to replace output whose hash has changed.
+
+The runner reuses hash-verified captures and checkpoints the manifest after
+each page. It stops capturing on HTTP 403, 429, or connection errors. Other
+failures are recorded and cause a nonzero exit; inspect the manifest and
+resolve exceptions before proceeding. Captures and outputs with unexpected
+changes are never overwritten. The runner records unlisted links for review;
+it does **not** yet investigate redirects or add discovered pages to the
+allowlist automatically.
+
+Automated checks cover the restored search controls, skip-link presence,
+common script errors, and a short network check for known trackers. They do
+not replace visual, page-specific, accessibility, or comprehensive tracking
+review. The pilot uses locally cleaned, hash-pinned copies of two scripts
+that combine accessibility behavior with analytics; changes to their source
+require review before updating the cleaner. Search, translation, and other
+external dependencies remain.
+
+Run the script tests with `npm test`. Review generated files, manifest changes,
+and the asset inventory after each batch.
 
 ## Validate links
 
@@ -96,15 +135,13 @@ and fragments. This includes linked documents, `srcset`, and CSS `url()`
 references. Keep original captures unchanged.
 
 Keep original rendered captures separate from rewritten output so rewriting
-can be repeated without losing the source. These rules are documented policy;
-the general batch rewriter/exporter has not been implemented yet.
+can be repeated without losing the source. The batch runner is a pilot rather
+than a general-purpose exporter.
 
 ## Archive status
 
-Only the two pages in `gov-ca-gov-site/` have been rendered and locally linked
-so far. Other pages and assets are not yet archived; links to pages outside
-that sample and assets continue to use their original remote URLs.
-
-The first ten prototype URLs and the existing Priorities page have separate
-rendered captures. Their flattened output is still pending. Checking a newly
-discovered link returned HTTP 403, so further discovery checks were stopped.
+The first ten prototype URLs and the existing Priorities page have generated
+output and separate captures. Automated checks passed; visual and page-specific
+review remains pending. Most pages and assets are not yet archived, and
+listed links can point to pages not yet captured. Checking a newly discovered
+link returned HTTP 403, so further discovery checks were stopped.

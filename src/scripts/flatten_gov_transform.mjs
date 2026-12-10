@@ -1,0 +1,236 @@
+import path from "node:path";
+
+export const transformationVersion = "pilot-2";
+
+export function outputPathForUrl(url) {
+  const parsed = new URL(url);
+  if (!["http:", "https:"].includes(parsed.protocol) ||
+      !["gov.ca.gov", "www.gov.ca.gov"].includes(parsed.hostname) ||
+      parsed.search || parsed.hash) {
+    throw new Error(`Unsupported page URL: ${url}`);
+  }
+  const segments = parsed.pathname.split("/").filter(Boolean);
+  if (segments.some(segment => segment === "." || segment === ".." ||
+      /%2f|%5c/i.test(segment) || segment.includes("\\"))) {
+    throw new Error(`Unsafe page path: ${parsed.pathname}`);
+  }
+  return path.posix.join(...segments, "index.html");
+}
+
+export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
+  const outputPath = outputPathForUrl(sourceUrl);
+  const outputDirectory = path.posix.dirname(outputPath);
+  const localScript = name => path.posix.relative(outputDirectory, `assets/${name}`);
+
+  return page.evaluate(({ html, sourceUrl, allowedPaths, coreScript, manualScript }) => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const originalBase = doc.querySelector("base[href]");
+    if (originalBase?.hasAttribute("target")) {
+      throw new Error("A base target needs manual review.");
+    }
+    const base = originalBase ? new URL(originalBase.getAttribute("href"), sourceUrl).href : sourceUrl;
+    originalBase?.remove();
+    const allowed = new Set(allowedPaths);
+    const sourcePath = new URL(sourceUrl).pathname;
+    const sourceSegments = sourcePath.split("/").filter(Boolean);
+    const removed = new Set();
+    const assets = new Set();
+    const discoveries = new Set();
+    const isGov = url => ["gov.ca.gov", "www.gov.ca.gov"].includes(url.hostname);
+    const isHttp = url => ["http:", "https:"].includes(url.protocol);
+    const tracker = value => /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i.test(value);
+    const assetPath = pathname => /^\/(?:wp-content|wp-includes)\//i.test(pathname) ||
+      /\.(?:pdf|jpe?g|png|gif|webp|svg|ico|css|js|mjs|woff2?|ttf|eot|mp4|mp3|zip|docx?|xlsx?)$/i.test(pathname);
+    const relativePage = pathname => {
+      const target = pathname.split("/").filter(Boolean);
+      let common = 0;
+      while (common < sourceSegments.length && common < target.length &&
+             sourceSegments[common] === target[common]) common++;
+      const parts = [...Array(sourceSegments.length - common).fill(".."), ...target.slice(common)];
+      return parts.length ? `${parts.join("/")}/` : "./";
+    };
+    const assetUrl = (value, record = true) => {
+      if (!value || value.startsWith("#")) return value;
+      const url = new URL(value, base);
+      if (!isHttp(url) || !isGov(url)) return value;
+      if (record) assets.add(url.href);
+      return url.href;
+    };
+
+    for (const element of [...doc.querySelectorAll("script, iframe, img, link, noscript")]) {
+      const reference = element.getAttribute("src") || element.getAttribute("href") || "";
+      const content = element.tagName === "NOSCRIPT" ? element.innerHTML :
+        element.tagName === "SCRIPT" && !reference ? element.textContent : "";
+      if (tracker(reference) || tracker(content) ||
+          (element.tagName === "SCRIPT" && /\/siteimprove\.js(?:[?#]|$)/i.test(reference)) ||
+          (element.tagName === "SCRIPT" && /ca_google_analytic|caweb_multi_ga|ca_google_tag_manager/i.test(content))) {
+        removed.add(reference || `${element.tagName.toLowerCase()}:inline-tracking`);
+        element.remove();
+      }
+    }
+
+    for (const anchor of doc.querySelectorAll("a[href]")) {
+      const value = anchor.getAttribute("href");
+      if (!value || value.startsWith("#") || value.startsWith("?")) continue;
+      const url = new URL(value, base);
+      if (!isHttp(url) || !isGov(url)) continue;
+      if (assetPath(url.pathname)) {
+        anchor.setAttribute("href", assetUrl(value));
+      } else if (allowed.has(url.pathname)) {
+        anchor.setAttribute("href", relativePage(url.pathname) + url.search + url.hash);
+      } else {
+        url.protocol = "https:";
+        url.hostname = "www.gov.ca.gov";
+        anchor.setAttribute("href", url.href);
+        discoveries.add(url.origin + url.pathname);
+      }
+    }
+
+    for (const element of doc.querySelectorAll("[src], [poster], [data-src], [data-lazy-src], link[href], object[data]")) {
+      for (const attribute of ["src", "poster", "data-src", "data-lazy-src", "href", "data"]) {
+        if (!element.hasAttribute(attribute) || (attribute === "href" && element.tagName !== "LINK") ||
+            (attribute === "data" && element.tagName !== "OBJECT")) continue;
+        const value = element.getAttribute(attribute);
+        if (element.tagName === "SCRIPT" && /\/themes\/CAWeb\/build\/caweb-core\.min\.js(?:[?#]|$)/i.test(value)) {
+          element.setAttribute(attribute, coreScript);
+        } else if (element.tagName === "SCRIPT" && /\/caweb-ext\/js\/gov-manual\.js(?:[?#]|$)/i.test(value)) {
+          element.setAttribute(attribute, manualScript);
+        } else {
+          const rel = (element.getAttribute("rel") || "").toLowerCase().split(/\s+/);
+          const isAssetLink = element.tagName !== "LINK" ||
+            rel.some(token => ["stylesheet", "icon", "apple-touch-icon", "apple-touch-icon-precomposed", "modulepreload"].includes(token)) ||
+            (rel.includes("preload") && ["script", "style", "image", "font", "audio", "video"].includes(element.getAttribute("as")));
+          element.setAttribute(attribute, assetUrl(value, isAssetLink));
+        }
+      }
+    }
+
+    for (const element of doc.querySelectorAll("[srcset], [data-srcset]")) {
+      for (const attribute of ["srcset", "data-srcset"]) {
+        if (!element.hasAttribute(attribute)) continue;
+        const value = element.getAttribute(attribute);
+        const rewritten = [];
+        let position = 0;
+        while (position < value.length) {
+          while (position < value.length && /[\s,]/.test(value[position])) position++;
+          if (position === value.length) break;
+          const start = position;
+          while (position < value.length && !/\s/.test(value[position])) position++;
+          let url = value.slice(start, position);
+          const trailingComma = url.endsWith(",");
+          if (trailingComma) url = url.replace(/,+$/, "");
+          if (!url) throw new Error("Invalid srcset candidate.");
+          const descriptorStart = position;
+          if (!trailingComma) {
+            let depth = 0;
+            while (position < value.length) {
+              const character = value[position];
+              if (character === "(") depth++;
+              else if (character === ")") depth--;
+              else if (character === "," && depth === 0) break;
+              if (depth < 0) throw new Error("Invalid srcset descriptor.");
+              position++;
+            }
+            if (depth !== 0) throw new Error("Invalid srcset descriptor.");
+          }
+          const descriptor = trailingComma ? "" : value.slice(descriptorStart, position).trim();
+          rewritten.push(assetUrl(url) + (descriptor ? ` ${descriptor}` : ""));
+          if (position < value.length && value[position] === ",") position++;
+        }
+        element.setAttribute(attribute, rewritten.join(", "));
+      }
+    }
+
+    const rewriteCss = value => value.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi,
+      (whole, doubleQuoted, singleQuoted, unquoted) => {
+        const url = (doubleQuoted ?? singleQuoted ?? unquoted).trim();
+        if (!url || url.startsWith("#") || url.startsWith("data:")) return whole;
+        const resolved = assetUrl(url);
+        return resolved === url ? whole : `url("${resolved.replace(/"/g, "%22")}")`;
+      });
+    for (const element of doc.querySelectorAll("style")) element.textContent = rewriteCss(element.textContent);
+    for (const element of doc.querySelectorAll("[style]")) {
+      element.setAttribute("style", rewriteCss(element.getAttribute("style")));
+    }
+
+    for (const script of doc.querySelectorAll("script:not([src])")) {
+      if (script.textContent.trim() === "document.write(new Date().getFullYear())" &&
+          /^\d{4}/.test(script.nextSibling?.textContent || "")) {
+        script.remove();
+      } else if (doc.querySelector('a.skip-link[href="#main-content"]') &&
+                 script.textContent.includes("function skipTo(target)")) {
+        const call = /(?:^[ \t]*)?skipTo\((['"])#main-content\1\);/gm;
+        const matches = [...script.textContent.matchAll(call)];
+        if (matches.length !== 1) throw new Error("The captured skip-link initializer needs manual review.");
+        script.textContent = script.textContent.replace(call, "");
+      }
+      if (script.textContent.includes("google.translate.TranslateElement") && /\bgaTrack\s*:/.test(script.textContent)) {
+        const setting = /\bgaTrack\s*:\s*true\b/g;
+        if ([...script.textContent.matchAll(setting)].length !== 1) {
+          throw new Error("Google Translate analytics settings need manual review.");
+        }
+        script.textContent = script.textContent.replace(setting, "gaTrack: false")
+          .replace(/(autoDisplay\s*:\s*false,)[ \t]+(?=\r?\n)/g, "$1");
+        removed.add("google-translate:gaTrack");
+      }
+    }
+
+    const navigation = doc.querySelector("header .navigation");
+    const search = doc.querySelector("header #search-box");
+    const close = doc.querySelector("header #close_search");
+    const toggle = doc.querySelector("header .nav-toggle");
+    if (!navigation || !search || !close || !toggle) {
+      throw new Error("Shared navigation or search is missing; manual review is required.");
+    }
+    navigation.id = "site-navigation";
+    toggle.setAttribute("aria-controls", navigation.id);
+    close.setAttribute("type", "button");
+    const restoreSearch = doc.createElement("script");
+    restoreSearch.textContent = `
+document.addEventListener("DOMContentLoaded", () => {
+  const navigation = document.querySelector("#site-navigation");
+  const toggle = document.querySelector("header .nav-toggle");
+  const search = document.querySelector("header #search-box");
+  const close = document.querySelector("header #close_search");
+  const desktop = window.matchMedia("(min-width: 1080px)");
+  function layout() {
+    document.querySelector("header").classList.toggle("mobile", !desktop.matches);
+    navigation.classList.toggle("navigation-mobile", !desktop.matches);
+    navigation.classList.toggle("hidden", !desktop.matches);
+    search.classList.remove("focus-search-box");
+  }
+  function collapse() {
+    search.classList.remove("focus-search-box");
+    navigation.querySelector("a")?.focus();
+  }
+  layout();
+  desktop.addEventListener("change", layout);
+  toggle.addEventListener("click", () => search.classList.remove("focus-search-box"));
+  search.addEventListener("focus", () => {
+    search.classList.add("focus-search-box");
+    search.style.color = "";
+    search.placeholder = "Search";
+  });
+  close.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    collapse();
+  }, true);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && search.classList.contains("focus-search-box")) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      collapse();
+    }
+  }, true);
+});`;
+    doc.body.append(restoreSearch);
+    return {
+      html: "<!DOCTYPE html>\n" + doc.documentElement.outerHTML,
+      assets: [...assets].sort(),
+      discoveries: [...discoveries].sort(),
+      removedTracking: [...removed].sort(),
+    };
+  }, { html, sourceUrl, allowedPaths, coreScript: localScript("caweb-core.min.js"),
+    manualScript: localScript("gov-manual.js") });
+}

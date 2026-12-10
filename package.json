@@ -1,0 +1,12 @@
+{
+  "name": "gov40-site-html-flat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "flatten": "node src/scripts/flatten_gov_site.mjs",
+    "test": "node --test src/scripts/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

@@ -9,12 +9,14 @@
       "capturePath": "gov-ca-gov-captures/index.html",
       "captureSha256": "ac56c9a5f93f80250b6cbf00495882b58e66881bfb607d9460bdc37807d4c0b9",
       "outputPath": "gov-ca-gov-site/index.html",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "existingOutputSha256": "eddd923ab41e7366867e119024744ef875c32fb986e3c92032a9b72bd4dbb759",
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
+      "transformations": [
+        "pilot-2"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "Governor of California",
       "observedResourceOrigins": [
         "https://77584.global.siteimproveanalytics.io",
@@ -31,6 +33,27 @@
         "https://www.googletagmanager.com",
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
+      ],
+      "outputSha256": "806401b627f052b55021acea6729a6816599fc819c1191fb4ec76e4d8d1af5e0",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.google-analytics.com/analytics.js",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/translate"
       ]
     },
     {
@@ -41,12 +64,14 @@
       "capturePath": "gov-ca-gov-captures/1/index.html",
       "captureSha256": "781274aab45f2a15f100156ebc0e201342ce235a9a3cff979dbd7282c552397e",
       "outputPath": "gov-ca-gov-site/1/index.html",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
+      "transformations": [
+        "pilot-2"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "note": "WordPress attachment page",
       "title": "CAVolunteerslogo | Governor of California",
       "observedResourceOrigins": [
@@ -69,7 +94,45 @@
         "url": "https://www.gov.ca.gov/category/agriculture/",
         "httpStatus": 403,
         "note": "Further discovery checks stopped after this response; unlisted links on captured pages still need review."
-      }
+      },
+      "outputSha256": "b31859ab63621d3f9c47ce4161ae261346cc82555365d5a349e6396a478d766a",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.google-analytics.com/analytics.js",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/category/featured/",
+        "https://www.gov.ca.gov/category/media-advisories/",
+        "https://www.gov.ca.gov/category/proclamations/",
+        "https://www.gov.ca.gov/tag/budget/",
+        "https://www.gov.ca.gov/tag/california-for-all/",
+        "https://www.gov.ca.gov/tag/climate/",
+        "https://www.gov.ca.gov/tag/economy/",
+        "https://www.gov.ca.gov/tag/education/",
+        "https://www.gov.ca.gov/tag/elections/",
+        "https://www.gov.ca.gov/tag/first-partner/",
+        "https://www.gov.ca.gov/tag/health-care/",
+        "https://www.gov.ca.gov/tag/housing-homelessness/",
+        "https://www.gov.ca.gov/tag/la-fires/",
+        "https://www.gov.ca.gov/tag/other/",
+        "https://www.gov.ca.gov/tag/spanish/",
+        "https://www.gov.ca.gov/tag/transportation-infrastructure/",
+        "https://www.gov.ca.gov/tag/water/",
+        "https://www.gov.ca.gov/translate"
+      ]
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/",
@@ -79,12 +142,14 @@
       "capturePath": "gov-ca-gov-captures/about/index.html",
       "captureSha256": "2253812a96d7770f841f807e56950d047acfeb0bf6433d68d004ca532f153656",
       "outputPath": "gov-ca-gov-site/about/index.html",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
+      "transformations": [
+        "pilot-2"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "About Gavin Newsom | Governor of California",
       "observedResourceOrigins": [
         "https://77584.global.siteimproveanalytics.io",
@@ -101,6 +166,28 @@
         "https://www.googletagmanager.com",
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
+      ],
+      "outputSha256": "937cf270a8f3188cc2846a172e2c3e548c286f93bcde3bc73a10c81ac2c36dc2",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.google-analytics.com/analytics.js",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/first-partner/",
+        "https://www.gov.ca.gov/translate"
       ]
     },
     {
@@ -108,16 +195,18 @@
       "finalUrl": "https://www.gov.ca.gov/about/cabinet/",
       "captureStatus": "captured",
       "captureDate": "2026-12-10T21:48:07.871Z",
-      "capturePath": "gov-ca-gov-captures/about/cabinet/index.html",
+      "capturePath": "gov-ca-gov-captures/about/cabinet/original-rendered.html",
       "captureSha256": "6adf1e004d5061d6bfdc0b1e187bb953641183d8d29ce4434df08e7dffad7161",
       "outputPath": "gov-ca-gov-site/about/cabinet/index.html",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
-      "title": "Governor\u2019s cabinet | Governor of California",
+      "transformations": [
+        "pilot-2"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
+      "title": "Governor’s cabinet | Governor of California",
       "observedResourceOrigins": [
         "https://77584.global.siteimproveanalytics.io",
         "https://alert.cdt.ca.gov",
@@ -133,6 +222,29 @@
         "https://www.googletagmanager.com",
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
+      ],
+      "editedCapturePath": "gov-ca-gov-captures/about/cabinet/index.html",
+      "editedCaptureSha256": "308dd32b9b20d6e74ca7c303b68314a75696971af3d28741e676a4530c689ede",
+      "outputSha256": "c2319156baea019cef251232840c53e37b0ae1a60606a15886d58c2f79b78cca",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.google-analytics.com/analytics.js",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/translate"
       ]
     },
     {
@@ -143,12 +255,14 @@
       "capturePath": "gov-ca-gov-captures/about/first-partner/index.html",
       "captureSha256": "984c4055d5e30a090eb2987d4f2949ad7bc4bdf2fc43d22ae3bb7c31506cdb92",
       "outputPath": "gov-ca-gov-site/about/first-partner/index.html",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
+      "transformations": [
+        "pilot-2"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "First Partner Jennifer Siebel Newsom | Governor of California",
       "observedResourceOrigins": [
         "https://77584.global.siteimproveanalytics.io",
@@ -165,6 +279,27 @@
         "https://www.googletagmanager.com",
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
+      ],
+      "outputSha256": "03ab70122ed3912fefc2f434dcaa40f8ce1ed2feef812f7b4762055867d6ba1f",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.google-analytics.com/analytics.js",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/translate"
       ]
     },
     {
@@ -175,12 +310,14 @@
       "capturePath": "gov-ca-gov-captures/about/first-partner/about-first-partner/index.html",
       "captureSha256": "10ec8411a3e2ba3f0d31052e1e2ecc1315306be2e0a355be76260d456bf328be",
       "outputPath": "gov-ca-gov-site/about/first-partner/about-first-partner/index.html",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
+      "transformations": [
+        "pilot-2"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "About the First Partner | Governor of California",
       "observedResourceOrigins": [
         "https://77584.global.siteimproveanalytics.io",
@@ -197,6 +334,27 @@
         "https://www.googletagmanager.com",
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
+      ],
+      "outputSha256": "fc8ae8d03bf7d03e3c89504c9cb0e5c3300a251e9eff923bdd4738b3a4cdd4f6",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.google-analytics.com/analytics.js",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/translate"
       ]
     },
     {
@@ -207,12 +365,14 @@
       "capturePath": "gov-ca-gov-captures/about/first-partner/ca-for-all-kids/index.html",
       "captureSha256": "c372f41d4a455f3a319faa52fec6846c241508239669946259b23ef53f265804",
       "outputPath": "gov-ca-gov-site/about/first-partner/ca-for-all-kids/index.html",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
+      "transformations": [
+        "pilot-2"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "California For All Kids | Governor of California",
       "observedResourceOrigins": [
         "https://77584.global.siteimproveanalytics.io",
@@ -229,6 +389,27 @@
         "https://www.googletagmanager.com",
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
+      ],
+      "outputSha256": "4143c3e6faaf1a3c22b0dd109e7a51ebb98d00ff4831762d36888161c7156530",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.google-analytics.com/analytics.js",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/translate"
       ]
     },
     {
@@ -239,13 +420,15 @@
       "capturePath": "gov-ca-gov-captures/about/first-partner/ca-for-all-kids/cafarm2school/index.html",
       "captureSha256": "06c476072131ab2cc122577528b0598e6b7c75e62aa75d0827b20cbddb4f4876",
       "outputPath": "gov-ca-gov-site/about/first-partner/ca-for-all-kids/cafarm2school/index.html",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
-      "title": "California\u2019s Farm to School Program | Governor of California",
+      "transformations": [
+        "pilot-2"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
+      "title": "California’s Farm to School Program | Governor of California",
       "observedResourceOrigins": [
         "https://77584.global.siteimproveanalytics.io",
         "https://alert.cdt.ca.gov",
@@ -261,6 +444,27 @@
         "https://www.googletagmanager.com",
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
+      ],
+      "outputSha256": "c4a77f31e5ac07c199d21749e0213af3c36ab5d68006d7d8fe158f1989145d98",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.google-analytics.com/analytics.js",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/translate"
       ]
     },
     {
@@ -271,13 +475,15 @@
       "capturePath": "gov-ca-gov-captures/about/first-partner/ca-for-all-kids/cakidsread/index.html",
       "captureSha256": "211485007fc6a59a273f637b73b558890ebabd678900d4050319ef143827547c",
       "outputPath": "gov-ca-gov-site/about/first-partner/ca-for-all-kids/cakidsread/index.html",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
-      "title": "First Partner\u2019s Book Club | Governor of California",
+      "transformations": [
+        "pilot-2"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
+      "title": "First Partner’s Book Club | Governor of California",
       "observedResourceOrigins": [
         "https://77584.global.siteimproveanalytics.io",
         "https://alert.cdt.ca.gov",
@@ -293,6 +499,27 @@
         "https://www.googletagmanager.com",
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
+      ],
+      "outputSha256": "de972ce8cc41a88a300efe3209548f18f6f40516e3e36546103896fdb395aee8",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.google-analytics.com/analytics.js",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/translate"
       ]
     },
     {
@@ -303,12 +530,14 @@
       "capturePath": "gov-ca-gov-captures/about/first-partner/ca-for-all-kids/outdooraccessforall/index.html",
       "captureSha256": "fa1129e2bf3d5134e98f57e3cd181005ec3ddc9b0893fd044d98e99ddeebf293",
       "outputPath": "gov-ca-gov-site/about/first-partner/ca-for-all-kids/outdooraccessforall/index.html",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "existingOutputSha256": null,
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
+      "transformations": [
+        "pilot-2"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "Outdoor Access For All | Governor of California",
       "observedResourceOrigins": [
         "https://77584.global.siteimproveanalytics.io",
@@ -325,6 +554,27 @@
         "https://www.googletagmanager.com",
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
+      ],
+      "outputSha256": "376a83d762498e79df87bf4d5672b8a04dc86cb8d96cf11035e3673cf867a064",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.google-analytics.com/analytics.js",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/translate"
       ]
     },
     {
@@ -335,12 +585,14 @@
       "capturePath": "gov-ca-gov-captures/priorities-and-progress/index.html",
       "captureSha256": "bf4240a1e92e2003f476fbf3f33a32a73a3d96fb6ece7d09cd26f6222fd77488",
       "outputPath": "gov-ca-gov-site/priorities-and-progress/index.html",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "existingOutputSha256": "6bd4f64e9a740ca5959c9bdbe89c53f5a7625d28d42a5ab31126b545d702e50d",
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
+      "transformations": [
+        "pilot-2"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "Priorities & Progress | Governor of California",
       "observedResourceOrigins": [
         "https://77584.global.siteimproveanalytics.io",
@@ -357,8 +609,45 @@
         "https://www.googletagmanager.com",
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
+      ],
+      "outputSha256": "54b88730726a374823f72bb2fbdb9451f11f2ce744213007fdca5cf0f5aa2c32",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.google-analytics.com/analytics.js",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/translate"
       ]
     }
   ],
-  "batchStatus": "captured; flattening and verification pending"
+  "batchStatus": "11 of 11 recorded pages generated; review pending",
+  "sharedScripts": [
+    {
+      "capturePath": "gov-ca-gov-captures/assets/caweb-core.min.js",
+      "captureSha256": "4648e6c72a5cc99371d65663b73b0061be61d85dc217c9a9cad63d0be6620b64",
+      "outputPath": "gov-ca-gov-site/assets/caweb-core.min.js",
+      "outputSha256": "e9c6a3d473629c2b5f1944ad6572f09abc35e962d096bee203f1d0be850cc8c0",
+      "transformation": "remove-analytics-from-pinned-shared-script-1"
+    },
+    {
+      "capturePath": "gov-ca-gov-captures/assets/gov-manual.js",
+      "captureSha256": "22a3571e85079396a909ddb7036f615ee9c9a3b66e0e7a1455f4ab8571a66f53",
+      "outputPath": "gov-ca-gov-site/assets/gov-manual.js",
+      "outputSha256": "d82d3902f2953ef30c3fb116c57d042d1bf12ee2d77b304b9b63aa207f128ba9",
+      "transformation": "remove-analytics-from-pinned-shared-script-1"
+    }
+  ]
 }

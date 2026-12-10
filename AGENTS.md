@@ -14,9 +14,8 @@ elements. The existing homepage and Priorities page have a locally restored
 search interaction; do not overwrite it when recapturing or regenerating pages.
 
 Keep original rendered captures separate from rewritten output so transformations
-can be repeated without losing the source. A general capture and batch rewriting
-pipeline is not yet implemented; do not assume the existing output is an
-untouched source capture.
+can be repeated without losing the source. The batch runner is a pilot, not a
+general exporter; do not assume existing output is an untouched capture.
 
 ## Links and external assets
 
@@ -48,9 +47,8 @@ stylesheet URL and use the resulting absolute live URL. This includes
 root-relative paths, linked documents, `srcset`, and CSS `url()` references;
 preserve queries and fragments. Do not change the original captures.
 
-The initial inventory covers Gov.ca.gov asset references found directly in the
-two existing HTML files; it is not yet a complete inventory of nested or
-runtime dependencies.
+The pilot inventory is not yet a complete inventory of nested or runtime
+dependencies.
 
 ## Prototype scope
 
@@ -68,17 +66,15 @@ existing changes.
 
 ## Agent-managed updates
 
-The intended workflow is to track page-level provenance and update status in
-metadata so agents can select and verify batches safely. The pilot manifest is
-`gov-ca-gov-manifest.json`; it records the first batch of captures in
-`gov-ca-gov-captures/`, but their output and verification remain pending. The
-manifest format is not finalized, and capture and rewriting tooling has not
-been implemented. Pilot these on representative prototype pages before
-scaling. Useful fields include source URL, output path, capture status and date,
-capture and output hashes, header and footer variant identifiers, applied
-transformation versions, and review or verification status. Keep existing HTTP
+The pilot runner and `gov-ca-gov-manifest.json` record capture and output
+provenance and verification status. See `README.md` for batch commands and
+their limitations. The format is not finalized; continue piloting it on
+representative prototype pages before scaling. The runner records unlisted
+links but does not investigate them or add them to the list. Keep existing HTTP
 validation results in `gov-ca-gov-validation/results.json` as the source for
-their recorded status and redirect information.
+their recorded status and redirect information. The runner's automated checks
+do not replace visual, page-specific, accessibility, or comprehensive
+tracking review.
 
 Compare shared headers and footers before assigning variant identifiers; account
 for page-specific differences such as active navigation. Treat fingerprints as
@@ -98,6 +94,9 @@ Do not treat every external resource as analytics. Search, translation, fonts,
 images, and other dependencies can serve functional or visual purposes; assess
 them separately and retain working behavior unless a change is requested.
 Record removed tracking and remaining external dependencies as useful metadata.
+The pilot has an approved exception for locally cleaned, hash-pinned copies of
+mixed-purpose scripts where accessibility behavior would otherwise be lost.
+Review source changes before updating the cleaner.
 
 ## Verification
 

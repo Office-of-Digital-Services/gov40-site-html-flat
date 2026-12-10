@@ -1,0 +1,95 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { chromium } from "playwright-core";
+import { flattenCapture, outputPathForUrl } from "./flatten_gov_transform.mjs";
+import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
+import { assertOutputMayChange } from "./flatten_gov_site.mjs";
+
+test("refuses to overwrite edited or unapproved output", () => {
+  const original = Buffer.from("original");
+  const record = { outputPath: "page/index.html", outputSha256: sha256(original) };
+  assert.doesNotThrow(() => assertOutputMayChange(record, original, true));
+  assert.throws(() => assertOutputMayChange(record, original, false), /unapproved/);
+  assert.throws(() => assertOutputMayChange(record, Buffer.from("edited"), true), /changed/);
+  assert.throws(() => assertOutputMayChange(record, null, true), /missing/);
+  assert.throws(() => assertOutputMayChange({ outputPath: "page/index.html" }, original, true), /unapproved/);
+});
+
+test("cleans only the pinned mixed-purpose scripts", async () => {
+  const core = await readFile("gov-ca-gov-captures/assets/caweb-core.min.js", "utf8");
+  const manual = await readFile("gov-ca-gov-captures/assets/gov-manual.js", "utf8");
+  const cleaned = cleanSharedScripts(core, manual);
+  assert.doesNotMatch(cleaned.core, /dataLayer/);
+  assert.doesNotMatch(cleaned.manual, /siteimproveanalytics\.com/);
+  assert.match(cleaned.core, /aria-expanded/);
+  assert.match(cleaned.manual, /Accessibility fixes/);
+  assert.doesNotThrow(() => new Function(cleaned.core));
+  assert.doesNotThrow(() => new Function(cleaned.manual));
+  assert.throws(() => cleanSharedScripts(core + " ", manual), /changed/);
+});
+
+test("maps paths safely", () => {
+  assert.equal(outputPathForUrl("https://www.gov.ca.gov/about/cabinet/"), "about/cabinet/index.html");
+  assert.throws(() => outputPathForUrl("https://www.gov.ca.gov/%2fetc/"), /Unsafe/);
+  assert.throws(() => outputPathForUrl("https://example.com/"), /Unsupported/);
+});
+
+test("rewrites listed pages and live asset URLs while removing tracking", async t => {
+  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const source = `<!doctype html><html><head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="canonical" href="https://www.gov.ca.gov/about/cabinet/">
+    <style>.x { background: url('/wp-content/a.png?x=1#y') }</style>
+    </head><body><a class="skip-link" href="#main-content">Skip to content</a><header>
+    <button class="nav-toggle"></button><div class="navigation"><a href="/about/">About</a></div>
+    <form><button id="close_search"></button><input id="search-box"></form>
+    </header>
+    <a id="local" href="/about/?q=1#top">Local</a>
+    <a id="unknown" href="/other/">Unknown</a>
+    <a id="pdf" href="/wp-content/doc.pdf">PDF</a>
+    <img src="/wp-content/a.png" srcset="/wp-content/a.png?resize=1280,960 1x, /wp-content/b.png 2x">
+    <script src="https://www.google-analytics.com/analytics.js"></script>
+    <script src="/wp-content/uploads/caweb-ext/js/siteimprove.js"></script>
+    <script src="/wp-content/themes/CAWeb/build/caweb-core.min.js?ver=1"></script>
+    <script>function skipTo(target) {} skipTo('#main-content');</script>
+    <script>new google.translate.TranslateElement({pageLanguage:"en", gaTrack: true});</script>
+    <footer><p>Copyright <script>document.write(new Date().getFullYear())</script>2026</p></footer>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html"></iframe></noscript>
+    </body></html>`;
+  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/about/cabinet/", ["/about/"]);
+  const doc = await page.evaluate(html => {
+    const parsed = new DOMParser().parseFromString(html, "text/html");
+    return {
+      local: parsed.querySelector("#local").getAttribute("href"),
+      unknown: parsed.querySelector("#unknown").getAttribute("href"),
+      pdf: parsed.querySelector("#pdf").getAttribute("href"),
+      image: parsed.querySelector("img").getAttribute("src"),
+      srcset: parsed.querySelector("img").getAttribute("srcset"),
+      core: parsed.querySelector('script[src*="caweb-core"]').getAttribute("src"),
+      style: parsed.querySelector("style").textContent,
+      tracking: parsed.querySelectorAll('script[src*="analytics"],script[src*="siteimprove"],noscript,link[rel="preconnect"]').length,
+      skipScript: [...parsed.scripts].find(script => script.textContent.includes("function skipTo")).textContent,
+      translateScript: [...parsed.scripts].find(script => script.textContent.includes("google.translate.TranslateElement")).textContent,
+      yearScript: [...parsed.scripts].some(script => script.textContent.includes("document.write")),
+    };
+  }, result.html);
+  assert.equal(doc.local, "../?q=1#top");
+  assert.equal(doc.unknown, "https://www.gov.ca.gov/other/");
+  assert.equal(doc.pdf, "https://www.gov.ca.gov/wp-content/doc.pdf");
+  assert.equal(doc.image, "https://www.gov.ca.gov/wp-content/a.png");
+  assert.equal(doc.srcset, "https://www.gov.ca.gov/wp-content/a.png?resize=1280,960 1x, https://www.gov.ca.gov/wp-content/b.png 2x");
+  assert.equal(doc.core, "../../assets/caweb-core.min.js");
+  assert.match(doc.style, /https:\/\/www\.gov\.ca\.gov\/wp-content\/a\.png\?x=1#y/);
+  assert.equal(doc.tracking, 0);
+  assert.doesNotMatch(doc.skipScript, /skipTo\('#main-content'\)/);
+  assert.match(doc.translateScript, /gaTrack: false/);
+  assert.ok(result.removedTracking.includes("google-translate:gaTrack"));
+  assert.equal(doc.yearScript, false);
+  assert.ok(!result.assets.includes("https://www.gov.ca.gov/about/cabinet/"));
+  assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/a.png?resize=1280,960"));
+  assert.ok(!result.assets.some(url => url.endsWith("/960")));
+  assert.deepEqual(result.discoveries, ["https://www.gov.ca.gov/other/"]);
+});
