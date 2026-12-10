@@ -271,7 +271,7 @@ a[role="tab"].keyboard-outline {
 					<li class="search">
 			<!-- Search -->
 			<form class="search-container" id="search-form" autocomplete="off" action="https://www.gov.ca.gov/serp" role="search">
-				<button id="close_search" class="ca-gov-close-icon-small" aria-label="Close the search box"></button>
+				<button id="close_search" type="button" class="ca-gov-close-icon-small" aria-label="Close the search box"></button>
                 <label for="search-box" id="label_search-box">
                   <span class="sr-only">To search the site, enter a search term</span>
                 </label>
@@ -296,15 +296,28 @@ a[role="tab"].keyboard-outline {
 	    const header = button.closest("header");
 	    const desktop = window.matchMedia("(min-width: 1080px)");
 	    const caGovIcon = document.querySelector("#caGov");
+	    const searchBox = document.querySelector("#search-box");
+	    const closeSearch = document.querySelector("#close_search");
 
 	    function setOpen(open) {
+	      if (!open) setSearchOpen(false);
 	      navigation.classList.toggle("hidden", !open);
 	      button.setAttribute("aria-expanded", String(open));
 	      button.setAttribute("aria-label", `${open ? "Close" : "Open"} the navigation menu`);
 	    }
 
+	    function setSearchOpen(open) {
+	      searchBox.classList.toggle("focus-search-box", open);
+	    }
+
+	    function focusNavigationControl() {
+	      const target = button.getClientRects().length ? button : navigation.querySelector("a");
+	      target?.focus();
+	    }
+
 	    function updateLayout() {
 	      const wasFocused = navigation.contains(document.activeElement);
+	      setSearchOpen(false);
 	      header.classList.toggle("mobile", !desktop.matches);
 	      navigation.classList.toggle("navigation-mobile", !desktop.matches);
 	      caGovIcon.classList.toggle("mobile-icon", !desktop.matches);
@@ -317,11 +330,20 @@ a[role="tab"].keyboard-outline {
 
 	    updateLayout();
 	    desktop.addEventListener("change", updateLayout);
+	    searchBox.addEventListener("focus", () => setSearchOpen(true));
+	    closeSearch.addEventListener("click", () => {
+	      setSearchOpen(false);
+	      focusNavigationControl();
+	    });
 	    button.addEventListener("click", () => {
 	      setOpen(button.getAttribute("aria-expanded") !== "true");
 	    });
 	    document.addEventListener("keydown", event => {
-	      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+	      if (event.key !== "Escape") return;
+	      if (searchBox.classList.contains("focus-search-box")) {
+	        setSearchOpen(false);
+	        focusNavigationControl();
+	      } else if (button.getAttribute("aria-expanded") === "true") {
 	        setOpen(false);
 	        button.focus();
 	      }
