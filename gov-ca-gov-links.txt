@@ -5832,6 +5832,7 @@ https://www.gov.ca.gov/category/executive-orders/
 https://www.gov.ca.gov/category/executive-orders/feed/
 https://www.gov.ca.gov/category/executive-orders/page/2/
 https://www.gov.ca.gov/category/executive-orders/page/3/
+https://www.gov.ca.gov/category/featured/
 https://www.gov.ca.gov/category/featured/page/2/
 https://www.gov.ca.gov/category/first-partner/
 https://www.gov.ca.gov/category/first-partner/feed/

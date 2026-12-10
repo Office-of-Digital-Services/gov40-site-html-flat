@@ -45,7 +45,9 @@ The offset is zero-based in the current sorted prototype list: paths beginning
 with `/20`, `/category/`, `/tag/`, or `/newsroom/page/` are excluded. Because
 the list can change, check the selected URLs and the manifest between batches.
 Add `--include https://www.gov.ca.gov/priorities-and-progress/` to include a
-specific listed page. To regenerate existing output, add `--overwrite-recorded`;
+specific listed page. To process only explicitly selected listed pages, omit
+`--offset` and `--limit` and supply one or more `--include` options. To
+regenerate existing output, add `--overwrite-recorded`;
 the runner still refuses to replace output whose hash has changed.
 
 The runner reuses hash-verified captures and checkpoints the manifest after
@@ -158,8 +160,9 @@ than a general-purpose exporter.
 ## Archive status
 
 The prototype list currently has 61 URLs. Fifty have generated output and
-separate captures. Automated checks passed; visual and page-specific review
-remains pending. Ten contest-gallery pages have captures but no output: their
+separate captures. Three additional homepage-linked articles have also been
+captured and generated. Automated checks passed; visual and page-specific
+review remains pending. Ten contest-gallery pages have captures but no output: their
 interactive plugin removes initialization data from the rendered DOM, so
 replaying those captures fails. The remaining URL, `/feed/`, serves RSS rather
 than HTML and needs a separate archival approach.

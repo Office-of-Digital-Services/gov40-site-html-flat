@@ -2278,9 +2278,117 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": []
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/2026/11/16/standing-on-ukrainian-soil-governor-newsom-announces-new-lifesaving-aid-for-the-defenders-of-freedom/",
+      "capturePath": "gov-ca-gov-captures/2026/11/16/standing-on-ukrainian-soil-governor-newsom-announces-new-lifesaving-aid-for-the-defenders-of-freedom/index.html",
+      "outputPath": "docs/2026/11/16/standing-on-ukrainian-soil-governor-newsom-announces-new-lifesaving-aid-for-the-defenders-of-freedom/index.html",
+      "captureStatus": "captured",
+      "outputStatus": "generated",
+      "headerVariant": null,
+      "footerVariant": null,
+      "transformations": [
+        "pilot-5"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
+      "finalUrl": "https://www.gov.ca.gov/2026/11/16/standing-on-ukrainian-soil-governor-newsom-announces-new-lifesaving-aid-for-the-defenders-of-freedom/",
+      "captureDate": "2026-12-10T23:26:27.164Z",
+      "captureSha256": "5f48d9b9f76f6b918e6630a29c757507b94031e8d26147b6efdeb20f0656eee4",
+      "title": "Standing on Ukrainian soil, Governor Newsom announces new lifesaving aid for the defenders of freedom | Governor of California",
+      "outputSha256": "871b3a90a9e64451dcbcd916fa4e41dfcead3f9d12e66b5032b98a8d42528583",
+      "pageType": "page",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": []
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/",
+      "capturePath": "gov-ca-gov-captures/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/index.html",
+      "outputPath": "docs/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/index.html",
+      "captureStatus": "captured",
+      "outputStatus": "generated",
+      "headerVariant": null,
+      "footerVariant": null,
+      "transformations": [
+        "pilot-5"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
+      "finalUrl": "https://www.gov.ca.gov/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/",
+      "captureDate": "2026-12-10T23:26:33.775Z",
+      "captureSha256": "a9df5c589a84a991fb4705fa065610c612874525c544d2fea7ea98ca5d283c6b",
+      "title": "Governor Newsom’s Clean California hauled away 200,000 garbage trucks’ worth of trash and gave Californians 186 acres of new public space | Governor of California",
+      "outputSha256": "0fc8bcd3b70046ccc3fa34b1b6ccf5caa4acf4c366e71f852e8f7218bc9520ec",
+      "pageType": "page",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": []
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/",
+      "capturePath": "gov-ca-gov-captures/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html",
+      "outputPath": "docs/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html",
+      "captureStatus": "captured",
+      "outputStatus": "generated",
+      "headerVariant": null,
+      "footerVariant": null,
+      "transformations": [
+        "pilot-5"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
+      "finalUrl": "https://www.gov.ca.gov/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/",
+      "captureDate": "2026-12-10T23:26:40.535Z",
+      "captureSha256": "882a6e972a0ced025209c2cebef89a88248316bd69d34d299a8558751cb2a48f",
+      "title": "THE SEASON FINALE: Governor Newsom’s Film & TV Tax Credit fuels 439 productions, $22.4 billion in spending since 2019, announces 11 new TV shows | Governor of California",
+      "outputSha256": "8a607504e8d2fcc492c43360b3c8d71a0625b11dc92dc9da093fa1edc74e754e",
+      "pageType": "page",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": []
     }
   ],
-  "batchStatus": "50 of 61 recorded pages generated; review pending",
+  "batchStatus": "53 of 64 recorded pages generated; review pending",
   "sharedScripts": [
     {
       "capturePath": "gov-ca-gov-captures/assets/caweb-core.min.js",

@@ -4,7 +4,16 @@ import { readFile } from "node:fs/promises";
 import { chromium } from "playwright-core";
 import { flattenCapture, outputPathForUrl } from "./flatten_gov_transform.mjs";
 import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
-import { assertOutputMayChange } from "./flatten_gov_site.mjs";
+import { assertOutputMayChange, options } from "./flatten_gov_site.mjs";
+
+test("supports explicitly selected pages without a prototype batch", () => {
+  const url = "https://www.gov.ca.gov/2026/01/01/example/";
+  assert.deepEqual(options(["--include", url]).include, [url]);
+  assert.equal(options(["--include", url]).limit, null);
+  assert.throws(() => options([]), /--limit or one or more --include/);
+  assert.throws(() => options(["--include", url, "--limit", "0"]), /positive batch size/);
+  assert.throws(() => options(["--include", url, "--offset", "1"]), /--offset requires --limit/);
+});
 
 test("refuses to overwrite edited or unapproved output", () => {
   const original = Buffer.from("original");

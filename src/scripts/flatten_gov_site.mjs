@@ -13,7 +13,7 @@ const manifestFile = path.join(root, "gov-ca-gov-manifest.json");
 const assetFile = path.join(root, "gov-ca-gov-external-assets.txt");
 const tracking = /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i;
 
-function options(args) {
+export function options(args) {
   const parsed = { limit: null, offset: 0, include: [], overwrite: false };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--limit") parsed.limit = Number(args[++i]);
@@ -22,13 +22,17 @@ function options(args) {
     else if (args[i] === "--overwrite-recorded") parsed.overwrite = true;
     else throw new Error(`Unknown option: ${args[i]}`);
   }
-  if (!Number.isSafeInteger(parsed.limit) || parsed.limit < 1) {
-    throw new Error("Specify a positive batch size with --limit.");
-  }
   if (!Number.isSafeInteger(parsed.offset) || parsed.offset < 0) {
     throw new Error("--offset must be a non-negative integer.");
   }
   if (parsed.include.some(value => !value)) throw new Error("--include needs a URL.");
+  if ((parsed.limit === null && parsed.include.length === 0) ||
+      (parsed.limit !== null && (!Number.isSafeInteger(parsed.limit) || parsed.limit < 1))) {
+    throw new Error("Specify a positive batch size with --limit or one or more --include URLs.");
+  }
+  if (parsed.limit === null && parsed.offset !== 0) {
+    throw new Error("--offset requires --limit.");
+  }
   return parsed;
 }
 
@@ -310,7 +314,8 @@ async function main() {
     if (!allowed.has(url)) throw new Error(`Included URL is not in the page list: ${url}`);
   }
   const prototype = urls.filter(url => !/^\/(?:20|category\/|tag\/|newsroom\/page\/)/.test(new URL(url).pathname));
-  const selected = [...new Set([...prototype.slice(config.offset, config.offset + config.limit), ...config.include])];
+  const batch = config.limit === null ? [] : prototype.slice(config.offset, config.offset + config.limit);
+  const selected = [...new Set([...batch, ...config.include])];
   if (!selected.length) throw new Error("No prototype URLs selected.");
   const allowedPaths = [...new Set(urls.map(url => new URL(url).pathname))];
   const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
