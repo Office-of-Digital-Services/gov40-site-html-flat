@@ -382,6 +382,7 @@ https://www.gov.ca.gov/wp-content/uploads/2019/02/eo22819-2.jpg
 https://www.gov.ca.gov/wp-content/uploads/2019/02/eo22819-2.jpg?resize=480,622
 https://www.gov.ca.gov/wp-content/uploads/2019/02/eo22819.jpg
 https://www.gov.ca.gov/wp-content/uploads/2019/02/eo22819.jpg?resize=480,622
+https://www.gov.ca.gov/wp-content/uploads/2019/02/first-bill-signing.png?resize=300,199
 https://www.gov.ca.gov/wp-content/uploads/2019/03/03.22.19-State-of-Emergency-Attested.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/03/2019-cesar-chavez-637x1024.jpg
 https://www.gov.ca.gov/wp-content/uploads/2019/03/2019-cesar-chavez.jpg?resize=187,300
@@ -440,6 +441,7 @@ https://www.gov.ca.gov/wp-content/uploads/2019/06/6.19.19-Special-Election.jpg-7
 https://www.gov.ca.gov/wp-content/uploads/2019/06/6.27.19-line-item-vetoes.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/06/Bear.png
 https://www.gov.ca.gov/wp-content/uploads/2019/06/Cal-Fire.jpg?resize=300,106
+https://www.gov.ca.gov/wp-content/uploads/2019/06/CalOES-HQ.jpg?resize=300,106
 https://www.gov.ca.gov/wp-content/uploads/2019/06/California-For-All_Logo_Full-Color.png
 https://www.gov.ca.gov/wp-content/uploads/2019/06/California-For-All_Logo_Full-Color.png?resize=1280,1234
 https://www.gov.ca.gov/wp-content/uploads/2019/06/California-For-All_Logo_Full-Color.png?resize=480,463
@@ -522,7 +524,9 @@ https://www.gov.ca.gov/wp-content/uploads/2019/10/10.17.19-Earthquake-Early-Warn
 https://www.gov.ca.gov/wp-content/uploads/2019/10/10.2.19-Primary-Proclamation-791x1024.jpg
 https://www.gov.ca.gov/wp-content/uploads/2019/10/10.22.19-Letter.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/10/10.24.19-PSPS-Letter.pdf
+https://www.gov.ca.gov/wp-content/uploads/2019/10/10.28.19-First-Responders.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/10/10.9.19-LA.jpg?resize=300,300
+https://www.gov.ca.gov/wp-content/uploads/2019/10/2019-17-Fire-weather-conditions-State-of-Emergency-Signed-10.27.19.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/10/2019-Stepparents-day-1-622x1024.jpg
 https://www.gov.ca.gov/wp-content/uploads/2019/10/9.30.19-General-Order-2019-02.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/10/AB-1009-Veto-Message-2019.pdf
@@ -637,6 +641,7 @@ https://www.gov.ca.gov/wp-content/uploads/2019/10/AB-970-Veto-Message.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/10/AB-993-Veto-Message-2019.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/10/Ab-1681-Veto-Message.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/10/Ab-54-Signing-Message.pdf
+https://www.gov.ca.gov/wp-content/uploads/2019/10/CA-Fire.Energy-Plan.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/10/October-2019-Clemency.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/10/Proclamation-of-State-of-Emergency-Signed-10.25.19_Page_1-232x300.jpg
 https://www.gov.ca.gov/wp-content/uploads/2019/10/SB-10-Veto-Message.pdf
@@ -689,7 +694,19 @@ https://www.gov.ca.gov/wp-content/uploads/2019/10/SB-695-Veto-Message.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/10/SB-696-Veto-Message-2019.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/10/SB-704-Veto-Message.pdf
 https://www.gov.ca.gov/wp-content/uploads/2019/10/SB-706-Veto-Message.pdf
+https://www.gov.ca.gov/wp-content/uploads/2019/10/Sonoma-fire.jpg?resize=300,225
 https://www.gov.ca.gov/wp-content/uploads/2019/10/indigenous-622x1024.jpg
+https://www.gov.ca.gov/wp-content/uploads/2019/11/11.1.19-Roadmap.pdf
+https://www.gov.ca.gov/wp-content/uploads/2019/11/11.15.19-Attested-Special-Election-Procs.pdf
+https://www.gov.ca.gov/wp-content/uploads/2019/11/11.15.19-Pardon-Certs.pdf
+https://www.gov.ca.gov/wp-content/uploads/2019/11/Jackson-Teri-L.-219x300.jpg
+https://www.gov.ca.gov/wp-content/uploads/2019/11/Native-American.jpg?resize=300,200
+https://www.gov.ca.gov/wp-content/uploads/2019/11/thanksgiving-2019-182x300.jpg
+https://www.gov.ca.gov/wp-content/uploads/2019/11/womens-equality-622x1024.jpg
+https://www.gov.ca.gov/wp-content/uploads/2019/12/12.10.19-HOF-FP-1-300x200.jpg
+https://www.gov.ca.gov/wp-content/uploads/2019/12/12.5.19-Letter-to-POTUS.pdf
+https://www.gov.ca.gov/wp-content/uploads/2019/12/ComCal-MOU-12.3.19.pdf
+https://www.gov.ca.gov/wp-content/uploads/2019/12/On-the-Record-Column-Participating-Outlets.pdf
 https://www.gov.ca.gov/wp-content/uploads/2020/02/Executive-Report-on-Clemency-2019-signed.pdf
 https://www.gov.ca.gov/wp-content/uploads/2020/02/Executive-Report-on-Parole-2019-signed.pdf
 https://www.gov.ca.gov/wp-content/uploads/2020/05/1.png
@@ -1357,6 +1374,7 @@ https://www.gov.ca.gov/wp-content/uploads/2026/08/EO-N-12-19-FINAL-05.31.19.pdf
 https://www.gov.ca.gov/wp-content/uploads/2026/08/EO-N-13-19-FINAL-06.05.19.pdf
 https://www.gov.ca.gov/wp-content/uploads/2026/08/EO-N-16-19-FINAL-07.31.19.pdf
 https://www.gov.ca.gov/wp-content/uploads/2026/08/EO-N-20-2019-FINAL-10.18.2019.pdf
+https://www.gov.ca.gov/wp-content/uploads/2026/08/EO-N-21-19-FINAL-11.22.19.pdf
 https://www.gov.ca.gov/wp-content/uploads/2026/08/El-Gobernador-Newsom-invita-al-presidente-Trump-a-entregar-los-fondos-pendientes-para-la-recuperacion-por-los-incendios-durante-su-visita-a-Los-Angeles-SEO-GFX-v2-1-300x169.png
 https://www.gov.ca.gov/wp-content/uploads/2026/08/Final-Federal-Coastal-Review-Comments_CNRA_WC-8.5.26-1.pdf
 https://www.gov.ca.gov/wp-content/uploads/2026/08/Governor-Newsom-and-First-Partner-Siebel-Newsom-announce-California-State-Parks-FREE-Fourth-Grade-Pass-Now-Available-for-202627-School-Year-SEO-GFX-300x169.png
@@ -1387,6 +1405,14 @@ https://www.gov.ca.gov/wp-content/uploads/2026/08/IMG_6103.jpeg
 https://www.gov.ca.gov/wp-content/uploads/2026/08/Master_Logo_Made-in-CA_Vertical-293x300.png
 https://www.gov.ca.gov/wp-content/uploads/2026/08/Master_Logo_Made-in-CA_Vertical-480x492.png
 https://www.gov.ca.gov/wp-content/uploads/2026/08/Master_Logo_Made-in-CA_Vertical.png
+https://www.gov.ca.gov/wp-content/uploads/2026/08/Screenshot-2026-08-04-163921-480x628.png
+https://www.gov.ca.gov/wp-content/uploads/2026/08/Screenshot-2026-08-04-163921.png
+https://www.gov.ca.gov/wp-content/uploads/2026/08/Screenshot-2026-08-04-163937-480x621.png
+https://www.gov.ca.gov/wp-content/uploads/2026/08/Screenshot-2026-08-04-163937.png
+https://www.gov.ca.gov/wp-content/uploads/2026/08/Screenshot-2026-08-04-163954-480x626.png
+https://www.gov.ca.gov/wp-content/uploads/2026/08/Screenshot-2026-08-04-163954.png
+https://www.gov.ca.gov/wp-content/uploads/2026/08/Screenshot-2026-08-04-164008-480x631.png
+https://www.gov.ca.gov/wp-content/uploads/2026/08/Screenshot-2026-08-04-164008.png
 https://www.gov.ca.gov/wp-content/uploads/2026/08/Screenshot-2026-08-04-164650-178x300.png
 https://www.gov.ca.gov/wp-content/uploads/2026/08/Screenshot-2026-08-04-164650.png
 https://www.gov.ca.gov/wp-content/uploads/2026/08/Screenshot-2026-08-04-164704-182x300.png
