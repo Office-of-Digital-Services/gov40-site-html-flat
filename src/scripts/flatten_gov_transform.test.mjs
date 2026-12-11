@@ -2,53 +2,142 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { chromium } from "playwright-core";
+import configureEleventy from "../../eleventy.config.js";
 import { flattenCapture, outputPathForUrl } from "./flatten_gov_transform.mjs";
 import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
-import { assertOutputMayChange, options, selectCrawlBatch } from "./flatten_gov_site.mjs";
+import {
+  assertOutputMayChange,
+  options,
+  selectCrawlBatch,
+} from "./flatten_gov_site.mjs";
+
+test("renders the authored homepage without flattening", async () => {
+  let transform;
+  await configureEleventy({
+    ignores: { add() {} },
+    addPassthroughCopy() {},
+    on() {},
+    addTransform(name, callback) {
+      transform = callback;
+    },
+  });
+  const homepage = "<html><body><header>Custom header</header></body></html>";
+  assert.equal(
+    await transform.call(
+      { page: { inputPath: "gov-ca-gov-captures/index.html" } },
+      homepage,
+    ),
+    homepage,
+  );
+});
 
 test("supports explicitly selected pages without a prototype batch", () => {
   const url = "https://www.gov.ca.gov/2026/01/01/example/";
   assert.deepEqual(options(["--include", url]).include, [url]);
   assert.equal(options(["--include", url]).limit, null);
   assert.throws(() => options([]), /--limit or one or more --include/);
-  assert.throws(() => options(["--include", url, "--limit", "0"]), /positive batch size/);
-  assert.throws(() => options(["--include", url, "--offset", "1"]), /--offset requires --limit/);
+  assert.throws(
+    () => options(["--include", url, "--limit", "0"]),
+    /positive batch size/,
+  );
+  assert.throws(
+    () => options(["--include", url, "--offset", "1"]),
+    /--offset requires --limit/,
+  );
 });
 
 test("selects homepage crawl pages breadth-first and skips recorded exceptions", async () => {
   const origin = "https://www.gov.ca.gov";
-  const urls = ["/", "/a/", "/b/", "/new/", "/deeper/", "/feed/", "/contest-galleries/", "/failed/", "/retry/"]
-    .map(path => origin + path);
-  const records = ["/", "/a/", "/b/"].map(path => ({ sourceUrl: origin + path, outputStatus: "generated" }));
+  const urls = [
+    "/",
+    "/a/",
+    "/b/",
+    "/new/",
+    "/deeper/",
+    "/feed/",
+    "/contest-galleries/",
+    "/failed/",
+    "/retry/",
+  ].map((path) => origin + path);
+  const records = ["/", "/a/", "/b/"].map((path) => ({
+    sourceUrl: origin + path,
+    outputStatus: "generated",
+  }));
   records.push({ sourceUrl: origin + "/failed/", error: "Needs review" });
   records.push({ sourceUrl: origin + "/retry/", error: "STOP: HTTP 403" });
   const links = {
-    [origin + "/"]: ["/a/", "/b/", "/new/", "/feed/", "/contest-galleries/", "/failed/", "/retry/"],
+    [origin + "/"]: [
+      "/a/",
+      "/b/",
+      "/new/",
+      "/feed/",
+      "/contest-galleries/",
+      "/failed/",
+      "/retry/",
+    ],
     [origin + "/a/"]: ["/deeper/", "/new/"],
     [origin + "/b/"]: ["/deeper/"],
   };
-  const result = await selectCrawlBatch({ pages: records }, urls, 3, record => links[record.sourceUrl]);
-  assert.deepEqual(result.selected, [origin + "/new/", origin + "/retry/", origin + "/deeper/"]);
-  assert.deepEqual(result.skipped, [origin + "/feed/", origin + "/contest-galleries/", origin + "/failed/"]);
+  const result = await selectCrawlBatch(
+    { pages: records },
+    urls,
+    3,
+    (record) => links[record.sourceUrl],
+  );
+  assert.deepEqual(result.selected, [
+    origin + "/new/",
+    origin + "/retry/",
+    origin + "/deeper/",
+  ]);
+  assert.deepEqual(result.skipped, [
+    origin + "/feed/",
+    origin + "/contest-galleries/",
+    origin + "/failed/",
+  ]);
   assert.equal(options(["--crawl-homepage"]).limit, 10);
   assert.equal(options(["--crawl-homepage", "--limit", "3"]).limit, 3);
-  assert.throws(() => options(["--crawl-homepage", "--include", urls[0]]), /cannot be combined/);
-  await assert.rejects(selectCrawlBatch({ pages: [] }, urls, 1, () => []), /generated homepage/);
+  assert.throws(
+    () => options(["--crawl-homepage", "--include", urls[0]]),
+    /cannot be combined/,
+  );
+  await assert.rejects(
+    selectCrawlBatch({ pages: [] }, urls, 1, () => []),
+    /generated homepage/,
+  );
 });
 
 test("refuses to overwrite edited or unapproved output", () => {
   const original = Buffer.from("original");
-  const record = { outputPath: "page/index.html", outputSha256: sha256(original) };
+  const record = {
+    outputPath: "page/index.html",
+    outputSha256: sha256(original),
+  };
   assert.doesNotThrow(() => assertOutputMayChange(record, original, true));
-  assert.throws(() => assertOutputMayChange(record, original, false), /unapproved/);
-  assert.throws(() => assertOutputMayChange(record, Buffer.from("edited"), true), /changed/);
+  assert.throws(
+    () => assertOutputMayChange(record, original, false),
+    /unapproved/,
+  );
+  assert.throws(
+    () => assertOutputMayChange(record, Buffer.from("edited"), true),
+    /changed/,
+  );
   assert.throws(() => assertOutputMayChange(record, null, true), /missing/);
-  assert.throws(() => assertOutputMayChange({ outputPath: "page/index.html" }, original, true), /unapproved/);
+  assert.throws(
+    () =>
+      assertOutputMayChange({ outputPath: "page/index.html" }, original, true),
+    /unapproved/,
+  );
 });
 
 test("cleans only the pinned mixed-purpose scripts", async () => {
-  const core = await readFile("gov-ca-gov-captures/assets/caweb-core.min.js", "utf8");
-  const manual = await readFile("gov-ca-gov-captures/assets/gov-manual.js", "utf8");
+  const core = await readFile(
+    "gov-ca-gov-captures/assets/caweb-core.min.js",
+    "utf8",
+  );
+  const manual = await readFile(
+    "gov-ca-gov-captures/assets/gov-manual.js",
+    "utf8",
+  );
   const cleaned = cleanSharedScripts(core, manual);
   assert.doesNotMatch(cleaned.core, /dataLayer/);
   assert.doesNotMatch(cleaned.manual, /siteimproveanalytics\.com/);
@@ -60,13 +149,22 @@ test("cleans only the pinned mixed-purpose scripts", async () => {
 });
 
 test("maps paths safely", () => {
-  assert.equal(outputPathForUrl("https://www.gov.ca.gov/about/cabinet/"), "about/cabinet/index.html");
-  assert.throws(() => outputPathForUrl("https://www.gov.ca.gov/%2fetc/"), /Unsafe/);
+  assert.equal(
+    outputPathForUrl("https://www.gov.ca.gov/about/cabinet/"),
+    "about/cabinet/index.html",
+  );
+  assert.throws(
+    () => outputPathForUrl("https://www.gov.ca.gov/%2fetc/"),
+    /Unsafe/,
+  );
   assert.throws(() => outputPathForUrl("https://example.com/"), /Unsupported/);
 });
 
-test("recognizes WordPress embeds without requiring a site header", async t => {
-  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
+test("recognizes WordPress embeds without requiring a site header", async (t) => {
+  const browser = await chromium.launch({
+    channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge",
+    headless: true,
+  });
   t.after(() => browser.close());
   const page = await browser.newPage();
   const source = `<html><head><script src="/wp-includes/js/wp-emoji-release.min.js?ver=1"></script>
@@ -75,18 +173,28 @@ test("recognizes WordPress embeds without requiring a site header", async t => {
     <body><div class="wp-embed-heading"><a href="/contact/">Contact</a></div>
     <button class="wp-embed-share-dialog-open">Share</button>
     <div class="wp-embed-share-dialog"></div></body></html>`;
-  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/contact/embed/", ["/contact/"]);
+  const result = await flattenCapture(
+    page,
+    source,
+    "https://www.gov.ca.gov/contact/embed/",
+    ["/contact/"],
+  );
   assert.equal(result.pageType, "wordpress-embed");
   assert.match(result.html, /href="\.\.\/"/);
   assert.doesNotMatch(result.html, /<script src="[^"]*wp-emoji-release/);
   await assert.rejects(
-    flattenCapture(page, source, "https://www.gov.ca.gov/contact/", ["/contact/"]),
+    flattenCapture(page, source, "https://www.gov.ca.gov/contact/", [
+      "/contact/",
+    ]),
     /Shared navigation or search is missing/,
   );
 });
 
-test("preserves captured archive initialization without replaying it", async t => {
-  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
+test("preserves captured archive initialization without replaying it", async (t) => {
+  const browser = await chromium.launch({
+    channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge",
+    headless: true,
+  });
   t.after(() => browser.close());
   const page = await browser.newPage();
   const source = `<html><body class="archive category"><header><button class="nav-toggle"></button>
@@ -94,16 +202,31 @@ test("preserves captured archive initialization without replaying it", async t =
     <div id="et-main-area"><div class="category-title"><h1>Featured</h1></div></div>
     <aside id="caweb-sidebar"><a class="active-sidebar" href="/category/featured/">Featured</a></aside>
     <script src="/wp-content/uploads/caweb-ext/js/gov-category-archives.js?ver=1"></script></body></html>`;
-  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/category/featured/", ["/category/featured/"]);
+  const result = await flattenCapture(
+    page,
+    source,
+    "https://www.gov.ca.gov/category/featured/",
+    ["/category/featured/"],
+  );
   assert.match(result.html, /class="category-title"/);
   assert.match(result.html, /class="active-sidebar"/);
   assert.doesNotMatch(result.html, /<script[^>]+gov-category-archives\.js/);
-  await assert.rejects(flattenCapture(page, source.replace('class="category-title"', 'class="other"'),
-    "https://www.gov.ca.gov/category/featured/", []), /archive heading needs manual review/);
+  await assert.rejects(
+    flattenCapture(
+      page,
+      source.replace('class="category-title"', 'class="other"'),
+      "https://www.gov.ca.gov/category/featured/",
+      [],
+    ),
+    /archive heading needs manual review/,
+  );
 });
 
-test("rewrites listed pages and live asset URLs while removing tracking", async t => {
-  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
+test("rewrites listed pages and live asset URLs while removing tracking", async (t) => {
+  const browser = await chromium.launch({
+    channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge",
+    headless: true,
+  });
   t.after(() => browser.close());
   const page = await browser.newPage();
   const source = `<!doctype html><html><head>
@@ -132,29 +255,53 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     <footer><p>Copyright <script>document.write(new Date().getFullYear())</script>2026</p></footer>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html"></iframe></noscript>
     </body></html>`;
-  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/about/cabinet/",
-    ["/about/", "/translate/", "/version.2/page/", "/other.html/"]);
-  assert.deepEqual(result.linkedPaths, ["/about/", "/translate/", "/version.2/page/"]);
-  const doc = await page.evaluate(html => {
+  const result = await flattenCapture(
+    page,
+    source,
+    "https://www.gov.ca.gov/about/cabinet/",
+    ["/about/", "/translate/", "/version.2/page/", "/other.html/"],
+  );
+  assert.deepEqual(result.linkedPaths, [
+    "/about/",
+    "/translate/",
+    "/version.2/page/",
+  ]);
+  const doc = await page.evaluate((html) => {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     return {
       local: parsed.querySelector("#local").getAttribute("href"),
       noSlash: parsed.querySelector("#no-slash").getAttribute("href"),
       dottedParent: parsed.querySelector("#dotted-parent").getAttribute("href"),
-      fileExtension: parsed.querySelector("#file-extension").getAttribute("href"),
-      unknownNoSlash: parsed.querySelector("#unknown-no-slash").getAttribute("href"),
-      externalNoSlash: parsed.querySelector("#external-no-slash").getAttribute("href"),
+      fileExtension: parsed
+        .querySelector("#file-extension")
+        .getAttribute("href"),
+      unknownNoSlash: parsed
+        .querySelector("#unknown-no-slash")
+        .getAttribute("href"),
+      externalNoSlash: parsed
+        .querySelector("#external-no-slash")
+        .getAttribute("href"),
       unknown: parsed.querySelector("#unknown").getAttribute("href"),
       pdf: parsed.querySelector("#pdf").getAttribute("href"),
       image: parsed.querySelector("img").getAttribute("src"),
       srcset: parsed.querySelector("img").getAttribute("srcset"),
       video: parsed.querySelector('iframe[title="Video"]').getAttribute("src"),
-      core: parsed.querySelector('script[src*="caweb-core"]').getAttribute("src"),
+      core: parsed
+        .querySelector('script[src*="caweb-core"]')
+        .getAttribute("src"),
       style: parsed.querySelector("style").textContent,
-      tracking: parsed.querySelectorAll('script[src*="analytics"],script[src*="siteimprove"],noscript,link[rel="preconnect"]').length,
-      skipScript: [...parsed.scripts].find(script => script.textContent.includes("function skipTo")).textContent,
-      translateScript: [...parsed.scripts].find(script => script.textContent.includes("google.translate.TranslateElement")).textContent,
-      yearScript: [...parsed.scripts].some(script => script.textContent.includes("document.write")),
+      tracking: parsed.querySelectorAll(
+        'script[src*="analytics"],script[src*="siteimprove"],noscript,link[rel="preconnect"]',
+      ).length,
+      skipScript: [...parsed.scripts].find((script) =>
+        script.textContent.includes("function skipTo"),
+      ).textContent,
+      translateScript: [...parsed.scripts].find((script) =>
+        script.textContent.includes("google.translate.TranslateElement"),
+      ).textContent,
+      yearScript: [...parsed.scripts].some((script) =>
+        script.textContent.includes("document.write"),
+      ),
     };
   }, result.html);
   assert.equal(doc.local, "../?q=1#top");
@@ -166,20 +313,37 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.equal(doc.unknown, "https://www.gov.ca.gov/other/");
   assert.equal(doc.pdf, "https://www.gov.ca.gov/wp-content/doc.pdf");
   assert.equal(doc.image, "https://www.gov.ca.gov/wp-content/a.png");
-  assert.equal(doc.srcset, "https://www.gov.ca.gov/wp-content/a.png?resize=1280,960 1x, https://www.gov.ca.gov/wp-content/b.png 2x");
-  assert.equal(doc.video, "https://www.youtube-nocookie.com/embed/example?rel=0#video");
+  assert.equal(
+    doc.srcset,
+    "https://www.gov.ca.gov/wp-content/a.png?resize=1280,960 1x, https://www.gov.ca.gov/wp-content/b.png 2x",
+  );
+  assert.equal(
+    doc.video,
+    "https://www.youtube-nocookie.com/embed/example?rel=0#video",
+  );
   assert.equal(doc.core, "../../assets/caweb-core.min.js");
-  assert.match(doc.style, /https:\/\/www\.gov\.ca\.gov\/wp-content\/a\.png\?x=1#y/);
+  assert.match(
+    doc.style,
+    /https:\/\/www\.gov\.ca\.gov\/wp-content\/a\.png\?x=1#y/,
+  );
   assert.equal(doc.tracking, 0);
   assert.doesNotMatch(doc.skipScript, /skipTo\('#main-content'\)/);
   assert.match(doc.translateScript, /gaTrack: false/);
   assert.ok(result.removedTracking.includes("google-translate:gaTrack"));
   assert.ok(result.removedTracking.includes("youtube:privacy-enhanced-embed"));
-  assert.ok(result.externalDependencies.some(item => item.includes("provider telemetry")));
+  assert.ok(
+    result.externalDependencies.some((item) =>
+      item.includes("provider telemetry"),
+    ),
+  );
   assert.equal(doc.yearScript, false);
   assert.ok(!result.assets.includes("https://www.gov.ca.gov/about/cabinet/"));
-  assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/a.png?resize=1280,960"));
-  assert.ok(!result.assets.some(url => url.endsWith("/960")));
+  assert.ok(
+    result.assets.includes(
+      "https://www.gov.ca.gov/wp-content/a.png?resize=1280,960",
+    ),
+  );
+  assert.ok(!result.assets.some((url) => url.endsWith("/960")));
   assert.deepEqual(result.discoveries, [
     "https://www.gov.ca.gov/other.html",
     "https://www.gov.ca.gov/other/",

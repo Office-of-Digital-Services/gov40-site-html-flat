@@ -1,0 +1,239 @@
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  .gov-header {
+    background: #091832;
+    color: #fff;
+  }
+
+  .gov-header__inner {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    gap: 48px;
+    min-height: 153px;
+    padding: 18px 3.2%;
+  }
+
+  .gov-header__signature,
+  .gov-header__bear {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    display: block;
+    flex: none;
+  }
+
+  .gov-header__signature {
+    background-image: url("/images/signature.svg");
+    height: 100px;
+    width: 220px;
+  }
+
+  .gov-header__bear {
+    background-image: url("/images/bear.svg");
+    height: 55px;
+    width: 85px;
+  }
+
+  .gov-header__actions {
+    align-items: center;
+    display: flex;
+    flex: none;
+    gap: 12px;
+  }
+
+  .gov-header__menu {
+    display: none;
+  }
+
+  .gov-header__nav {
+    margin-left: auto;
+  }
+
+  .gov-header__links {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 54px;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .gov-header__links a {
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .gov-header__links a:hover,
+  .gov-header__links a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .gov-header a:focus,
+  .gov-header a:active,
+  .gov-header button:focus,
+  .gov-header button:active,
+  .gov-header__menu[aria-expanded="true"] {
+    outline: 2px solid #fff;
+    outline-offset: 5px;
+  }
+
+  @media (max-width: 1250px) {
+    .gov-header__inner {
+      gap: 12px 24px;
+      justify-content: space-between;
+      padding: 12px 24px 22px;
+    }
+
+    .gov-header__nav {
+      flex-basis: 100%;
+      margin: 0;
+      order: 1;
+    }
+
+    .gov-header__inner {
+      flex-wrap: wrap;
+    }
+
+    .gov-header__menu:not([hidden]) {
+      align-items: center;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: 44px;
+      justify-content: center;
+      padding: 8px;
+      width: 44px;
+    }
+
+    .gov-header__menu span {
+      background: currentColor;
+      height: 2px;
+      width: 26px;
+    }
+
+    .gov-header__links {
+      gap: 12px 28px;
+    }
+
+    .gov-header__links a {
+      font-size: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .gov-header__inner {
+      padding-inline: 16px;
+    }
+
+    .gov-header__signature {
+      height: 70px;
+      width: 150px;
+    }
+
+    .gov-header__bear {
+      height: 44px;
+      width: 55px;
+    }
+
+    .gov-header__links {
+      gap: 10px 20px;
+    }
+
+    .gov-header__links a {
+      font-size: 18px;
+    }
+  }
+</style>
+
+<header class="gov-header">
+  <div class="gov-header__inner">
+    <a
+      class="gov-header__signature"
+      href="/"
+      aria-label="Governor of California home"
+    ></a>
+    <nav
+      class="gov-header__nav"
+      id="gov-header-navigation"
+      aria-label="Main navigation"
+    >
+      <ul class="gov-header__links">
+        <li><a href="/about/">About</a></li>
+        <li><a href="/priorities-and-progress/">Results</a></li>
+        <li><a href="/newsroom/">Press Room</a></li>
+        <li><a href="/about/first-partner/">First Partner</a></li>
+        <li><a href="/translate/" lang="es">Espa&ntilde;ol</a></li>
+      </ul>
+    </nav>
+    <div class="gov-header__actions">
+      <a
+        class="gov-header__bear"
+        href="https://www.ca.gov/"
+        aria-label="California state website"
+      ></a>
+      <button
+        class="gov-header__menu"
+        type="button"
+        aria-label="Open menu"
+        aria-controls="gov-header-navigation"
+        aria-expanded="false"
+        hidden
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  (() => {
+    const header = document.currentScript.previousElementSibling;
+    const menu = header.querySelector(".gov-header__menu");
+    const navigation = header.querySelector(".gov-header__nav");
+    const mobile = window.matchMedia("(max-width: 1250px)");
+
+    function setMenu(open) {
+      navigation.hidden = mobile.matches && !open;
+      menu.setAttribute("aria-expanded", String(mobile.matches && open));
+      menu.setAttribute(
+        "aria-label",
+        open && mobile.matches ? "Close menu" : "Open menu",
+      );
+    }
+
+    menu.hidden = false;
+    setMenu(false);
+    menu.addEventListener("click", () =>
+      setMenu(menu.getAttribute("aria-expanded") !== "true"),
+    );
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        menu.getAttribute("aria-expanded") === "true"
+      ) {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    mobile.addEventListener("change", () => setMenu(false));
+  })();
+</script>
