@@ -68,7 +68,7 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-5"
+        "pilot-7"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "note": "WordPress attachment page",
@@ -94,7 +94,7 @@
         "httpStatus": 403,
         "note": "Further discovery checks stopped after this response; unlisted links on captured pages still need review."
       },
-      "outputSha256": "6f597e2cdc1f58f3c1f8a0a3bb76b343884c49da738decbc29334eb3bdfaf03b",
+      "outputSha256": "9af62426d25dbf35b80bbf46ee1573726f1c58ed1ee942d12c9836a0f613c036",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -112,25 +112,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/category/featured/",
-        "https://www.gov.ca.gov/category/media-advisories/",
-        "https://www.gov.ca.gov/category/proclamations/",
-        "https://www.gov.ca.gov/tag/budget/",
-        "https://www.gov.ca.gov/tag/california-for-all/",
-        "https://www.gov.ca.gov/tag/climate/",
-        "https://www.gov.ca.gov/tag/economy/",
-        "https://www.gov.ca.gov/tag/education/",
-        "https://www.gov.ca.gov/tag/elections/",
-        "https://www.gov.ca.gov/tag/first-partner/",
-        "https://www.gov.ca.gov/tag/health-care/",
-        "https://www.gov.ca.gov/tag/housing-homelessness/",
-        "https://www.gov.ca.gov/tag/la-fires/",
-        "https://www.gov.ca.gov/tag/other/",
-        "https://www.gov.ca.gov/tag/spanish/",
-        "https://www.gov.ca.gov/tag/transportation-infrastructure/",
-        "https://www.gov.ca.gov/tag/water/"
-      ],
+      "unlistedLinksForReview": [],
       "pageType": "page"
     },
     {
@@ -924,14 +906,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-5"
+        "pilot-7"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/california/",
       "captureDate": "2026-12-10T22:27:53.244Z",
       "captureSha256": "171b7dbb3e1381f96984d4c3c2c691fa9d5086478ad4bb5306433ce6e2a2c933",
       "title": "california | Governor of California",
-      "outputSha256": "9f3a8b4168edbbdcd2ae39667f7b47b26b6deaab5626b65be08faccbd0460d6f",
+      "outputSha256": "9d32bdc0c4fbef225ede8fe27c494c1a0874b32de3d1784b39213ffd84f2f035",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -948,25 +930,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/category/featured/",
-        "https://www.gov.ca.gov/category/media-advisories/",
-        "https://www.gov.ca.gov/category/proclamations/",
-        "https://www.gov.ca.gov/tag/budget/",
-        "https://www.gov.ca.gov/tag/california-for-all/",
-        "https://www.gov.ca.gov/tag/climate/",
-        "https://www.gov.ca.gov/tag/economy/",
-        "https://www.gov.ca.gov/tag/education/",
-        "https://www.gov.ca.gov/tag/elections/",
-        "https://www.gov.ca.gov/tag/first-partner/",
-        "https://www.gov.ca.gov/tag/health-care/",
-        "https://www.gov.ca.gov/tag/housing-homelessness/",
-        "https://www.gov.ca.gov/tag/la-fires/",
-        "https://www.gov.ca.gov/tag/other/",
-        "https://www.gov.ca.gov/tag/spanish/",
-        "https://www.gov.ca.gov/tag/transportation-infrastructure/",
-        "https://www.gov.ca.gov/tag/water/"
-      ],
+      "unlistedLinksForReview": [],
       "pageType": "page"
     },
     {
@@ -1504,14 +1468,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-5"
+        "pilot-7"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/fact-sheet_-homeless-accountability/",
       "captureDate": "2026-12-10T22:33:24.455Z",
       "captureSha256": "9cabee1fd8bc852955037993a1b96a6beaf96669049470a4660e0a41dba9aee0",
       "title": "FACT SHEET_ Homeless Accountability | Governor of California",
-      "outputSha256": "79afb51655c60f8d9fb938edae3a608c0e7938b20fd5acb44db5a76a9d208aa1",
+      "outputSha256": "931af589f0ac8abbd36bd28978ac0e1d368c5ddd68603af77f885fd9628d78dd",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -1529,25 +1493,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/category/featured/",
-        "https://www.gov.ca.gov/category/media-advisories/",
-        "https://www.gov.ca.gov/category/proclamations/",
-        "https://www.gov.ca.gov/tag/budget/",
-        "https://www.gov.ca.gov/tag/california-for-all/",
-        "https://www.gov.ca.gov/tag/climate/",
-        "https://www.gov.ca.gov/tag/economy/",
-        "https://www.gov.ca.gov/tag/education/",
-        "https://www.gov.ca.gov/tag/elections/",
-        "https://www.gov.ca.gov/tag/first-partner/",
-        "https://www.gov.ca.gov/tag/health-care/",
-        "https://www.gov.ca.gov/tag/housing-homelessness/",
-        "https://www.gov.ca.gov/tag/la-fires/",
-        "https://www.gov.ca.gov/tag/other/",
-        "https://www.gov.ca.gov/tag/spanish/",
-        "https://www.gov.ca.gov/tag/transportation-infrastructure/",
-        "https://www.gov.ca.gov/tag/water/"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/feed/",
@@ -16974,7 +16920,7 @@
       "captureDate": "2026-12-11T00:57:35.171Z",
       "captureSha256": "610a4db11f71cc02adec45186a2473ce1d31b5e17a06e3f1f0515a32a03de3a6",
       "title": "Month: January 2019 | Page 4 | Governor of California",
-      "outputSha256": "d6693f08b618268a931dbf0c1d6a2b2eebf0afd88844fecba61069b9cd753eb6",
+      "outputSha256": "31c675da8481202d7178d39f11348419b005f65faaa8c622714ef2a7b1e707d6",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -16992,9 +16938,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/2019/01/page/5/"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2019/02/page/4/",
@@ -17012,7 +16956,7 @@
       "captureDate": "2026-12-11T00:57:41.840Z",
       "captureSha256": "ac723bb57427f0188bff9c040ab437d29ef9cc8eddbb6347cf5d0a91afb824f9",
       "title": "Month: February 2019 | Page 4 | Governor of California",
-      "outputSha256": "d6c9ac724e0eadc3b2c1e1cab6af52f9680fb9d13efa759482ae102bbeba74f5",
+      "outputSha256": "d0587a1f8e30e06de87749e14402ba487a5d4ad894187684d62d142a703cbc21",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -17030,9 +16974,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/2019/02/page/5/"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2019/03/29/appointments-6-4/",
@@ -17230,7 +17172,7 @@
       "captureDate": "2026-12-11T00:58:23.213Z",
       "captureSha256": "8fbf536dfac604d3ec3686ebbb74c8473ee808f7ade31bd36413c31b773cc141",
       "title": "Month: March 2019 | Page 2 | Governor of California",
-      "outputSha256": "82e8106881704bc00d017530197d467cc9cf321ac544341fcc8de9f898ca7332",
+      "outputSha256": "1700ba3519a88b981e1d687a12ede5716f1ff9711e4c89884ef5d9e6bc3d8654",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -17248,9 +17190,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/2019/03/page/3/"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2019/04/",
@@ -18049,60 +17989,144 @@
       "capturePath": "gov-ca-gov-captures/2019/04/23/newsom-warns-of-wildfire-risk-to-urban-communities-across-state/index.html",
       "outputPath": "docs/2019/04/23/newsom-warns-of-wildfire-risk-to-urban-communities-across-state/index.html",
       "captureStatus": "captured",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
+      "transformations": [
+        "pilot-7"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2019/04/23/newsom-warns-of-wildfire-risk-to-urban-communities-across-state/",
       "captureDate": "2026-12-11T01:03:59.105Z",
       "captureSha256": "6c5a3ce1fcf2aeb5b7c635e64cdf43d31c1db70a61740be8ee5055fa0bf15f85",
-      "title": "Ahead of Fire Season, Governor Newsom Warns of Wildfire Risk to Urban Communities Across State | Governor of California"
+      "title": "Ahead of Fire Season, Governor Newsom Warns of Wildfire Risk to Urban Communities Across State | Governor of California",
+      "outputSha256": "4107a02eaab122dc1dd853588655a994050be92f164c3cd001c22084b2c94fd2",
+      "pageType": "page",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2019/04/24/day-of-remembrance-of-the-armenian-genocide/",
       "capturePath": "gov-ca-gov-captures/2019/04/24/day-of-remembrance-of-the-armenian-genocide/index.html",
       "outputPath": "docs/2019/04/24/day-of-remembrance-of-the-armenian-genocide/index.html",
       "captureStatus": "captured",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
+      "transformations": [
+        "pilot-7"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2019/04/24/day-of-remembrance-of-the-armenian-genocide/",
       "captureDate": "2026-12-11T01:04:20.698Z",
       "captureSha256": "f83103ee4f6cb412ed866d7ec750af6a97d0c65da508a1db6a58b12ab27b8564",
-      "title": "Governor Newsom Issues Proclamation Declaring Day of Remembrance of the Armenian Genocide | Governor of California"
+      "title": "Governor Newsom Issues Proclamation Declaring Day of Remembrance of the Armenian Genocide | Governor of California",
+      "outputSha256": "db01d802f64c75327d8fa49a1063937fec109f3e717df96711149ca7f2f30a3c",
+      "pageType": "page",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2019/04/24/governor-newsom-appoints-new-california-state-transportation-agency-secretary/",
       "capturePath": "gov-ca-gov-captures/2019/04/24/governor-newsom-appoints-new-california-state-transportation-agency-secretary/index.html",
       "outputPath": "docs/2019/04/24/governor-newsom-appoints-new-california-state-transportation-agency-secretary/index.html",
       "captureStatus": "captured",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
+      "transformations": [
+        "pilot-7"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2019/04/24/governor-newsom-appoints-new-california-state-transportation-agency-secretary/",
       "captureDate": "2026-12-11T01:04:23.666Z",
       "captureSha256": "abc9a5161c0383d23117793544b739a45ff15a043456f619f5c57d4caefafe2f",
-      "title": "Governor Newsom Appoints New California State Transportation Agency Secretary | Governor of California"
+      "title": "Governor Newsom Appoints New California State Transportation Agency Secretary | Governor of California",
+      "outputSha256": "b30128a7d7e29ed10dead82543b062a8b94351af157c1200f0050c37209a6fd3",
+      "pageType": "page",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2019/04/25/assembly-housing-vote/",
       "capturePath": "gov-ca-gov-captures/2019/04/25/assembly-housing-vote/index.html",
       "outputPath": "docs/2019/04/25/assembly-housing-vote/index.html",
       "captureStatus": "captured",
-      "outputStatus": "pending",
+      "outputStatus": "generated",
       "headerVariant": null,
       "footerVariant": null,
-      "transformations": [],
-      "verification": "not performed",
+      "transformations": [
+        "pilot-7"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2019/04/25/assembly-housing-vote/",
       "captureDate": "2026-12-11T01:04:49.206Z",
       "captureSha256": "785e5928d1ddacf3d7e7418206ec64de96d2e6a5eae41aef3ecc6c34678a5916",
-      "title": "Governor Newsom Statement on Assembly Housing Vote | Governor of California"
+      "title": "Governor Newsom Statement on Assembly Housing Vote | Governor of California",
+      "outputSha256": "f2228f256587583b8432ed3687d0d04e7a32dc00f8c8960bcc79d5206e143315",
+      "pageType": "page",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2019/04/25/newsom-signs-legislation-2/",
@@ -101614,9 +101638,123 @@
       "captureDate": "2026-12-11T06:06:16.985Z",
       "captureSha256": "1ac0d327f25ca764dfc5349c3ec268c95142bae492105c0a037b8b46df27ecf2",
       "title": "Tag: Water | Page 3 | Governor of California"
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/2019/01/page/5/",
+      "capturePath": "gov-ca-gov-captures/2019/01/page/5/index.html",
+      "outputPath": "docs/2019/01/page/5/index.html",
+      "captureStatus": "captured",
+      "outputStatus": "generated",
+      "headerVariant": null,
+      "footerVariant": null,
+      "transformations": [
+        "pilot-7"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
+      "finalUrl": "https://www.gov.ca.gov/2019/01/page/5/",
+      "captureDate": "2026-12-11T06:06:55.775Z",
+      "captureSha256": "6518e26ac6a728caed21f1a25a018fc941415e1a7e110a9a4e69fffb8e66758f",
+      "title": "Month: January 2019 | Page 5 | Governor of California",
+      "outputSha256": "f3b096178394b7ee1b43a6d9d6741fdb2fccf1583025972e74908d49426d169c",
+      "pageType": "page",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/2019/01/page/6/"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/2019/02/page/5/",
+      "capturePath": "gov-ca-gov-captures/2019/02/page/5/index.html",
+      "outputPath": "docs/2019/02/page/5/index.html",
+      "captureStatus": "captured",
+      "outputStatus": "generated",
+      "headerVariant": null,
+      "footerVariant": null,
+      "transformations": [
+        "pilot-7"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
+      "finalUrl": "https://www.gov.ca.gov/2019/02/page/5/",
+      "captureDate": "2026-12-11T06:06:58.507Z",
+      "captureSha256": "1cb5970b930f24f985fd635baf88d5ad43a51dffb6f73497232209e5ff626d41",
+      "title": "Month: February 2019 | Page 5 | Governor of California",
+      "outputSha256": "44f79bf175f29b259b87f4ad51950a61b5ae2e4da7eafc1712444b066e3a5575",
+      "pageType": "page",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/2019/02/page/6/"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/2019/03/page/3/",
+      "capturePath": "gov-ca-gov-captures/2019/03/page/3/index.html",
+      "outputPath": "docs/2019/03/page/3/index.html",
+      "captureStatus": "captured",
+      "outputStatus": "generated",
+      "headerVariant": null,
+      "footerVariant": null,
+      "transformations": [
+        "pilot-7"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
+      "finalUrl": "https://www.gov.ca.gov/2019/03/page/3/",
+      "captureDate": "2026-12-11T06:07:01.422Z",
+      "captureSha256": "b81628ff0553f43686fac9745f26593fc42b2c595ef279ccbfd4e0d12e3b0457",
+      "title": "Month: March 2019 | Page 3 | Governor of California",
+      "outputSha256": "da92c193892df4a597ad47e1897f071a75f4d463b5d4f22d70ebd9e0dee29f37",
+      "pageType": "page",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": [
+        "https://www.gov.ca.gov/2019/03/page/4/"
+      ]
     }
   ],
-  "batchStatus": "489 of 6078 recorded pages generated; review pending",
+  "batchStatus": "496 of 6081 recorded pages generated; review pending",
   "sharedScripts": [
     {
       "capturePath": "gov-ca-gov-captures/assets/caweb-core.min.js",
