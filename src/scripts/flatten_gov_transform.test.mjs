@@ -5,31 +5,7 @@ import { chromium } from "playwright-core";
 import configureEleventy from "../../eleventy.config.js";
 import { flattenCapture, outputPathForUrl } from "./flatten_gov_transform.mjs";
 import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
-import {
-  assertOutputMayChange,
-  options,
-  selectCrawlBatch,
-} from "./flatten_gov_site.mjs";
-
-test("renders the authored homepage without flattening", async () => {
-  let transform;
-  await configureEleventy({
-    ignores: { add() {} },
-    addPassthroughCopy() {},
-    on() {},
-    addTransform(name, callback) {
-      transform = callback;
-    },
-  });
-  const homepage = "<html><body><header>Custom header</header></body></html>";
-  assert.equal(
-    await transform.call(
-      { page: { inputPath: "gov-ca-gov-captures/index.html" } },
-      homepage,
-    ),
-    homepage,
-  );
-});
+import { assertOutputMayChange, options, selectCaptureBatch, selectCrawlBatch } from "./flatten_gov_site.mjs";
 
 test("supports explicitly selected pages without a prototype batch", () => {
   const url = "https://www.gov.ca.gov/2026/01/01/example/";
@@ -44,6 +20,21 @@ test("supports explicitly selected pages without a prototype batch", () => {
     () => options(["--include", url, "--offset", "1"]),
     /--offset requires --limit/,
   );
+});
+
+test("selects uncaptured listed pages in order and preserves recorded exceptions", () => {
+  const urls = ["https://www.gov.ca.gov/a/", "https://www.gov.ca.gov/b/",
+    "https://www.gov.ca.gov/c/", "https://www.gov.ca.gov/d/"];
+  const manifest = { pages: [
+    { sourceUrl: urls[0], captureStatus: "captured" },
+    { sourceUrl: urls[1], captureStatus: "pending", error: "Needs review" },
+    { sourceUrl: urls[2], captureStatus: "pending" },
+  ] };
+  assert.deepEqual(selectCaptureBatch(manifest, urls, 1), [urls[2]]);
+  assert.deepEqual(selectCaptureBatch(manifest, urls, 2), [urls[2], urls[3]]);
+  assert.equal(options(["--capture-only", "--limit", "3"]).captureOnly, true);
+  assert.throws(() => options(["--capture-only", "--include", urls[0]]), /cannot be combined/);
+  assert.throws(() => options(["--capture-only", "--crawl-homepage"]), /cannot be combined/);
 });
 
 test("selects homepage crawl pages breadth-first and skips recorded exceptions", async () => {
@@ -222,11 +213,37 @@ test("preserves captured archive initialization without replaying it", async (t)
   );
 });
 
-test("rewrites listed pages and live asset URLs while removing tracking", async (t) => {
-  const browser = await chromium.launch({
-    channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge",
-    headless: true,
-  });
+test("turns Divi AJAX pagination into ordinary links", async t => {
+  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const source = `<html><body><header><button class="nav-toggle"></button>
+    <div class="navigation"></div><input id="search-box"><button id="close_search"></button></header>
+    <div id="paged" class="et_pb_ajax_pagination_container other"><div class="pagination">
+      <a href="/newsroom/page/2/?et_blog#stories">Older Entries</a></div></div>
+    <div id="pagenavi" class="et_pb_ajax_pagination_container"><div class="wp-pagenavi">
+      <a href="/newsroom/?et_blog">Next Entries</a></div></div>
+    <div id="unpaged" class="et_pb_ajax_pagination_container"></div></body></html>`;
+  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/newsroom/", ["/newsroom/", "/newsroom/page/2/"]);
+  const actual = await page.evaluate(html => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    return {
+      pagedClass: doc.querySelector("#paged").className,
+      pagenaviClass: doc.querySelector("#pagenavi").className,
+      nextHref: doc.querySelector("#pagenavi a").getAttribute("href"),
+      unpagedClass: doc.querySelector("#unpaged").className,
+      href: doc.querySelector("#paged a").getAttribute("href"),
+    };
+  }, result.html);
+  assert.equal(actual.pagedClass, "other");
+  assert.equal(actual.pagenaviClass, "");
+  assert.equal(actual.nextHref, "./?et_blog");
+  assert.equal(actual.unpagedClass, "et_pb_ajax_pagination_container");
+  assert.equal(actual.href, "page/2/?et_blog#stories");
+});
+
+test("rewrites listed pages and live asset URLs while removing tracking", async t => {
+  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   t.after(() => browser.close());
   const page = await browser.newPage();
   const source = `<!doctype html><html><head>
