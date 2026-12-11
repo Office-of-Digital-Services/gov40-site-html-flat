@@ -44,6 +44,11 @@ export default async function (eleventyConfig) {
       eleventyConfig.ignores.add(record.capturePath);
     }
   }
+  if (process.env.ELEVENTY_RUN_MODE === "serve") {
+    for (let year = 2019; year <= 2025; year++) {
+      eleventyConfig.ignores.add(`gov-ca-gov-captures/${year}/**`);
+    }
+  }
   eleventyConfig.ignores.add("**/*.test.*");
   eleventyConfig.ignores.add("**/*.spec.*");
   eleventyConfig.ignores.add("gov-ca-gov-captures/**/original-rendered.html");

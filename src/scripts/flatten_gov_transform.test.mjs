@@ -7,6 +7,30 @@ import { flattenCapture, outputPathForUrl } from "./flatten_gov_transform.mjs";
 import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
 import { assertOutputMayChange, options, selectCaptureBatch, selectCrawlBatch } from "./flatten_gov_site.mjs";
 
+test("Eleventy excludes 2019–2025 captures only when serving", async () => {
+  const previousMode = process.env.ELEVENTY_RUN_MODE;
+  try {
+    for (const mode of ["serve", "build"]) {
+      process.env.ELEVENTY_RUN_MODE = mode;
+      const ignores = new Set();
+      await configureEleventy({
+        ignores,
+        addPassthroughCopy() {},
+        on() {},
+        addTransform() {},
+      });
+      for (let year = 2019; year <= 2025; year++) {
+        assert.equal(ignores.has(`gov-ca-gov-captures/${year}/**`), mode === "serve");
+      }
+      assert.equal(ignores.has("gov-ca-gov-captures/2026/**"), false);
+      assert.equal(ignores.has("gov-ca-gov-captures/2018/**"), false);
+    }
+  } finally {
+    if (previousMode === undefined) delete process.env.ELEVENTY_RUN_MODE;
+    else process.env.ELEVENTY_RUN_MODE = previousMode;
+  }
+});
+
 test("supports explicitly selected pages without a prototype batch", () => {
   const url = "https://www.gov.ca.gov/2026/01/01/example/";
   assert.deepEqual(options(["--include", url]).include, [url]);

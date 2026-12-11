@@ -130,7 +130,11 @@ npm run build
 npm start
 ```
 
-The build writes to `docs/`; `npm start` serves it with live reload. Use
+The build writes to `docs/`; `npm start` serves it with live reload and skips
+building captures in the 2019–2025 year folders for faster review. Other
+years and pages are still built. Existing files in `docs/` are not removed,
+so older pages from a previous build may still be served without being updated.
+Use `npm run build` to build all approved pages, including those years. Use
 `FLATTEN_BROWSER_CHANNEL` to select another installed Playwright Chromium
 channel. For example, install Playwright's browser with
 `npx playwright-core install chromium` and set `FLATTEN_BROWSER_CHANNEL=chromium`.
