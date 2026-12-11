@@ -14,13 +14,14 @@ const assetFile = path.join(root, "gov-ca-gov-external-assets.txt");
 const tracking = /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i;
 
 export function options(args) {
-  const parsed = { limit: null, offset: 0, include: [], overwrite: false, crawlHomepage: false };
+  const parsed = { limit: null, offset: 0, include: [], overwrite: false, crawlHomepage: false, captureOnly: false };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--limit") parsed.limit = Number(args[++i]);
     else if (args[i] === "--offset") parsed.offset = Number(args[++i]);
     else if (args[i] === "--include") parsed.include.push(args[++i]);
     else if (args[i] === "--overwrite-recorded") parsed.overwrite = true;
     else if (args[i] === "--crawl-homepage") parsed.crawlHomepage = true;
+    else if (args[i] === "--capture-only") parsed.captureOnly = true;
     else throw new Error(`Unknown option: ${args[i]}`);
   }
   if (!Number.isSafeInteger(parsed.offset) || parsed.offset < 0) {
@@ -29,6 +30,9 @@ export function options(args) {
   if (parsed.include.some(value => !value)) throw new Error("--include needs a URL.");
   if (parsed.crawlHomepage && (parsed.offset !== 0 || parsed.include.length || parsed.overwrite)) {
     throw new Error("--crawl-homepage cannot be combined with --offset, --include, or --overwrite-recorded.");
+  }
+  if (parsed.captureOnly && (parsed.crawlHomepage || parsed.offset !== 0 || parsed.include.length || parsed.overwrite)) {
+    throw new Error("--capture-only cannot be combined with --crawl-homepage, --offset, --include, or --overwrite-recorded.");
   }
   if (parsed.crawlHomepage && parsed.limit === null) parsed.limit = 10;
   if ((parsed.limit === null && parsed.include.length === 0) ||
@@ -39,6 +43,14 @@ export function options(args) {
     throw new Error("--offset requires --limit.");
   }
   return parsed;
+}
+
+export function selectCaptureBatch(manifest, urls, limit) {
+  const records = new Map(manifest.pages.map(record => [record.sourceUrl, record]));
+  return urls.filter(url => {
+    const record = records.get(url);
+    return record?.captureStatus !== "captured" && !record?.error;
+  }).slice(0, limit);
 }
 
 export async function selectCrawlBatch(manifest, urls, limit, getLinks) {
@@ -377,11 +389,14 @@ async function main() {
   const allowedPaths = [...new Set(urls.map(url => new URL(url).pathname))];
   const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
   if (manifest.version !== 1 || !Array.isArray(manifest.pages)) throw new Error("Unsupported pilot manifest.");
+  if (config.captureOnly) {
+    selected = selectCaptureBatch(manifest, urls, config.limit);
+  }
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   let preview;
   let failed = false;
   try {
-    const transformer = await browser.newPage();
+    const transformer = config.captureOnly ? null : await browser.newPage();
     if (config.crawlHomepage) {
       const crawl = await selectCrawlBatch(manifest, urls, config.limit, async record => {
         const captured = await readFile(path.join(root, record.capturePath));
@@ -395,8 +410,10 @@ async function main() {
     }
     if (!selected.length) throw new Error("No eligible pages selected.");
     console.log(`Selected ${selected.length} page(s):\n${selected.join("\n")}`);
-    await prepareSharedScripts(manifest);
-    preview = await previewServer();
+    if (!config.captureOnly) {
+      await prepareSharedScripts(manifest);
+      preview = await previewServer();
+    }
     for (const url of selected) {
       const relative = outputPathForUrl(url);
       let record = manifest.pages.find(page => page.sourceUrl === url);
@@ -414,6 +431,17 @@ async function main() {
         throw new Error(`Manifest paths do not match the page URL: ${url}`);
       }
       try {
+        if (config.captureOnly) {
+          const existingCapture = await existingBytes(path.join(root, record.capturePath));
+          if (existingCapture) {
+            throw new Error(`Unrecorded or incomplete capture already exists: ${record.capturePath}`);
+          }
+          if (record.captureSha256) throw new Error(`Recorded capture is missing: ${record.capturePath}`);
+          await capture(browser, url, record);
+          await saveManifest(manifest);
+          console.log(`Captured ${record.capturePath}; output not generated.`);
+          continue;
+        }
         const outputFile = path.join(site, relative);
         const existing = await existingBytes(outputFile);
         assertOutputMayChange(record, existing, config.overwrite);

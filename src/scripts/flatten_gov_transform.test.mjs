@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { chromium } from "playwright-core";
 import { flattenCapture, outputPathForUrl } from "./flatten_gov_transform.mjs";
 import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
-import { assertOutputMayChange, options, selectCrawlBatch } from "./flatten_gov_site.mjs";
+import { assertOutputMayChange, options, selectCaptureBatch, selectCrawlBatch } from "./flatten_gov_site.mjs";
 
 test("supports explicitly selected pages without a prototype batch", () => {
   const url = "https://www.gov.ca.gov/2026/01/01/example/";
@@ -13,6 +13,21 @@ test("supports explicitly selected pages without a prototype batch", () => {
   assert.throws(() => options([]), /--limit or one or more --include/);
   assert.throws(() => options(["--include", url, "--limit", "0"]), /positive batch size/);
   assert.throws(() => options(["--include", url, "--offset", "1"]), /--offset requires --limit/);
+});
+
+test("selects uncaptured listed pages in order and preserves recorded exceptions", () => {
+  const urls = ["https://www.gov.ca.gov/a/", "https://www.gov.ca.gov/b/",
+    "https://www.gov.ca.gov/c/", "https://www.gov.ca.gov/d/"];
+  const manifest = { pages: [
+    { sourceUrl: urls[0], captureStatus: "captured" },
+    { sourceUrl: urls[1], captureStatus: "pending", error: "Needs review" },
+    { sourceUrl: urls[2], captureStatus: "pending" },
+  ] };
+  assert.deepEqual(selectCaptureBatch(manifest, urls, 1), [urls[2]]);
+  assert.deepEqual(selectCaptureBatch(manifest, urls, 2), [urls[2], urls[3]]);
+  assert.equal(options(["--capture-only", "--limit", "3"]).captureOnly, true);
+  assert.throws(() => options(["--capture-only", "--include", urls[0]]), /cannot be combined/);
+  assert.throws(() => options(["--capture-only", "--crawl-homepage"]), /cannot be combined/);
 });
 
 test("selects homepage crawl pages breadth-first and skips recorded exceptions", async () => {

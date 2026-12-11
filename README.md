@@ -71,6 +71,20 @@ provider may still send its own telemetry.
 Run the script tests with `npm test`. Review generated files, manifest changes,
 and the asset inventory after each batch.
 
+### Capture listed pages first
+
+```sh
+npm run flatten -- --capture-only --limit 30
+```
+
+Capture-only mode selects uncaptured URLs in list order, including articles and
+archives, and checkpoints each rendered HTML capture without creating output.
+Repeat with a suitable limit to continue. Existing captures and recorded
+exceptions are skipped; failures are recorded, and HTTP 403, 429, and
+connection errors stop the batch. Captures are not reviewed or ready to serve:
+link discovery, asset inventory, tracking removal, and output verification
+happen when pages are processed later.
+
 ### Crawl outward from the homepage
 
 ```sh
