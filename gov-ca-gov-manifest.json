@@ -8715,9 +8715,24 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": []
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/2026/09/30/governor-newsom-issues-legislative-update-9-30-2026/",
+      "capturePath": "gov-ca-gov-captures/2026/09/30/governor-newsom-issues-legislative-update-9-30-2026/index.html",
+      "outputPath": "docs/2026/09/30/governor-newsom-issues-legislative-update-9-30-2026/index.html",
+      "captureStatus": "captured",
+      "outputStatus": "pending",
+      "headerVariant": null,
+      "footerVariant": null,
+      "transformations": [],
+      "verification": "not performed",
+      "finalUrl": "https://www.gov.ca.gov/2026/09/30/governor-newsom-issues-legislative-update-9-30-2026/",
+      "captureDate": "2026-12-11T00:12:00.224Z",
+      "captureSha256": "5e7419b835a845bb110b26a5af405468078ce3253de792529dcafc36c11ebbc6",
+      "title": "Governor Newsom issues legislative update 9.30.2026 | Governor of California"
     }
   ],
-  "batchStatus": "230 of 242 recorded pages generated; review pending",
+  "batchStatus": "230 of 243 recorded pages generated; review pending",
   "sharedScripts": [
     {
       "capturePath": "gov-ca-gov-captures/assets/caweb-core.min.js",
