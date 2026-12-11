@@ -16,6 +16,7 @@ test("Eleventy excludes 2019–2025 captures only when serving", async () => {
       await configureEleventy({
         ignores,
         addPassthroughCopy() {},
+        addWatchTarget() {},
         on() {},
         addTransform() {},
       });

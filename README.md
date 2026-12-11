@@ -134,7 +134,9 @@ The build writes to `docs/`; `npm start` serves it with live reload and skips
 building captures in the 2019–2025 year folders for faster review. Other
 years and pages are still built. Existing files in `docs/` are not removed,
 so older pages from a previous build may still be served without being updated.
-Use `npm run build` to build all approved pages, including those years. Use
+Eleventy overwrites generated files without checking their recorded hashes;
+review local edits before running it. Use `npm run build` to build all approved
+pages, including those years. Use
 `FLATTEN_BROWSER_CHANNEL` to select another installed Playwright Chromium
 channel. For example, install Playwright's browser with
 `npx playwright-core install chromium` and set `FLATTEN_BROWSER_CHANNEL=chromium`.
@@ -143,6 +145,10 @@ Gov.ca.gov during the build.
 
 Only manifest records with `outputStatus: "generated"` are published. The
 contest galleries and feed remain excluded pending their documented issues.
+Eleventy inserts the shared header and footer from `src/includes/` at build
+time without changing captures. The homepage already uses includes; the
+Priorities page keeps its existing header and search, and WordPress embeds
+retain their original layout. The batch runner does not apply these includes.
 For new captures, use the batch runner and restart Eleventy after updating the
 manifest. The existing VS Code preview task continues to serve the legacy `docs/` output.
 

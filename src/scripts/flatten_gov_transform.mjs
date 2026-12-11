@@ -1,6 +1,6 @@
 import path from "node:path";
 
-export const transformationVersion = "pilot-7";
+export const transformationVersion = "pilot-8";
 
 export function outputPathForUrl(url) {
   const parsed = new URL(url);
@@ -17,12 +17,16 @@ export function outputPathForUrl(url) {
   return path.posix.join(...segments, "index.html");
 }
 
-export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
+export async function flattenCapture(page, html, sourceUrl, allowedPaths, localAssets = [], sharedParts = null) {
   const outputPath = outputPathForUrl(sourceUrl);
   const outputDirectory = path.posix.dirname(outputPath);
   const localScript = name => path.posix.relative(outputDirectory, `assets/${name}`);
+  const localAssetLinks = localAssets.map(asset => [
+    asset,
+    path.posix.relative(outputDirectory, asset.slice(1)),
+  ]);
 
-  return page.evaluate(({ html, sourceUrl, allowedPaths, coreScript, manualScript }) => {
+  return page.evaluate(({ html, sourceUrl, allowedPaths, localAssetLinks, sharedParts, coreScript, manualScript }) => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const originalBase = doc.querySelector("base[href]");
     if (originalBase?.hasAttribute("target")) {
@@ -31,8 +35,59 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
     const base = originalBase ? new URL(originalBase.getAttribute("href"), sourceUrl).href : sourceUrl;
     originalBase?.remove();
     const allowed = new Set(allowedPaths);
+    const localAssets = new Map(localAssetLinks);
     const sourcePath = new URL(sourceUrl).pathname;
     const sourceSegments = sourcePath.split("/").filter(Boolean);
+    const navigation = doc.querySelector("header .navigation");
+    const search = doc.querySelector("header #search-box");
+    const close = doc.querySelector("header #close_search");
+    const toggle = doc.querySelector("header .nav-toggle");
+    const isEmbed = sourcePath.endsWith("/embed/") &&
+      !navigation && !search && !close && !toggle &&
+      !!doc.querySelector(".wp-embed-heading a") &&
+      !!doc.querySelector(".wp-embed-share-dialog-open") &&
+      !!doc.querySelector(".wp-embed-share-dialog");
+    if (!isEmbed && (!navigation || !search || !close || !toggle)) {
+      throw new Error("Shared navigation or search is missing; manual review is required.");
+    }
+    const replaceHeader = sharedParts && !isEmbed && sourcePath !== "/priorities-and-progress/";
+    if (sharedParts && !isEmbed) {
+      const replace = (selector, content) => {
+        const elements = doc.querySelectorAll(selector);
+        if (elements.length !== 1) {
+          throw new Error(`Expected one ${selector}, found ${elements.length}; manual review is required.`);
+        }
+        const template = doc.createElement("template");
+        template.innerHTML = content;
+        elements[0].replaceWith(template.content);
+      };
+      if (replaceHeader) replace("body header", sharedParts.header);
+      replace("body footer", sharedParts.footer);
+      if (replaceHeader) {
+        let removedCampaign = false;
+        for (const script of doc.querySelectorAll("script[src]")) {
+          const url = new URL(script.getAttribute("src"), base);
+          if (["gov.ca.gov", "www.gov.ca.gov"].includes(url.hostname) &&
+              url.pathname === "/wp-content/plugins/design-system-wordpress/build/campaign.js") {
+            script.remove();
+            removedCampaign = true;
+          }
+        }
+        if (removedCampaign) {
+          const alerts = doc.createElement("script");
+          alerts.textContent = `
+window.addEventListener("load", () => {
+  for (const button of document.querySelectorAll("#cagov-alerts .ca-gov-close-icon")) {
+    button.addEventListener("click", event => {
+      document.cookie = \`cagov-alert-\${event.target.dataset.alert}=false;path=/\`;
+      event.target.parentElement.parentElement.remove();
+    });
+  }
+});`;
+          doc.body.append(alerts);
+        }
+      }
+    }
     const removed = new Set();
     const externalDependencies = new Set();
     const assets = new Set();
@@ -55,6 +110,9 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
       if (!value || value.startsWith("#")) return value;
       const url = new URL(value, base);
       if (!isHttp(url) || !isGov(url)) return value;
+      if (value.startsWith("/") && !value.startsWith("//") && localAssets.has(url.pathname)) {
+        return localAssets.get(url.pathname) + url.search + url.hash;
+      }
       if (record) assets.add(url.href);
       return url.href;
     };
@@ -87,6 +145,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
         element.tagName === "SCRIPT" && !reference ? element.textContent : "";
       if (tracker(reference) || tracker(content) ||
           (element.tagName === "SCRIPT" && /\/siteimprove\.js(?:[?#]|$)/i.test(reference)) ||
+          (element.tagName === "SCRIPT" && /\/wpforms\/assets\/(?:pro\/)?js\/frontend\/analytics(?:-pro)?\.min\.js(?:[?#]|$)/i.test(reference)) ||
           (element.tagName === "SCRIPT" && /ca_google_analytic|caweb_multi_ga|ca_google_tag_manager/i.test(content))) {
         removed.add(reference || `${element.tagName.toLowerCase()}:inline-tracking`);
         element.remove();
@@ -219,19 +278,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
       }
     }
 
-    const navigation = doc.querySelector("header .navigation");
-    const search = doc.querySelector("header #search-box");
-    const close = doc.querySelector("header #close_search");
-    const toggle = doc.querySelector("header .nav-toggle");
-    const isEmbed = sourcePath.endsWith("/embed/") &&
-      !navigation && !search && !close && !toggle &&
-      !!doc.querySelector(".wp-embed-heading a") &&
-      !!doc.querySelector(".wp-embed-share-dialog-open") &&
-      !!doc.querySelector(".wp-embed-share-dialog");
-    if (!isEmbed && (!navigation || !search || !close || !toggle)) {
-      throw new Error("Shared navigation or search is missing; manual review is required.");
-    }
-    if (!isEmbed) {
+    if (!isEmbed && !replaceHeader) {
       navigation.id = "site-navigation";
       toggle.setAttribute("aria-controls", navigation.id);
       close.setAttribute("type", "button");
@@ -285,6 +332,6 @@ document.addEventListener("DOMContentLoaded", () => {
       removedTracking: [...removed].sort(),
       externalDependencies: [...externalDependencies].sort(),
     };
-  }, { html, sourceUrl, allowedPaths, coreScript: localScript("caweb-core.min.js"),
+  }, { html, sourceUrl, allowedPaths, localAssetLinks, sharedParts, coreScript: localScript("caweb-core.min.js"),
     manualScript: localScript("gov-manual.js") });
 }

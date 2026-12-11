@@ -53,17 +53,24 @@ export default async function (eleventyConfig) {
   eleventyConfig.ignores.add("**/*.spec.*");
   eleventyConfig.ignores.add("gov-ca-gov-captures/**/original-rendered.html");
   eleventyConfig.addPassthroughCopy({ "src/images": "images" });
+  eleventyConfig.addWatchTarget("src/includes/");
 
   let browser;
   let page;
   let allowedPaths;
   let localAssets;
+  let sharedParts;
   let renderQueue;
   let buildFailure;
   eleventyConfig.on("eleventy.before", async ({ directories }) => {
     renderQueue = Promise.resolve();
     buildFailure = undefined;
     localAssets = await localImagePaths();
+    const [header, footer] = await Promise.all([
+      readFile("src/includes/header.html", "utf8"),
+      readFile("src/includes/footer.html", "utf8"),
+    ]);
+    sharedParts = { header, footer };
     const links = await readFile("gov-ca-gov-links.txt", "utf8");
     allowedPaths = links
       .split(/\r?\n/)
@@ -114,6 +121,7 @@ export default async function (eleventyConfig) {
             record.sourceUrl,
             allowedPaths,
             localAssets,
+            sharedParts,
           )
         ).html;
       } catch (error) {

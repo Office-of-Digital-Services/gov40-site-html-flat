@@ -1019,138 +1019,189 @@ a[role="tab"].keyboard-outline {
 	</script>
 
 <!-- Footer -->
-<footer role="contentinfo">
-  <section class="footer-primary">
-  <div>
-      <img src="https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress/build/fonts/gov-seal.svg" alt="Governor's Seal">
+<style>
+  .gov-footer {
+    background: #091832;
+    color: #fff;
+    font-family: "Century Gothic", "Avenir Next", sans-serif;
+    padding: 60px 24px 24px;
+  }
+
+  .gov-footer__inner {
+    margin: 0 auto;
+    max-width: 1150px;
+  }
+
+  .gov-footer__brand {
+    text-align: center;
+  }
+
+  .gov-footer__signature {
+    display: block;
+    height: auto;
+    margin: 0 auto;
+    width: 180px;
+  }
+
+  .gov-footer__copyright {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 52px 0 42px;
+    text-transform: uppercase;
+  }
+
+  .gov-footer__bear {
+    display: block;
+    height: auto;
+    margin: 0 auto 34px;
+    width: 52px;
+  }
+
+  .gov-footer__columns {
+    display: grid;
+    gap: 36px 64px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gov-footer__columns h2 {
+    color: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 24px;
+  }
+
+  .gov-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .gov-footer__columns li {
+    line-height: 1.55;
+  }
+
+  .gov-footer a {
+    color: inherit;
+    font-size: 17px;
+    text-decoration: none;
+  }
+
+  .gov-footer a:hover,
+  .gov-footer a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .gov-footer a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+
+  .gov-footer .gov-footer__utility {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 0;
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  .gov-footer__utility li {
+    padding: 0 16px;
+  }
+
+  .gov-footer__utility li + li {
+    border-left: 1px solid currentColor;
+  }
+
+  @media (max-width: 600px) {
+    .gov-footer {
+      padding: 48px 24px 28px;
+    }
+
+    .gov-footer__copyright {
+      margin: 36px 0;
+    }
+
+    .gov-footer__columns {
+      gap: 28px;
+      grid-template-columns: 1fr;
+    }
+
+    .gov-footer__columns h2 {
+      margin-bottom: 12px;
+    }
+
+    .gov-footer .gov-footer__utility {
+      gap: 8px 16px;
+    }
+
+    .gov-footer__utility li {
+      padding: 0;
+    }
+
+    .gov-footer__utility li + li {
+      border-left: 0;
+    }
+  }
+</style>
+
+<footer class="gov-footer">
+  <div class="gov-footer__inner">
+    <div class="gov-footer__brand">
+      <img class="gov-footer__signature" src="../images/signature.svg" alt="Governor Newsom signature">
+      <p class="gov-footer__copyright">
+        Copyright © 2026 Office of Governor Gavin Newsom - All rights
+        reserved.
+      </p>
+      <img class="gov-footer__bear" src="../images/bear.svg" alt="">
+    </div>
+
+    <nav class="gov-footer__columns" aria-label="Footer navigation">
+      <div>
+        <h2>About the Governor</h2>
+        <ul>
+          <li><a href="../about/">The Governor</a></li>
+          <li><a href="../about/cabinet/">Governor’s Cabinet</a></li>
+          <li>
+            <a href="progress/">Governor’s Results</a>
+          </li>
+          <li><a href="priorities/">Priorities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About the First Partner</h2>
+        <ul>
+          <li><a href="../about/first-partner/">The First Partner</a></li>
+          <li>
+            <a href="../about/first-partner/">First Partner’s results</a>
+          </li>
+          <li><a href="../about/first-partner/">First Partner initiatives</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Clemency &amp; Parole</h2>
+        <ul>
+          <li><a href="../clemency/">Clemency</a></li>
+          <li><a href="../clemency/parole/">Parole</a></li>
+          <li>
+            <a href="../clemency/rewards-for-unsolved-crimes/">Rewards for unsolved cases</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <nav aria-label="Legal and site information">
+      <ul class="gov-footer__utility">
+        <li><a href="../">Home</a></li>
+        <li><a href="../privacy-policy/">Privacy Policy</a></li>
+        <li><a href="../conditions-of-use/">Terms</a></li>
+        <li><a href="../sitemap/">Sitemap</a></li>
+      </ul>
+    </nav>
   </div>
-  		<div>
-				<nav role="navigation" aria-labelledby="nav-utility-link-0">
-			<h3 id="nav-utility-link-0">About</h3>
-			<ul>
-				<li>
-			<a href="../contact/">Contact us</a>
-			</li>
-					<li>
-			<a href="../newsroom/#updates">Sign up for news updates</a>
-			</li>
-					<li>
-			<a href="../join-the-administration/">Join the Administration</a>
-			</li>
-					<li>
-			<a href="../about/orgchart/">Organizational chart</a>
-			</li>
-					</ul>
-		</nav>
-				<nav role="navigation" aria-labelledby="nav-utility-link-5">
-			<h3 id="nav-utility-link-5">Initiatives</h3>
-			<ul>
-				<li>
-			<a href="https://abortion.ca.gov/">Abortion access</a>
-			</li>
-					<li>
-			<a href="https://accountability.ca.gov">Accountability</a>
-			</li>
-					<li>
-			<a href="https://build.ca.gov/">Building California's future</a>
-			</li>
-					<li>
-			<a href="https://climateaction.ca.gov/">Climate action</a>
-			</li>
-					<li>
-			<a href="https://mentalhealth.ca.gov/">Mental health for all</a>
-			</li>
-					</ul>
-		</nav>
-				<nav role="navigation" aria-labelledby="nav-utility-link-11">
-			<h3 id="nav-utility-link-11">Awareness campaigns</h3>
-			<ul>
-				<li>
-			<a href="http://ready.ca.gov">Emergency Preparedness</a>
-			</li>
-					<li>
-			<a href="https://readyforwildfire.org/">Ready for Wildfire</a>
-			</li>
-					<li>
-			<a href="https://registertovote.ca.gov/">Register to Vote</a>
-			</li>
-					<li>
-			<a href="https://saveourwater.com/">Save Our Water</a>
-			</li>
-					</ul>
-		</nav>
-				<nav role="navigation" aria-labelledby="nav-utility-link-16">
-			<h3 id="nav-utility-link-16">Clemency &amp; Parole</h3>
-			<ul>
-				<li>
-			<a href="../clemency/">Clemency</a>
-			</li>
-					<li>
-			<a href="../clemency/parole/">Parole</a>
-			</li>
-					<li>
-			<a href="../clemency/rewards-for-unsolved-crimes/">Rewards for unsolved cases</a>
-			</li>
-				</ul></nav></div>
-		  </section>
-  <section>
-  <!-- Footer navigation -->
-<nav role="navigation" aria-labelledby="utility-links">
-	<h3 id="utility-links" class="sr-only">Footer Utility Links</h3>
-	<ul>
-												<li>
-								<a href="../conditions-of-use/">Conditions of Use</a>
-							</li>
-														<li>
-								<a href="../privacy-policy/">Privacy Policy</a>
-							</li>
-														<li>
-								<a href="../accessibility/">Accessibility</a>
-							</li>
-														<li>
-								<a href="https://www.gov.ca.gov/wp-content/uploads/2025/06/SIMM-25B-Web-Accessibility-Certificate_Gov.CA_.GOV-Signed.pdf">Website Certification</a>
-							</li>
-														<li>
-								<a href="../sitemap/">Sitemap</a>
-							</li>
-								</ul>
-</nav><nav role="navigation" aria-labelledby="footer-social-media-links">
-	<h3 id="footer-social-media-links" class="sr-only">Footer Social Media Links</h3>
-	<ul class="flex">
-			<li>
-			<a href="https://www.facebook.com/CAgovernor/" title="Visit Facebook" target="_blank">
-									<img src="https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress//build/fonts/share-facebook.svg" alt="Facebook">
-							</a>
-			</li>
-						<li>
-			<a href="https://www.instagram.com/cagovernor/" title="Visit Instagram" target="_blank">
-									<img src="https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress//build/fonts/share-instagram.svg" alt="Instagram">
-							</a>
-			</li>
-					<li>
-			<a href="https://www.tiktok.com/@cagovernor" title="Visit TikTok" target="_blank">
-									<img src="https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress//build/fonts/share-tiktok.svg" alt="TikTok">
-							</a>
-			</li>
-				<li>
-			<a href="https://twitter.com/cagovernor" title="Visit Twitter" target="_blank">
-									<img src="https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress//build/fonts/share-twitter-X.svg" alt="X">
-							</a>
-			</li>
-				<li>
-			<a href="http://youtube.com/cagovernor" title="Visit YouTube" target="_blank">
-									<img src="https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress//build/fonts/share-youtube.svg" alt="YouTube">
-							</a>
-			</li>
-			</ul>
-</nav>
-  </section>
-  <section id="publishing" aria-labelledby="website-publishing-information">
-	<h3 id="website-publishing-information" class="sr-only">Website Publishing Information</h3>
-              <p>Powered by: CAWeb Publishing Service</p>
-            <p>© Copyright 2026</p>
-  </section>
-</footer><script id="thickbox-js-extra">
+</footer>
+<script id="thickbox-js-extra">
 var thickboxL10n = {"next":"Next \u003E","prev":"\u003C Prev","image":"Image","of":"of","close":"Close","noiframes":"This feature requires inline frames. You have iframes disabled or your browser does not support them.","loadingAnimation":"https://www.gov.ca.gov/wp-includes/js/thickbox/loadingAnimation.gif"};
 //# sourceURL=thickbox-js-extra
 </script>
