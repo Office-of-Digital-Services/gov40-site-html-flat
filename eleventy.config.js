@@ -44,6 +44,8 @@ export default async function (eleventyConfig) {
       eleventyConfig.ignores.add(record.capturePath);
     }
   }
+  eleventyConfig.ignores.add("**/*.test.*");
+  eleventyConfig.ignores.add("**/*.spec.*");
   eleventyConfig.ignores.add("gov-ca-gov-captures/**/original-rendered.html");
   eleventyConfig.addPassthroughCopy({ "src/images": "images" });
 

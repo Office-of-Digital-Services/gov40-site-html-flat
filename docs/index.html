@@ -123,6 +123,28 @@
   </head>
   <body>
     <style>
+  .note-header {
+    background: linear-gradient(110deg, #061b3d, #064fa4);
+    color: #fff;
+    font-family: "Century Gothic", "Avenir Next", sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  .note-header p {
+    margin: 0;
+  }
+</style>
+
+<div class="note-header">
+  <p>
+    This is historical material “frozen in time”. The website is no longer
+    updated and links to external websites and some internal pages may not work.
+  </p>
+</div>
+ <style>
   body {
     margin: 0;
     padding: 0;
@@ -361,7 +383,585 @@
     mobile.addEventListener("change", () => setMenu(false));
   })();
 </script>
+
+    <div class="main-content">
+      <main>
+        <style>
+  .gov-banner {
+    align-items: center;
+    background: #39434c url("/images/banner-governor.webp") center / cover
+      no-repeat;
+    box-sizing: border-box;
+    display: flex;
+    min-height: min(55vw, 1016px);
+    padding: 8% 3.5%;
+  }
+
+  .gov-banner__content {
+    color: #fff;
+    font-family: Garamond, "Times New Roman", serif;
+    max-width: 710px;
+    text-align: center;
+    width: 40%;
+  }
+
+  .gov-banner__seal {
+    height: auto;
+    max-width: 280px;
+    width: 40%;
+  }
+
+  .gov-banner__heading {
+    background: rgba(0, 0, 0, 0.65);
+    font-size: clamp(24px, 2.5vw, 46px);
+    line-height: 1.15;
+    margin: 20px 0 40px;
+    padding: 20px;
+    text-transform: uppercase;
+  }
+
+  .gov-banner__heading span {
+    display: block;
+    font-size: 1.5em;
+  }
+
+  .gov-banner__link {
+    background: #9f712d;
+    border: 2px solid #fff;
+    border-radius: 18px;
+    color: #fff;
+    display: inline-block;
+    font-size: clamp(24px, 2.5vw, 46px);
+    font-weight: bold;
+    padding: 18px 54px;
+    text-decoration: none;
+  }
+
+  .gov-banner__link:hover {
+    background: #79541f;
+  }
+
+  .gov-banner__link:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 700px) {
+    .gov-banner {
+      align-items: end;
+      background-position: 65% center;
+      min-height: 600px;
+      padding: 32px 16px;
+    }
+
+    .gov-banner__content {
+      width: 100%;
+    }
+
+    .gov-banner__seal {
+      max-width: 150px;
+    }
+
+    .gov-banner__heading {
+      margin: 16px 0 24px;
+    }
+
+    .gov-banner__link {
+      padding: 12px 40px;
+    }
+  }
+</style>
+
+<section class="gov-banner" aria-labelledby="gov-banner-heading">
+  <div class="gov-banner__content">
+    <img
+      class="gov-banner__seal"
+      src="/images/governor-seal.svg"
+      alt="Governor seal"
+    />
+    <h1 class="gov-banner__heading" id="gov-banner-heading">
+      Welcome to the Office of California Governor <span>Gavin Newsom</span>
+    </h1>
+    <a class="gov-banner__link" href="/about/">About</a>
+  </div>
+</section>
+<style>
+  .about-partner {
+    background: #fff;
+    color: #0b2045;
+    font-family: Garamond, "Times New Roman", serif;
+    padding: 46px 24px 70px;
+  }
+
+  .about-partner__header {
+    background: url("/images/governor-seal-gray.svg") center top / 270px auto
+      no-repeat;
+    padding: 82px 0 42px;
+    text-align: center;
+  }
+
+  .about-partner__heading {
+    font-size: clamp(30px, 2.5vw, 46px);
+    line-height: 1.15;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .about-partner__heading span {
+    display: block;
+    font-size: 0.8em;
+    margin-top: 12px;
+  }
+
+  .about-partner__portrait {
+    margin: 0 auto;
+    max-width: 600px;
+    text-align: center;
+  }
+
+  .about-partner__portrait img {
+    border: 1px solid #9f712d;
+    box-sizing: border-box;
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .about-partner__download {
+    color: inherit;
+    display: inline-block;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 45px;
+    text-transform: uppercase;
+  }
+
+  .about-partner__download:focus-visible {
+    outline: 3px solid #9f712d;
+    outline-offset: 4px;
+  }
+
+  .about-partner__bio {
+    font-size: clamp(22px, 2vw, 36px);
+    line-height: 1.2;
+    margin: 55px auto 0;
+    max-width: 1180px;
+  }
+
+  .about-partner__bio p {
+    margin: 0 0 1em;
+  }
+
+  .about-partner__lead {
+    font-weight: bold;
+  }
+
+  .about-partner__lead::first-letter {
+    float: left;
+    font-size: 3em;
+    line-height: 0.8;
+    padding-right: 0.05em;
+  }
+
+  @media (max-width: 700px) {
+    .about-partner {
+      padding: 32px 16px 48px;
+    }
+
+    .about-partner__header {
+      background-size: 200px auto;
+      padding: 60px 0 36px;
+    }
+
+    .about-partner__download {
+      margin-top: 24px;
+    }
+
+    .about-partner__bio {
+      margin-top: 40px;
+    }
+  }
+
+  .uppercase {
+    text-transform: uppercase;
+  }
+</style>
+
+<section class="about-partner" aria-labelledby="about-partner-heading">
+  <header class="about-partner__header">
+    <h1 class="about-partner__heading" id="about-partner-heading">
+      THE 40TH GOVERNOR OF CALIFORNIA <span>Gavin Newsom</span>
+    </h1>
+  </header>
+  <figure class="about-partner__portrait">
+    <img
+      src="/images/gavin-newsom.jpg"
+      width="600"
+      height="900"
+      alt="Governor Gavin Newsom at a podium"
+    />
+    <figcaption>
+      <a
+        class="about-partner__download"
+        href="/images/gavin-newsom.jpg"
+        download
+      >
+        Download the official portrait
+      </a>
+    </figcaption>
+  </figure>
+  <div class="about-partner__bio">
+    <p class="about-partner__lead">
+      <span class="uppercase">During his two gubernatorial terms,</span><br />
+      Gavin Newsom has led California through significant challenges.
+    </p>
+    <p>
+      Placeholder text goes here, ideally something about the fourth-largest
+      economy in the world, climate leadership, and occasionally arguing with
+      Donald Trump on the internet. Add in historic investments, viral moments,
+      and at least one policy rollout that became a meme. Formatting flexible.
+      Impact not optional.
+    </p>
+    <p>
+      Placeholder text goes here, ideally something about the fourth-largest
+      economy in the world, climate leadership, and occasionally arguing with
+      Donald Trump on the internet. Add in historic investments, viral moments,
+      and at least one policy rollout that became a meme. Formatting flexible.
+      Impact not optional.
+    </p>
+    <p>
+      This section intentionally left impressive. Use this space to describe
+      transformative leadership, measurable results, and a communications
+      strategy that reached hundreds of millions.
+    </p>
+  </div>
+</section>
  <style>
+  .results-banner {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6, 22, 50, 0.95),
+        rgba(6, 22, 50, 0.65) 20%,
+        rgba(6, 22, 50, 0.1) 60%
+      ),
+      url("/images/results.webp") center / cover no-repeat #061632;
+    box-sizing: border-box;
+    color: #fff;
+    min-height: clamp(420px, 60.3vw, 1112px);
+    padding: clamp(40px, 4.5vw, 84px) 24px 40px;
+    text-align: center;
+  }
+
+  .results-banner__heading {
+    font-family: Garamond, "Times New Roman", serif;
+    font-size: clamp(32px, 2.8vw, 52px);
+    line-height: 1;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .results-banner__heading span {
+    display: block;
+  }
+
+  .results-container {
+    font-size: clamp(22px, 2vw, 36px);
+    line-height: 1.2;
+    margin: 55px auto 0;
+    max-width: 1180px;
+    padding-bottom: clamp(20px, 2vw, 40px);
+  }
+
+  .results-container h2 {
+    font-size: clamp(28px, 2.5vw, 42px);
+    line-height: 1.2;
+    margin: 0 0 20px;
+  }
+
+  .results-container h3 {
+    font-size: clamp(24px, 2.2vw, 36px);
+    line-height: 1.2;
+    margin: 0 0 15px;
+  }
+</style>
+
+<section class="results-banner" aria-labelledby="results-banner-heading">
+  <h2 class="results-banner__heading" id="results-banner-heading">
+    A record of results <span>for California</span>
+  </h2>
+</section>
+
+<div class="results-container">
+  <h2>TITLE</h2>
+
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+    consequat.
+  </p>
+
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+    consequat.
+  </p>
+
+  <h2>TITLE</h2>
+
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+    consequat.
+  </p>
+
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+    consequat.
+  </p>
+</div>
+ <style>
+  .results-banner-partner {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(145, 98, 36, 0.98),
+        rgba(145, 98, 36, 0.75) 25%,
+        rgba(145, 98, 36, 0) 58%
+      ),
+      url("/images/results-partner.webp") center / cover no-repeat #916224;
+    box-sizing: border-box;
+    color: #fff;
+    min-height: clamp(420px, 41.5vw, 772px);
+    padding: clamp(32px, 2.5vw, 48px) 24px 40px;
+    text-align: center;
+  }
+
+  .results-banner-partner__heading {
+    font-family: Garamond, "Times New Roman", serif;
+    font-size: clamp(32px, 2.8vw, 52px);
+    line-height: 1;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .results-banner-partner__heading span {
+    display: block;
+  }
+
+  .results-container {
+    font-size: clamp(22px, 2vw, 36px);
+    line-height: 1.2;
+    margin: 55px auto 0;
+    max-width: 1180px;
+    padding-bottom: clamp(20px, 2vw, 40px);
+  }
+
+  .results-container h2 {
+    font-size: clamp(28px, 2.5vw, 42px);
+    line-height: 1.2;
+    margin: 0 0 20px;
+  }
+
+  .results-container h3 {
+    font-size: clamp(24px, 2.2vw, 36px);
+    line-height: 1.2;
+    margin: 0 0 15px;
+  }
+</style>
+
+<section class="results-banner-partner" aria-labelledby="results-banner-partner-heading">
+  <h2 class="results-banner-partner__heading" id="results-banner-partner-heading">
+    A record of results <span>for California</span>
+  </h2>
+</section>
+
+<div class="results-container">
+  <h2>TITLE</h2>
+
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+    consequat.
+  </p>
+
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+    consequat.
+  </p>
+
+  <h2>TITLE</h2>
+
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+    consequat.
+  </p>
+
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+    consequat.
+  </p>
+</div>
+ <style>
+  .about-partner {
+    background: #fff;
+    color: #0b2045;
+    font-family: Garamond, "Times New Roman", serif;
+    padding: 46px 24px 70px;
+  }
+
+  .about-partner__header {
+    background: url("/images/governor-seal-gray.svg") center top / 270px auto
+      no-repeat;
+    padding: 82px 0 42px;
+    text-align: center;
+  }
+
+  .about-partner__heading {
+    font-size: clamp(30px, 2.5vw, 46px);
+    line-height: 1.15;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .about-partner__heading span {
+    display: block;
+    font-size: 0.8em;
+    margin-top: 12px;
+  }
+
+  .about-partner__portrait {
+    margin: 0 auto;
+    max-width: 600px;
+    text-align: center;
+  }
+
+  .about-partner__portrait img {
+    border: 1px solid #9f712d;
+    box-sizing: border-box;
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .about-partner__download {
+    color: inherit;
+    display: inline-block;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 45px;
+    text-transform: uppercase;
+  }
+
+  .about-partner__download:focus-visible {
+    outline: 3px solid #9f712d;
+    outline-offset: 4px;
+  }
+
+  .about-partner__bio {
+    font-size: clamp(22px, 2vw, 36px);
+    line-height: 1.2;
+    margin: 55px auto 0;
+    max-width: 1180px;
+  }
+
+  .about-partner__bio p {
+    margin: 0 0 1em;
+  }
+
+  .about-partner__lead {
+    font-weight: bold;
+  }
+
+  .about-partner__lead::first-letter {
+    float: left;
+    font-size: 3em;
+    line-height: 0.8;
+    padding-right: 0.05em;
+  }
+
+  @media (max-width: 700px) {
+    .about-partner {
+      padding: 32px 16px 48px;
+    }
+
+    .about-partner__header {
+      background-size: 200px auto;
+      padding: 60px 0 36px;
+    }
+
+    .about-partner__download {
+      margin-top: 24px;
+    }
+
+    .about-partner__bio {
+      margin-top: 40px;
+    }
+  }
+
+  .uppercase {
+    text-transform: uppercase;
+  }
+</style>
+
+<section class="about-partner" aria-labelledby="about-partner-heading">
+  <header class="about-partner__header">
+    <h1 class="about-partner__heading" id="about-partner-heading">
+      First Partner of California <span>Jennifer Siebel Newsom</span>
+    </h1>
+  </header>
+  <figure class="about-partner__portrait">
+    <img
+      src="/images/jennifer-sibel-newsom.webp"
+      width="600"
+      height="900"
+      alt="First Partner Jennifer Siebel Newsom at a podium"
+    />
+    <figcaption>
+      <a
+        class="about-partner__download"
+        href="/images/jennifer-sibel-newsom.jpg"
+        download
+      >
+        Download the official portrait
+      </a>
+    </figcaption>
+  </figure>
+  <div class="about-partner__bio">
+    <p class="about-partner__lead">
+      <span class="uppercase">During her tenure as first partner</span>,<br />
+      Jennifer Siebel Newsom, insert copy here.
+    </p>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+      tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+      veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+      commodo consequat.
+    </p>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+      tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+      veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+      commodo consequat.
+    </p>
+  </div>
+</section>
+
+      </main>
+    </div>
+    <style>
   .gov-footer {
     background: #091832;
     color: #fff;

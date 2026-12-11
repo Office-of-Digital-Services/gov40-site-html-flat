@@ -21,12 +21,11 @@ URL discovery and validation artifacts alongside the source pages.
 - `gov-ca-gov-captures/` — Eleventy's source pages, including original rendered
   captures and the manifest's explicitly recorded edited capture. These are not
   ready to serve directly and can contain production tracking code.
-- `eleventy.config.js` — builds approved capture records to `_site/` using the
-  existing link rewriting and tracking removal. `_site/` is not checked in.
+- `eleventy.config.js` — builds approved capture records to `docs/` using the
+  existing link rewriting and tracking removal. Test and spec files are
+  excluded from Eleventy input.
 - `gov-ca-gov-manifest.json` — pilot capture and output provenance, verification
   status, and exceptions; the manifest format is not yet finalized.
-- `src/scripts/flatten_gov_site.mjs` — pilot capture, rewriting, and
-  automated verification runner.
 - `src/scripts/validate_gov_links.mjs` — resumable HEAD-request validator.
 - `src/scripts/validate_gov_links.test.mjs` — focused tests using a local curl
   stub; tests do not make network requests.
@@ -131,7 +130,7 @@ npm run build
 npm start
 ```
 
-The build writes to `_site/`; `npm start` serves it with live reload. Use
+The build writes to `docs/`; `npm start` serves it with live reload. Use
 `FLATTEN_BROWSER_CHANNEL` to select another installed Playwright Chromium
 channel. For example, install Playwright's browser with
 `npx playwright-core install chromium` and set `FLATTEN_BROWSER_CHANNEL=chromium`.
@@ -141,14 +140,12 @@ Gov.ca.gov during the build.
 Only manifest records with `outputStatus: "generated"` are published. The
 contest galleries and feed remain excluded pending their documented issues.
 For new captures, use the batch runner and restart Eleventy after updating the
-manifest. Remove stale files from `_site/` before a fresh build when pages are
-removed or made ineligible; Eleventy does not clean that directory. The
-existing VS Code preview task continues to serve the legacy `docs/` output.
+manifest. The existing VS Code preview task continues to serve the legacy `docs/` output.
 
 ## Publish with GitHub Pages
 
 In the repository's **Settings → Pages**, set **Build and deployment → Source**
-to **GitHub Actions**. The Pages workflow builds and publishes `_site/` on
+to **GitHub Actions**. The Pages workflow builds and publishes `docs/` on
 pushes to `main` and can also be started manually from the **Actions** tab.
 It publishes only the generated site, not the original captures.
 
