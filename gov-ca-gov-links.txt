@@ -5793,6 +5793,7 @@ https://www.gov.ca.gov/2026/12/09/governor-newsom-california-leadership-slam-tru
 https://www.gov.ca.gov/2026/12/10/governor-newsom-helps-californians-keep-essential-benefits-building-on-californias-healthcare-legacy/
 https://www.gov.ca.gov/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/
 https://www.gov.ca.gov/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/
+https://www.gov.ca.gov/2026/12/10/what-theyre-saying-broad-coalition-rallies-behind-california-as-trump-targets-our-coast/
 https://www.gov.ca.gov/about/
 https://www.gov.ca.gov/about/cabinet/
 https://www.gov.ca.gov/about/first-partner/
@@ -5806,6 +5807,7 @@ https://www.gov.ca.gov/about/first-partner/ca-for-all-women/equal-pay/
 https://www.gov.ca.gov/about/first-partner/me-to-we/
 https://www.gov.ca.gov/about/first-partner/page/2/
 https://www.gov.ca.gov/about/first-partner/page/3/
+https://www.gov.ca.gov/about/first-partner/page/4/
 https://www.gov.ca.gov/about/orgchart/
 https://www.gov.ca.gov/accessibility/
 https://www.gov.ca.gov/all-stories/
@@ -5829,6 +5831,7 @@ https://www.gov.ca.gov/category/content-types/housing-and-homelessness/
 https://www.gov.ca.gov/category/content-types/housing-and-homelessness/feed/
 https://www.gov.ca.gov/category/content-types/housing-and-homelessness/page/2/
 https://www.gov.ca.gov/category/content-types/page/2/
+https://www.gov.ca.gov/category/content-types/page/3/
 https://www.gov.ca.gov/category/content-types/public-safety/
 https://www.gov.ca.gov/category/content-types/public-safety/feed/
 https://www.gov.ca.gov/category/content-types/public-safety/page/2/
@@ -5838,6 +5841,7 @@ https://www.gov.ca.gov/category/executive-orders/page/2/
 https://www.gov.ca.gov/category/executive-orders/page/3/
 https://www.gov.ca.gov/category/featured/
 https://www.gov.ca.gov/category/featured/page/2/
+https://www.gov.ca.gov/category/featured/page/3/
 https://www.gov.ca.gov/category/first-partner/
 https://www.gov.ca.gov/category/first-partner/feed/
 https://www.gov.ca.gov/category/first-partner/page/2/
@@ -5947,6 +5951,7 @@ https://www.gov.ca.gov/newsroom/page/332/
 https://www.gov.ca.gov/newsroom/page/35/
 https://www.gov.ca.gov/newsroom/page/37/
 https://www.gov.ca.gov/newsroom/page/39/
+https://www.gov.ca.gov/newsroom/page/4/
 https://www.gov.ca.gov/newsroom/page/40/
 https://www.gov.ca.gov/newsroom/page/43/
 https://www.gov.ca.gov/newsroom/page/46/
@@ -6030,9 +6035,11 @@ https://www.gov.ca.gov/tag/health-care/page/4/
 https://www.gov.ca.gov/tag/housing-homelessness/
 https://www.gov.ca.gov/tag/housing-homelessness/feed/
 https://www.gov.ca.gov/tag/housing-homelessness/page/2/
+https://www.gov.ca.gov/tag/housing-homelessness/page/3/
 https://www.gov.ca.gov/tag/international-partnerships/
 https://www.gov.ca.gov/tag/international-partnerships/feed/
 https://www.gov.ca.gov/tag/international-partnerships/page/2/
+https://www.gov.ca.gov/tag/international-partnerships/page/3/
 https://www.gov.ca.gov/tag/la-fires/
 https://www.gov.ca.gov/tag/la-fires/feed/
 https://www.gov.ca.gov/tag/la-fires/page/2/
@@ -6052,6 +6059,7 @@ https://www.gov.ca.gov/tag/public-safety/page/2/
 https://www.gov.ca.gov/tag/public-safety/page/3/
 https://www.gov.ca.gov/tag/spanish/
 https://www.gov.ca.gov/tag/spanish/page/2/
+https://www.gov.ca.gov/tag/spanish/page/3/
 https://www.gov.ca.gov/tag/technology/
 https://www.gov.ca.gov/tag/technology/feed/
 https://www.gov.ca.gov/tag/technology/page/2/
@@ -6059,7 +6067,9 @@ https://www.gov.ca.gov/tag/technology/page/3/
 https://www.gov.ca.gov/tag/transportation-infrastructure/
 https://www.gov.ca.gov/tag/transportation-infrastructure/feed/
 https://www.gov.ca.gov/tag/transportation-infrastructure/page/2/
+https://www.gov.ca.gov/tag/transportation-infrastructure/page/3/
 https://www.gov.ca.gov/tag/water/
 https://www.gov.ca.gov/tag/water/feed/
 https://www.gov.ca.gov/tag/water/page/2/
+https://www.gov.ca.gov/tag/water/page/3/
 https://www.gov.ca.gov/translate/
