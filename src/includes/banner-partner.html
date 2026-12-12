@@ -1,0 +1,112 @@
+<style>
+  .partner-banner {
+    align-items: center;
+    background:
+      linear-gradient(to right, transparent 40%, rgba(0, 0, 0, 0.4)),
+      url("/images/banner-first-partner.webp") center top / cover no-repeat
+        #192319;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    min-height: min(54vw, 1016px);
+    padding: 5% 3.5%;
+  }
+
+  .partner-banner__content {
+    color: #fff;
+    font-family: Garamond, "Times New Roman", serif;
+    max-width: 900px;
+    text-align: center;
+    width: 44%;
+  }
+
+  .partner-banner__seal {
+    height: auto;
+    max-width: 340px;
+    width: 40%;
+  }
+
+  .partner-banner__heading {
+    font-size: clamp(24px, 2.2vw, 46px);
+    line-height: 1.15;
+    margin: 48px 0 64px;
+    text-transform: uppercase;
+  }
+
+  .partner-banner__heading span {
+    display: block;
+    font-size: 1.8em;
+    margin-top: 40px;
+  }
+
+  .partner-banner__link {
+    background: #9f712d;
+    border: 2px solid #fff;
+    border-radius: 18px;
+    color: #fff;
+    display: inline-block;
+    font-size: clamp(24px, 2.5vw, 46px);
+    font-weight: bold;
+    padding: 18px 54px;
+    text-decoration: none;
+  }
+
+  .partner-banner__link:hover {
+    background: #79541f;
+  }
+
+  .partner-banner__link:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 700px) {
+    .partner-banner {
+      align-items: end;
+      background-position:
+        center,
+        20% top;
+      min-height: 600px;
+      padding: 270px 16px 32px;
+    }
+
+    .partner-banner__content {
+      background: rgba(0, 0, 0, 0.65);
+      box-sizing: border-box;
+      padding: 20px 12px;
+      width: 100%;
+    }
+
+    .partner-banner__seal {
+      max-width: 150px;
+    }
+
+    .partner-banner__heading {
+      margin: 16px 0 24px;
+    }
+
+    .partner-banner__heading span {
+      font-size: 1.5em;
+      margin-top: 16px;
+    }
+
+    .partner-banner__link {
+      padding: 12px 40px;
+    }
+  }
+</style>
+
+<section class="partner-banner" aria-labelledby="partner-banner-heading">
+  <div class="partner-banner__content">
+    <img class="partner-banner__seal" src="/images/governor-seal.svg" alt="" />
+    <h1 class="partner-banner__heading" id="partner-banner-heading">
+      Welcome to the Office of the First Partner of California
+      <span>Jennifer Siebel Newsom</span>
+    </h1>
+    <a
+      class="partner-banner__link"
+      href="/about/first-partner/about-first-partner/"
+      >About</a
+    >
+  </div>
+</section>
