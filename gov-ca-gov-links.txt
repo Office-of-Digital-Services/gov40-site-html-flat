@@ -5805,6 +5805,7 @@ https://www.gov.ca.gov/2026/12/08/expanding-opportunities-governor-newsom-launch
 https://www.gov.ca.gov/2026/12/08/governor-newsom-releases-blueprint-to-protect-californians-at-the-pump-and-compete-for-the-clean-energy-economy/
 https://www.gov.ca.gov/2026/12/09/delta-conveyance-project-clears-major-milestone-advances-toward-project-implementation/
 https://www.gov.ca.gov/2026/12/09/governor-newsom-california-leadership-slam-trumps-attempt-to-hold-californias-coast-hostage-for-his-corporate-cronies-warn-other-coastal-states-could-be-next/
+https://www.gov.ca.gov/2026/12/10/governor-newsom-announces-appointments-12-10-2026/
 https://www.gov.ca.gov/2026/12/10/governor-newsom-helps-californians-keep-essential-benefits-building-on-californias-healthcare-legacy/
 https://www.gov.ca.gov/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/
 https://www.gov.ca.gov/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/
@@ -5855,6 +5856,7 @@ https://www.gov.ca.gov/category/executive-orders/feed/
 https://www.gov.ca.gov/category/executive-orders/page/2/
 https://www.gov.ca.gov/category/executive-orders/page/3/
 https://www.gov.ca.gov/category/featured/
+https://www.gov.ca.gov/category/featured/on-the-record/
 https://www.gov.ca.gov/category/featured/page/2/
 https://www.gov.ca.gov/category/featured/page/3/
 https://www.gov.ca.gov/category/first-partner/
@@ -5926,13 +5928,17 @@ https://www.gov.ca.gov/newsroom/page/108/
 https://www.gov.ca.gov/newsroom/page/109/
 https://www.gov.ca.gov/newsroom/page/11/
 https://www.gov.ca.gov/newsroom/page/112/
+https://www.gov.ca.gov/newsroom/page/113/
 https://www.gov.ca.gov/newsroom/page/114/
 https://www.gov.ca.gov/newsroom/page/115/
+https://www.gov.ca.gov/newsroom/page/116/
 https://www.gov.ca.gov/newsroom/page/117/
+https://www.gov.ca.gov/newsroom/page/12/
 https://www.gov.ca.gov/newsroom/page/13/
 https://www.gov.ca.gov/newsroom/page/130/
 https://www.gov.ca.gov/newsroom/page/134/
 https://www.gov.ca.gov/newsroom/page/138/
+https://www.gov.ca.gov/newsroom/page/139/
 https://www.gov.ca.gov/newsroom/page/140/
 https://www.gov.ca.gov/newsroom/page/143/
 https://www.gov.ca.gov/newsroom/page/148/
@@ -5942,6 +5948,7 @@ https://www.gov.ca.gov/newsroom/page/160/
 https://www.gov.ca.gov/newsroom/page/169/
 https://www.gov.ca.gov/newsroom/page/17/
 https://www.gov.ca.gov/newsroom/page/175/
+https://www.gov.ca.gov/newsroom/page/18/
 https://www.gov.ca.gov/newsroom/page/180/
 https://www.gov.ca.gov/newsroom/page/19/
 https://www.gov.ca.gov/newsroom/page/2/
@@ -5958,12 +5965,15 @@ https://www.gov.ca.gov/newsroom/page/29/
 https://www.gov.ca.gov/newsroom/page/3/
 https://www.gov.ca.gov/newsroom/page/30/
 https://www.gov.ca.gov/newsroom/page/300/
+https://www.gov.ca.gov/newsroom/page/31/
 https://www.gov.ca.gov/newsroom/page/311/
 https://www.gov.ca.gov/newsroom/page/32/
 https://www.gov.ca.gov/newsroom/page/33/
 https://www.gov.ca.gov/newsroom/page/331/
 https://www.gov.ca.gov/newsroom/page/332/
+https://www.gov.ca.gov/newsroom/page/34/
 https://www.gov.ca.gov/newsroom/page/35/
+https://www.gov.ca.gov/newsroom/page/36/
 https://www.gov.ca.gov/newsroom/page/37/
 https://www.gov.ca.gov/newsroom/page/39/
 https://www.gov.ca.gov/newsroom/page/4/
