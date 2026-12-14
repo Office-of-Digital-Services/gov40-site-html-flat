@@ -1,8 +1,8 @@
 # Gov.ca.gov flat HTML archive
 
 This repository continues the Gov.ca.gov archiving work started in
-`cagovportal`. It keeps the URL discovery and validation artifacts alongside
-the rendered HTML pages, separate from the Eleventy source repository.
+`cagovportal`. Eleventy builds the site from the captured HTML, keeping the
+URL discovery and validation artifacts alongside the source pages.
 
 ## Contents
 
@@ -16,15 +16,16 @@ the rendered HTML pages, separate from the Eleventy source repository.
 - `gov-ca-gov-validation/` — resumable validation results and URL lists grouped
   by HTTP status. `results.json` retains redirect destinations and final
   statuses.
-- `docs/` — generated HTML and cleaned shared scripts for the
-  pilot pages. This is a sample, not the full archive.
-- `gov-ca-gov-captures/` — original rendered captures for a pilot batch,
-  kept separate from the rewritten site. These are not ready-to-serve pages
-  and can contain the source site's production tracking code.
+- `docs/` — the existing checked-in pilot output, retained for the batch runner.
+  This is a sample, not the full archive.
+- `gov-ca-gov-captures/` — Eleventy's source pages, including original rendered
+  captures and the manifest's explicitly recorded edited capture. These are not
+  ready to serve directly and can contain production tracking code.
+- `eleventy.config.js` — builds approved capture records to `docs/` using the
+  existing link rewriting and tracking removal. Test and spec files are
+  excluded from Eleventy input.
 - `gov-ca-gov-manifest.json` — pilot capture and output provenance, verification
   status, and exceptions; the manifest format is not yet finalized.
-- `src/scripts/flatten_gov_site.mjs` — pilot capture, rewriting, and
-  automated verification runner.
 - `src/scripts/validate_gov_links.mjs` — resumable HEAD-request validator.
 - `src/scripts/validate_gov_links.test.mjs` — focused tests using a local curl
   stub; tests do not make network requests.
@@ -120,26 +121,41 @@ validation results.
 Run only one validator at a time. Review `git diff` after a run because it may
 update the URL list and validation files.
 
-## Preview locally
+## Build and preview with Eleventy
 
-With Python 3 installed, open the VS Code Command Palette and choose
-**Tasks: Run Task**, then **Serve Gov.ca.gov flat site**. The server serves
-`docs/` at [http://localhost:8000](http://localhost:8000). Stop it
-from the VS Code terminal with Ctrl+C.
-
-You can also press F5 and select **Preview Gov.ca.gov flat site** under
-**Run and Debug**. This starts the same server and opens the site in Chrome.
-
-The same preview can be started from a terminal:
+Install Node.js dependencies with `npm ci` and Microsoft Edge, then run:
 
 ```sh
-python3 -m http.server 8000 --directory docs
+npm run build
+npm start
 ```
+
+The build writes to `docs/`; `npm start` serves it with live reload and skips
+building captures in the 2019–2025 year folders for faster review. Other
+years and pages are still built. Existing files in `docs/` are not removed,
+so older pages from a previous build may still be served without being updated.
+Eleventy overwrites generated files without checking their recorded hashes;
+review local edits before running it. Use `npm run build` to build all approved
+pages, including those years. Use
+`FLATTEN_BROWSER_CHANNEL` to select another installed Playwright Chromium
+channel. For example, install Playwright's browser with
+`npx playwright-core install chromium` and set `FLATTEN_BROWSER_CHANNEL=chromium`.
+The browser runs the DOM-based cleaner; it does not capture pages or contact
+Gov.ca.gov during the build.
+
+Only manifest records with `outputStatus: "generated"` are published. The
+contest galleries and feed remain excluded pending their documented issues.
+Eleventy inserts the shared header and footer from `src/includes/` at build
+time without changing captures. The homepage already uses includes; the
+Priorities page keeps its existing header and search, and WordPress embeds
+retain their original layout. The batch runner does not apply these includes.
+For new captures, use the batch runner and restart Eleventy after updating the
+manifest. The existing VS Code preview task continues to serve the legacy `docs/` output.
 
 ## Publish with GitHub Pages
 
 In the repository's **Settings → Pages**, set **Build and deployment → Source**
-to **GitHub Actions**. The Pages workflow publishes `docs/` on
+to **GitHub Actions**. The Pages workflow builds and publishes `docs/` on
 pushes to `main` and can also be started manually from the **Actions** tab.
 It publishes only the generated site, not the original captures.
 

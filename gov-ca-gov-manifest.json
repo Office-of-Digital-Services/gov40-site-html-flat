@@ -1662,14 +1662,15 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7"
+        "pilot-8",
+        "nunjucks-footer"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending",
+      "verification": "footer visually checked; footer image loading and keyboard link navigation verified; known tracker requests checked; broader page review pending",
       "finalUrl": "https://www.gov.ca.gov/newsroom/",
       "captureDate": "2026-12-10T22:33:58.091Z",
       "captureSha256": "10db1f0ba38875bfc808fe079703f29d1568970b542ffa60e1ad87b1a8b8df25",
       "title": "News | Governor of California",
-      "outputSha256": "0078556dc79f77f39deceeeb38020db9ce384f84c914bc29ca3d270aa5aa7f61",
+      "outputSha256": "e0fd034650d787ba17bdf3ab0e109901dd0382170bb6f7fceb8041fbc6dfffa4",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -1683,6 +1684,8 @@
         "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
         "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
         "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/js/frontend/analytics.min.js?ver=2.0.5.3",
+        "https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/pro/js/frontend/analytics-pro.min.js?ver=2.0.5.3",
         "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
         "noscript:inline-tracking",
         "script:inline-tracking"

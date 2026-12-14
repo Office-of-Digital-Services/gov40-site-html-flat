@@ -1,0 +1,99 @@
+<style>
+  .gov-banner {
+    align-items: center;
+    background: #39434c url("/images/banner-governor.webp") center / cover
+      no-repeat;
+    box-sizing: border-box;
+    display: flex;
+    min-height: min(55vw, 1016px);
+    padding: 8% 3.5%;
+  }
+
+  .gov-banner__content {
+    color: #fff;
+    font-family: Garamond, "Times New Roman", serif;
+    max-width: 710px;
+    text-align: center;
+    width: 40%;
+  }
+
+  .gov-banner__seal {
+    height: auto;
+    max-width: 280px;
+    width: 40%;
+  }
+
+  .gov-banner__heading {
+    background: rgba(0, 0, 0, 0.65);
+    font-size: clamp(24px, 2.5vw, 46px);
+    line-height: 1.15;
+    margin: 20px 0 40px;
+    padding: 20px;
+    text-transform: uppercase;
+  }
+
+  .gov-banner__heading span {
+    display: block;
+    font-size: 1.5em;
+  }
+
+  .gov-banner__link {
+    background: #9f712d;
+    border: 2px solid #fff;
+    border-radius: 18px;
+    color: #fff;
+    display: inline-block;
+    font-size: clamp(24px, 2.5vw, 46px);
+    font-weight: bold;
+    padding: 18px 54px;
+    text-decoration: none;
+  }
+
+  .gov-banner__link:hover {
+    background: #79541f;
+  }
+
+  .gov-banner__link:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 700px) {
+    .gov-banner {
+      align-items: end;
+      background-position: 65% center;
+      min-height: 600px;
+      padding: 32px 16px;
+    }
+
+    .gov-banner__content {
+      width: 100%;
+    }
+
+    .gov-banner__seal {
+      max-width: 150px;
+    }
+
+    .gov-banner__heading {
+      margin: 16px 0 24px;
+    }
+
+    .gov-banner__link {
+      padding: 12px 40px;
+    }
+  }
+</style>
+
+<section class="gov-banner" aria-labelledby="gov-banner-heading">
+  <div class="gov-banner__content">
+    <img
+      class="gov-banner__seal"
+      src="/images/governor-seal.svg"
+      alt="Governor seal"
+    />
+    <h1 class="gov-banner__heading" id="gov-banner-heading">
+      Welcome to the Office of California Governor <span>Gavin Newsom</span>
+    </h1>
+    <a class="gov-banner__link" href="/about/">About</a>
+  </div>
+</section>

@@ -1,0 +1,190 @@
+<style>
+  .gov-footer {
+    background: #9f712d;
+    color: #fff;
+    font-family: "Century Gothic", "Avenir Next", sans-serif;
+    padding: 60px 24px 24px;
+  }
+
+  .gov-footer__inner {
+    margin: 0 auto;
+    max-width: 1150px;
+  }
+
+  .gov-footer__brand {
+    text-align: center;
+  }
+
+  .gov-footer__signature {
+    display: block;
+    height: auto;
+    margin: 0 auto;
+    width: 250px;
+  }
+
+  .gov-footer__copyright {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 52px 0 42px;
+    text-transform: uppercase;
+  }
+
+  .gov-footer__bear {
+    display: block;
+    height: auto;
+    margin: 0 auto 34px;
+    width: 52px;
+  }
+
+  .gov-footer__columns {
+    display: grid;
+    gap: 36px 64px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gov-footer__columns h2 {
+    color: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 24px;
+  }
+
+  .gov-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .gov-footer__columns li {
+    line-height: 1.55;
+  }
+
+  .gov-footer a {
+    color: inherit;
+    font-size: 17px;
+    text-decoration: none;
+  }
+
+  .gov-footer a:hover,
+  .gov-footer a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .gov-footer a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+
+  .gov-footer .gov-footer__utility {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 0;
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  .gov-footer__utility li {
+    padding: 0 16px;
+  }
+
+  .gov-footer__utility li + li {
+    border-left: 1px solid currentColor;
+  }
+
+  @media (max-width: 600px) {
+    .gov-footer {
+      padding: 48px 24px 28px;
+    }
+
+    .gov-footer__copyright {
+      margin: 36px 0;
+    }
+
+    .gov-footer__columns {
+      gap: 28px;
+      grid-template-columns: 1fr;
+    }
+
+    .gov-footer__columns h2 {
+      margin-bottom: 12px;
+    }
+
+    .gov-footer .gov-footer__utility {
+      gap: 8px 16px;
+    }
+
+    .gov-footer__utility li {
+      padding: 0;
+    }
+
+    .gov-footer__utility li + li {
+      border-left: 0;
+    }
+  }
+</style>
+
+<footer class="gov-footer">
+  <div class="gov-footer__inner">
+    <div class="gov-footer__brand">
+      <img
+        class="gov-footer__signature"
+        src="/images/signature-first-partner.svg"
+        alt="First Partner signature"
+      />
+      <p class="gov-footer__copyright">
+        Copyright &copy; 2026 Office of Governor Gavin Newsom - All rights
+        reserved.
+      </p>
+      <img class="gov-footer__bear" src="/images/bear.svg" alt="" />
+    </div>
+
+    <nav class="gov-footer__columns" aria-label="Footer navigation">
+      <div>
+        <h2>About the Governor</h2>
+        <ul>
+          <li><a href="/about/">The Governor</a></li>
+          <li><a href="/about/cabinet/">Governor&rsquo;s Cabinet</a></li>
+          <li>
+            <a href="/priorities-and-progress/progress/"
+              >Governor&rsquo;s Results</a
+            >
+          </li>
+          <li><a href="/priorities-and-progress/priorities/">Priorities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About the First Partner</h2>
+        <ul>
+          <li><a href="/about/first-partner/">The First Partner</a></li>
+          <li>
+            <a href="/about/first-partner/">First Partner&rsquo;s results</a>
+          </li>
+          <li><a href="/about/first-partner/">First Partner initiatives</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Clemency &amp; Parole</h2>
+        <ul>
+          <li><a href="/clemency/">Clemency</a></li>
+          <li><a href="/clemency/parole/">Parole</a></li>
+          <li>
+            <a href="/clemency/rewards-for-unsolved-crimes/"
+              >Rewards for unsolved cases</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <nav aria-label="Legal and site information">
+      <ul class="gov-footer__utility">
+        <li><a href="/">Home</a></li>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/conditions-of-use/">Terms</a></li>
+        <li><a href="/sitemap/">Sitemap</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
