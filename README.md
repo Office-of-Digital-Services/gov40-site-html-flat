@@ -120,6 +120,34 @@ validation results.
 Run only one validator at a time. Review `git diff` after a run because it may
 update the URL list and validation files.
 
+## Compare and stage uploaded files
+
+The ignored `imagework/original/wp-content/uploads/` directory holds the
+downloaded uploads. Run the following after generating or updating pages:
+
+```sh
+node src/scripts/verify_uploads.mjs
+```
+
+The script scans generated HTML, including responsive image candidates, social
+media images, and linked documents, and follows locally available upload
+stylesheets. It copies matching files into
+`imagework/verified/wp-content/uploads/`, preserves their paths, verifies their
+SHA-256 hashes, and refuses to replace a different existing file. The
+`gov-ca-gov-upload-verification.json` report lists
+matches, missing files, references only in the existing inventory, and
+stylesheets that could not be inspected locally. The script does not remove
+old files from `verified`; review any leftovers before deployment.
+
+This is a static first pass, not proof that other uploads are unused. External
+stylesheets, JavaScript-generated paths, runtime requests, CSS parsing edge
+cases, uncaptured pages, and image variants not explicitly referenced need
+additional review. Original captures are not scanned because they may include
+removed production tracking. Re-run the comparison as the archive grows and
+test the staged site before excluding anything from the source download.
+Copying does not rewrite pages: deploy the verified `wp-content/uploads/` at
+the corresponding site path and update asset references separately.
+
 ## Preview locally
 
 With Python 3 installed, open the VS Code Command Palette and choose
