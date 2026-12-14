@@ -257,15 +257,21 @@ later.
   changed for matching.
 - Normalize Gov.ca.gov URLs that remain absolute to `https://www.gov.ca.gov`.
   This also applies to asset URLs and URL-valued metadata; preserve their paths,
-  query strings, and fragments. Listed page links still become local routes.
+  query strings, and fragments, except for protocol-relative `href` values.
+  Listed page links still become local routes.
+- Use HTTPS for links and other URL references to `ca.gov` and its subdomains,
+  retaining their hostnames, paths, query strings, and fragments except for the
+  Gov.ca.gov canonicalization above. Preserve protocol-relative `href` values;
+  other protocol-relative references are converted.
 - For a listed page, use a relative route to the matching page under
   `docs/`. Map `/` to `index.html` and `/section/page/` to
   `section/page/index.html`; omit `index.html` from links. Preserve the
   original query string and fragment in the rewritten link.
 - If a Gov.ca.gov page link is not in the list, keep it as an absolute URL on
-  `https://www.gov.ca.gov`. This includes redirect sources removed from the
-  list; the validator's redirect results do not implicitly add rewrite rules.
-- Leave links to other domains and non-HTTP schemes unchanged.
+  `https://www.gov.ca.gov`, or preserve its protocol-relative `href`. This
+  includes redirect sources removed from the list; the validator's redirect
+  results do not implicitly add rewrite rules.
+- Leave links to non-California domains and non-HTTP schemes unchanged.
 - Divi AJAX pagination controls become ordinary links; their query strings and
   fragments are preserved.
 

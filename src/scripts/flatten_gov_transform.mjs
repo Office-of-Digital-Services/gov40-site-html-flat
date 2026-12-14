@@ -1,6 +1,6 @@
 import path from "node:path";
 
-export const transformationVersion = "pilot-8";
+export const transformationVersion = "pilot-10";
 
 export function outputPathForUrl(url) {
   const parsed = new URL(url);
@@ -40,8 +40,12 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
     const linkedPaths = new Set();
     const isGov = url => ["gov.ca.gov", "www.gov.ca.gov"].includes(url.hostname);
     const isHttp = url => ["http:", "https:"].includes(url.protocol);
-    const canonicalGovUrl = value => value.replace(
-      /^https?:\/\/(?:www\.)?gov\.ca\.gov(?=[/?#]|$)/i, "https://www.gov.ca.gov");
+    const normalizeStateUrl = value => value
+      .replace(/^(?:http:)?\/\/(?=(?:[a-z0-9-]+\.)*ca\.gov(?=[:/?#]|$))/i, "https://")
+      .replace(/^https:\/\/(?:www\.)?gov\.ca\.gov(?=[:/?#]|$)/i, "https://www.gov.ca.gov");
+    const normalizeStateReferences = value => value.replace(
+      /(^|[\s("'`])((?:https:\/\/gov\.ca\.gov|(?:http:)?\/\/(?:[a-z0-9-]+\.)*ca\.gov))(?=[:/?#\s)"'`]|$)/gi,
+      (_, prefix, url) => prefix + normalizeStateUrl(url));
     const tracker = value => /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i.test(value);
     const assetPath = pathname => /^\/(?:wp-content|wp-includes)\//i.test(pathname) ||
       /\.(?:pdf|jpe?g|png|gif|webp|svg|ico|css|js|mjs|woff2?|ttf|eot|mp4|mp3|zip|docx?|xlsx?)$/i.test(pathname);
@@ -56,7 +60,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
     const assetUrl = (value, record = true) => {
       if (!value || value.startsWith("#")) return value;
       const url = new URL(value, base);
-      if (!isHttp(url) || !isGov(url)) return value;
+      if (!isHttp(url) || !isGov(url)) return normalizeStateUrl(value);
       url.protocol = "https:";
       url.hostname = "www.gov.ca.gov";
       if (record) assets.add(url.href);
@@ -114,14 +118,15 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
       const listedPath = allowed.has(url.pathname) ? url.pathname :
         slashedPath && allowed.has(slashedPath) ? slashedPath : null;
       if (assetPath(url.pathname)) {
-        anchor.setAttribute("href", assetUrl(value));
+        const resolved = assetUrl(value);
+        if (!value.startsWith("//")) anchor.setAttribute("href", resolved);
       } else if (listedPath) {
         linkedPaths.add(listedPath);
         anchor.setAttribute("href", relativePage(listedPath) + url.search + url.hash);
       } else {
         url.protocol = "https:";
         url.hostname = "www.gov.ca.gov";
-        anchor.setAttribute("href", url.href);
+        if (!value.startsWith("//")) anchor.setAttribute("href", url.href);
         discoveries.add(url.origin + url.pathname);
       }
     }
@@ -148,7 +153,8 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
           const isAssetLink = element.tagName !== "LINK" ||
             rel.some(token => ["stylesheet", "icon", "apple-touch-icon", "apple-touch-icon-precomposed", "modulepreload"].includes(token)) ||
             (rel.includes("preload") && ["script", "style", "image", "font", "audio", "video"].includes(element.getAttribute("as")));
-          element.setAttribute(attribute, assetUrl(value, isAssetLink));
+          const resolved = assetUrl(value, isAssetLink);
+          if (attribute !== "href" || !value.startsWith("//")) element.setAttribute(attribute, resolved);
         }
       }
     }
@@ -225,13 +231,14 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
         removed.add("google-translate:gaTrack");
       }
       script.textContent = script.textContent.replace(
-        /(["'`])https?:\/\/(?:www\.)?gov\.ca\.gov(?=[/?#]|\1)/gi,
-        (_, quote) => `${quote}https://www.gov.ca.gov`);
+        /(["'`])((?:https?:\/\/(?:www\.)?gov\.ca\.gov|(?:http:)?\/\/(?:[a-z0-9-]+\.)*ca\.gov))(?=[:/?#]|\1)/gi,
+        (_, quote, url) => quote + normalizeStateUrl(url));
     }
 
     for (const element of doc.querySelectorAll("*")) {
       for (const attribute of element.attributes) {
-        const normalized = canonicalGovUrl(attribute.value);
+        if (attribute.name === "href" && attribute.value.startsWith("//")) continue;
+        const normalized = normalizeStateReferences(attribute.value);
         if (normalized !== attribute.value) element.setAttribute(attribute.name, normalized);
       }
     }
@@ -239,9 +246,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
     while (textNodes.nextNode()) {
       const node = textNodes.currentNode;
       if (node.parentElement?.closest("script, style, textarea")) continue;
-      node.nodeValue = node.nodeValue.replace(
-        /(^|[\s("'`])(?:http:\/\/(?:www\.)?gov\.ca\.gov|https:\/\/gov\.ca\.gov)(?=[/?#\s)"'`]|$)/gi,
-        (_, prefix) => `${prefix}https://www.gov.ca.gov`);
+      node.nodeValue = normalizeStateReferences(node.nodeValue);
     }
 
     const navigation = doc.querySelector("header .navigation");
