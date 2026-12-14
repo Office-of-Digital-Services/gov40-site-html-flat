@@ -5209,14 +5209,15 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7"
+        "pilot-7",
+        "canonical-gov-urls-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending",
+      "verification": "automatic checks passed; visual and page-specific review pending; canonical URL normalization: offline search keyboard and known tracker checks passed; visual review pending; canonical PDF navigation checked offline",
       "finalUrl": "https://www.gov.ca.gov/2026/10/16/governor-newsom-supports-nearly-700000-earn-and-learn-opportunities-announces-49000-new-apprenticeships-for-californians/",
       "captureDate": "2026-12-10T23:58:20.968Z",
       "captureSha256": "25f1d6ff784701af85d3642a6b759183a8d45b2ac9dbc5aa67c2172d2a83816d",
       "title": "Governor Newsom supports nearly 700,000 earn and learn opportunities, announces 49,000 new apprenticeships for Californians | Governor of California",
-      "outputSha256": "88531a346149a88b6690a5b3a175a62324d73da7d6565c8a3c9b7338b995d561",
+      "outputSha256": "95919d4e94538b642b399642f61ddf29fb3ecaf63c6e17ca314df6bce6320cf3",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -5245,14 +5246,15 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7"
+        "pilot-7",
+        "canonical-gov-urls-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending",
+      "verification": "automatic checks passed; visual and page-specific review pending; canonical URL normalization: offline search keyboard and known tracker checks passed; visual review pending",
       "finalUrl": "https://www.gov.ca.gov/2026/04/09/governor-newsom-expands-apprenticeships-and-workforce-training-for-more-than-60000-californians/",
       "captureDate": "2026-12-10T23:58:28.180Z",
       "captureSha256": "186560e62fefc2fe35b3a25cb91f3b20afdeced17050890f66d05b8690c6553f",
       "title": "Governor Newsom expands apprenticeships and workforce training for more than 60,000 Californians | Governor of California",
-      "outputSha256": "0457e5716debd33be23140e80e8129ded36435341888564df4a63ea261e36d6b",
+      "outputSha256": "dec18ae91e7a57c7bebdf67642c4352f2843b2a5ff5d8b9f809204366348b556",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -6469,14 +6471,15 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7"
+        "pilot-7",
+        "canonical-gov-urls-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending",
+      "verification": "automatic checks passed; visual and page-specific review pending; canonical URL normalization: offline search keyboard and known tracker checks passed; visual review pending",
       "finalUrl": "https://www.gov.ca.gov/2026/11/23/governor-newsom-calls-out-trump-for-taking-billions-away-from-victims-as-he-enriches-himself-and-pardons-wealthy-donors/",
       "captureDate": "2026-12-11T00:03:02.416Z",
       "captureSha256": "53d9ebb9ea1dcb4de3568da88d24817081180e5f90df744d85b896f589d360fa",
       "title": "Governor Newsom calls out Trump for taking billions away from victims as he enriches himself and pardons wealthy donors | Governor of California",
-      "outputSha256": "8ad099515fdcb308b5f23bd2a59dcd10a34e9f7cdeda0082344b49c0c493066a",
+      "outputSha256": "b00a851d0098fd3b91ca40610a1d300eedbf5a0e20aa5c2141c11a0f0bfc4aaa",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -182506,14 +182509,15 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7"
+        "pilot-7",
+        "canonical-gov-urls-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending",
+      "verification": "automatic checks passed; visual and page-specific review pending; canonical URL normalization: offline search keyboard and known tracker checks passed; visual review pending",
       "finalUrl": "https://www.gov.ca.gov/2025/10/20/california-strengthens-its-pipeline-for-good-paying-jobs-providing-25-million-to-train-more-than-22000-workers-through-apprenticeship-programs/",
       "captureDate": "2026-12-11T05:11:45.953Z",
       "captureSha256": "b48cb74dd8e6ce46499963dd10b34cfeb1140e2c1fb3109a7c27164c9987a589",
       "title": "California strengthens its pipeline for good-paying jobs, providing $25 million to train more than 22,000 workers through apprenticeship programs | Governor of California",
-      "outputSha256": "51a7a528d793f5f8c9fe20ba6f0d6617d4a282f8d0b25ed0b3228016d4bdb2ba",
+      "outputSha256": "5148c2ecd44dd928eab95ebdeaeb63c52ab1c98ff410d825327f893079c1355c",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -184632,14 +184636,15 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7"
+        "pilot-7",
+        "canonical-gov-urls-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending",
+      "verification": "automatic checks passed; visual and page-specific review pending; canonical URL normalization: offline search keyboard and known tracker checks passed; visual review pending",
       "finalUrl": "https://www.gov.ca.gov/2025/11/07/governor-newsom-announces-multiple-clemency-actions-2/",
       "captureDate": "2026-12-11T05:14:55.405Z",
       "captureSha256": "f010ae2cd23564776bdfe10d7f495b39d4c42666be4f287eccc9f371dc8b77eb",
       "title": "Governor Newsom announces multiple clemency actions | Governor of California",
-      "outputSha256": "87b05411c35dadc9422bc50bc01925f04c4b968204b39fce25b06ee7da0dca74",
+      "outputSha256": "c2e4148024f9a4e9b7f38463d40fb80683df41452116387cf4259ef21672e833",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -191490,14 +191495,15 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7"
+        "pilot-7",
+        "canonical-gov-urls-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending",
+      "verification": "automatic checks passed; visual and page-specific review pending; canonical URL normalization: offline search keyboard and known tracker checks passed; visual review pending",
       "finalUrl": "https://www.gov.ca.gov/2026/02/12/donald-trump-declares-the-republican-party-the-pro-pollution-party/",
       "captureDate": "2026-12-11T05:25:16.087Z",
       "captureSha256": "ed3fbbbf247b2b7c9d1e88da62d0d85205aa5733a597291f7d312c61a07c73ad",
       "title": "Donald Trump declares the Republican Party the pro-pollution party | Governor of California",
-      "outputSha256": "62479a1e4274026f4d116131e52175010b123b86a8c6073fb98d033341220a9d",
+      "outputSha256": "6bf922c550fe0d9bba694decd4ebcc2116ea1689ab119c0e062eb2892b92c4c8",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -200733,14 +200739,15 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7"
+        "pilot-7",
+        "canonical-gov-urls-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending",
+      "verification": "automatic checks passed; visual and page-specific review pending; canonical URL normalization: offline search keyboard and known tracker checks passed; visual review pending",
       "finalUrl": "https://www.gov.ca.gov/2026/06/02/trump-is-still-trying-to-rob-victims-to-pay-criminals-for-their-political-support/",
       "captureDate": "2026-12-11T05:39:17.100Z",
       "captureSha256": "e4f81f8d7844d513ab53f98a07412143bb3104140786af9bed0d685c341f876c",
       "title": "Trump is still trying to rob victims to pay criminals for their political support | Governor of California",
-      "outputSha256": "6d4288b276df98997c42b9cfdfffacae9a9c7dc425009ad26a5c9efc3343d353",
+      "outputSha256": "da5d829436ef6212c8f07ce3d719608ef60a230fcc0f41e4c80d9404faa3a2ac",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -211614,14 +211621,15 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7"
+        "pilot-7",
+        "canonical-gov-urls-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending",
+      "verification": "automatic checks passed; visual and page-specific review pending; canonical URL normalization: offline search keyboard and known tracker checks passed; visual review pending",
       "finalUrl": "https://www.gov.ca.gov/2026/10/22/governor-newsom-announces-clemency-actions-2/",
       "captureDate": "2026-12-11T05:55:24.096Z",
       "captureSha256": "e3dcc4b92b95a58ca69a7c0e84b7ce9678a0eb8c62456644160d4091f58f4529",
       "title": "Governor Newsom announces clemency actions | Governor of California",
-      "outputSha256": "06ad969083876999f806936f3e8beba4e7d9b194d3f716db011e4068033252de",
+      "outputSha256": "01663567ac85fb5a2dc3fe374e2d8e78bd405d629553a73cc2dfe1a80f23b183",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",

@@ -148,6 +148,71 @@ test the staged site before excluding anything from the source download.
 Copying does not rewrite pages: deploy the verified `wp-content/uploads/` at
 the corresponding site path and update asset references separately.
 
+### Audit upload dependencies offline
+
+Create a scenario JSON file listing the pages and optional interactions to
+exercise. For example:
+
+```json
+{
+  "pages": [
+    { "path": "/" },
+    { "path": "/priorities-and-progress/", "actions": [
+      { "type": "press", "key": "Tab" }
+    ] }
+  ],
+  "viewports": [
+    { "width": 375, "height": 812 },
+    { "width": 1440, "height": 900 }
+  ]
+}
+```
+
+Actions may be `press` with a Playwright keyboard `key` or `click` with a CSS
+`selector`. The browser scrolls each page, up to 30 viewport heights. Omit
+`viewports` to use the two sizes above. Then run:
+
+```sh
+node src/scripts/audit_upload_dependencies.mjs --scenario audit-scenario.json --output audit-results.json
+```
+
+The output must not already exist. By default, replay uses the original uploads
+to discover dependencies not yet staged; use `--uploads verified` to test the
+staged set. The report records requested URLs, upload hashes and staging
+presence, failed actions and page errors, blocked external requests, and
+whether scrolling reached the bottom. Loaded and inline scripts are hashed and
+flagged with heuristic image-related signals for manual review; blocked scripts
+cannot be inspected this way. It also checks the previous verification
+report's stylesheets for upload references and records missing and inventory-only
+entries. It never copies or deletes uploads.
+
+The browser runs offline. External dependencies are blocked unless supplied as
+reviewed local copies under `imagework/dependency-cache/`. An optional JSON
+cache manifest passed with `--cache-manifest FILE` is an array of entries:
+
+```json
+[
+  {
+    "url": "https://example.com/style.css",
+    "path": "style.css",
+    "sha256": "<64 lowercase hex characters>"
+  }
+]
+```
+
+The URL must match exactly, including its query string, but without a fragment;
+the path is relative to the cache directory. Calculate each SHA-256 from the
+reviewed file. The runner checks hashes and never downloads dependencies.
+Imported cached stylesheets are followed; inaccessible stylesheets remain
+explicitly unresolved. Do not cache or replay production tracking.
+
+This is an audit aid, not a complete simulation: blocked scripts can change page
+behavior, CSS parsing is heuristic, and only selected pages, viewports, and
+actions are exercised. Review client code and unresolved dependencies, test
+additional interactions, and check the actual staged Azure deployment before
+excluding files. A reported missing upload or blocked dependency needs review;
+it is not silently treated as a successful request.
+
 ## Preview locally
 
 With Python 3 installed, open the VS Code Command Palette and choose
@@ -190,6 +255,9 @@ later.
   If an extensionless path has no trailing slash and is not an exact match,
   also try it with a trailing slash. Paths with a file extension are not
   changed for matching.
+- Normalize Gov.ca.gov URLs that remain absolute to `https://www.gov.ca.gov`.
+  This also applies to asset URLs and URL-valued metadata; preserve their paths,
+  query strings, and fragments. Listed page links still become local routes.
 - For a listed page, use a relative route to the matching page under
   `docs/`. Map `/` to `index.html` and `/section/page/` to
   `section/page/index.html`; omit `index.html` from links. Preserve the

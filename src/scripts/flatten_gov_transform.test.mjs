@@ -152,8 +152,9 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   const page = await browser.newPage();
   const source = `<!doctype html><html><head>
     <link rel="preconnect" href="https://www.googletagmanager.com">
-    <link rel="canonical" href="https://www.gov.ca.gov/about/cabinet/">
-    <style>.x { background: url('/wp-content/a.png?x=1#y') }</style>
+    <link rel="canonical" href="https://gov.ca.gov/about/cabinet/">
+    <meta property="og:image" content="http://gov.ca.gov/wp-content/social.png?q=1#image">
+    <style>@import "http://www.gov.ca.gov/wp-content/theme.css?v=1#top"; .x { background: url('http://gov.ca.gov/wp-content/a.png?x=1#y') }</style>
     </head><body><a class="skip-link" href="#main-content">Skip to content</a><header>
     <button class="nav-toggle"></button><div class="navigation"><a href="/about/">About</a></div>
     <form><button id="close_search"></button><input id="search-box"></form>
@@ -165,13 +166,16 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     <a id="unknown-no-slash" href="/unlisted">Unlisted</a>
     <a id="external-no-slash" href="https://example.com/translate">External</a>
     <a id="unknown" href="/other/">Unknown</a>
-    <a id="pdf" href="/wp-content/doc.pdf">PDF</a>
-    <img src="/wp-content/a.png" srcset="/wp-content/a.png?resize=1280,960 1x, /wp-content/b.png 2x">
+    <a id="pdf" title="http://www.gov.ca.gov/wp-content/doc.pdf" href="http://www.gov.ca.gov/wp-content/doc.pdf">PDF</a>
+    <a id="third-party-query" href="https://example.com/?next=http://gov.ca.gov/path">Other</a>
+    <p id="text-url">Visit http://gov.ca.gov/about/?a=1#top</p>
+    <img src="https://gov.ca.gov/wp-content/a.png" srcset="http://gov.ca.gov/wp-content/a.png?resize=1280,960 1x, http://www.gov.ca.gov/wp-content/b.png 2x">
     <iframe src="https://www.youtube.com/embed/example?rel=0#video" title="Video"></iframe>
     <script src="https://www.google-analytics.com/analytics.js"></script>
     <script src="/wp-content/uploads/caweb-ext/js/siteimprove.js"></script>
     <script src="/wp-content/themes/CAWeb/build/caweb-core.min.js?ver=1"></script>
     <script>function skipTo(target) {} skipTo('#main-content');</script>
+    <script>const govAsset = "https://gov.ca.gov/wp-content/x.png?q=1#x"; const other = "https://example.com/?url=http://gov.ca.gov/x";</script>
     <script>new google.translate.TranslateElement({pageLanguage:"en", gaTrack: true});</script>
     <footer><p>Copyright <script>document.write(new Date().getFullYear())</script>2026</p></footer>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html"></iframe></noscript>
@@ -190,6 +194,12 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
       externalNoSlash: parsed.querySelector("#external-no-slash").getAttribute("href"),
       unknown: parsed.querySelector("#unknown").getAttribute("href"),
       pdf: parsed.querySelector("#pdf").getAttribute("href"),
+      pdfTitle: parsed.querySelector("#pdf").getAttribute("title"),
+      canonical: parsed.querySelector('link[rel="canonical"]').getAttribute("href"),
+      socialImage: parsed.querySelector('meta[property="og:image"]').getAttribute("content"),
+      thirdPartyQuery: parsed.querySelector("#third-party-query").getAttribute("href"),
+      textUrl: parsed.querySelector("#text-url").textContent,
+      scriptUrls: [...parsed.scripts].find(script => script.textContent.includes("const govAsset")).textContent,
       image: parsed.querySelector("img").getAttribute("src"),
       srcset: parsed.querySelector("img").getAttribute("srcset"),
       video: parsed.querySelector('iframe[title="Video"]').getAttribute("src"),
@@ -209,11 +219,19 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.equal(doc.externalNoSlash, "https://example.com/translate");
   assert.equal(doc.unknown, "https://www.gov.ca.gov/other/");
   assert.equal(doc.pdf, "https://www.gov.ca.gov/wp-content/doc.pdf");
+  assert.equal(doc.pdfTitle, "https://www.gov.ca.gov/wp-content/doc.pdf");
+  assert.equal(doc.canonical, "https://www.gov.ca.gov/about/cabinet/");
+  assert.equal(doc.socialImage, "https://www.gov.ca.gov/wp-content/social.png?q=1#image");
+  assert.equal(doc.thirdPartyQuery, "https://example.com/?next=http://gov.ca.gov/path");
+  assert.equal(doc.textUrl, "Visit https://www.gov.ca.gov/about/?a=1#top");
+  assert.match(doc.scriptUrls, /"https:\/\/www\.gov\.ca\.gov\/wp-content\/x\.png\?q=1#x"/);
+  assert.match(doc.scriptUrls, /"https:\/\/example\.com\/\?url=http:\/\/gov\.ca\.gov\/x"/);
   assert.equal(doc.image, "https://www.gov.ca.gov/wp-content/a.png");
   assert.equal(doc.srcset, "https://www.gov.ca.gov/wp-content/a.png?resize=1280,960 1x, https://www.gov.ca.gov/wp-content/b.png 2x");
   assert.equal(doc.video, "https://www.youtube-nocookie.com/embed/example?rel=0#video");
   assert.equal(doc.core, "../../assets/caweb-core.min.js");
   assert.match(doc.style, /https:\/\/www\.gov\.ca\.gov\/wp-content\/a\.png\?x=1#y/);
+  assert.match(doc.style, /@import "https:\/\/www\.gov\.ca\.gov\/wp-content\/theme\.css\?v=1#top"/);
   assert.equal(doc.tracking, 0);
   assert.doesNotMatch(doc.skipScript, /skipTo\('#main-content'\)/);
   assert.match(doc.translateScript, /gaTrack: false/);
@@ -223,6 +241,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.equal(doc.yearScript, false);
   assert.ok(!result.assets.includes("https://www.gov.ca.gov/about/cabinet/"));
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/a.png?resize=1280,960"));
+  assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/theme.css?v=1#top"));
   assert.ok(!result.assets.some(url => url.endsWith("/960")));
   assert.deepEqual(result.discoveries, [
     "https://www.gov.ca.gov/other.html",

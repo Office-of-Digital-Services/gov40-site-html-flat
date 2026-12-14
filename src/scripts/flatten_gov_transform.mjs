@@ -1,6 +1,6 @@
 import path from "node:path";
 
-export const transformationVersion = "pilot-7";
+export const transformationVersion = "pilot-8";
 
 export function outputPathForUrl(url) {
   const parsed = new URL(url);
@@ -40,6 +40,8 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
     const linkedPaths = new Set();
     const isGov = url => ["gov.ca.gov", "www.gov.ca.gov"].includes(url.hostname);
     const isHttp = url => ["http:", "https:"].includes(url.protocol);
+    const canonicalGovUrl = value => value.replace(
+      /^https?:\/\/(?:www\.)?gov\.ca\.gov(?=[/?#]|$)/i, "https://www.gov.ca.gov");
     const tracker = value => /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i.test(value);
     const assetPath = pathname => /^\/(?:wp-content|wp-includes)\//i.test(pathname) ||
       /\.(?:pdf|jpe?g|png|gif|webp|svg|ico|css|js|mjs|woff2?|ttf|eot|mp4|mp3|zip|docx?|xlsx?)$/i.test(pathname);
@@ -55,6 +57,8 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
       if (!value || value.startsWith("#")) return value;
       const url = new URL(value, base);
       if (!isHttp(url) || !isGov(url)) return value;
+      url.protocol = "https:";
+      url.hostname = "www.gov.ca.gov";
       if (record) assets.add(url.href);
       return url.href;
     };
@@ -191,6 +195,9 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
         if (!url || url.startsWith("#") || url.startsWith("data:")) return whole;
         const resolved = assetUrl(url);
         return resolved === url ? whole : `url("${resolved.replace(/"/g, "%22")}")`;
+      }).replace(/(@import\s+)(["'])([^"']+)\2/gi, (whole, prefix, quote, url) => {
+        const resolved = assetUrl(url);
+        return resolved === url ? whole : `${prefix}${quote}${resolved}${quote}`;
       });
     for (const element of doc.querySelectorAll("style")) element.textContent = rewriteCss(element.textContent);
     for (const element of doc.querySelectorAll("[style]")) {
@@ -217,6 +224,24 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
           .replace(/(autoDisplay\s*:\s*false,)[ \t]+(?=\r?\n)/g, "$1");
         removed.add("google-translate:gaTrack");
       }
+      script.textContent = script.textContent.replace(
+        /(["'`])https?:\/\/(?:www\.)?gov\.ca\.gov(?=[/?#]|\1)/gi,
+        (_, quote) => `${quote}https://www.gov.ca.gov`);
+    }
+
+    for (const element of doc.querySelectorAll("*")) {
+      for (const attribute of element.attributes) {
+        const normalized = canonicalGovUrl(attribute.value);
+        if (normalized !== attribute.value) element.setAttribute(attribute.name, normalized);
+      }
+    }
+    const textNodes = doc.createTreeWalker(doc.documentElement, NodeFilter.SHOW_TEXT);
+    while (textNodes.nextNode()) {
+      const node = textNodes.currentNode;
+      if (node.parentElement?.closest("script, style, textarea")) continue;
+      node.nodeValue = node.nodeValue.replace(
+        /(^|[\s("'`])(?:http:\/\/(?:www\.)?gov\.ca\.gov|https:\/\/gov\.ca\.gov)(?=[/?#\s)"'`]|$)/gi,
+        (_, prefix) => `${prefix}https://www.gov.ca.gov`);
     }
 
     const navigation = doc.querySelector("header .navigation");

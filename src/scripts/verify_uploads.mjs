@@ -96,11 +96,11 @@ export function extractDocumentReferences({ html, sourceUrl }) {
 
 export function cssReferences(text, base) {
   const refs = [];
-  const pattern = /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)|@import\s+(?:"([^"]*)"|'([^']*)')/gi;
+  const pattern = /(@import\s+)?url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)|@import\s+(?:"([^"]*)"|'([^']*)')/gi;
   for (const match of text.matchAll(pattern)) {
-    const value = (match[1] ?? match[2] ?? match[3] ?? match[4] ?? match[5]).trim();
+    const value = (match[2] ?? match[3] ?? match[4] ?? match[5] ?? match[6]).trim();
     if (!value || value.startsWith("#") || value.startsWith("data:")) continue;
-    refs.push({ url: new URL(value, base).href, imported: Boolean(match[4] || match[5]) });
+    refs.push({ url: new URL(value, base).href, imported: Boolean(match[1] || match[5] || match[6]) });
   }
   return refs;
 }
@@ -115,7 +115,7 @@ async function filesUnder(dir) {
   return result.sort();
 }
 
-async function safeFile(base, relative) {
+export async function safeFile(base, relative) {
   let current = base;
   for (const segment of relative.split("/")) {
     current = path.join(current, segment);
