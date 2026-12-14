@@ -150,6 +150,8 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   t.after(() => browser.close());
   const page = await browser.newPage();
+  const redirectSource = "https://www.gov.ca.gov/safety-and-accountability-for-californias-energy-future-status-update/";
+  const redirectTarget = "https://www.gov.ca.gov/wp-content/uploads/2019/06/Strike-Force-Progress-Report-6-21-19.pdf";
   const source = `<!doctype html><html><head>
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="dns-prefetch" href="//alert.cdt.ca.gov">
@@ -169,6 +171,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     <a id="unknown-no-slash" href="/unlisted">Unlisted</a>
     <a id="external-no-slash" href="https://example.com/translate">External</a>
     <a id="unknown" href="/other/">Unknown</a>
+    <a id="redirect" href="${redirectSource}">Redirected document</a>
     <a id="pdf" title="http://www.gov.ca.gov/wp-content/doc.pdf" href="http://www.gov.ca.gov/wp-content/doc.pdf">PDF</a>
     <a id="third-party-query" href="https://example.com/?next=http://gov.ca.gov/path">Other</a>
     <a id="state" href="http://ready.ca.gov/page?q=1#top">Ready</a>
@@ -192,7 +195,8 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     <noscript><iframe src="https://www.googletagmanager.com/ns.html"></iframe></noscript>
     </body></html>`;
   const result = await flattenCapture(page, source, "https://www.gov.ca.gov/about/cabinet/",
-    ["/about/", "/translate/", "/version.2/page/", "/other.html/"]);
+    ["/about/", "/translate/", "/version.2/page/", "/other.html/"],
+    [{ sourceUrl: redirectSource, targetUrl: redirectTarget }]);
   assert.deepEqual(result.linkedPaths, ["/about/", "/translate/", "/version.2/page/"]);
   const doc = await page.evaluate(html => {
     const parsed = new DOMParser().parseFromString(html, "text/html");
@@ -204,6 +208,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
       unknownNoSlash: parsed.querySelector("#unknown-no-slash").getAttribute("href"),
       externalNoSlash: parsed.querySelector("#external-no-slash").getAttribute("href"),
       unknown: parsed.querySelector("#unknown").getAttribute("href"),
+      redirect: parsed.querySelector("#redirect").getAttribute("href"),
       pdf: parsed.querySelector("#pdf").getAttribute("href"),
       pdfTitle: parsed.querySelector("#pdf").getAttribute("title"),
       canonical: parsed.querySelector('link[rel="canonical"]').getAttribute("href"),
@@ -240,6 +245,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.equal(doc.unknownNoSlash, "https://www.gov.ca.gov/unlisted");
   assert.equal(doc.externalNoSlash, "https://example.com/translate");
   assert.equal(doc.unknown, "https://www.gov.ca.gov/other/");
+  assert.equal(doc.redirect, redirectTarget);
   assert.equal(doc.pdf, "https://www.gov.ca.gov/wp-content/doc.pdf");
   assert.equal(doc.pdfTitle, "https://www.gov.ca.gov/wp-content/doc.pdf");
   assert.equal(doc.canonical, "https://www.gov.ca.gov/about/cabinet/");
@@ -278,6 +284,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/a.png?resize=1280,960"));
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/theme.css?v=1#top"));
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/theme.css?v=2#top"));
+  assert.ok(result.assets.includes(redirectTarget));
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/doc.pdf?q=4#top"));
   assert.ok(!result.assets.some(url => url.endsWith("/960")));
   assert.deepEqual(result.discoveries, [

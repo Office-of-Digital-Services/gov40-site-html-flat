@@ -47762,5 +47762,13 @@
     "finalUrl": "https://www.gov.ca.gov/translate/",
     "checkedAt": "2026-12-10T19:50:27.623Z",
     "error": ""
+  },
+  "https://www.gov.ca.gov/safety-and-accountability-for-californias-energy-future-status-update/": {
+    "status": "301",
+    "initialStatus": "301",
+    "finalStatus": "200",
+    "finalUrl": "https://www.gov.ca.gov/wp-content/uploads/2019/06/Strike-Force-Progress-Report-6-21-19.pdf",
+    "checkedAt": "2026-12-14T23:55:05.905Z",
+    "error": ""
   }
 }

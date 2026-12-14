@@ -22124,16 +22124,14 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1"
+        "pilot-11"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2019/06/21/governor-newsom-releases-status-report-on-catastrophic-wildfires-climate-change-and-our-energy-future/",
       "captureDate": "2026-12-11T01:11:03.486Z",
       "captureSha256": "0f99f862243074100482c3fa4b975cac3cc4122954d8396840e223bf40faaaac",
       "title": "Governor Newsom Releases Status Report on Catastrophic Wildfires, Climate Change and our Energy Future | Governor of California",
-      "outputSha256": "343f8d18d2513f9b3515625010a3e582748caeaaaab42cf99f8b91414f9ba67d",
+      "outputSha256": "9f490fdc931a9dbb4a769df1b25ed18c6e2d81822d6c9d7fe3f3ce8d89fb874f",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -22151,9 +22149,7 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/safety-and-accountability-for-californias-energy-future-status-update/"
-      ]
+      "unlistedLinksForReview": []
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2019/06/21/governor-newsom-statement-on-proposed-federal-immigration-raids/",

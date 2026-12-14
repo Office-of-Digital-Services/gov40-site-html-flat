@@ -1,6 +1,6 @@
 import path from "node:path";
 
-export const transformationVersion = "pilot-10";
+export const transformationVersion = "pilot-11";
 
 export function outputPathForUrl(url) {
   const parsed = new URL(url);
@@ -17,12 +17,12 @@ export function outputPathForUrl(url) {
   return path.posix.join(...segments, "index.html");
 }
 
-export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
+export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRedirects = []) {
   const outputPath = outputPathForUrl(sourceUrl);
   const outputDirectory = path.posix.dirname(outputPath);
   const localScript = name => path.posix.relative(outputDirectory, `assets/${name}`);
 
-  return page.evaluate(({ html, sourceUrl, allowedPaths, coreScript, manualScript }) => {
+  return page.evaluate(({ html, sourceUrl, allowedPaths, linkRedirects, coreScript, manualScript }) => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const originalBase = doc.querySelector("base[href]");
     if (originalBase?.hasAttribute("target")) {
@@ -49,6 +49,19 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
     const tracker = value => /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i.test(value);
     const assetPath = pathname => /^\/(?:wp-content|wp-includes)\//i.test(pathname) ||
       /\.(?:pdf|jpe?g|png|gif|webp|svg|ico|css|js|mjs|woff2?|ttf|eot|mp4|mp3|zip|docx?|xlsx?)$/i.test(pathname);
+    const redirectBySource = new Map();
+    for (const redirect of linkRedirects) {
+      if (typeof redirect?.sourceUrl !== "string" || typeof redirect?.targetUrl !== "string") {
+        throw new Error("Invalid redirect table entry.");
+      }
+      const source = new URL(redirect.sourceUrl);
+      const target = new URL(redirect.targetUrl);
+      if (!isHttp(source) || !isGov(source) || !isHttp(target) || !isGov(target) ||
+          redirectBySource.has(source.href)) {
+        throw new Error("Invalid or duplicate redirect table entry.");
+      }
+      redirectBySource.set(source.href, target.href);
+    }
     const relativePage = pathname => {
       const target = pathname.split("/").filter(Boolean);
       let common = 0;
@@ -112,6 +125,11 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths) {
       if (!value || value.startsWith("#") || value.startsWith("?")) continue;
       const url = new URL(value, base);
       if (!isHttp(url) || !isGov(url)) continue;
+      const redirectTarget = redirectBySource.get(url.href);
+      if (redirectTarget) {
+        anchor.setAttribute("href", assetUrl(redirectTarget));
+        continue;
+      }
       const lastSegment = url.pathname.slice(url.pathname.lastIndexOf("/") + 1);
       const hasExtension = lastSegment.lastIndexOf(".") > 0 && !lastSegment.endsWith(".");
       const slashedPath = !url.pathname.endsWith("/") && !hasExtension ? `${url.pathname}/` : null;
@@ -315,6 +333,6 @@ document.addEventListener("DOMContentLoaded", () => {
       removedTracking: [...removed].sort(),
       externalDependencies: [...externalDependencies].sort(),
     };
-  }, { html, sourceUrl, allowedPaths, coreScript: localScript("caweb-core.min.js"),
+  }, { html, sourceUrl, allowedPaths, linkRedirects, coreScript: localScript("caweb-core.min.js"),
     manualScript: localScript("gov-manual.js") });
 }

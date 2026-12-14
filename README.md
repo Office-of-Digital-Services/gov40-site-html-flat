@@ -11,6 +11,8 @@ the rendered HTML pages, separate from the Eleventy source repository.
 - `gov-ca-gov-external-assets.txt` — Gov.ca.gov assets referenced by archived
   pages that have not yet been copied locally. The pilot has expanded this
   inventory, but nested and runtime dependencies still need further inspection.
+- `gov-ca-gov-redirects.json` — explicit, confirmed link redirects applied
+  during regeneration; separate from HTTP validation results.
 - `gov-ca-gov-no-trailing-slash.txt` — URLs from the list that do not end in a
   slash; some are truncated or otherwise need manual review.
 - `gov-ca-gov-validation/` — resumable validation results and URL lists grouped
@@ -280,6 +282,11 @@ records in `gov-ca-gov-validation/results.json` and investigate its final
 target. Add confirmed new pages to the sorted, deduplicated page list; retain
 the redirect records for future checks. Redirect records alone do not add
 unlisted sources to the allowlist.
+
+For a confirmed redirect from a page link to an asset that should be rewritten
+during regeneration, add an exact `sourceUrl`/`targetUrl` entry to
+`gov-ca-gov-redirects.json`. The runner applies only these explicit mappings;
+HTTP validation results alone do not rewrite links.
 
 Record Gov.ca.gov asset URLs in `gov-ca-gov-external-assets.txt` for eventual
 copying. Until then, resolve relative asset references against their source
