@@ -1,5 +1,8 @@
 # Gov.ca.gov flat HTML archive
 
+Repository:
+[https://github.com/Office-of-Digital-Services/gov40-site-html-flat](https://github.com/Office-of-Digital-Services/gov40-site-html-flat)
+
 This repository continues the Gov.ca.gov archiving work started in
 `cagovportal`. It keeps the URL discovery and validation artifacts alongside
 the rendered HTML pages, separate from the Eleventy source repository.
@@ -15,14 +18,12 @@ the rendered HTML pages, separate from the Eleventy source repository.
   during regeneration; separate from HTTP validation results.
 - `gov-ca-gov-css-assets.json` — Gov.ca.gov stylesheets copied under
   `docs/wp-content/` and mapped to local links during regeneration.
-- `gov-ca-gov-no-trailing-slash.txt` — URLs from the list that do not end in a
-  slash; some are truncated or otherwise need manual review.
 - `gov-ca-gov-validation/` — resumable validation results and URL lists grouped
   by HTTP status. `results.json` retains redirect destinations and final
   statuses.
-- `docs/` — generated HTML and cleaned shared scripts for the
-  pilot pages. This is a sample, not the full archive.
-- `gov-ca-gov-captures/` — original rendered captures for a pilot batch,
+- `docs/` — generated HTML and cleaned shared scripts for archived pages.
+  The archive is incomplete.
+- `gov-ca-gov-captures/` — original rendered captures,
   kept separate from the rewritten site. These are not ready-to-serve pages
   and can contain the source site's production tracking code.
 - `gov-ca-gov-manifest.json` — pilot capture and output provenance, verification
@@ -33,7 +34,7 @@ the rendered HTML pages, separate from the Eleventy source repository.
 - `src/scripts/validate_gov_links.test.mjs` — focused tests using a local curl
   stub; tests do not make network requests.
 
-## Flatten a prototype batch
+## Flatten a batch
 
 Install Node.js dependencies with `npm ci` and have Microsoft Edge installed.
 The runner uses Edge through Playwright without opening a browser prompt for
@@ -45,9 +46,10 @@ remote assets.
 npm run flatten -- --offset 10 --limit 10
 ```
 
-The offset is zero-based in the current sorted prototype list: paths beginning
-with `/20`, `/category/`, `/tag/`, or `/newsroom/page/` are excluded. Because
-the list can change, check the selected URLs and the manifest between batches.
+For offset-based batches, paths beginning with `/20`, `/category/`, `/tag/`, or
+`/newsroom/page/` are excluded. The offset is zero-based in the remaining
+sorted list. Because the list can change, check the selected URLs and the
+manifest between batches.
 Add `--include https://www.gov.ca.gov/priorities-and-progress/` to include a
 specific listed page. To process only explicitly selected listed pages, omit
 `--offset` and `--limit` and supply one or more `--include` options. To
@@ -241,7 +243,7 @@ With Python 3 installed, open the VS Code Command Palette and choose
 from the VS Code terminal with Ctrl+C.
 
 You can also press F5 and select **Preview Gov.ca.gov flat site** under
-**Run and Debug**. This starts the same server and opens the site in Chrome.
+**Run and Debug**. This starts the same server and opens the site in Microsoft Edge.
 
 The same preview can be started from a terminal:
 
@@ -250,6 +252,9 @@ python3 -m http.server 8000 --directory docs
 ```
 
 ## Publish with GitHub Pages
+
+The archive is currently deployed at
+[https://office-of-digital-services.github.io/gov40-site-html-flat/](https://office-of-digital-services.github.io/gov40-site-html-flat/).
 
 In the repository's **Settings → Pages**, set **Build and deployment → Source**
 to **GitHub Actions**. The Pages workflow publishes `docs/` on
@@ -318,16 +323,12 @@ than a general-purpose exporter.
 
 ## Archive status
 
-The prototype list currently has 61 URLs. Fifty have generated output and
-separate captures. Ten additional homepage-linked articles have also been
-captured and generated, along with ten category and tag listings selected by
-the homepage crawl. Automated checks passed; visual and page-specific
-review remains pending. Ten contest-gallery pages have captures but no output: their
-interactive plugin removes initialization data from the rendered DOM, so
-replaying those captures fails. The remaining URL, `/feed/`, serves RSS rather
-than HTML and needs a separate archival approach.
+The current allowlist contains 6100 URLs. The manifest records 6042 generated
+pages, 6062 captures, and 49 recorded page-processing errors. Ten contest-gallery
+pages have captures but no output: their rendered DOM loses interactive plugin
+initialization data, so replaying those captures fails. `/feed/` remains
+uncaptured because it serves RSS rather than HTML and needs a separate archival
+approach.
 
-Most pages and assets are not yet archived, and listed links can point to pages
-not yet captured. Checking a newly discovered link returned HTTP 403, so
-further discovery checks were stopped. The manifest records unlisted links for
-follow-up.
+The archive remains incomplete, and listed links can point to pages not yet
+captured. The manifest records unlisted links for follow-up.
