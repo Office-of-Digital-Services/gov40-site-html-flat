@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { chromium } from "playwright-core";
 import { flattenCapture, outputPathForUrl } from "./flatten_gov_transform.mjs";
 import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
+import { rewriteCss } from "./vendor_gov_css.mjs";
 import { assertOutputMayChange, options, selectCaptureBatch, selectCrawlBatch } from "./flatten_gov_site.mjs";
 
 test("supports explicitly selected pages without a prototype batch", () => {
@@ -80,6 +81,19 @@ test("maps paths safely", () => {
   assert.throws(() => outputPathForUrl("https://example.com/"), /Unsupported/);
 });
 
+test("rewrites copied CSS imports relatively and resolves other Gov assets live", () => {
+  const text = '@import "base.css?ver=2"; @font-face{src:url("fonts/CaGov.woff")}';
+  const localByUrl = new Map([
+    ["https://www.gov.ca.gov/wp-content/themes/CAWeb/build/base.css?ver=2",
+      "wp-content/themes/CAWeb/build/base.css"],
+  ]);
+  assert.equal(rewriteCss(text,
+    "https://www.gov.ca.gov/wp-content/themes/CAWeb/build/style.css",
+    "wp-content/themes/CAWeb/build/style.css",
+    localByUrl),
+  '@import "base.css?ver=2"; @font-face{src:url("https://www.gov.ca.gov/wp-content/themes/CAWeb/build/fonts/CaGov.woff")}');
+});
+
 test("recognizes WordPress embeds without requiring a site header", async t => {
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   t.after(() => browser.close());
@@ -152,11 +166,13 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   const page = await browser.newPage();
   const redirectSource = "https://www.gov.ca.gov/safety-and-accountability-for-californias-energy-future-status-update/";
   const redirectTarget = "https://www.gov.ca.gov/wp-content/uploads/2019/06/Strike-Force-Progress-Report-6-21-19.pdf";
+  const localCssUrl = "https://www.gov.ca.gov/wp-content/et-cache/test.css?ver=1#top";
   const source = `<!doctype html><html><head>
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="dns-prefetch" href="//alert.cdt.ca.gov">
     <link rel="canonical" href="https://gov.ca.gov/about/cabinet/">
     <link rel="stylesheet" href="//gov.ca.gov/wp-content/theme.css?v=2#top">
+    <link rel="stylesheet" href="${localCssUrl}">
     <meta property="og:image" content="http://gov.ca.gov/wp-content/social.png?q=1#image">
     <meta name="description" content="Visit http://leginfo.legislature.ca.gov for details">
     <style>@import "http://www.gov.ca.gov/wp-content/theme.css?v=1#top"; .x { background: url('http://gov.ca.gov/wp-content/a.png?x=1#y') } .y { background: url('http://images.example.ca.gov/a.png?x=1#y') }</style>
@@ -196,7 +212,11 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     </body></html>`;
   const result = await flattenCapture(page, source, "https://www.gov.ca.gov/about/cabinet/",
     ["/about/", "/translate/", "/version.2/page/", "/other.html/"],
-    [{ sourceUrl: redirectSource, targetUrl: redirectTarget }]);
+    [{ sourceUrl: redirectSource, targetUrl: redirectTarget }],
+    [{ sourceUrl: "https://www.gov.ca.gov/wp-content/et-cache/test.css?ver=1",
+      localPath: "wp-content/et-cache/test.css" },
+    { sourceUrl: "https://www.gov.ca.gov/wp-content/theme.css?v=2",
+      localPath: "wp-content/theme.css" }]);
   assert.deepEqual(result.linkedPaths, ["/about/", "/translate/", "/version.2/page/"]);
   const doc = await page.evaluate(html => {
     const parsed = new DOMParser().parseFromString(html, "text/html");
@@ -221,6 +241,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
       govRelativeUnlisted: parsed.querySelector("#gov-relative-unlisted").getAttribute("href"),
       govRelativeAsset: parsed.querySelector("#gov-relative-asset").getAttribute("href"),
       stylesheetRelative: parsed.querySelector('link[rel="stylesheet"]').getAttribute("href"),
+      localCss: parsed.querySelector('link[href*="test.css"]').getAttribute("href"),
       rootState: parsed.querySelector("#root-state").getAttribute("href"),
       stateQuery: parsed.querySelector("#state-query").getAttribute("href"),
       notState: parsed.querySelector("#not-state").getAttribute("href"),
@@ -258,6 +279,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.equal(doc.govRelativeUnlisted, "//gov.ca.gov/unlisted-other?q=3#top");
   assert.equal(doc.govRelativeAsset, "//gov.ca.gov/wp-content/doc.pdf?q=4#top");
   assert.equal(doc.stylesheetRelative, "//gov.ca.gov/wp-content/theme.css?v=2#top");
+  assert.equal(doc.localCss, "../../wp-content/et-cache/test.css?ver=1#top");
   assert.equal(doc.rootState, "https://ca.gov/path");
   assert.equal(doc.stateQuery, "https://agency.ca.gov/?next=http://other.ca.gov/path");
   assert.equal(doc.notState, "http://agency.ca.gov.example/path");
@@ -284,6 +306,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/a.png?resize=1280,960"));
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/theme.css?v=1#top"));
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/theme.css?v=2#top"));
+  assert.ok(!result.assets.includes(localCssUrl));
   assert.ok(result.assets.includes(redirectTarget));
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/doc.pdf?q=4#top"));
   assert.ok(!result.assets.some(url => url.endsWith("/960")));

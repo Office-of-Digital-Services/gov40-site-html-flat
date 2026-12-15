@@ -13,6 +13,8 @@ the rendered HTML pages, separate from the Eleventy source repository.
   inventory, but nested and runtime dependencies still need further inspection.
 - `gov-ca-gov-redirects.json` — explicit, confirmed link redirects applied
   during regeneration; separate from HTTP validation results.
+- `gov-ca-gov-css-assets.json` — Gov.ca.gov stylesheets copied under
+  `docs/wp-content/` and mapped to local links during regeneration.
 - `gov-ca-gov-no-trailing-slash.txt` — URLs from the list that do not end in a
   slash; some are truncated or otherwise need manual review.
 - `gov-ca-gov-validation/` — resumable validation results and URL lists grouped
@@ -72,6 +74,22 @@ provider may still send its own telemetry.
 
 Run the script tests with `npm test`. Review generated files, manifest changes,
 and the asset inventory after each batch.
+
+### Vendor Gov.ca.gov CSS
+
+Use the CSS vendor to copy stylesheet links from one generated page, follow
+Gov.ca.gov CSS imports, and rewrite that page to relative local stylesheet
+links. The page must already be generated. For example:
+
+```sh
+npm run vendor-css -- --page https://www.gov.ca.gov/
+```
+
+Copied CSS is stored under `docs/wp-content/`; original downloads are retained
+under the ignored `imagework/original/wp-content/css-captures/`. Relative
+non-CSS URLs inside stylesheets are resolved to their live absolute URLs and
+remain in the external asset inventory. External stylesheets such as Google
+Search are not copied.
 
 ### Capture listed pages first
 

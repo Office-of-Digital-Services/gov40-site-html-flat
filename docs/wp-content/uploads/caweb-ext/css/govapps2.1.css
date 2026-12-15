@@ -1,0 +1,12 @@
+form[action="complete.php"],
+form[action="submit.php"] {
+
+    label {
+        font-weight: 700;
+    }   
+
+    hr {
+        margin-block-start: 0.5em;
+        margin-block-end: 0.5em;
+    }
+}

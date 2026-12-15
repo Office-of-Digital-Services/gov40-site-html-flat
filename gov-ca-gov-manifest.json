@@ -14,11 +14,9 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-5",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1"
+        "pilot-14"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; sampled offline HTTPS footer navigation, search keyboard, and known tracker checks passed; protocol-relative header restoration: visual review pending; sampled offline HTTPS shorthand resolution, search keyboard, and known tracker checks passed",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "Governor of California",
       "observedResourceOrigins": [
         "https://77584.global.siteimproveanalytics.io",
@@ -36,7 +34,7 @@
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
       ],
-      "outputSha256": "a8d677edaf806975d333d5f51012fc9d5deb634f95584a126167a68cd9581a19",
+      "outputSha256": "a6be898176b6d5eeb8b70c141afc7a209e49d76e4c1557535ad8d9e0daf4eb73",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
