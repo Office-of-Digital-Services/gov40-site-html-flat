@@ -54,7 +54,7 @@ test("offline replay records dynamically requested and missing uploads and block
     <script src="https://example.com/unavailable.js"></script>
     <script>function load() { document.querySelector('img').src='https://www.gov.ca.gov/wp-content/uploads/dynamic.jpg?resize=1,1'; }</script>
     <button onclick="load()">Load</button>
-    <img src="https://www.gov.ca.gov/wp-content/uploads/missing.jpg">`);
+    <img src="https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/missing.jpg">`);
   await writeFile(path.join(f.original, "dynamic.jpg"), "image bytes");
   const runs = await auditPages({ site: f.site, uploads: f.original, verified: f.verified, cache: new Map(), scenario: {
     pages: [{ path: "/", actions: [{ type: "click", selector: "button" }] }],

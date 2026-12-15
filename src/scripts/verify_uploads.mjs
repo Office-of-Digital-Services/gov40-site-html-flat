@@ -16,10 +16,12 @@ export function uploadPath(value, base) {
   } catch {
     return null;
   }
-  if (!["http:", "https:"].includes(url.protocol) ||
-      !["gov.ca.gov", "www.gov.ca.gov"].includes(url.hostname) ||
-      !url.pathname.startsWith(prefix)) return null;
-  const segments = url.pathname.slice(prefix.length).split("/");
+  if (!["http:", "https:"].includes(url.protocol)) return null;
+  const isGov = ["gov.ca.gov", "www.gov.ca.gov"].includes(url.hostname);
+  const isArchive = url.hostname === "www.archive.gov.ca.gov";
+  const uploadPrefix = isGov ? prefix : isArchive ? `/archive/gov40${prefix}` : null;
+  if (!uploadPrefix || !url.pathname.startsWith(uploadPrefix)) return null;
+  const segments = url.pathname.slice(uploadPrefix.length).split("/");
   try {
     const decoded = segments.map(segment => decodeURIComponent(segment));
     if (decoded.some(segment => !segment || segment === "." || segment === ".." ||

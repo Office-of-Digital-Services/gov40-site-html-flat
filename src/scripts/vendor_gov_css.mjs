@@ -7,7 +7,7 @@ import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { cssReferences, extractDocumentReferences } from "./verify_uploads.mjs";
-import { outputPathForUrl } from "./flatten_gov_transform.mjs";
+import { outputPathForUrl, rewriteUploadUrls } from "./flatten_gov_transform.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const execFileAsync = promisify(execFile);
@@ -108,7 +108,7 @@ function safeLocalStylesheetUrl(value, sourceUrl, sourceLocalPath, localByUrl) {
   const fragment = url.hash;
   url.hash = "";
   const localPath = localByUrl.get(url.href);
-  if (!localPath) return `${url.href}${fragment}`;
+  if (!localPath) return rewriteUploadUrls(`${url.href}${fragment}`);
   const relative = path.posix.relative(path.posix.dirname(sourceLocalPath), localPath);
   return `${relative}${url.search}${fragment}`;
 }

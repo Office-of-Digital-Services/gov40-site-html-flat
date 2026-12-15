@@ -1,6 +1,13 @@
 import path from "node:path";
 
-export const transformationVersion = "pilot-14";
+export const transformationVersion = "pilot-15";
+
+export function rewriteUploadUrls(value) {
+  return value.replaceAll(
+    "https://www.gov.ca.gov/wp-content/uploads/",
+    "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/",
+  );
+}
 
 export function outputPathForUrl(url) {
   const parsed = new URL(url);
@@ -33,7 +40,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
     };
   });
 
-  return page.evaluate(({ html, sourceUrl, allowedPaths, linkRedirects, localStylesheets, coreScript, manualScript }) => {
+  const result = await page.evaluate(({ html, sourceUrl, allowedPaths, linkRedirects, localStylesheets, coreScript, manualScript }) => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const originalBase = doc.querySelector("base[href]");
     if (originalBase?.hasAttribute("target")) {
@@ -374,4 +381,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { html, sourceUrl, allowedPaths, linkRedirects, localStylesheets: localStylesheetEntries,
     coreScript: localScript("caweb-core.min.js"),
     manualScript: localScript("gov-manual.js") });
+  result.html = rewriteUploadUrls(result.html);
+  return result;
 }

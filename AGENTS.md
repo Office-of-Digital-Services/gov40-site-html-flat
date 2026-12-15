@@ -41,7 +41,10 @@ unlisted HTML pages as assets. Do not include production tracking removed from
 the output.
 
 Keep asset references pointing to their existing locations until the assets
-are copied and link updates are requested. In flattened output, resolve
+are copied and link updates are requested. An exception is the requested
+replacement of the exact `https://www.gov.ca.gov/wp-content/uploads/` prefix
+with `https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/`;
+archive targets have not all been verified. In flattened output, resolve
 relative Gov.ca.gov asset references against their source document or
 stylesheet URL and use the resulting absolute live URL. This includes
 root-relative paths, linked documents, `srcset`, and CSS `url()` references;
