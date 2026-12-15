@@ -6,8 +6,12 @@ import { cssReferences, extractDocumentReferences, uploadPath } from "./verify_u
 test("maps upload URLs without losing filename encoding or allowing separators", () => {
   assert.deepEqual(uploadPath("/wp-content/uploads/a%20b.jpg?resize=1,2#x", "https://www.gov.ca.gov/"),
     { path: "a b.jpg", url: "https://www.gov.ca.gov/wp-content/uploads/a%20b.jpg?resize=1,2#x" });
+  assert.deepEqual(uploadPath("https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a%20b.jpg?resize=1,2#x", "https://www.gov.ca.gov/"),
+    { path: "a b.jpg", url: "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a%20b.jpg?resize=1,2#x" });
+  assert.equal(uploadPath("https://www.archive.gov.ca.gov/wp-content/uploads/a.jpg", "https://www.gov.ca.gov/"), null);
   assert.equal(uploadPath("https://example.com/wp-content/uploads/a.jpg", "https://www.gov.ca.gov/"), null);
   assert.throws(() => uploadPath("/wp-content/uploads/a%2fb.jpg", "https://www.gov.ca.gov/"), /Unsafe/);
+  assert.throws(() => uploadPath("https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a%2fb.jpg", "https://www.gov.ca.gov/"), /Unsafe/);
 });
 
 test("finds responsive, lazy, document and inline CSS references", async t => {

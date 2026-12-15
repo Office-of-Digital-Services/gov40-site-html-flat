@@ -12,8 +12,9 @@ the rendered HTML pages, separate from the Eleventy source repository.
 - `gov-ca-gov-links.txt` — the current filtered, sorted list of Gov.ca.gov page
   URLs. It excludes URLs under `/wp-content/` and `/wp-includes/`.
 - `gov-ca-gov-external-assets.txt` — Gov.ca.gov assets referenced by archived
-  pages that have not yet been copied locally. The pilot has expanded this
-  inventory, but nested and runtime dependencies still need further inspection.
+  pages that have not yet been copied locally, recorded by source URL.
+  Some uploads now point to the external archive instead; nested and runtime
+  dependencies still need further inspection.
 - `gov-ca-gov-redirects.json` — explicit, confirmed link redirects applied
   during regeneration; separate from HTTP validation results.
 - `gov-ca-gov-css-assets.json` — Gov.ca.gov stylesheets copied under
@@ -284,6 +285,9 @@ later.
   This also applies to asset URLs and URL-valued metadata; preserve their paths,
   query strings, and fragments, except for protocol-relative `href` values.
   Listed page links still become local routes.
+- Replace the exact `https://www.gov.ca.gov/wp-content/uploads/` prefix in
+  generated output with `https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/`.
+  This replacement does not verify that the archive target exists.
 - Use HTTPS for links and other URL references to `ca.gov` and its subdomains,
   retaining their hostnames, paths, query strings, and fragments except for the
   Gov.ca.gov canonicalization above. Preserve protocol-relative `href` values;
@@ -311,11 +315,11 @@ during regeneration, add an exact `sourceUrl`/`targetUrl` entry to
 `gov-ca-gov-redirects.json`. The runner applies only these explicit mappings;
 HTTP validation results alone do not rewrite links.
 
-Record Gov.ca.gov asset URLs in `gov-ca-gov-external-assets.txt` for eventual
-copying. Until then, resolve relative asset references against their source
-document or stylesheet URL so they point to the live site; preserve queries
-and fragments. This includes linked documents, `srcset`, and CSS `url()`
-references. Keep original captures unchanged.
+Record Gov.ca.gov asset source URLs in `gov-ca-gov-external-assets.txt` for
+eventual copying. Resolve relative asset references against their source
+document or stylesheet URL; apply the upload prefix replacement above and
+preserve queries and fragments. This includes linked documents, `srcset`, and
+CSS `url()` references. Keep original captures unchanged.
 
 Keep original rendered captures separate from rewritten output so rewriting
 can be repeated without losing the source. The batch runner is a pilot rather

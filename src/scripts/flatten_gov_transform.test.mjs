@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { chromium } from "playwright-core";
-import { flattenCapture, outputPathForUrl } from "./flatten_gov_transform.mjs";
+import { flattenCapture, outputPathForUrl, rewriteUploadUrls } from "./flatten_gov_transform.mjs";
 import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
 import { rewriteCss } from "./vendor_gov_css.mjs";
 import { assertOutputMayChange, options, selectCaptureBatch, selectCrawlBatch } from "./flatten_gov_site.mjs";
@@ -81,8 +81,13 @@ test("maps paths safely", () => {
   assert.throws(() => outputPathForUrl("https://example.com/"), /Unsupported/);
 });
 
+test("rewrites the exact upload URL prefix without changing the suffix", () => {
+  assert.equal(rewriteUploadUrls('https://www.gov.ca.gov/wp-content/uploads/a%20b.jpg?q=1#x //www.gov.ca.gov/wp-content/uploads/a.jpg'),
+    'https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a%20b.jpg?q=1#x //www.gov.ca.gov/wp-content/uploads/a.jpg');
+});
+
 test("rewrites copied CSS imports relatively and resolves other Gov assets live", () => {
-  const text = '@import "base.css?ver=2"; @font-face{src:url("fonts/CaGov.woff")}';
+  const text = '@import "base.css?ver=2"; @font-face{src:url("fonts/CaGov.woff")} .image{background:url("/wp-content/uploads/a.png?q=1#x")}';
   const localByUrl = new Map([
     ["https://www.gov.ca.gov/wp-content/themes/CAWeb/build/base.css?ver=2",
       "wp-content/themes/CAWeb/build/base.css"],
@@ -91,7 +96,7 @@ test("rewrites copied CSS imports relatively and resolves other Gov assets live"
     "https://www.gov.ca.gov/wp-content/themes/CAWeb/build/style.css",
     "wp-content/themes/CAWeb/build/style.css",
     localByUrl),
-  '@import "base.css?ver=2"; @font-face{src:url("https://www.gov.ca.gov/wp-content/themes/CAWeb/build/fonts/CaGov.woff")}');
+  '@import "base.css?ver=2"; @font-face{src:url("https://www.gov.ca.gov/wp-content/themes/CAWeb/build/fonts/CaGov.woff")} .image{background:url("https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a.png?q=1#x")}');
 });
 
 test("recognizes WordPress embeds without requiring a site header", async t => {
@@ -103,10 +108,12 @@ test("recognizes WordPress embeds without requiring a site header", async t => {
     <script type="module">document.querySelector("script#wp-emoji-settings");</script></head>
     <body><div class="wp-embed-heading"><a href="/contact/">Contact</a></div>
     <button class="wp-embed-share-dialog-open">Share</button>
-    <div class="wp-embed-share-dialog"></div></body></html>`;
+    <div class="wp-embed-share-dialog"></div>
+    <img src="/wp-content/uploads/a.jpg?q=1#x"></body></html>`;
   const result = await flattenCapture(page, source, "https://www.gov.ca.gov/contact/embed/", ["/contact/"]);
   assert.equal(result.pageType, "wordpress-embed");
   assert.match(result.html, /href="\.\.\/"/);
+  assert.match(result.html, /https:\/\/www\.archive\.gov\.ca\.gov\/archive\/gov40\/wp-content\/uploads\/a\.jpg\?q=1#x/);
   assert.doesNotMatch(result.html, /<script src="[^"]*wp-emoji-release/);
   await assert.rejects(
     flattenCapture(page, source, "https://www.gov.ca.gov/contact/", ["/contact/"]),
@@ -266,7 +273,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.equal(doc.unknownNoSlash, "https://www.gov.ca.gov/unlisted");
   assert.equal(doc.externalNoSlash, "https://example.com/translate");
   assert.equal(doc.unknown, "https://www.gov.ca.gov/other/");
-  assert.equal(doc.redirect, redirectTarget);
+  assert.equal(doc.redirect, rewriteUploadUrls(redirectTarget));
   assert.equal(doc.pdf, "https://www.gov.ca.gov/wp-content/doc.pdf");
   assert.equal(doc.pdfTitle, "https://www.gov.ca.gov/wp-content/doc.pdf");
   assert.equal(doc.canonical, "https://www.gov.ca.gov/about/cabinet/");
