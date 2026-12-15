@@ -4,7 +4,7 @@
 
 This repository is building a flat HTML archive of Gov.ca.gov. Keep the
 generated flat HTML in `docs/` in the repository. The archive is
-currently a sample, not the full site. Read `README.md` for the repository
+incomplete. Read `README.md` for the repository
 layout, link-rewriting rules, validation commands, and local preview.
 
 Use the browser to inspect rendered source pages and verify interactions where
@@ -50,16 +50,13 @@ preserve queries and fragments. Do not change the original captures.
 The pilot inventory is not yet a complete inventory of nested or runtime
 dependencies.
 
-## Prototype scope
+## Batch scope
 
-Before scaling to the full page list, use the non-article and non-listing URLs
-as a prototype. For this pass, select entries in `gov-ca-gov-links.txt` whose
-URL paths do not start with `/20`, `/category/`, `/tag/`, or `/newsroom/page/`.
-This produced 61 URLs from the current list; derive the selection from the list
-rather than relying on the count remaining fixed. The `/20` rule also excludes
-date archive folders.
+Offset-based batches select entries in `gov-ca-gov-links.txt` whose URL paths
+do not start with `/20`, `/category/`, `/tag/`, or `/newsroom/page/`. The `/20`
+rule also excludes date archive folders. See `README.md` for other batch modes.
 
-The prototype includes special cases such as `/serp/`, other paginated paths,
+The list includes special cases such as `/serp/`, other paginated paths,
 `/feed/`, and embeds. Inspect and record exceptions instead of assuming every
 URL is a conventional HTML page. Work in manageable batches and preserve
 existing changes. The contest-gallery rendered DOM loses plugin initialization
@@ -70,8 +67,7 @@ without addressing and verifying that replay issue. `/feed/` returns RSS.
 
 The pilot runner and `gov-ca-gov-manifest.json` record capture and output
 provenance and verification status. See `README.md` for batch commands and
-their limitations. The format is not finalized; continue piloting it on
-representative prototype pages before scaling. The runner records unlisted
+their limitations. The format is not finalized. The runner records unlisted
 links but does not investigate them or add them to the list. Keep existing HTTP
 validation results in `gov-ca-gov-validation/results.json` as the source for
 their recorded status and redirect information. The runner's automated checks
