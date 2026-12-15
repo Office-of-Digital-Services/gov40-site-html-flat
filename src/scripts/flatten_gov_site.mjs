@@ -11,6 +11,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const site = path.join(root, "docs");
 const manifestFile = path.join(root, "gov-ca-gov-manifest.json");
 const assetFile = path.join(root, "gov-ca-gov-external-assets.txt");
+const redirectFile = path.join(root, "gov-ca-gov-redirects.json");
+const cssAssetFile = path.join(root, "gov-ca-gov-css-assets.json");
 const tracking = /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i;
 
 export function options(args) {
@@ -389,6 +391,16 @@ async function main() {
   const allowedPaths = [...new Set(urls.map(url => new URL(url).pathname))];
   const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
   if (manifest.version !== 1 || !Array.isArray(manifest.pages)) throw new Error("Unsupported pilot manifest.");
+  const redirectTable = JSON.parse(await readFile(redirectFile, "utf8"));
+  if (redirectTable.version !== 1 || !Array.isArray(redirectTable.linkRedirects)) {
+    throw new Error("Unsupported redirect table.");
+  }
+  const linkRedirects = redirectTable.linkRedirects;
+  const cssAssetTable = JSON.parse(await readFile(cssAssetFile, "utf8"));
+  if (cssAssetTable.version !== 1 || !Array.isArray(cssAssetTable.stylesheets)) {
+    throw new Error("Unsupported CSS asset table.");
+  }
+  const localStylesheets = cssAssetTable.stylesheets;
   if (config.captureOnly) {
     selected = selectCaptureBatch(manifest, urls, config.limit);
   }
@@ -403,7 +415,8 @@ async function main() {
         if (!record.captureSha256 || sha256(captured) !== record.captureSha256) {
           throw new Error(`Capture differs from manifest: ${record.capturePath}`);
         }
-        return (await flattenCapture(transformer, captured.toString("utf8"), record.finalUrl || record.sourceUrl, allowedPaths)).linkedPaths;
+        return (await flattenCapture(transformer, captured.toString("utf8"), record.finalUrl || record.sourceUrl,
+          allowedPaths, linkRedirects, localStylesheets)).linkedPaths;
       });
       selected = crawl.selected;
       if (crawl.skipped.length) console.warn(`Skipped pages requiring review: ${crawl.skipped.join(", ")}`);
@@ -456,7 +469,8 @@ async function main() {
           captured = await capture(browser, url, record);
           await saveManifest(manifest);
         }
-        const result = await flattenCapture(transformer, captured, record.finalUrl || url, allowedPaths);
+        const result = await flattenCapture(transformer, captured, record.finalUrl || url,
+          allowedPaths, linkRedirects, localStylesheets);
         const verification = await verifyCandidate(browser, preview, url, result.html, result.pageType);
         const latest = await existingBytes(outputFile);
         if ((latest === null) !== (existing === null) ||

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "linkRedirects": [
+    {
+      "sourceUrl": "https://www.gov.ca.gov/safety-and-accountability-for-californias-energy-future-status-update/",
+      "targetUrl": "https://www.gov.ca.gov/wp-content/uploads/2019/06/Strike-Force-Progress-Report-6-21-19.pdf"
+    }
+  ]
+}
