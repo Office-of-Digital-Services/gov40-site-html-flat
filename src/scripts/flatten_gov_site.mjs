@@ -7,6 +7,7 @@ import { chromium } from "playwright-core";
 import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
 import { flattenCapture, outputPathForUrl, transformationVersion } from "./flatten_gov_transform.mjs";
 import { loadWebpReport, rewriteWebpUrls } from "./convert_uploads_webp.mjs";
+import { processDisplayHtml } from "./display_images.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const site = path.join(root, "docs");
@@ -477,8 +478,13 @@ async function main() {
         const webpImages = [...(webpReport.images || []), ...(webp?.images || [])];
         const originalHtml = result.html;
         if (webpImages.length) {
-          result.html = rewriteWebpUrls(result.html, webpImages);
-          result.assets = result.assets.map(asset => rewriteWebpUrls(asset, webpImages));
+          const legacy = webpImages.filter(image => !image.displayOnly);
+          const modern = webpImages.filter(image => image.displayOnly);
+          const safeLegacy = processDisplayHtml(result.html, record.finalUrl || url, new Set(legacy.map(image => image.path))).text;
+          if (safeLegacy !== rewriteWebpUrls(result.html, legacy)) {
+            throw new Error("Legacy WebP mappings affect non-display references; audit and restore them before regenerating this page.");
+          }
+          result.html = processDisplayHtml(safeLegacy, record.finalUrl || url, new Set(modern.map(image => image.path))).text;
         }
         const verification = await verifyCandidate(browser, preview, url, result.html, result.pageType);
         const latest = await existingBytes(outputFile);

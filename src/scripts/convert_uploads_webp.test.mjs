@@ -69,3 +69,25 @@ test("keeps the original and creates no output when WebP is not smaller", async 
   assert.deepEqual(await readFile(source), original);
   await assert.rejects(access(`${source}.webp`), { code: "ENOENT" });
 });
+
+test("checks encoded size before creating a WebP and does not charge an existing identical file", async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "webp-budget-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const source = path.join(dir, "image.png");
+  await sharp({ create: { width: 120, height: 100, channels: 3, background: "red" } }).png().toFile(source);
+  let encodedSize;
+  const blocked = await convertImage(source, `${source}.webp`, {
+    onlySmaller: true, beforeCreate: details => { encodedSize = details.webpBytes; return false; },
+  });
+  assert.equal(blocked.skipped, "batch-limit");
+  assert.equal(blocked.webpBytes, encodedSize);
+  await assert.rejects(access(`${source}.webp`), { code: "ENOENT" });
+  let reserved = 0;
+  await convertImage(source, `${source}.webp`, {
+    onlySmaller: true, beforeCreate: details => { reserved += details.webpBytes; return true; },
+  });
+  assert.equal(reserved, encodedSize);
+  await convertImage(source, `${source}.webp`, {
+    onlySmaller: true, beforeCreate: () => { throw new Error("Existing file must not reserve bytes"); },
+  });
+});

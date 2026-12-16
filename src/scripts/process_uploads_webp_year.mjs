@@ -4,18 +4,20 @@ import { lstat, readFile, readdir, rename, unlink, writeFile } from "node:fs/pro
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
-import { archiveUploadsRoot, safeFile, uploadPath } from "./verify_uploads.mjs";
+import { archiveUploadsRoot, cssReferences, safeFile, uploadPath } from "./verify_uploads.mjs";
 import { convertImage, imageReferences, rewriteWebpUrls, webpOptions } from "./convert_uploads_webp.mjs";
+import { processDisplayCss, processDisplayHtml } from "./display_images.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const execFileAsync = promisify(execFile);
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const textExtension = /\.(?:html|css|js|mjs|json|svg)$/i;
+export const batchByteLimit = 1_000_000_000;
 const validRelativePath = value => typeof value === "string" && !path.isAbsolute(value) &&
   !value.includes("\\") && value.split("/").every(segment => segment && segment !== "." && segment !== "..");
 
-function validateReport(report, year) {
-  if (report.version !== 1 || report.year !== year || report.uploadsRoot !== archiveUploadsRoot ||
+function validateReport(report, year, uploadsRoot) {
+  if (report.version !== 1 || report.year !== year || report.uploadsRoot !== uploadsRoot ||
       JSON.stringify(report.options) !== JSON.stringify(webpOptions) ||
       !["converting", "rewriting", "deleting", "complete"].includes(report.phase) ||
       !Array.isArray(report.images) || !Array.isArray(report.files) || !Array.isArray(report.scannedFiles) ||
@@ -56,6 +58,76 @@ export async function referenceFiles(site = path.join(root, "docs"), uploads = a
   ];
 }
 
+export async function collectDisplayedImages(site, uploads, cssTable) {
+  const found = new Set(), icons = new Set(), queue = new Set(), manifests = new Set(), unresolved = new Set();
+  for (const file of await listFiles(site)) {
+    if (!file.endsWith(".html")) continue;
+    const relative = path.relative(site, file).split(path.sep).join("/");
+    const url = new URL(relative.replace(/(^|\/)index\.html$/, "$1"), "https://www.gov.ca.gov/").href;
+    const result = processDisplayHtml(await readFile(file, "utf8"), url);
+    for (const item of result.paths) found.add(item);
+    for (const item of result.icons) icons.add(item);
+    for (const item of result.stylesheets) queue.add(item);
+    for (const item of result.manifests) manifests.add(item);
+  }
+  for (const url of manifests) {
+    const parsed = new URL(url);
+    const upload = uploadPath(url, "https://www.gov.ca.gov/");
+    let file = upload && await safeFile(uploads, upload.path);
+    if (!file && ["gov.ca.gov", "www.gov.ca.gov"].includes(parsed.hostname)) {
+      const parts = parsed.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+      if (parts.every(part => part && part !== "." && part !== ".." && !/[\\/]/.test(part))) {
+        file = await safeFile(site, parts.join("/"));
+      }
+    }
+    if (!file) throw new Error(`Cannot inspect linked web manifest icons offline: ${url}`);
+    const manifest = JSON.parse(await readFile(file, "utf8"));
+    const visit = value => {
+      if (!value || typeof value !== "object") return;
+      if (Array.isArray(value)) {
+        for (const item of value) visit(item);
+        return;
+      }
+      if (Array.isArray(value.icons)) {
+        for (const icon of value.icons) {
+          if (typeof icon?.src !== "string") throw new Error(`Invalid icon in web manifest: ${url}`);
+          const item = uploadPath(icon.src, url);
+          if (item) icons.add(item.path);
+        }
+      }
+      for (const [key, nested] of Object.entries(value)) if (key !== "icons") visit(nested);
+    };
+    visit(manifest);
+  }
+  for (const url of queue) {
+    const parsed = new URL(url);
+    const upload = uploadPath(url, "https://www.gov.ca.gov/");
+    let file = upload && await safeFile(uploads, upload.path);
+    if (!file) {
+      parsed.hash = "";
+      const mapping = cssTable.stylesheets.find(item => item.sourceUrl === parsed.href);
+      if (mapping) file = await safeFile(site, mapping.localPath);
+      else if (["gov.ca.gov", "www.gov.ca.gov"].includes(parsed.hostname)) {
+        const parts = parsed.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+        if (parts.every(part => part && part !== "." && part !== ".." && !/[\\/]/.test(part))) {
+          file = await safeFile(site, parts.join("/"));
+        }
+      }
+    }
+    if (!file) {
+      unresolved.add(url);
+      continue;
+    }
+    const text = await readFile(file, "utf8");
+    const display = processDisplayCss(text, url);
+    for (const item of display.paths) found.add(item);
+    for (const ref of cssReferences(text, url)) {
+      if (ref.imported) queue.add(ref.url);
+    }
+  }
+  return { paths: [...found].sort(), icons: [...icons].sort(), unresolvedStylesheets: [...unresolved].sort() };
+}
+
 async function atomicWrite(file, content, expectedHash) {
   const temporary = `${file}.${randomUUID()}.tmp`;
   try {
@@ -73,19 +145,11 @@ async function atomicWrite(file, content, expectedHash) {
   }
 }
 
-export function rewriteBatchReferences(text, images, stylesheetUrl) {
-  let result = rewriteWebpUrls(text, images);
-  if (stylesheetUrl) {
-    result = result.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi,
-      (whole, double, single, bare) => {
-        const value = (double ?? single ?? bare).trim();
-        if (!value || value.startsWith("data:") || value.startsWith("#")) return whole;
-        const url = new URL(value, stylesheetUrl).href;
-        const rewritten = rewriteWebpUrls(url, images);
-        return rewritten === url ? whole : `url("${rewritten.replaceAll('"', "%22")}")`;
-      });
-  }
-  return result;
+export function rewriteBatchReferences(text, images, sourceUrl, isCss = false) {
+  const paths = new Set(images.map(image => image.path));
+  if (!sourceUrl) throw new Error("A source URL is required for display-image rewriting.");
+  return isCss ? processDisplayCss(text, sourceUrl, paths).text :
+    processDisplayHtml(text, sourceUrl, paths).text;
 }
 
 export function remainingOriginalReferences(text, images) {
@@ -140,8 +204,8 @@ export async function deleteConvertedOriginal(uploads, image, year) {
   await unlink(source);
 }
 
-async function backupHashes(year) {
-  const archive = path.resolve(archiveUploadsRoot, "../../../..");
+async function backupHashes(year, uploads) {
+  const archive = path.resolve(uploads, "../../../..");
   const { stdout } = await execFileAsync("git", ["-C", archive, "ls-tree", "-rz", "HEAD", "--",
     `archive/gov40/wp-content/uploads/${year}`], { maxBuffer: 16 * 1024 * 1024 });
   const hashes = new Map();
@@ -155,23 +219,58 @@ async function backupHashes(year) {
   return hashes;
 }
 
-export async function runYearBatch(year) {
+export async function runYearBatch(year, {
+  nextBatch = false, root: workRoot = root, uploads: uploadsRoot = archiveUploadsRoot,
+  maxBatchBytes = batchByteLimit, backups: backupOverride,
+} = {}) {
   if (!/^\d{4}$/.test(year)) throw new Error("--year must be a four-digit upload year.");
-  if (!(await lstat(path.join(archiveUploadsRoot, year))).isDirectory()) {
+  if (!Number.isSafeInteger(maxBatchBytes) || maxBatchBytes < 1 || maxBatchBytes > batchByteLimit) {
+    throw new Error(`Batch limit must be between 1 and ${batchByteLimit} bytes.`);
+  }
+  if (!(await lstat(path.join(uploadsRoot, year))).isDirectory()) {
     throw new Error(`Missing archive upload year: ${year}`);
   }
-  const reportFile = path.join(root, `gov-ca-gov-webp-${year}.json`);
-  const lock = path.join(root, ".gov-ca-gov-webp.lock");
+  const lock = path.join(workRoot, ".gov-ca-gov-webp.lock");
   await writeFile(lock, JSON.stringify({ pid: process.pid, year }) + "\n", { flag: "wx" });
   let report;
+  let processing = false;
+  let reportFile;
   const save = async () => atomicWrite(reportFile, JSON.stringify(report, null, 2) + "\n");
   try {
+    const prefix = `gov-ca-gov-webp-${year}`;
+    const names = await readdir(workRoot);
+    const numbered = names.map(name => new RegExp(`^${prefix}-batch-(\\d{4})\\.json$`).exec(name))
+      .filter(Boolean).map(match => Number(match[1]));
+    const batchNumber = numbered.length ? Math.max(...numbered) : 1;
+    reportFile = path.join(workRoot, batchNumber === 1 ? `${prefix}.json` :
+      `${prefix}-batch-${String(batchNumber).padStart(4, "0")}.json`);
+    if (nextBatch) {
+      const previous = JSON.parse(await readFile(reportFile, "utf8"));
+      if (previous.phase !== "complete" || previous.status !== "paused-at-limit" ||
+          !previous.images.some(image => image.status === "pending")) {
+        throw new Error("No completed, paused batch with pending images; resume it without --next-batch.");
+      }
+      const next = batchNumber + 1;
+      if (next > 9999) throw new Error("Batch number limit reached.");
+      reportFile = path.join(workRoot, `${prefix}-batch-${String(next).padStart(4, "0")}.json`);
+      report = {
+        version: 1, year, batchNumber: next, startedAt: new Date().toISOString(),
+        uploadsRoot, options: webpOptions, maxBatchBytes, phase: "converting", status: "running",
+        images: previous.images.filter(image => image.status === "pending").map(image => ({ path: image.path, status: "pending" })),
+        files: [], scannedFiles: [], metadata: {}, limitations: previous.limitations,
+        previousBatch: path.basename(batchNumber === 1 ? `${prefix}.json` : `${prefix}-batch-${String(batchNumber).padStart(4, "0")}.json`),
+        selectionPolicy: "display-images-1",
+      };
+      await writeFile(reportFile, JSON.stringify(report, null, 2) + "\n", { flag: "wx" });
+    }
     try {
-      report = JSON.parse(await readFile(reportFile, "utf8"));
+      report ??= JSON.parse(await readFile(reportFile, "utf8"));
     } catch (error) {
       if (error.code !== "ENOENT") throw error;
       report = {
-        version: 1, year, startedAt: new Date().toISOString(), uploadsRoot: archiveUploadsRoot,
+        version: 1, year, batchNumber: 1, startedAt: new Date().toISOString(), uploadsRoot,
+        maxBatchBytes,
+        selectionPolicy: "display-images-1",
         options: webpOptions, phase: "converting", status: "running", images: [],
         files: [], scannedFiles: [], metadata: {},
         limitations: [
@@ -181,25 +280,72 @@ export async function runYearBatch(year) {
           "Files absent from or different from the archive's HEAD Git backup are retained",
         ],
       };
-      for (const file of await listFiles(path.join(archiveUploadsRoot, year))) {
+      for (const file of await listFiles(path.join(uploadsRoot, year))) {
         if (/\.(?:jpe?g|png)$/i.test(file)) {
-          report.images.push({ path: path.relative(archiveUploadsRoot, file).split(path.sep).join("/"), status: "pending" });
+          report.images.push({ path: path.relative(uploadsRoot, file).split(path.sep).join("/"), status: "pending" });
         }
       }
     }
-    validateReport(report, year);
+    validateReport(report, year, uploadsRoot);
+    if (report.status === "paused-at-limit") {
+      throw new Error("Batch is paused at its size limit. Commit/push as appropriate, then use --next-batch.");
+    }
+    if (report.phase === "complete") {
+      console.log(`Batch already complete: ${reportFile}`);
+      return;
+    }
+    if (report.selectionPolicy !== "display-images-1") {
+      throw new Error("Unfinished batch predates display-image safeguards; review before resuming.");
+    }
+    if (report.maxBatchBytes === undefined &&
+        report.images.some(image => image.status !== "pending")) {
+      throw new Error("Unfinished legacy batch has no size accounting; review it before resuming.");
+    }
+    if (report.maxBatchBytes !== undefined && report.maxBatchBytes !== maxBatchBytes) {
+      throw new Error("Batch size limit changed; resume with the original limit.");
+    }
+    report.maxBatchBytes ??= maxBatchBytes;
+    if (report.images.some(image => image.newWebpBytes !== undefined &&
+        (!Number.isSafeInteger(image.newWebpBytes) || image.newWebpBytes < 0)) ||
+        report.images.reduce((sum, image) => sum + (image.newWebpBytes || 0), 0) > maxBatchBytes) {
+      throw new Error("Invalid or over-limit batch byte accounting; review before resuming.");
+    }
     report.pid = process.pid;
     report.status = "running";
     delete report.error;
+    processing = true;
     await save();
-    const backups = await backupHashes(year);
+    const backups = backupOverride ?? await backupHashes(year, uploadsRoot);
     console.log(`${year}: ${report.images.length} originals; phase ${report.phase}; PID ${process.pid}`);
     if (report.phase === "converting") {
+      if (!report.displaySelection) {
+        if (report.images.some(image => image.status === "writing" || image.status === "converted")) {
+          throw new Error("Cannot resume converted images without a recorded display-image selection.");
+        }
+        const css = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-css-assets.json"), "utf8"));
+        report.displaySelection = await collectDisplayedImages(path.join(workRoot, "docs"), uploadsRoot, css);
+        const displayed = new Set(report.displaySelection.paths);
+        const icons = new Set(report.displaySelection.icons);
+        for (const image of report.images) {
+          if (image.status !== "pending") continue;
+          if (icons.has(image.path) || /(?:^|\/)(?:apple-touch-icon|favicon|site-icon)(?:[.-]|$)/i.test(image.path)) {
+            image.status = "protected-icon";
+          } else if (!displayed.has(image.path)) image.status = "not-displayed";
+        }
+        await save();
+      }
       for (const image of report.images) {
-        if (image.status !== "pending") continue;
+        if (!["pending", "writing"].includes(image.status)) continue;
+        const used = report.images.reduce((sum, item) => sum + (item.newWebpBytes || 0), 0);
+        if (image.status === "pending" && used >= maxBatchBytes) {
+          report.limitReached = true;
+          console.log(`Batch limit reached before ${image.path}; finishing this batch.`);
+          break;
+        }
         try {
-          const source = await safeFile(archiveUploadsRoot, image.path);
+          const source = await safeFile(uploadsRoot, image.path);
           if (!source) throw new Error(`Missing original: ${image.path}`);
+          await safeFile(uploadsRoot, `${image.path}.webp`);
           const bytes = await readFile(source);
           const backup = backups.get(image.path);
           const blob = backup && createHash(backup.length === 64 ? "sha256" : "sha1")
@@ -208,12 +354,37 @@ export async function runYearBatch(year) {
             image.status = "not-backed-up";
             console.error(`Keeping original not matching HEAD: ${image.path}`);
           } else {
-            const result = await convertImage(source, `${source}.webp`, { onlySmaller: true });
+            const result = await convertImage(source, `${source}.webp`, {
+              onlySmaller: true,
+              beforeCreate: async details => {
+                if (image.status === "writing") {
+                  if (image.webpSha256 !== details.webpSha256 || image.newWebpBytes !== details.webpBytes) {
+                    throw new Error(`Reserved WebP differs on resume: ${image.path}`);
+                  }
+                  return true;
+                }
+                const used = report.images.reduce((sum, item) => sum + (item.newWebpBytes || 0), 0);
+                if (details.webpBytes > maxBatchBytes) {
+                  throw new Error(`Single WebP exceeds the batch limit: ${image.path} (${details.webpBytes} bytes)`);
+                }
+                if (used + details.webpBytes > maxBatchBytes) return false;
+                Object.assign(image, details, { status: "writing", newWebpBytes: details.webpBytes, backupBlobHash: backup });
+                await save();
+                return true;
+              },
+            });
+            if (result.skipped === "batch-limit") {
+              report.limitReached = true;
+              console.log(`Batch limit reached before ${image.path}; finishing this batch.`);
+              break;
+            }
             Object.assign(image, result, { backupBlobHash: backup,
               status: result.skipped ? "not-smaller" : "converted" });
+            image.newWebpBytes ??= 0;
             console.log(`${image.status}: ${image.path} (${result.sourceBytes} -> ${result.webpBytes})`);
           }
         } catch (error) {
+          if (image.status === "writing") throw error;
           image.status = "failed";
           image.error = error.message;
           console.error(`${image.path}: ${error.message}`);
@@ -224,21 +395,26 @@ export async function runYearBatch(year) {
       await save();
     }
     const images = report.images.filter(image => ["converted", "blocked-references", "deleted"].includes(image.status));
-    const resolveFile = file => path.join(file.scope === "docs" ? path.join(root, "docs") : archiveUploadsRoot, file.path);
-    const cssTable = JSON.parse(await readFile(path.join(root, "gov-ca-gov-css-assets.json"), "utf8"));
-    const stylesheetUrl = file => !file.path.endsWith(".css") ? undefined :
-      file.scope === "docs" ? cssTable.stylesheets.find(item => item.localPath === file.path)?.sourceUrl ||
-        new URL(file.path, "https://www.gov.ca.gov/").href :
-        new URL(`wp-content/uploads/${file.path}`, "https://www.gov.ca.gov/").href;
+    const resolveFile = file => path.join(file.scope === "docs" ? path.join(workRoot, "docs") : uploadsRoot, file.path);
+    const cssTable = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-css-assets.json"), "utf8"));
+    const sourceUrl = file => file.scope === "docs" ?
+      (file.path.endsWith(".css") ? cssTable.stylesheets.find(item => item.localPath === file.path)?.sourceUrl : null) ||
+        new URL(file.path.replace(/(^|\/)index\.html$/, "$1"), "https://www.gov.ca.gov/").href :
+      new URL(`wp-content/uploads/${file.path}`, "https://www.gov.ca.gov/").href;
+    const rewrite = (text, file) => {
+      if (file.path.endsWith(".html")) return rewriteBatchReferences(text, images, sourceUrl(file));
+      if (file.path.endsWith(".css")) return rewriteBatchReferences(text, images, sourceUrl(file), true);
+      return text;
+    };
     if (report.phase === "rewriting") {
       if (!report.scannedFiles.length) {
-        const inputs = await referenceFiles();
+        const inputs = await referenceFiles(path.join(workRoot, "docs"), uploadsRoot);
         const scannedFiles = [], files = [];
-        const manifest = JSON.parse(await readFile(path.join(root, "gov-ca-gov-manifest.json"), "utf8"));
+        const manifest = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-manifest.json"), "utf8"));
         const records = new Map(manifest.pages.map(page => [page.outputPath, page]));
         for (const input of inputs) {
           const text = await readFile(resolveFile(input), "utf8");
-          const rewritten = rewriteBatchReferences(text, images, stylesheetUrl(input));
+          const rewritten = rewrite(text, input);
           scannedFiles.push({ ...input, sha256: hash(text) });
           if (rewritten === text) continue;
           if (input.scope === "docs" && input.path.endsWith(".html") &&
@@ -256,7 +432,7 @@ export async function runYearBatch(year) {
         const text = await readFile(target, "utf8");
         if (hash(text) !== file.afterSha256) {
           if (hash(text) !== file.beforeSha256) throw new Error(`Reference file changed: ${target}`);
-          const rewritten = rewriteBatchReferences(text, images, stylesheetUrl(file));
+          const rewritten = rewrite(text, file);
           if (hash(rewritten) !== file.afterSha256) throw new Error(`Rewrite plan changed: ${target}`);
           await atomicWrite(target, rewritten, file.beforeSha256);
         }
@@ -264,7 +440,7 @@ export async function runYearBatch(year) {
         await save();
       }
       const metadata = async (name, transform) => {
-        const file = path.join(root, name);
+        const file = path.join(workRoot, name);
         const bytes = await readFile(file);
         const state = report.metadata[name];
         if (state && hash(bytes) === state.afterSha256) return;
@@ -282,7 +458,7 @@ export async function runYearBatch(year) {
           const existing = byPath.get(image.path);
           if (existing && existing.webpSha256 !== image.webpSha256) throw new Error(`WebP mapping conflict: ${image.path}`);
           const { status, backupBlobHash, ...details } = image;
-          byPath.set(image.path, details);
+          byPath.set(image.path, { ...details, displayOnly: true });
         }
         table.images = [...byPath.values()].sort((a, b) => a.path.localeCompare(b.path));
         for (const page of table.pages) {
@@ -316,7 +492,7 @@ export async function runYearBatch(year) {
         return JSON.stringify(table, null, 2) + "\n";
       });
       await metadata("gov-ca-gov-external-assets.txt", text =>
-        [...new Set(rewriteWebpUrls(text, images).split(/\r?\n/).filter(Boolean))].sort().join("\n") + "\n");
+        [...new Set([...text.split(/\r?\n/), ...rewriteWebpUrls(text, images).split(/\r?\n/)].filter(Boolean))].sort().join("\n") + "\n");
       await metadata("gov-ca-gov-upload-verification.json", text => {
         const verification = JSON.parse(text);
         verification.staleAfterWebpBatch = { year, reportPath: path.basename(reportFile),
@@ -327,7 +503,7 @@ export async function runYearBatch(year) {
       await save();
     }
     if (report.phase === "deleting") {
-      const currentFiles = await referenceFiles();
+      const currentFiles = await referenceFiles(path.join(workRoot, "docs"), uploadsRoot);
       const expectedFiles = new Set(report.scannedFiles.map(file => `${file.scope}/${file.path}`));
       if (currentFiles.length !== expectedFiles.size ||
           currentFiles.some(file => !expectedFiles.has(`${file.scope}/${file.path}`))) {
@@ -352,7 +528,7 @@ export async function runYearBatch(year) {
           console.error(`Keeping original with unresolved references: ${image.path}`);
         } else {
           if (backups.get(image.path) !== image.backupBlobHash) throw new Error(`Git backup changed: ${image.path}`);
-          await deleteConvertedOriginal(archiveUploadsRoot, image, year);
+          await deleteConvertedOriginal(uploadsRoot, image, year);
           image.status = "deleted";
           delete image.remainingReferences;
           console.log(`Deleted verified original: ${image.path}`);
@@ -362,23 +538,29 @@ export async function runYearBatch(year) {
       report.phase = "complete";
       await save();
     }
-    report.status = report.images.every(image => image.status === "deleted") ? "completed" : "completed-with-exceptions";
+    report.status = report.images.some(image => image.status === "pending") ? "paused-at-limit" :
+      report.images.every(image => image.status === "deleted") ? "completed" : "completed-with-exceptions";
     report.finishedAt = new Date().toISOString();
     report.summary = {
       total: report.images.length,
       deleted: report.images.filter(image => image.status === "deleted").length,
       notSmaller: report.images.filter(image => image.status === "not-smaller").length,
+      notDisplayed: report.images.filter(image => image.status === "not-displayed").length,
+      protectedIcons: report.images.filter(image => image.status === "protected-icon").length,
       failed: report.images.filter(image => image.status === "failed").length,
       retained: report.images.filter(image => image.status !== "deleted").length,
       referencesUpdated: report.files.length,
       bytesBefore: images.reduce((sum, image) => sum + image.sourceBytes, 0),
       bytesAfter: images.reduce((sum, image) => sum + image.webpBytes, 0),
+      newWebpBytes: report.images.reduce((sum, image) => sum + (image.newWebpBytes || 0), 0),
+      pending: report.images.filter(image => image.status === "pending").length,
+      maxBatchBytes,
     };
     await save();
     console.log(JSON.stringify(report.summary, null, 2));
     if (report.summary.failed) process.exitCode = 1;
   } catch (error) {
-    if (report) {
+    if (report && processing) {
       report.status = "failed";
       report.error = error.message;
       await save();
@@ -391,11 +573,11 @@ export async function runYearBatch(year) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const args = process.argv.slice(2);
-  if (args.length !== 2 || args[0] !== "--year") {
-    console.error("Usage: npm run webp-year -- --year 2019");
+  if (![2, 3].includes(args.length) || args[0] !== "--year" || (args.length === 3 && args[2] !== "--next-batch")) {
+    console.error("Usage: npm run webp-year -- --year 2019 [--next-batch]");
     process.exitCode = 1;
   } else {
-    runYearBatch(args[1]).catch(error => {
+    runYearBatch(args[1], { nextBatch: args.length === 3 }).catch(error => {
       console.error(error.message);
       process.exitCode = 1;
     });

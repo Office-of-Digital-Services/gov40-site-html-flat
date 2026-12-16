@@ -193341,5 +193341,8 @@
     "year": "2019",
     "reportPath": "gov-ca-gov-webp-2019.json",
     "reason": "Upload references and binaries changed; rerun verify_uploads.mjs for a fresh inventory"
+  },
+  "staleAfterDisplayOnlyAudit": {
+    "reason": "Original upload files and non-display references were restored; rerun offline upload verification"
   }
 }

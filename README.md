@@ -173,38 +173,25 @@ test the archive before removing files. Verification does not rewrite pages
 or confirm remote deployment. Upload verification, offline audits and WebP
 processing do not use or recreate the retired `imagework/` folder.
 
-### Convert referenced uploads to WebP offline
+### WebP processing
 
-For the homepage pilot, use the local sibling `archive-gov-ca-gov-site`
-repository as the image source and destination:
+The original single-page `npm run webp` pilot is disabled; use the display-only
+year batch below after reviewing the current archive. An offline audit of
+generated HTML restored original homepage and 2019 image references in
+non-display contexts and recovered missing originals from verified local Git
+blobs. Existing WebPs were retained; runtime dependencies were not exhaustively
+audited. The historical 2019 report records the audit and restored files.
 
-```sh
-npm run webp -- --page https://www.gov.ca.gov/
-```
-
-This scans only the selected generated HTML, including responsive candidates,
-metadata and inline CSS. It does not crawl linked pages, external stylesheets or
-runtime dependencies, download images, or verify remote archive URLs.
-Missing local sources and conflicting existing WebP files stop processing.
-The generated page's manifest hash must match before it can be updated.
-
-Referenced JPEG and PNG uploads are converted with Sharp at quality 50,
+Eligible JPEG and PNG uploads are converted with Sharp at quality 50,
 effort 6 and alphaQuality 50, with lossless, nearLossless and smartSubsample
 disabled and force enabled. EXIF orientation is applied; dimensions,
 transparency, frame counts and decoding are checked locally. Fully opaque
 alpha channels may be omitted by the WebP encoder. Outputs use
-collision-safe names such as `photo.jpg.webp` alongside the originals in
-`archive/gov40/wp-content/uploads/`. Originals remain because other pages may
-still reference them; original captures and staging downloads are untouched.
-
-The page's URLs retain their existing locations, queries and fragments, with
-`.webp` appended to converted filenames. `gov-ca-gov-webp.json` records image
-hashes, sizes, options and page provenance; the external asset inventory also
-retains the new archive URLs. Regeneration reapplies recorded
-mappings to processed pages and applies year-batch mappings to all regenerated
-pages and vendored CSS. Re-running an unchanged converted page checks
-its local WebP hashes. Review visual quality locally before publishing; no
-commit or push is performed.
+collision-safe names such as `photo.jpg.webp` in
+`archive/gov40/wp-content/uploads/`. Original captures are untouched.
+`gov-ca-gov-webp.json` records image hashes, sizes and mapping provenance.
+Regeneration reapplies display-only mappings to display references; it refuses
+to apply any unaudited older mappings that would rewrite non-display references.
 
 ### Convert and remove a year's original images
 
@@ -212,19 +199,49 @@ commit or push is performed.
 npm run webp-year -- --year 2019
 ```
 
-This resumable offline batch processes every JPG/JPEG/PNG in the archive
-repository's `archive/gov40/wp-content/uploads/2019/`, not just referenced
-images. It uses the same Sharp options as the homepage pilot, without visual
+This resumable offline batch considers only JPG/JPEG/PNG uploads in the
+archive repository's `archive/gov40/wp-content/uploads/2019/` referenced by
+generated-page images, picture sources, video posters, inline CSS or locally
+available linked stylesheets. Unreferenced or metadata-only files are not
+converted. Apple touch icons, favicons, mask icons, and linked web-manifest
+icons are protected even if also displayed on the page. A linked manifest
+that cannot be inspected locally stops the batch. CSS and dynamic references
+are heuristic; inaccessible external stylesheets and unexecuted scripts are
+not a complete display audit.
+
+It creates at most **1,000,000,000 bytes (1 GB)** of new WebP files
+per batch; existing WebPs, original-file deletions and HTML changes do not
+count. It checks each encoded size before writing, so it stops before the
+next new file would exceed the limit. It then completes reference updates and
+safe deletions for the current batch, and pauses for review and commit/push.
+A single WebP larger than the limit is reported and its original retained.
+The cap covers this batch only, not uncommitted changes from other work.
+
+After reviewing and committing/pushing the batch, explicitly start the next:
+
+```sh
+npm run webp-year -- --year 2019 --next-batch
+```
+
+Each next batch has its own numbered report. An interrupted batch must first
+be resumed without `--next-batch`; only a completed batch paused at the limit
+can start another. A per-file reservation is checkpointed before creation,
+so resuming after interruption cannot reset its byte count.
+
+The batch uses the same Sharp options as the homepage pilot, without visual
 comparisons. A WebP must be strictly smaller; otherwise the original and its
 references remain unchanged. Conversion failures are recorded and originals
 are kept. Existing WebP files are never recompressed or overwritten with
 different bytes. PDF, SVG, GIF, existing WebP and other upload types are not
 deleted.
 
-The runner updates references across all generated HTML and local text assets,
-including archive upload CSS/JS. Relative CSS image URLs are resolved against
-the stylesheet source. Original captures stay untouched. Unresolved literal
-filename references prevent deletion of the corresponding original.
+The runner updates display references in generated HTML and local CSS only.
+Icon links, social metadata, downloadable links, scripts, and other non-display
+references are not rewritten. If an image is used both on-page and elsewhere,
+the displayed reference can use WebP while the original is retained for the
+other use. Relative CSS image URLs are resolved against the stylesheet source.
+Unresolved literal filename references prevent deletion of the corresponding
+original.
 Before deleting a successful original, the runner verifies its pinned WebP
 hash, smaller size, unchanged reference files and matching committed blob in
 the archive repository's local `HEAD`. It does not verify a remote backup.

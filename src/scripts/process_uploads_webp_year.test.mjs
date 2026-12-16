@@ -4,6 +4,8 @@ import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
+import sharp from "sharp";
+import { webpOptions } from "./convert_uploads_webp.mjs";
 import { deleteConvertedOriginal, referenceFiles, remainingOriginalReferences, rewriteBatchReferences, runYearBatch } from "./process_uploads_webp_year.mjs";
 
 test("discovers generated reference files and upload text dependencies without treating binaries as text", async t => {
@@ -25,10 +27,10 @@ test("discovers generated reference files and upload text dependencies without t
 test("rewrites year references and relative CSS while retaining unresolved names", () => {
   const images = [{ path: "2019/01/photo.jpg" }, { path: "2019/02/odd\u202fname.png" }];
   assert.equal(rewriteBatchReferences('a{background:url("../01/photo.jpg?x=1#top")}', images,
-    "https://www.gov.ca.gov/wp-content/uploads/2019/02/style.css"),
-  'a{background:url("https://www.gov.ca.gov/wp-content/uploads/2019/01/photo.jpg.webp?x=1#top")}');
+    "https://www.gov.ca.gov/wp-content/uploads/2019/02/style.css", true),
+  'a{background:url("../01/photo.jpg.webp?x=1#top")}');
   const html = '<img src="/wp-content/uploads/2019/01/photo.jpg" srcset="/wp-content/uploads/2019/01/photo.jpg 100w">';
-  assert.deepEqual(remainingOriginalReferences(rewriteBatchReferences(html, images), images), []);
+  assert.deepEqual(remainingOriginalReferences(rewriteBatchReferences(html, images, "https://www.gov.ca.gov/"), images), []);
   assert.deepEqual(remainingOriginalReferences('const src = "photo.jpg";', images), ["2019/01/photo.jpg"]);
   assert.deepEqual(remainingOriginalReferences('url("odd%20name.png")', images), ["2019/02/odd\u202fname.png"]);
   const collisions = [{ path: "2019/02/EO.jpg" }, { path: "2019/06/Bear.png" }];
@@ -73,3 +75,96 @@ test("deletes only backed-up originals with intact smaller WebPs", async t => {
   await deleteConvertedOriginal(uploads, image, "2019");
   await assert.rejects(runYearBatch("../2019"), /four-digit/);
 });
+
+for (const scenario of ["exact-limit", "would-exceed", "resume-reservation"]) {
+test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "webp-year-batch-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const uploads = path.join(dir, "archive/wp-content/uploads");
+  await mkdir(path.join(uploads, "2019"), { recursive: true });
+  await mkdir(path.join(dir, "docs"));
+  const png = await sharp({ create: { width: 120, height: 100, channels: 3, background: "red" } }).png().toBuffer();
+  const webp = await sharp(png, { animated: true }).autoOrient().webp(webpOptions).toBuffer();
+  assert.ok(webp.length < png.length);
+  const blob = createHash("sha1").update(`blob ${png.length}\0`).update(png).digest("hex");
+  const backups = new Map();
+  for (const name of ["a.png", "b.png", "c.png", "icon.png", "social.png", "orphan.png"]) {
+    const relative = `2019/${name}`;
+    await writeFile(path.join(uploads, relative), png);
+    backups.set(relative, blob);
+  }
+  await writeFile(path.join(uploads, "2019/a.png.webp"), webp);
+  const html = ["a", "b", "c", "icon"].map(name =>
+    `<img src="https://www.gov.ca.gov/wp-content/uploads/2019/${name}.png">`).join("\n") +
+    '\n<link rel="apple-touch-icon" href="/wp-content/uploads/2019/icon.png">' +
+    '\n<meta property="og:image" content="/wp-content/uploads/2019/b.png">' +
+    '\n<meta name="twitter:image" content="/wp-content/uploads/2019/social.png">';
+  await writeFile(path.join(dir, "docs/index.html"), html);
+  await writeFile(path.join(dir, "gov-ca-gov-manifest.json"), JSON.stringify({ pages: [{
+    sourceUrl: "https://www.gov.ca.gov/", outputPath: "docs/index.html",
+    outputSha256: createHash("sha256").update(html).digest("hex"), transformations: [],
+  }] }));
+  await writeFile(path.join(dir, "gov-ca-gov-css-assets.json"), JSON.stringify({ stylesheets: [] }));
+  await writeFile(path.join(dir, "gov-ca-gov-webp.json"), JSON.stringify({ version: 1, pages: [] }));
+  await writeFile(path.join(dir, "gov-ca-gov-external-assets.txt"), "");
+  await writeFile(path.join(dir, "gov-ca-gov-upload-verification.json"), "{}");
+  const maxBatchBytes = webp.length + (scenario === "would-exceed" ? 1 : 0);
+  const options = { root: dir, uploads, backups, maxBatchBytes };
+  if (scenario === "resume-reservation") {
+    await writeFile(path.join(uploads, "2019/b.png.webp"), webp);
+    const details = {
+      sourceSha256: createHash("sha256").update(png).digest("hex"),
+      webpSha256: createHash("sha256").update(webp).digest("hex"),
+      sourceBytes: png.length, webpBytes: webp.length, backupBlobHash: blob,
+    };
+    await writeFile(path.join(dir, "gov-ca-gov-webp-2019.json"), JSON.stringify({
+      version: 1, year: "2019", uploadsRoot: uploads, options: webpOptions, maxBatchBytes,
+      selectionPolicy: "display-images-1",
+      displaySelection: { paths: ["2019/a.png", "2019/b.png", "2019/c.png", "2019/icon.png"],
+        icons: ["2019/icon.png"], unresolvedStylesheets: [] },
+      phase: "converting", status: "failed", error: "simulated interruption",
+      images: [
+        { path: "2019/a.png", status: "converted", newWebpBytes: 0, ...details },
+        { path: "2019/b.png", status: "writing", newWebpBytes: webp.length, ...details },
+        { path: "2019/c.png", status: "pending" },
+        { path: "2019/icon.png", status: "protected-icon" },
+        { path: "2019/orphan.png", status: "not-displayed" },
+        { path: "2019/social.png", status: "not-displayed" },
+      ], files: [], scannedFiles: [], metadata: {}, limitations: [],
+    }));
+  }
+  await runYearBatch("2019", options);
+  const first = JSON.parse(await readFile(path.join(dir, "gov-ca-gov-webp-2019.json")));
+  assert.equal(first.status, "paused-at-limit");
+  assert.equal(first.summary.newWebpBytes, webp.length);
+  assert.equal(first.summary.pending, 1);
+  assert.equal(first.summary.protectedIcons, 1);
+  assert.equal(first.summary.notDisplayed, 2);
+  assert.deepEqual(first.images.map(i => [i.path, i.status, i.newWebpBytes]), [
+    ["2019/a.png", "deleted", 0], ["2019/b.png", "blocked-references", webp.length], ["2019/c.png", "pending", undefined],
+    ["2019/icon.png", "protected-icon", undefined], ["2019/orphan.png", "not-displayed", undefined],
+    ["2019/social.png", "not-displayed", undefined],
+  ]);
+  assert.deepEqual(await readFile(path.join(uploads, "2019/c.png")), png);
+  await assert.rejects(readFile(path.join(uploads, "2019/c.png.webp")), { code: "ENOENT" });
+  const afterFirst = await readFile(path.join(dir, "docs/index.html"), "utf8");
+  assert.match(afterFirst, /a\.png\.webp/);
+  assert.match(afterFirst, /b\.png\.webp/);
+  assert.match(afterFirst, /c\.png"/);
+  assert.match(afterFirst, /og:image" content="\/wp-content\/uploads\/2019\/b\.png"/);
+  assert.match(afterFirst, /apple-touch-icon" href="\/wp-content\/uploads\/2019\/icon\.png"/);
+  assert.deepEqual(await readFile(path.join(uploads, "2019/b.png")), png);
+  await assert.rejects(readFile(path.join(uploads, "2019/icon.png.webp")), { code: "ENOENT" });
+  await assert.rejects(readFile(path.join(uploads, "2019/social.png.webp")), { code: "ENOENT" });
+  await assert.rejects(readFile(path.join(uploads, "2019/orphan.png.webp")), { code: "ENOENT" });
+  await assert.rejects(runYearBatch("2019", options), /--next-batch/);
+  assert.equal(JSON.parse(await readFile(path.join(dir, "gov-ca-gov-webp-2019.json"))).status, "paused-at-limit");
+  await runYearBatch("2019", { ...options, nextBatch: true });
+  const second = JSON.parse(await readFile(path.join(dir, "gov-ca-gov-webp-2019-batch-0002.json")));
+  assert.equal(second.status, "completed");
+  assert.equal(second.summary.newWebpBytes, webp.length);
+  assert.equal(second.summary.pending, 0);
+  assert.match(await readFile(path.join(dir, "docs/index.html"), "utf8"), /c\.png\.webp/);
+  await assert.rejects(runYearBatch("2019", { ...options, nextBatch: true }), /No completed, paused batch/);
+});
+}
