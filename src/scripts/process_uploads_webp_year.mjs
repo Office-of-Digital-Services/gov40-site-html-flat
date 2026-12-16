@@ -367,8 +367,8 @@ export async function runYearBatch(year, {
                   return true;
                 }
                 const used = report.images.reduce((sum, item) => sum + (item.newWebpBytes || 0), 0);
-                if (details.webpBytes > maxBatchBytes) {
-                  throw new Error(`Single WebP exceeds the batch limit: ${image.path} (${details.webpBytes} bytes)`);
+                if (details.webpBytes > batchByteLimit) {
+                  throw new Error(`Single WebP exceeds the 1 GB batch limit: ${image.path} (${details.webpBytes} bytes)`);
                 }
                 if (used + details.webpBytes > maxBatchBytes) return false;
                 Object.assign(image, details, { status: "writing", newWebpBytes: details.webpBytes, backupBlobHash: backup });

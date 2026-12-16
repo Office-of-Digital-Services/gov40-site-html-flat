@@ -215,6 +215,8 @@ count. It checks each encoded size before writing, so it stops before the
 next new file would exceed the limit. It then completes reference updates and
 safe deletions for the current batch, and pauses for review and commit/push.
 A single WebP larger than the limit is reported and its original retained.
+If it fits a full 1 GB batch but not the remaining allowance, it is left
+pending for the next batch.
 The cap covers this batch only, not uncommitted changes from other work.
 
 After reviewing and committing/pushing the batch, explicitly start the next:

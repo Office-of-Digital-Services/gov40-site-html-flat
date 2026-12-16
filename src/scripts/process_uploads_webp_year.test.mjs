@@ -76,7 +76,7 @@ test("deletes only backed-up originals with intact smaller WebPs", async t => {
   await assert.rejects(runYearBatch("../2019"), /four-digit/);
 });
 
-for (const scenario of ["exact-limit", "would-exceed", "resume-reservation", "archive-conflict", "archive-missing",
+for (const scenario of ["exact-limit", "would-exceed", "single-over-remaining", "resume-reservation", "archive-conflict", "archive-missing",
   "upload-css-conflict", "archive-only"]) {
 test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "webp-year-batch-"));
@@ -132,7 +132,7 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
   await writeFile(path.join(dir, "gov-ca-gov-webp.json"), JSON.stringify({ version: 1, pages: [] }));
   await writeFile(path.join(dir, "gov-ca-gov-external-assets.txt"), "");
   await writeFile(path.join(dir, "gov-ca-gov-upload-verification.json"), "{}");
-  const maxBatchBytes = webp.length + (scenario === "would-exceed" ? 1 : 0);
+  const maxBatchBytes = webp.length + (scenario === "would-exceed" ? 1 : scenario === "single-over-remaining" ? -1 : 0);
   const options = { root: dir, uploads, backups, maxBatchBytes };
   if (scenario === "resume-reservation") {
     await writeFile(path.join(uploads, "2019/b.png.webp"), webp);
@@ -173,6 +173,13 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
   await runYearBatch("2019", options);
   const first = JSON.parse(await readFile(path.join(dir, "gov-ca-gov-webp-2019.json")));
   assert.equal(first.status, "paused-at-limit");
+  if (scenario === "single-over-remaining") {
+    assert.equal(first.summary.newWebpBytes, 0);
+    assert.equal(first.summary.pending, 2);
+    assert.equal(first.images.find(image => image.path === "2019/b.png").status, "pending");
+    await assert.rejects(readFile(path.join(uploads, "2019/b.png.webp")), { code: "ENOENT" });
+    return;
+  }
   assert.equal(first.summary.newWebpBytes, webp.length);
   assert.equal(first.summary.pending, 1);
   assert.equal(first.summary.protectedIcons, 1);
