@@ -30,18 +30,19 @@ function validateReport(report, year, uploadsRoot) {
     }
   }
   for (const file of [...report.files, ...report.scannedFiles]) {
-    if (!["docs", "archive"].includes(file.scope) || !validRelativePath(file.path) || !textExtension.test(file.path)) {
+    if (!["docs", "archive", "deployment"].includes(file.scope) || !validRelativePath(file.path) || !textExtension.test(file.path)) {
       throw new Error(`Invalid batch reference path: ${file.path}`);
     }
   }
 }
 
-async function listFiles(directory) {
+async function listFiles(directory, excludedDirectory = null) {
   const files = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
     if (entry.isSymbolicLink()) throw new Error(`Symlink needs review: ${file}`);
-    if (entry.isDirectory()) files.push(...await listFiles(file));
+    if (entry.isDirectory() && path.resolve(file) === excludedDirectory) continue;
+    if (entry.isDirectory()) files.push(...await listFiles(file, excludedDirectory));
     else if (entry.isFile()) files.push(file);
     else throw new Error(`Unsupported filesystem entry: ${file}`);
   }
@@ -49,12 +50,14 @@ async function listFiles(directory) {
   return files.sort();
 }
 
-export async function referenceFiles(site = path.join(root, "docs"), uploads = archiveUploadsRoot) {
+export async function referenceFiles(site = path.join(root, "docs"), uploads = archiveUploadsRoot, deployment = null) {
   return [
     ...(await listFiles(site)).filter(file => textExtension.test(file))
       .map(file => ({ scope: "docs", path: path.relative(site, file).split(path.sep).join("/") })),
     ...(await listFiles(uploads)).filter(file => /\.(?:css|js|mjs|json|svg)$/i.test(file))
       .map(file => ({ scope: "archive", path: path.relative(uploads, file).split(path.sep).join("/") })),
+    ...(deployment ? (await listFiles(deployment, path.resolve(uploads))).filter(file => textExtension.test(file))
+      .map(file => ({ scope: "deployment", path: path.relative(deployment, file).split(path.sep).join("/") })) : []),
   ];
 }
 
@@ -395,20 +398,23 @@ export async function runYearBatch(year, {
       await save();
     }
     const images = report.images.filter(image => ["converted", "blocked-references", "deleted"].includes(image.status));
-    const resolveFile = file => path.join(file.scope === "docs" ? path.join(workRoot, "docs") : uploadsRoot, file.path);
+    const deploymentRoot = path.resolve(uploadsRoot, "../..");
+    const resolveFile = file => path.join(file.scope === "docs" ? path.join(workRoot, "docs") :
+      file.scope === "deployment" ? deploymentRoot : uploadsRoot, file.path);
     const cssTable = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-css-assets.json"), "utf8"));
     const sourceUrl = file => file.scope === "docs" ?
       (file.path.endsWith(".css") ? cssTable.stylesheets.find(item => item.localPath === file.path)?.sourceUrl : null) ||
         new URL(file.path.replace(/(^|\/)index\.html$/, "$1"), "https://www.gov.ca.gov/").href :
       new URL(`wp-content/uploads/${file.path}`, "https://www.gov.ca.gov/").href;
     const rewrite = (text, file) => {
+      if (file.scope === "deployment") return text;
       if (file.path.endsWith(".html")) return rewriteBatchReferences(text, images, sourceUrl(file));
       if (file.path.endsWith(".css")) return rewriteBatchReferences(text, images, sourceUrl(file), true);
       return text;
     };
     if (report.phase === "rewriting") {
       if (!report.scannedFiles.length) {
-        const inputs = await referenceFiles(path.join(workRoot, "docs"), uploadsRoot);
+        const inputs = await referenceFiles(path.join(workRoot, "docs"), uploadsRoot, deploymentRoot);
         const scannedFiles = [], files = [];
         const manifest = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-manifest.json"), "utf8"));
         const records = new Map(manifest.pages.map(page => [page.outputPath, page]));
@@ -416,6 +422,15 @@ export async function runYearBatch(year, {
           const text = await readFile(resolveFile(input), "utf8");
           const rewritten = rewrite(text, input);
           scannedFiles.push({ ...input, sha256: hash(text) });
+          if (input.scope === "archive") {
+            const mirror = files.find(file => file.scope === "docs" && file.path === `wp-content/uploads/${input.path}`);
+            if (mirror) {
+              if (hash(text) !== mirror.beforeSha256) {
+                throw new Error(`Archive copy differs from docs/${mirror.path}; review before resuming.`);
+              }
+              continue;
+            }
+          }
           if (rewritten === text) continue;
           if (input.scope === "docs" && input.path.endsWith(".html") &&
               records.get(`docs/${input.path}`)?.outputSha256 !== hash(text)) {
@@ -423,19 +438,43 @@ export async function runYearBatch(year, {
           }
           files.push({ ...input, beforeSha256: hash(text), afterSha256: hash(rewritten), status: "pending" });
         }
+        const deployed = new Map(scannedFiles.filter(file => file.scope === "deployment" || file.scope === "archive")
+          .map(file => [file.scope === "archive" ? `wp-content/uploads/${file.path}` : file.path, file.sha256]));
+        for (const file of files.filter(file => file.scope === "docs")) {
+          if (deployed.get(file.path) !== file.beforeSha256) {
+            throw new Error(`Archive copy missing or differs from docs/${file.path}; review and synchronize it before resuming.`);
+          }
+        }
         report.scannedFiles = scannedFiles;
         report.files = files;
+        report.deploymentScanVersion = 1;
         await save();
+      }
+      if (report.deploymentScanVersion !== 1) {
+        throw new Error("Unfinished batch predates archive-copy safeguards; review before resuming.");
+      }
+      for (const file of report.files.filter(file => file.scope === "docs")) {
+        const archive = await safeFile(deploymentRoot, file.path);
+        if (!archive || ![file.beforeSha256, file.afterSha256].includes(hash(await readFile(archive)))) {
+          throw new Error(`Archive copy missing or changed: ${file.path}`);
+        }
       }
       for (const file of report.files) {
         const target = resolveFile(file);
         const text = await readFile(target, "utf8");
-        if (hash(text) !== file.afterSha256) {
-          if (hash(text) !== file.beforeSha256) throw new Error(`Reference file changed: ${target}`);
-          const rewritten = rewrite(text, file);
-          if (hash(rewritten) !== file.afterSha256) throw new Error(`Rewrite plan changed: ${target}`);
-          await atomicWrite(target, rewritten, file.beforeSha256);
+        if (![file.beforeSha256, file.afterSha256].includes(hash(text))) {
+          throw new Error(`Reference file changed: ${target}`);
         }
+        const rewritten = hash(text) === file.afterSha256 ? text : rewrite(text, file);
+        if (hash(rewritten) !== file.afterSha256) throw new Error(`Rewrite plan changed: ${target}`);
+        if (file.scope === "docs") {
+          const archive = await safeFile(deploymentRoot, file.path);
+          if (!archive) throw new Error(`Archive copy missing: ${file.path}`);
+          const archiveHash = hash(await readFile(archive));
+          if (archiveHash === file.beforeSha256) await atomicWrite(archive, rewritten, file.beforeSha256);
+          else if (archiveHash !== file.afterSha256) throw new Error(`Archive copy changed: ${file.path}`);
+        }
+        if (hash(text) === file.beforeSha256) await atomicWrite(target, rewritten, file.beforeSha256);
         file.status = "rewritten";
         await save();
       }
@@ -503,7 +542,10 @@ export async function runYearBatch(year, {
       await save();
     }
     if (report.phase === "deleting") {
-      const currentFiles = await referenceFiles(path.join(workRoot, "docs"), uploadsRoot);
+      if (report.deploymentScanVersion !== 1) {
+        throw new Error("Unfinished batch predates archive-copy safeguards; review before resuming.");
+      }
+      const currentFiles = await referenceFiles(path.join(workRoot, "docs"), uploadsRoot, deploymentRoot);
       const expectedFiles = new Set(report.scannedFiles.map(file => `${file.scope}/${file.path}`));
       if (currentFiles.length !== expectedFiles.size ||
           currentFiles.some(file => !expectedFiles.has(`${file.scope}/${file.path}`))) {
@@ -513,7 +555,11 @@ export async function runYearBatch(year, {
       const remaining = new Map();
       for (const file of report.scannedFiles) {
         const text = await readFile(resolveFile(file), "utf8");
-        if (hash(text) !== (changed.get(`${file.scope}/${file.path}`) || file.sha256)) {
+        const expected = changed.get(`${file.scope}/${file.path}`) ||
+          (file.scope === "deployment" ? changed.get(`docs/${file.path}`) : null) ||
+          (file.scope === "archive" ? changed.get(`docs/wp-content/uploads/${file.path}`) : null) ||
+          file.sha256;
+        if (hash(text) !== expected) {
           throw new Error(`Scanned dependency changed before deletion: ${file.path}`);
         }
         for (const original of remainingOriginalReferences(text, images)) {

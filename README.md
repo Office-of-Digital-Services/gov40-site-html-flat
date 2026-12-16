@@ -236,11 +236,19 @@ different bytes. PDF, SVG, GIF, existing WebP and other upload types are not
 deleted.
 
 The runner updates display references in generated HTML and local CSS only.
+For each changed file in `docs/`, it also updates the matching HTML or CSS
+file in `archive/gov40/` in the archive repository. The archive copy must
+already exist and match the original `docs/` file; a missing or different
+copy stops the batch for review before either copy is rewritten. Any WebPs
+already created are retained in the checkpoint for resumption. Interrupted
+updates can be resumed even if only one copy was written. An unfinished batch
+created before these archive-copy safeguards must be reviewed before resuming.
 Icon links, social metadata, downloadable links, scripts, and other non-display
 references are not rewritten. If an image is used both on-page and elsewhere,
 the displayed reference can use WebP while the original is retained for the
 other use. Relative CSS image URLs are resolved against the stylesheet source.
-Unresolved literal filename references prevent deletion of the corresponding
+Unresolved literal filename references, including references in archive-only
+pages and other local deployment files, prevent deletion of the corresponding
 original.
 Before deleting a successful original, the runner verifies its pinned WebP
 hash, smaller size, unchanged reference files and matching committed blob in

@@ -76,7 +76,8 @@ test("deletes only backed-up originals with intact smaller WebPs", async t => {
   await assert.rejects(runYearBatch("../2019"), /four-digit/);
 });
 
-for (const scenario of ["exact-limit", "would-exceed", "resume-reservation"]) {
+for (const scenario of ["exact-limit", "would-exceed", "resume-reservation", "archive-conflict", "archive-missing",
+  "upload-css-conflict", "archive-only"]) {
 test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "webp-year-batch-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
@@ -96,15 +97,38 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
   await writeFile(path.join(uploads, "2019/a.png.webp"), webp);
   const html = ["a", "b", "c", "icon"].map(name =>
     `<img src="https://www.gov.ca.gov/wp-content/uploads/2019/${name}.png">`).join("\n") +
+    '\n<link rel="stylesheet" href="/style.css">' +
+    '\n<link rel="stylesheet" href="/wp-content/uploads/2019/site.css">' +
     '\n<link rel="apple-touch-icon" href="/wp-content/uploads/2019/icon.png">' +
     '\n<meta property="og:image" content="/wp-content/uploads/2019/b.png">' +
     '\n<meta name="twitter:image" content="/wp-content/uploads/2019/social.png">';
   await writeFile(path.join(dir, "docs/index.html"), html);
+  if (scenario !== "archive-missing") {
+    await writeFile(path.join(dir, "archive/index.html"), scenario === "archive-conflict" ? "Edited archive page" : html);
+  }
+  const css = 'div{background:url("/wp-content/uploads/2019/b.png")}';
+  await writeFile(path.join(dir, "docs/style.css"), css);
+  await writeFile(path.join(dir, "archive/style.css"), css);
+  const uploadCss = 'section{background:url("/wp-content/uploads/2019/a.png")}';
+  await mkdir(path.join(dir, "docs/wp-content/uploads/2019"), { recursive: true });
+  await writeFile(path.join(dir, "docs/wp-content/uploads/2019/site.css"), uploadCss);
+  await writeFile(path.join(uploads, "2019/site.css"), scenario === "upload-css-conflict" ? "Edited archive CSS" : uploadCss);
+  if (scenario === "archive-only") {
+    await writeFile(path.join(dir, "archive/extra.html"),
+      '<a href="/wp-content/uploads/2019/c.png">Download</a>');
+  }
   await writeFile(path.join(dir, "gov-ca-gov-manifest.json"), JSON.stringify({ pages: [{
     sourceUrl: "https://www.gov.ca.gov/", outputPath: "docs/index.html",
     outputSha256: createHash("sha256").update(html).digest("hex"), transformations: [],
   }] }));
-  await writeFile(path.join(dir, "gov-ca-gov-css-assets.json"), JSON.stringify({ stylesheets: [] }));
+  await writeFile(path.join(dir, "gov-ca-gov-css-assets.json"), JSON.stringify({ stylesheets: [{
+    sourceUrl: "https://www.gov.ca.gov/style.css", localPath: "style.css",
+    outputSha256: createHash("sha256").update(css).digest("hex"),
+  }, {
+    sourceUrl: "https://www.gov.ca.gov/wp-content/uploads/2019/site.css",
+    localPath: "wp-content/uploads/2019/site.css",
+    outputSha256: createHash("sha256").update(uploadCss).digest("hex"),
+  }] }));
   await writeFile(path.join(dir, "gov-ca-gov-webp.json"), JSON.stringify({ version: 1, pages: [] }));
   await writeFile(path.join(dir, "gov-ca-gov-external-assets.txt"), "");
   await writeFile(path.join(dir, "gov-ca-gov-upload-verification.json"), "{}");
@@ -133,6 +157,19 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
       ], files: [], scannedFiles: [], metadata: {}, limitations: [],
     }));
   }
+  if (["archive-conflict", "archive-missing", "upload-css-conflict"].includes(scenario)) {
+    await assert.rejects(runYearBatch("2019", options), /Archive copy (?:missing or differs|differs)/);
+    assert.equal(await readFile(path.join(dir, "docs/index.html"), "utf8"), html);
+    assert.deepEqual(await readFile(path.join(uploads, "2019/a.png")), png);
+    if (scenario === "archive-conflict") {
+      assert.equal(await readFile(path.join(dir, "archive/index.html"), "utf8"), "Edited archive page");
+    }
+    if (scenario === "upload-css-conflict") {
+      assert.equal(await readFile(path.join(uploads, "2019/site.css"), "utf8"), "Edited archive CSS");
+      await writeFile(path.join(uploads, "2019/site.css"), uploadCss);
+    }
+    await writeFile(path.join(dir, "archive/index.html"), html);
+  }
   await runYearBatch("2019", options);
   const first = JSON.parse(await readFile(path.join(dir, "gov-ca-gov-webp-2019.json")));
   assert.equal(first.status, "paused-at-limit");
@@ -148,6 +185,13 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
   assert.deepEqual(await readFile(path.join(uploads, "2019/c.png")), png);
   await assert.rejects(readFile(path.join(uploads, "2019/c.png.webp")), { code: "ENOENT" });
   const afterFirst = await readFile(path.join(dir, "docs/index.html"), "utf8");
+  assert.equal(await readFile(path.join(dir, "archive/index.html"), "utf8"), afterFirst);
+  const afterCss = await readFile(path.join(dir, "docs/style.css"), "utf8");
+  assert.match(afterCss, /b\.png\.webp/);
+  assert.equal(await readFile(path.join(dir, "archive/style.css"), "utf8"), afterCss);
+  const afterUploadCss = await readFile(path.join(dir, "docs/wp-content/uploads/2019/site.css"), "utf8");
+  assert.match(afterUploadCss, /a\.png\.webp/);
+  assert.equal(await readFile(path.join(uploads, "2019/site.css"), "utf8"), afterUploadCss);
   assert.match(afterFirst, /a\.png\.webp/);
   assert.match(afterFirst, /b\.png\.webp/);
   assert.match(afterFirst, /c\.png"/);
@@ -157,14 +201,32 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
   await assert.rejects(readFile(path.join(uploads, "2019/icon.png.webp")), { code: "ENOENT" });
   await assert.rejects(readFile(path.join(uploads, "2019/social.png.webp")), { code: "ENOENT" });
   await assert.rejects(readFile(path.join(uploads, "2019/orphan.png.webp")), { code: "ENOENT" });
+  if (scenario === "exact-limit") {
+    for (const changedSide of ["docs", "archive"]) {
+      const checkpoint = JSON.parse(await readFile(path.join(dir, "gov-ca-gov-webp-2019.json")));
+      checkpoint.phase = "rewriting";
+      checkpoint.status = "failed";
+      await writeFile(path.join(dir, "gov-ca-gov-webp-2019.json"), JSON.stringify(checkpoint));
+      await writeFile(path.join(dir, changedSide, "index.html"), html);
+      await runYearBatch("2019", options);
+      assert.equal(await readFile(path.join(dir, "docs/index.html"), "utf8"), afterFirst);
+      assert.equal(await readFile(path.join(dir, "archive/index.html"), "utf8"), afterFirst);
+    }
+  }
   await assert.rejects(runYearBatch("2019", options), /--next-batch/);
   assert.equal(JSON.parse(await readFile(path.join(dir, "gov-ca-gov-webp-2019.json"))).status, "paused-at-limit");
   await runYearBatch("2019", { ...options, nextBatch: true });
   const second = JSON.parse(await readFile(path.join(dir, "gov-ca-gov-webp-2019-batch-0002.json")));
-  assert.equal(second.status, "completed");
+  assert.equal(second.status, scenario === "archive-only" ? "completed-with-exceptions" : "completed");
   assert.equal(second.summary.newWebpBytes, webp.length);
   assert.equal(second.summary.pending, 0);
   assert.match(await readFile(path.join(dir, "docs/index.html"), "utf8"), /c\.png\.webp/);
+  assert.equal(await readFile(path.join(dir, "archive/index.html"), "utf8"),
+    await readFile(path.join(dir, "docs/index.html"), "utf8"));
+  if (scenario === "archive-only") {
+    assert.deepEqual(await readFile(path.join(uploads, "2019/c.png")), png);
+    assert.deepEqual(second.images[0].remainingReferences, ["deployment/extra.html"]);
+  }
   await assert.rejects(runYearBatch("2019", { ...options, nextBatch: true }), /No completed, paused batch/);
 });
 }
