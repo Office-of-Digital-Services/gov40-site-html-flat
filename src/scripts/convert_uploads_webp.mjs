@@ -47,7 +47,7 @@ export async function loadWebpReport() {
   }
 }
 
-export async function convertImage(source, destination) {
+export async function convertImage(source, destination, { onlySmaller = false } = {}) {
   const { default: sharp } = await import("sharp");
   const original = await readFile(source);
   const input = await sharp(original, { animated: true }).metadata();
@@ -68,16 +68,7 @@ export async function convertImage(source, destination) {
   if (hash(await readFile(source)) !== hash(original)) {
     throw new Error(`Source changed during conversion: ${source}`);
   }
-  await mkdir(path.dirname(destination), { recursive: true });
-  try {
-    await writeFile(destination, converted, { flag: "wx" });
-  } catch (error) {
-    if (error.code !== "EEXIST") throw error;
-    if (hash(await readFile(destination)) !== hash(converted)) {
-      throw new Error(`Refusing to overwrite a different WebP: ${destination}`);
-    }
-  }
-  return {
+  const details = {
     sourceSha256: hash(original),
     webpSha256: hash(converted),
     sourceBytes: original.length,
@@ -89,6 +80,19 @@ export async function convertImage(source, destination) {
     opaque: outputOpaque,
     frames: output.pages || 1,
   };
+  if (onlySmaller && converted.length >= original.length) {
+    return { ...details, skipped: "not-smaller" };
+  }
+  await mkdir(path.dirname(destination), { recursive: true });
+  try {
+    await writeFile(destination, converted, { flag: "wx" });
+  } catch (error) {
+    if (error.code !== "EEXIST") throw error;
+    if (hash(await readFile(destination)) !== hash(converted)) {
+      throw new Error(`Refusing to overwrite a different WebP: ${destination}`);
+    }
+  }
+  return details;
 }
 
 async function main() {

@@ -474,9 +474,11 @@ async function main() {
         const result = await flattenCapture(transformer, captured, record.finalUrl || url,
           allowedPaths, linkRedirects, localStylesheets);
         const webp = webpReport.pages.find(page => page.sourceUrl === url);
-        if (webp) {
-          result.html = rewriteWebpUrls(result.html, webp.images);
-          result.assets = result.assets.map(asset => rewriteWebpUrls(asset, webp.images));
+        const webpImages = [...(webpReport.images || []), ...(webp?.images || [])];
+        const originalHtml = result.html;
+        if (webpImages.length) {
+          result.html = rewriteWebpUrls(result.html, webpImages);
+          result.assets = result.assets.map(asset => rewriteWebpUrls(asset, webpImages));
         }
         const verification = await verifyCandidate(browser, preview, url, result.html, result.pageType);
         const latest = await existingBytes(outputFile);
@@ -489,7 +491,7 @@ async function main() {
         record.outputStatus = "generated";
         record.pageType = result.pageType;
         record.transformations = [transformationVersion];
-        if (webp) {
+        if (webp || result.html !== originalHtml) {
           record.transformations.push("upload-webp-1");
           record.webpVerification = "Recorded local WebP mappings reapplied; remote targets not verified";
         }

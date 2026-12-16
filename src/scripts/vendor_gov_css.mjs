@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { cssReferences, extractDocumentReferences } from "./verify_uploads.mjs";
 import { outputPathForUrl, rewriteUploadUrls } from "./flatten_gov_transform.mjs";
+import { loadWebpReport, rewriteWebpUrls } from "./convert_uploads_webp.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const execFileAsync = promisify(execFile);
@@ -199,12 +200,14 @@ async function run(args) {
   }
 
   const localByUrl = new Map([...downloaded.values()].map(item => [item.sourceUrl, item.localPath]));
+  const webpReport = await loadWebpReport();
   const stylesheets = [];
   let totalBytes = 0;
   for (const item of downloaded.values()) {
     const originalFile = path.join(root, item.originalPath);
     const outputFile = path.join(root, "docs", item.localPath);
-    const rewritten = Buffer.from(rewriteCss(item.text, item.sourceUrl, item.localPath, localByUrl));
+    const rewritten = Buffer.from(rewriteWebpUrls(
+      rewriteCss(item.text, item.sourceUrl, item.localPath, localByUrl), webpReport.images || []));
     await writeUnchanged(originalFile, item.bytes);
     await writeUnchanged(outputFile, rewritten);
     totalBytes += item.bytes.length;

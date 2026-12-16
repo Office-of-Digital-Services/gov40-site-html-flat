@@ -193336,5 +193336,10 @@
       "sha256": "a4c0bf166e53a5958826270fdc986b07e12346e7af95e8dec13168dc545ebd8c",
       "verification": "Local PDF signature and source/destination SHA-256 checked"
     }
-  ]
+  ],
+  "staleAfterWebpBatch": {
+    "year": "2019",
+    "reportPath": "gov-ca-gov-webp-2019.json",
+    "reason": "Upload references and binaries changed; rerun verify_uploads.mjs for a fresh inventory"
+  }
 }

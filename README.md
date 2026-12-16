@@ -22,8 +22,9 @@ the rendered HTML pages, separate from the Eleventy source repository.
 - `gov-ca-gov-validation/` — resumable validation results and URL lists grouped
   by HTTP status. `results.json` retains redirect destinations and final
   statuses.
-- `docs/` — generated HTML and cleaned shared scripts for archived pages.
-  The archive is incomplete.
+- `docs/` — generated HTML and cleaned shared scripts, kept here for quick
+  GitHub Pages publishing. Copy its contents into the archive deployment tree
+  as described below. The archive is incomplete.
 - `gov-ca-gov-captures/` — original rendered captures,
   kept separate from the rewritten site. These are not ready-to-serve pages
   and can contain the source site's production tracking code.
@@ -200,9 +201,45 @@ The page's URLs retain their existing locations, queries and fragments, with
 `.webp` appended to converted filenames. `gov-ca-gov-webp.json` records image
 hashes, sizes, options and page provenance; the external asset inventory also
 retains the new archive URLs. Regeneration reapplies recorded
-mappings only to processed pages. Re-running an unchanged converted page checks
+mappings to processed pages and applies year-batch mappings to all regenerated
+pages and vendored CSS. Re-running an unchanged converted page checks
 its local WebP hashes. Review visual quality locally before publishing; no
 commit or push is performed.
+
+### Convert and remove a year's original images
+
+```sh
+npm run webp-year -- --year 2019
+```
+
+This resumable offline batch processes every JPG/JPEG/PNG in the archive
+repository's `archive/gov40/wp-content/uploads/2019/`, not just referenced
+images. It uses the same Sharp options as the homepage pilot, without visual
+comparisons. A WebP must be strictly smaller; otherwise the original and its
+references remain unchanged. Conversion failures are recorded and originals
+are kept. Existing WebP files are never recompressed or overwritten with
+different bytes. PDF, SVG, GIF, existing WebP and other upload types are not
+deleted.
+
+The runner updates references across all generated HTML and local text assets,
+including archive upload CSS/JS. Relative CSS image URLs are resolved against
+the stylesheet source. Original captures stay untouched. Unresolved literal
+filename references prevent deletion of the corresponding original.
+Before deleting a successful original, the runner verifies its pinned WebP
+hash, smaller size, unchanged reference files and matching committed blob in
+the archive repository's local `HEAD`. It does not verify a remote backup.
+
+`gov-ca-gov-webp-2019.json` checkpoints conversions, changed-file hashes,
+deletions, errors and exceptions. Re-run the same command to resume.
+`.gov-ca-gov-webp.lock` prevents concurrent year batches; do not run other
+archive transformations concurrently. After an abrupt termination, inspect the
+lock's PID and remove the lock only after confirming that process has stopped.
+The generated upload-verification report is marked stale; rerun
+`node src/scripts/verify_uploads.mjs` after completion for a fresh inventory.
+
+The runner does not commit, push or publish anything. Deploy the new WebP
+files before publishing the rewritten pages. Background runs remain attached
+to the current Copilot session and stop if the session shuts down.
 
 ### Audit upload dependencies offline
 
@@ -286,6 +323,24 @@ The same preview can be started from a terminal:
 ```sh
 python3 -m http.server 8000 --directory docs
 ```
+
+## Sync the archive deployment tree
+
+The deployable archive site lives in the sibling repository at
+`../archive-gov-ca-gov-site/archive/gov40/`. After changing generated pages or
+WebP references, copy the contents of `docs/` there:
+
+```sh
+npm run sync-archive
+```
+
+This is a non-destructive overlay, not a pruning mirror. Matching files are
+updated, but destination-only files remain, especially the archive's binary
+`wp-content/uploads/`. It does not create a nested `docs/` directory, delete
+archive-only pages, or touch other archive versions. The command rejects
+symlink conflicts and verifies every copied file's SHA-256 against an unchanged
+source snapshot. It makes no remote requests and does not commit, push or deploy.
+Review and publish the changes from the archive repository.
 
 ## Publish with GitHub Pages
 

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { access, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
@@ -54,4 +54,18 @@ test("converts alpha PNG and oriented JPEG without altering sources or replacing
   const optimized = await convertImage(opaque, `${opaque}.webp`);
   assert.equal(optimized.sourceHasAlpha, true);
   assert.equal(optimized.opaque, true);
+});
+
+test("keeps the original and creates no output when WebP is not smaller", async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "webp-size-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const source = path.join(dir, "tiny.png");
+  await sharp({ create: { width: 1, height: 1, channels: 4,
+    background: { r: 255, g: 0, b: 0, alpha: 0.5 } } }).png({ compressionLevel: 9 }).toFile(source);
+  const original = await readFile(source);
+  const result = await convertImage(source, `${source}.webp`, { onlySmaller: true });
+  assert.ok(result.webpBytes >= result.sourceBytes);
+  assert.equal(result.skipped, "not-smaller");
+  assert.deepEqual(await readFile(source), original);
+  await assert.rejects(access(`${source}.webp`), { code: "ENOENT" });
 });
