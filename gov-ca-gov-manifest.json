@@ -15,7 +15,8 @@
       "footerVariant": null,
       "transformations": [
         "pilot-14",
-        "upload-archive-url-1"
+        "upload-archive-url-1",
+        "upload-webp-1"
       ],
       "verification": "automatic checks passed; visual and page-specific review pending; upload archive URL replacement: not verified",
       "title": "Governor of California",
@@ -35,7 +36,7 @@
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
       ],
-      "outputSha256": "3d719dfc905592f7de0af0373151a5f1f79c0deeadc014179712a70d35c3b450",
+      "outputSha256": "a054a0e97ef8b8e5b3ce454334d915ca847a40024dc224c9b736ddd1d782a857",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -54,7 +55,8 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": [],
-      "pageType": "page"
+      "pageType": "page",
+      "webpVerification": "Local decode, dimensions and transparency checked; offline desktop/mobile images loaded and match original dimensions; desktop search keyboard passed; external dependencies blocked and mobile navigation unavailable in both versions; remote targets not verified"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/1/",

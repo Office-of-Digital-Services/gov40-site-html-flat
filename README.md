@@ -171,6 +171,38 @@ test the staged site before excluding anything from the source download.
 Copying does not rewrite pages: deploy the verified `wp-content/uploads/` at
 the corresponding site path and update asset references separately.
 
+### Convert referenced uploads to WebP offline
+
+For the homepage pilot, use the local sibling `archive-gov-ca-gov-site`
+repository as the image source and destination:
+
+```sh
+npm run webp -- --page https://www.gov.ca.gov/
+```
+
+This scans only the selected generated HTML, including responsive candidates,
+metadata and inline CSS. It does not crawl linked pages, external stylesheets or
+runtime dependencies, download images, or verify remote archive URLs.
+Missing local sources and conflicting existing WebP files stop processing.
+The generated page's manifest hash must match before it can be updated.
+
+Referenced JPEG and PNG uploads are converted with Sharp at quality 50,
+effort 6 and alphaQuality 50, with lossless, nearLossless and smartSubsample
+disabled and force enabled. EXIF orientation is applied; dimensions,
+transparency, frame counts and decoding are checked locally. Fully opaque
+alpha channels may be omitted by the WebP encoder. Outputs use
+collision-safe names such as `photo.jpg.webp` alongside the originals in
+`archive/gov40/wp-content/uploads/`. Originals remain because other pages may
+still reference them; original captures and staging downloads are untouched.
+
+The page's URLs retain their existing locations, queries and fragments, with
+`.webp` appended to converted filenames. `gov-ca-gov-webp.json` records image
+hashes, sizes, options and page provenance; the external asset inventory also
+retains the new archive URLs. Regeneration reapplies recorded
+mappings only to processed pages. Re-running an unchanged converted page checks
+its local WebP hashes. Review visual quality locally before publishing; no
+commit or push is performed.
+
 ### Audit upload dependencies offline
 
 Create a scenario JSON file listing the pages and optional interactions to

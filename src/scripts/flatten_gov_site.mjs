@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
 import { flattenCapture, outputPathForUrl, transformationVersion } from "./flatten_gov_transform.mjs";
+import { loadWebpReport, rewriteWebpUrls } from "./convert_uploads_webp.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const site = path.join(root, "docs");
@@ -401,6 +402,7 @@ async function main() {
     throw new Error("Unsupported CSS asset table.");
   }
   const localStylesheets = cssAssetTable.stylesheets;
+  const webpReport = await loadWebpReport();
   if (config.captureOnly) {
     selected = selectCaptureBatch(manifest, urls, config.limit);
   }
@@ -471,6 +473,11 @@ async function main() {
         }
         const result = await flattenCapture(transformer, captured, record.finalUrl || url,
           allowedPaths, linkRedirects, localStylesheets);
+        const webp = webpReport.pages.find(page => page.sourceUrl === url);
+        if (webp) {
+          result.html = rewriteWebpUrls(result.html, webp.images);
+          result.assets = result.assets.map(asset => rewriteWebpUrls(asset, webp.images));
+        }
         const verification = await verifyCandidate(browser, preview, url, result.html, result.pageType);
         const latest = await existingBytes(outputFile);
         if ((latest === null) !== (existing === null) ||
@@ -482,6 +489,10 @@ async function main() {
         record.outputStatus = "generated";
         record.pageType = result.pageType;
         record.transformations = [transformationVersion];
+        if (webp) {
+          record.transformations.push("upload-webp-1");
+          record.webpVerification = "Recorded local WebP mappings reapplied; remote targets not verified";
+        }
         record.verification = verification.status;
         record.removedTracking = result.removedTracking;
         if (result.externalDependencies.length) record.externalDependencies = result.externalDependencies;
