@@ -193338,8 +193338,8 @@
     }
   ],
   "staleAfterWebpBatch": {
-    "year": "2024",
-    "reportPath": "gov-ca-gov-webp-2024.json",
+    "year": "2025",
+    "reportPath": "gov-ca-gov-webp-2025.json",
     "reason": "Upload references and binaries changed; rerun verify_uploads.mjs for a fresh inventory"
   },
   "staleAfterDisplayOnlyAudit": {
