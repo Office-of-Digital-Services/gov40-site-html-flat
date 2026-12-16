@@ -195,14 +195,14 @@ async function run(args) {
       localPath = localPath.replace(/\.css$/i, `.${item.sha256.slice(0, 12)}.css`);
     }
     item.localPath = localPath;
-    item.originalPath = `wp-content/css-captures/${item.sha256}.css`;
+    item.originalPath = `gov-ca-gov-captures/assets/css/${item.sha256}.css`;
   }
 
   const localByUrl = new Map([...downloaded.values()].map(item => [item.sourceUrl, item.localPath]));
   const stylesheets = [];
   let totalBytes = 0;
   for (const item of downloaded.values()) {
-    const originalFile = path.join(root, "imagework/original", item.originalPath);
+    const originalFile = path.join(root, item.originalPath);
     const outputFile = path.join(root, "docs", item.localPath);
     const rewritten = Buffer.from(rewriteCss(item.text, item.sourceUrl, item.localPath, localByUrl));
     await writeUnchanged(originalFile, item.bytes);
@@ -211,7 +211,7 @@ async function run(args) {
     stylesheets.push({
       sourceUrl: item.sourceUrl,
       localPath: item.localPath,
-      originalPath: `imagework/original/${item.originalPath}`,
+      originalPath: item.originalPath,
       sourceSha256: item.sha256,
       outputSha256: hash(rewritten),
       bytes: item.bytes.length,

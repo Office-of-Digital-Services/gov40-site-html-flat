@@ -89,7 +89,7 @@ npm run vendor-css -- --page https://www.gov.ca.gov/
 ```
 
 Copied CSS is stored under `docs/wp-content/`; original downloads are retained
-under the ignored `imagework/original/wp-content/css-captures/`. Relative
+under `gov-ca-gov-captures/assets/css/`. Relative
 non-CSS URLs inside stylesheets are resolved to their live absolute URLs and
 remain in the external asset inventory. External stylesheets such as Google
 Search are not copied.
@@ -143,10 +143,12 @@ validation results.
 Run only one validator at a time. Review `git diff` after a run because it may
 update the URL list and validation files.
 
-## Compare and stage uploaded files
+## Verify archived upload files
 
-The ignored `imagework/original/wp-content/uploads/` directory holds the
-downloaded uploads. Run the following after generating or updating pages:
+The sibling repository `../archive-gov-ca-gov-site/` is the expected binary
+source. Uploads are read from its `archive/gov40/wp-content/uploads/` directory;
+keep that checkout next to this repository. Run the following after generating
+or updating pages:
 
 ```sh
 node src/scripts/verify_uploads.mjs
@@ -154,22 +156,21 @@ node src/scripts/verify_uploads.mjs
 
 The script scans generated HTML, including responsive image candidates, social
 media images, and linked documents, and follows locally available upload
-stylesheets. It copies matching files into
-`imagework/verified/wp-content/uploads/`, preserves their paths, verifies their
-SHA-256 hashes, and refuses to replace a different existing file. The
+stylesheets. It reads the archive files in place and records their SHA-256
+hashes without copying, modifying or deleting binaries. A missing archive
+uploads directory is an error, not an empty successful scan. The
 `gov-ca-gov-upload-verification.json` report lists
-matches, missing files, references only in the existing inventory, and
-stylesheets that could not be inspected locally. The script does not remove
-old files from `verified`; review any leftovers before deployment.
+source directory, matches, missing files, references only in the existing
+inventory, and stylesheets that could not be inspected locally.
 
 This is a static first pass, not proof that other uploads are unused. External
 stylesheets, JavaScript-generated paths, runtime requests, CSS parsing edge
 cases, uncaptured pages, and image variants not explicitly referenced need
 additional review. Original captures are not scanned because they may include
-removed production tracking. Re-run the comparison as the archive grows and
-test the staged site before excluding anything from the source download.
-Copying does not rewrite pages: deploy the verified `wp-content/uploads/` at
-the corresponding site path and update asset references separately.
+removed production tracking. Re-run verification as the archive grows and
+test the archive before removing files. Verification does not rewrite pages
+or confirm remote deployment. Upload verification, offline audits and WebP
+processing do not use or recreate the retired `imagework/` folder.
 
 ### Convert referenced uploads to WebP offline
 
@@ -231,9 +232,10 @@ Actions may be `press` with a Playwright keyboard `key` or `click` with a CSS
 node src/scripts/audit_upload_dependencies.mjs --scenario audit-scenario.json --output audit-results.json
 ```
 
-The output must not already exist. By default, replay uses the original uploads
-to discover dependencies not yet staged; use `--uploads verified` to test the
-staged set. The report records requested URLs, upload hashes and staging
+The output must not already exist. Replay reads uploads from the sibling archive
+repository, just like verification and WebP processing; the former
+`--uploads original|verified` option is no longer supported. The report records
+the archive source directory, requested URLs, upload hashes and archive
 presence, failed actions and page errors, blocked external requests, and
 whether scrolling reached the bottom. Loaded and inline scripts are hashed and
 flagged with heuristic image-related signals for manual review; blocked scripts
@@ -242,8 +244,8 @@ report's stylesheets for upload references and records missing and inventory-onl
 entries. It never copies or deletes uploads.
 
 The browser runs offline. External dependencies are blocked unless supplied as
-reviewed local copies under `imagework/dependency-cache/`. An optional JSON
-cache manifest passed with `--cache-manifest FILE` is an array of entries:
+reviewed local copies. An optional JSON cache manifest passed with
+`--cache-manifest FILE` is an array of entries:
 
 ```json
 [
@@ -256,7 +258,8 @@ cache manifest passed with `--cache-manifest FILE` is an array of entries:
 ```
 
 The URL must match exactly, including its query string, but without a fragment;
-the path is relative to the cache directory. Calculate each SHA-256 from the
+the path is relative to the manifest's directory, outside the retired
+`imagework/` folder. Calculate each SHA-256 from the
 reviewed file. The runner checks hashes and never downloads dependencies.
 Imported cached stylesheets are followed; inaccessible stylesheets remain
 explicitly unresolved. Do not cache or replay production tracking.

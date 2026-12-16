@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { uploadPath, safeFile } from "./verify_uploads.mjs";
+import { archiveUploadsRoot, uploadPath, safeFile } from "./verify_uploads.mjs";
 import { outputPathForUrl } from "./flatten_gov_transform.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -115,7 +115,7 @@ async function main() {
     if (!previous || previous.outputSha256 !== hash(html)) {
       throw new Error(`No JPG/PNG upload references found: docs/${relative}`);
     }
-    const uploads = path.resolve(root, "../archive-gov-ca-gov-site/archive/gov40/wp-content/uploads");
+    const uploads = archiveUploadsRoot;
     for (const image of previous.images) {
       const target = await safeFile(uploads, `${image.path}.webp`);
       if (!target || hash(await readFile(target)) !== image.webpSha256) {
@@ -125,7 +125,7 @@ async function main() {
     console.log(`Already converted; verified ${previous.images.length} local WebP files.`);
     return;
   }
-  const uploads = path.resolve(root, "../archive-gov-ca-gov-site/archive/gov40/wp-content/uploads");
+  const uploads = archiveUploadsRoot;
   const sources = [];
   for (const relativePath of paths) {
     const source = await safeFile(uploads, relativePath);

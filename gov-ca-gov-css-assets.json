@@ -4,7 +4,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/et-cache/3/1/85055/et-core-unified-deferred-85055.min.css?ver=1796922928",
       "localPath": "wp-content/et-cache/3/1/85055/et-core-unified-deferred-85055.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/df52f3f86c2d109a5e47a6e76f6aa60bf0575d1fccb1123801a78495123f6a8a.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/df52f3f86c2d109a5e47a6e76f6aa60bf0575d1fccb1123801a78495123f6a8a.css",
       "sourceSha256": "df52f3f86c2d109a5e47a6e76f6aa60bf0575d1fccb1123801a78495123f6a8a",
       "outputSha256": "df52f3f86c2d109a5e47a6e76f6aa60bf0575d1fccb1123801a78495123f6a8a",
       "bytes": 5305
@@ -12,7 +12,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/et-cache/3/1/85055/et-divi-dynamic-85055.css?ver=1796922925",
       "localPath": "wp-content/et-cache/3/1/85055/et-divi-dynamic-85055.css",
-      "originalPath": "imagework/original/wp-content/css-captures/8454a344e16deb740ac42b0f43413034ab4a67e49aed0bce2934535fb5ab230a.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/8454a344e16deb740ac42b0f43413034ab4a67e49aed0bce2934535fb5ab230a.css",
       "sourceSha256": "8454a344e16deb740ac42b0f43413034ab4a67e49aed0bce2934535fb5ab230a",
       "outputSha256": "8454a344e16deb740ac42b0f43413034ab4a67e49aed0bce2934535fb5ab230a",
       "bytes": 13025
@@ -20,7 +20,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/add-to-any/addtoany.min.css?ver=1.16",
       "localPath": "wp-content/plugins/add-to-any/addtoany.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/c19e3e4151ea4933fa9ba9703c51fe20ad469237771214b1c5001d1b107ddef5.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/c19e3e4151ea4933fa9ba9703c51fe20ad469237771214b1c5001d1b107ddef5.css",
       "sourceSha256": "c19e3e4151ea4933fa9ba9703c51fe20ad469237771214b1c5001d1b107ddef5",
       "outputSha256": "c19e3e4151ea4933fa9ba9703c51fe20ad469237771214b1c5001d1b107ddef5",
       "bytes": 1604
@@ -28,7 +28,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress/build/campaign.css?ver=1.2.6",
       "localPath": "wp-content/plugins/design-system-wordpress/build/campaign.css",
-      "originalPath": "imagework/original/wp-content/css-captures/eed3d8fa8d9bb94e38a578a23df610086b375fca4e390ac7a871f4d325336f3d.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/eed3d8fa8d9bb94e38a578a23df610086b375fca4e390ac7a871f4d325336f3d.css",
       "sourceSha256": "eed3d8fa8d9bb94e38a578a23df610086b375fca4e390ac7a871f4d325336f3d",
       "outputSha256": "568dbe7c4841ff8e7fb303018da2f879e0c12207fcc4a2290919d7470d95bed5",
       "bytes": 49510
@@ -36,7 +36,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/table-of-contents-plus/assets/screen.min.css?ver=202609.1",
       "localPath": "wp-content/plugins/table-of-contents-plus/assets/screen.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/5e5b5d2c99a0685b0eb1dd3794efc44c502201303e2e7a7f882d1bd8f8e741cd.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/5e5b5d2c99a0685b0eb1dd3794efc44c502201303e2e7a7f882d1bd8f8e741cd.css",
       "sourceSha256": "5e5b5d2c99a0685b0eb1dd3794efc44c502201303e2e7a7f882d1bd8f8e741cd",
       "outputSha256": "5e5b5d2c99a0685b0eb1dd3794efc44c502201303e2e7a7f882d1bd8f8e741cd",
       "bytes": 2284
@@ -44,7 +44,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/css/frontend/modern/wpforms-full.min.css?ver=2.0.5.3",
       "localPath": "wp-content/plugins/wpforms/assets/css/frontend/modern/wpforms-full.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/c586f5d2dc0aefccb06a2948f68f4259d47b973ef75740fc5422bd660a1fa647.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/c586f5d2dc0aefccb06a2948f68f4259d47b973ef75740fc5422bd660a1fa647.css",
       "sourceSha256": "c586f5d2dc0aefccb06a2948f68f4259d47b973ef75740fc5422bd660a1fa647",
       "outputSha256": "c586f5d2dc0aefccb06a2948f68f4259d47b973ef75740fc5422bd660a1fa647",
       "bytes": 169131
@@ -52,7 +52,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/css/integrations/divi/choices.min.css?ver=2.0.5.3",
       "localPath": "wp-content/plugins/wpforms/assets/css/integrations/divi/choices.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/f30abd47f41e79088ab4674e03d67a8ecea1bc3b9217f8c6a4f7a8bceee0bf81.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/f30abd47f41e79088ab4674e03d67a8ecea1bc3b9217f8c6a4f7a8bceee0bf81.css",
       "sourceSha256": "f30abd47f41e79088ab4674e03d67a8ecea1bc3b9217f8c6a4f7a8bceee0bf81",
       "outputSha256": "fe41714628ce46f180150b0f48744b7cb7025e7aefa2bdbda0f8da4b4d4fe5a3",
       "bytes": 28406
@@ -60,7 +60,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/css/integrations/paypal-commerce/integrations/divi-frontend-paypal-commerce.min.css?ver=2.0.5.3",
       "localPath": "wp-content/plugins/wpforms/assets/css/integrations/paypal-commerce/integrations/divi-frontend-paypal-commerce.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/da872a0c7caadfa3b77e88667d458c3b810d0e7c51bebfaa97558882697cacea.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/da872a0c7caadfa3b77e88667d458c3b810d0e7c51bebfaa97558882697cacea.css",
       "sourceSha256": "da872a0c7caadfa3b77e88667d458c3b810d0e7c51bebfaa97558882697cacea",
       "outputSha256": "a8e619d892b20e5e8351765f94d666f45cf0d0022b5aceb40296266c6e2ecc70",
       "bytes": 22851
@@ -68,7 +68,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/pro/css/frontend/modern/wpforms-full.min.css?ver=2.0.5.3",
       "localPath": "wp-content/plugins/wpforms/assets/pro/css/frontend/modern/wpforms-full.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/5861e4abba2e1e995b12dbfb35cd2220d18af869b23c1343c5ede36c873290a6.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/5861e4abba2e1e995b12dbfb35cd2220d18af869b23c1343c5ede36c873290a6.css",
       "sourceSha256": "5861e4abba2e1e995b12dbfb35cd2220d18af869b23c1343c5ede36c873290a6",
       "outputSha256": "3ad5b598b4597793b12692611e19e9d3556a40b4412848bcc5402eeae759a739",
       "bytes": 100148
@@ -76,7 +76,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/pro/css/integrations/divi/content.min.css?ver=2.0.5.3",
       "localPath": "wp-content/plugins/wpforms/assets/pro/css/integrations/divi/content.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/9f721b6051c26c820d358955a14ecff3a3865ac75e509010adc4dcdd0d4f7493.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/9f721b6051c26c820d358955a14ecff3a3865ac75e509010adc4dcdd0d4f7493.css",
       "sourceSha256": "9f721b6051c26c820d358955a14ecff3a3865ac75e509010adc4dcdd0d4f7493",
       "outputSha256": "9f721b6051c26c820d358955a14ecff3a3865ac75e509010adc4dcdd0d4f7493",
       "bytes": 8219
@@ -84,7 +84,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/pro/css/integrations/divi/intl-tel-input.min.css?ver=28.0.4",
       "localPath": "wp-content/plugins/wpforms/assets/pro/css/integrations/divi/intl-tel-input.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/773e7da887bad2d3431eaabc35d0951e040296b53a2fe78813caeab7f5175dbb.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/773e7da887bad2d3431eaabc35d0951e040296b53a2fe78813caeab7f5175dbb.css",
       "sourceSha256": "773e7da887bad2d3431eaabc35d0951e040296b53a2fe78813caeab7f5175dbb",
       "outputSha256": "c228b56b4c9e0d6fdf9aad76ca663a1ac7c09e17d77f3607c87e1a9802249963",
       "bytes": 221559
@@ -92,7 +92,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/pro/css/integrations/divi/richtext.min.css?ver=2.0.5.3",
       "localPath": "wp-content/plugins/wpforms/assets/pro/css/integrations/divi/richtext.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/bc4c7c6f4d12160e5eb581ceb2a7bdcaeac54afaf1479a4c884541ecdd866103.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/bc4c7c6f4d12160e5eb581ceb2a7bdcaeac54afaf1479a4c884541ecdd866103.css",
       "sourceSha256": "bc4c7c6f4d12160e5eb581ceb2a7bdcaeac54afaf1479a4c884541ecdd866103",
       "outputSha256": "8ce29972823e3f7de66c0d21f6de776a9f81d7018413e47ef3619cc9a536ea86",
       "bytes": 4727
@@ -100,7 +100,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/pro/css/integrations/divi/wpforms-modern-full.min.css?ver=2.0.5.3",
       "localPath": "wp-content/plugins/wpforms/assets/pro/css/integrations/divi/wpforms-modern-full.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/1b332c1ded91371fded933298cff61588e46d0fc65c010f55cb5f50f95ba6700.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/1b332c1ded91371fded933298cff61588e46d0fc65c010f55cb5f50f95ba6700.css",
       "sourceSha256": "1b332c1ded91371fded933298cff61588e46d0fc65c010f55cb5f50f95ba6700",
       "outputSha256": "3ce217e9a4e889a8a7c29527d0ff7a20dc5e58de2a44250d77e0c25cf611fe42",
       "bytes": 510020
@@ -108,7 +108,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/build/caweb-core.min.css?ver=1.13.5",
       "localPath": "wp-content/themes/CAWeb/build/caweb-core.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/2fe7b039cec464c5a17f8e70eb6ed4731f14e68ac7f12ce330b3cfce14f58704.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/2fe7b039cec464c5a17f8e70eb6ed4731f14e68ac7f12ce330b3cfce14f58704.css",
       "sourceSha256": "2fe7b039cec464c5a17f8e70eb6ed4731f14e68ac7f12ce330b3cfce14f58704",
       "outputSha256": "479170a89e9974e9b5197b2656bf5da804e19e915028ced69a701013c38dc209",
       "bytes": 58247
@@ -116,7 +116,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/divi/extension/styles/style.min.css?ver=1.0.0",
       "localPath": "wp-content/themes/CAWeb/divi/extension/styles/style.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/e3a86770f8c9b3cb2dcc782cce89a4703ca8ce3bf57d5128f92965fc08edd83c.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/e3a86770f8c9b3cb2dcc782cce89a4703ca8ce3bf57d5128f92965fc08edd83c.css",
       "sourceSha256": "e3a86770f8c9b3cb2dcc782cce89a4703ca8ce3bf57d5128f92965fc08edd83c",
       "outputSha256": "9222e536ccede10cb5148dc8a8a6ef32d7fd9acfde8eecb47deaab1420a38f3d",
       "bytes": 3351
@@ -124,7 +124,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/style.css?ver=4.27.9",
       "localPath": "wp-content/themes/CAWeb/style.css",
-      "originalPath": "imagework/original/wp-content/css-captures/0c214d9f0f04e6fe183ae7c22eae24db04f35ef1489581c08668374576c20e86.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/0c214d9f0f04e6fe183ae7c22eae24db04f35ef1489581c08668374576c20e86.css",
       "sourceSha256": "0c214d9f0f04e6fe183ae7c22eae24db04f35ef1489581c08668374576c20e86",
       "outputSha256": "0c214d9f0f04e6fe183ae7c22eae24db04f35ef1489581c08668374576c20e86",
       "bytes": 465
@@ -132,7 +132,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/css/global-2.95-37.css?ver=1.13.5",
       "localPath": "wp-content/uploads/caweb-ext/css/global-2.95-37.css",
-      "originalPath": "imagework/original/wp-content/css-captures/4dbee4c078e96b3e405ea51359efc9d193677d7a624b99f0a5773ee5ebb2c985.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/4dbee4c078e96b3e405ea51359efc9d193677d7a624b99f0a5773ee5ebb2c985.css",
       "sourceSha256": "4dbee4c078e96b3e405ea51359efc9d193677d7a624b99f0a5773ee5ebb2c985",
       "outputSha256": "4dbee4c078e96b3e405ea51359efc9d193677d7a624b99f0a5773ee5ebb2c985",
       "bytes": 77686
@@ -140,7 +140,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/css/govapps2.1.css?ver=1.13.5",
       "localPath": "wp-content/uploads/caweb-ext/css/govapps2.1.css",
-      "originalPath": "imagework/original/wp-content/css-captures/0f0b8fc3c966da9fb751f47e637941d3e0be4bf67413baa1d15e2b63f7ad8f74.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/0f0b8fc3c966da9fb751f47e637941d3e0be4bf67413baa1d15e2b63f7ad8f74.css",
       "sourceSha256": "0f0b8fc3c966da9fb751f47e637941d3e0be4bf67413baa1d15e2b63f7ad8f74",
       "outputSha256": "0f0b8fc3c966da9fb751f47e637941d3e0be4bf67413baa1d15e2b63f7ad8f74",
       "bytes": 203
@@ -148,7 +148,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/css/header-fix-43.css?ver=1.13.5",
       "localPath": "wp-content/uploads/caweb-ext/css/header-fix-43.css",
-      "originalPath": "imagework/original/wp-content/css-captures/2e8f5da9e26aeb9a6c37dafe82c920be58d23da6bdb79e5c106dfe5095d7e200.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/2e8f5da9e26aeb9a6c37dafe82c920be58d23da6bdb79e5c106dfe5095d7e200.css",
       "sourceSha256": "2e8f5da9e26aeb9a6c37dafe82c920be58d23da6bdb79e5c106dfe5095d7e200",
       "outputSha256": "2e8f5da9e26aeb9a6c37dafe82c920be58d23da6bdb79e5c106dfe5095d7e200",
       "bytes": 2948
@@ -156,7 +156,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-includes/css/dashicons.min.css?ver=7.1.5",
       "localPath": "wp-includes/css/dashicons.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/26a7e7b9d4bb9948771c126085b99fba6546af4399e6263e8a69a3e33f6271cb.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/26a7e7b9d4bb9948771c126085b99fba6546af4399e6263e8a69a3e33f6271cb.css",
       "sourceSha256": "26a7e7b9d4bb9948771c126085b99fba6546af4399e6263e8a69a3e33f6271cb",
       "outputSha256": "ce7e92adf349d0b29b8ca847acbb83c76df5cfec5ee4d5f08c74f407bcabfd08",
       "bytes": 59004
@@ -164,7 +164,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css?ver=4.2.17",
       "localPath": "wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/b7908a015a567ec2363011df2475368dbff34360e9da3fdff50604d6395fb646.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/b7908a015a567ec2363011df2475368dbff34360e9da3fdff50604d6395fb646.css",
       "sourceSha256": "b7908a015a567ec2363011df2475368dbff34360e9da3fdff50604d6395fb646",
       "outputSha256": "e31f056b8d27dfca6712a7d76d64df36afef2e5f07b49854da691b7b3cb39b2b",
       "bytes": 11256
@@ -172,7 +172,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-includes/js/mediaelement/wp-mediaelement.min.css?ver=7.1.5",
       "localPath": "wp-includes/js/mediaelement/wp-mediaelement.min.css",
-      "originalPath": "imagework/original/wp-content/css-captures/2e10d353ff038c2cad3492fc17801af3e6ef2669c9e9713bdb78b1dcb104c4fe.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/2e10d353ff038c2cad3492fc17801af3e6ef2669c9e9713bdb78b1dcb104c4fe.css",
       "sourceSha256": "2e10d353ff038c2cad3492fc17801af3e6ef2669c9e9713bdb78b1dcb104c4fe",
       "outputSha256": "2e10d353ff038c2cad3492fc17801af3e6ef2669c9e9713bdb78b1dcb104c4fe",
       "bytes": 4186
@@ -180,7 +180,7 @@
     {
       "sourceUrl": "https://www.gov.ca.gov/wp-includes/js/thickbox/thickbox.css?ver=7.1.5",
       "localPath": "wp-includes/js/thickbox/thickbox.css",
-      "originalPath": "imagework/original/wp-content/css-captures/d02e5c235b384bb58cd2e9cda0861fb6be2440a2f38ae85ee4626979f76124f8.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/d02e5c235b384bb58cd2e9cda0861fb6be2440a2f38ae85ee4626979f76124f8.css",
       "sourceSha256": "d02e5c235b384bb58cd2e9cda0861fb6be2440a2f38ae85ee4626979f76124f8",
       "outputSha256": "d02e5c235b384bb58cd2e9cda0861fb6be2440a2f38ae85ee4626979f76124f8",
       "bytes": 2668
