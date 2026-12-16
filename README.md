@@ -22,8 +22,9 @@ the rendered HTML pages, separate from the Eleventy source repository.
 - `gov-ca-gov-validation/` — resumable validation results and URL lists grouped
   by HTTP status. `results.json` retains redirect destinations and final
   statuses.
-- `docs/` — generated HTML and cleaned shared scripts for archived pages.
-  The archive is incomplete.
+- `docs/` — generated HTML and cleaned shared scripts, kept here for quick
+  GitHub Pages publishing. Copy its contents into the archive deployment tree
+  as described below. The archive is incomplete.
 - `gov-ca-gov-captures/` — original rendered captures,
   kept separate from the rewritten site. These are not ready-to-serve pages
   and can contain the source site's production tracking code.
@@ -89,7 +90,7 @@ npm run vendor-css -- --page https://www.gov.ca.gov/
 ```
 
 Copied CSS is stored under `docs/wp-content/`; original downloads are retained
-under the ignored `imagework/original/wp-content/css-captures/`. Relative
+under `gov-ca-gov-captures/assets/css/`. Relative
 non-CSS URLs inside stylesheets are resolved to their live absolute URLs and
 remain in the external asset inventory. External stylesheets such as Google
 Search are not copied.
@@ -143,10 +144,12 @@ validation results.
 Run only one validator at a time. Review `git diff` after a run because it may
 update the URL list and validation files.
 
-## Compare and stage uploaded files
+## Verify archived upload files
 
-The ignored `imagework/original/wp-content/uploads/` directory holds the
-downloaded uploads. Run the following after generating or updating pages:
+The sibling repository `../archive-gov-ca-gov-site/` is the expected binary
+source. Uploads are read from its `archive/gov40/wp-content/uploads/` directory;
+keep that checkout next to this repository. Run the following after generating
+or updating pages:
 
 ```sh
 node src/scripts/verify_uploads.mjs
@@ -154,22 +157,116 @@ node src/scripts/verify_uploads.mjs
 
 The script scans generated HTML, including responsive image candidates, social
 media images, and linked documents, and follows locally available upload
-stylesheets. It copies matching files into
-`imagework/verified/wp-content/uploads/`, preserves their paths, verifies their
-SHA-256 hashes, and refuses to replace a different existing file. The
+stylesheets. It reads the archive files in place and records their SHA-256
+hashes without copying, modifying or deleting binaries. A missing archive
+uploads directory is an error, not an empty successful scan. The
 `gov-ca-gov-upload-verification.json` report lists
-matches, missing files, references only in the existing inventory, and
-stylesheets that could not be inspected locally. The script does not remove
-old files from `verified`; review any leftovers before deployment.
+source directory, matches, missing files, references only in the existing
+inventory, and stylesheets that could not be inspected locally.
 
 This is a static first pass, not proof that other uploads are unused. External
 stylesheets, JavaScript-generated paths, runtime requests, CSS parsing edge
 cases, uncaptured pages, and image variants not explicitly referenced need
 additional review. Original captures are not scanned because they may include
-removed production tracking. Re-run the comparison as the archive grows and
-test the staged site before excluding anything from the source download.
-Copying does not rewrite pages: deploy the verified `wp-content/uploads/` at
-the corresponding site path and update asset references separately.
+removed production tracking. Re-run verification as the archive grows and
+test the archive before removing files. Verification does not rewrite pages
+or confirm remote deployment. Upload verification, offline audits and WebP
+processing do not use or recreate the retired `imagework/` folder.
+
+### WebP processing
+
+The original single-page `npm run webp` pilot is disabled; use the display-only
+year batch below after reviewing the current archive. An offline audit of
+generated HTML restored original homepage and 2019 image references in
+non-display contexts and recovered missing originals from verified local Git
+blobs. Existing WebPs were retained; runtime dependencies were not exhaustively
+audited. The historical 2019 report records the audit and restored files.
+
+Eligible JPEG and PNG uploads are converted with Sharp at quality 50,
+effort 6 and alphaQuality 50, with lossless, nearLossless and smartSubsample
+disabled and force enabled. EXIF orientation is applied; dimensions,
+transparency, frame counts and decoding are checked locally. Fully opaque
+alpha channels may be omitted by the WebP encoder. Outputs use
+collision-safe names such as `photo.jpg.webp` in
+`archive/gov40/wp-content/uploads/`. Original captures are untouched.
+`gov-ca-gov-webp.json` records image hashes, sizes and mapping provenance.
+Regeneration reapplies display-only mappings to display references; it refuses
+to apply any unaudited older mappings that would rewrite non-display references.
+
+### Convert and remove a year's original images
+
+```sh
+npm run webp-year -- --year 2019
+```
+
+This resumable offline batch considers only JPG/JPEG/PNG uploads in the
+archive repository's `archive/gov40/wp-content/uploads/2019/` referenced by
+generated-page images, picture sources, video posters, inline CSS or locally
+available linked stylesheets. Unreferenced or metadata-only files are not
+converted. Apple touch icons, favicons, mask icons, and linked web-manifest
+icons are protected even if also displayed on the page. A linked manifest
+that cannot be inspected locally stops the batch. CSS and dynamic references
+are heuristic; inaccessible external stylesheets and unexecuted scripts are
+not a complete display audit.
+
+It creates at most **1,000,000,000 bytes (1 GB)** of new WebP files
+per batch; existing WebPs, original-file deletions and HTML changes do not
+count. It checks each encoded size before writing, so it stops before the
+next new file would exceed the limit. It then completes reference updates and
+safe deletions for the current batch, and pauses for review and commit/push.
+A single WebP larger than the limit is reported and its original retained.
+If it fits a full 1 GB batch but not the remaining allowance, it is left
+pending for the next batch.
+The cap covers this batch only, not uncommitted changes from other work.
+
+After reviewing and committing/pushing the batch, explicitly start the next:
+
+```sh
+npm run webp-year -- --year 2019 --next-batch
+```
+
+Each next batch has its own numbered report. An interrupted batch must first
+be resumed without `--next-batch`; only a completed batch paused at the limit
+can start another. A per-file reservation is checkpointed before creation,
+so resuming after interruption cannot reset its byte count.
+
+The batch uses the same Sharp options as the homepage pilot, without visual
+comparisons. A WebP must be strictly smaller; otherwise the original and its
+references remain unchanged. Conversion failures are recorded and originals
+are kept. Existing WebP files are never recompressed or overwritten with
+different bytes. PDF, SVG, GIF, existing WebP and other upload types are not
+deleted.
+
+The runner updates display references in generated HTML and local CSS only.
+For each changed file in `docs/`, it also updates the matching HTML or CSS
+file in `archive/gov40/` in the archive repository. The archive copy must
+already exist and match the original `docs/` file; a missing or different
+copy stops the batch for review before either copy is rewritten. Any WebPs
+already created are retained in the checkpoint for resumption. Interrupted
+updates can be resumed even if only one copy was written. An unfinished batch
+created before these archive-copy safeguards must be reviewed before resuming.
+Icon links, social metadata, downloadable links, scripts, and other non-display
+references are not rewritten. If an image is used both on-page and elsewhere,
+the displayed reference can use WebP while the original is retained for the
+other use. Relative CSS image URLs are resolved against the stylesheet source.
+Unresolved literal filename references, including references in archive-only
+pages and other local deployment files, prevent deletion of the corresponding
+original.
+Before deleting a successful original, the runner verifies its pinned WebP
+hash, smaller size, unchanged reference files and matching committed blob in
+the archive repository's local `HEAD`. It does not verify a remote backup.
+
+`gov-ca-gov-webp-2019.json` checkpoints conversions, changed-file hashes,
+deletions, errors and exceptions. Re-run the same command to resume.
+`.gov-ca-gov-webp.lock` prevents concurrent year batches; do not run other
+archive transformations concurrently. After an abrupt termination, inspect the
+lock's PID and remove the lock only after confirming that process has stopped.
+The generated upload-verification report is marked stale; rerun
+`node src/scripts/verify_uploads.mjs` after completion for a fresh inventory.
+
+The runner does not commit, push or publish anything. Deploy the new WebP
+files before publishing the rewritten pages. Background runs remain attached
+to the current Copilot session and stop if the session shuts down.
 
 ### Audit upload dependencies offline
 
@@ -199,9 +296,10 @@ Actions may be `press` with a Playwright keyboard `key` or `click` with a CSS
 node src/scripts/audit_upload_dependencies.mjs --scenario audit-scenario.json --output audit-results.json
 ```
 
-The output must not already exist. By default, replay uses the original uploads
-to discover dependencies not yet staged; use `--uploads verified` to test the
-staged set. The report records requested URLs, upload hashes and staging
+The output must not already exist. Replay reads uploads from the sibling archive
+repository, just like verification and WebP processing; the former
+`--uploads original|verified` option is no longer supported. The report records
+the archive source directory, requested URLs, upload hashes and archive
 presence, failed actions and page errors, blocked external requests, and
 whether scrolling reached the bottom. Loaded and inline scripts are hashed and
 flagged with heuristic image-related signals for manual review; blocked scripts
@@ -210,8 +308,8 @@ report's stylesheets for upload references and records missing and inventory-onl
 entries. It never copies or deletes uploads.
 
 The browser runs offline. External dependencies are blocked unless supplied as
-reviewed local copies under `imagework/dependency-cache/`. An optional JSON
-cache manifest passed with `--cache-manifest FILE` is an array of entries:
+reviewed local copies. An optional JSON cache manifest passed with
+`--cache-manifest FILE` is an array of entries:
 
 ```json
 [
@@ -224,7 +322,8 @@ cache manifest passed with `--cache-manifest FILE` is an array of entries:
 ```
 
 The URL must match exactly, including its query string, but without a fragment;
-the path is relative to the cache directory. Calculate each SHA-256 from the
+the path is relative to the manifest's directory, outside the retired
+`imagework/` folder. Calculate each SHA-256 from the
 reviewed file. The runner checks hashes and never downloads dependencies.
 Imported cached stylesheets are followed; inaccessible stylesheets remain
 explicitly unresolved. Do not cache or replay production tracking.
@@ -251,6 +350,24 @@ The same preview can be started from a terminal:
 ```sh
 python3 -m http.server 8000 --directory docs
 ```
+
+## Sync the archive deployment tree
+
+The deployable archive site lives in the sibling repository at
+`../archive-gov-ca-gov-site/archive/gov40/`. After changing generated pages or
+WebP references, copy the contents of `docs/` there:
+
+```sh
+npm run sync-archive
+```
+
+This is a non-destructive overlay, not a pruning mirror. Matching files are
+updated, but destination-only files remain, especially the archive's binary
+`wp-content/uploads/`. It does not create a nested `docs/` directory, delete
+archive-only pages, or touch other archive versions. The command rejects
+symlink conflicts and verifies every copied file's SHA-256 against an unchanged
+source snapshot. It makes no remote requests and does not commit, push or deploy.
+Review and publish the changes from the archive repository.
 
 ## Publish with GitHub Pages
 

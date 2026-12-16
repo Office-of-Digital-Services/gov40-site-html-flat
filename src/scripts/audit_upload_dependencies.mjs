@@ -4,7 +4,7 @@ import { lstat, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
-import { cssReferences, safeFile, uploadPath } from "./verify_uploads.mjs";
+import { archiveUploadsRoot, cssReferences, safeFile, uploadPath } from "./verify_uploads.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const origin = "http://archive.test";
@@ -86,12 +86,12 @@ async function localDocument(site, pathname) {
   return safeFile(site, parts.join("/"));
 }
 
-export async function inspectStylesheets(urls, cache, original, verified) {
+export async function inspectStylesheets(urls, cache, uploadsRoot) {
   const queue = new Set(urls);
   const inspected = [], unresolved = [], uploads = new Map(), external = new Map(), errors = [];
   for (const url of queue) {
     const upload = uploadPath(url, origin);
-    const local = upload ? await safeFile(original, upload.path) : null;
+    const local = upload ? await safeFile(uploadsRoot, upload.path) : null;
     const cacheUrl = new URL(url);
     cacheUrl.hash = "";
     const cached = cache.get(cacheUrl.href);
@@ -125,8 +125,7 @@ export async function inspectStylesheets(urls, cache, original, verified) {
   for (const [file, info] of [...uploads].sort(([a], [b]) => a.localeCompare(b))) {
     found.push({
       path: file, urls: [...info.urls].sort(), stylesheets: [...info.stylesheets].sort(),
-      originalPresent: Boolean(await safeFile(original, file)),
-      verifiedPresent: Boolean(await safeFile(verified, file)),
+      archivePresent: Boolean(await safeFile(uploadsRoot, file)),
     });
   }
   return {
@@ -136,7 +135,8 @@ export async function inspectStylesheets(urls, cache, original, verified) {
   };
 }
 
-export async function auditPages({ site, uploads, verified, cache, scenario }) {
+export async function auditPages({ site, uploads = archiveUploadsRoot, cache, scenario }) {
+  if (!(await lstat(uploads)).isDirectory()) throw new Error(`Uploads root is not a directory: ${uploads}`);
   const selected = validateScenario(scenario);
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   const runs = [], hashes = new Map();
@@ -178,8 +178,8 @@ export async function auditPages({ site, uploads, verified, cache, scenario }) {
             let file;
             if (upload) {
               entry.uploadPath = upload.path;
-              if (verified) entry.verifiedPresent = Boolean(await safeFile(verified, upload.path));
               file = await safeFile(uploads, upload.path);
+              entry.archivePresent = Boolean(file);
               entry.result = file ? "upload" : "missing-upload";
               if (file) entry.sha256 = await hash(file);
             } else if (isLocal) {
@@ -253,15 +253,14 @@ export async function main(args) {
   const options = {};
   for (let i = 0; i < args.length; i++) {
     const name = args[i];
-    if (!["--scenario", "--output", "--cache-manifest", "--uploads"].includes(name) ||
+    if (!["--scenario", "--output", "--cache-manifest"].includes(name) ||
         !args[i + 1] || args[i + 1].startsWith("--") || options[name]) {
       throw new Error(`Invalid option or missing value: ${name}`);
     }
     options[name] = args[++i];
   }
-  if (!options["--scenario"] || !options["--output"] ||
-      !["original", "verified"].includes(options["--uploads"] || "original")) {
-    throw new Error("Use --scenario FILE --output FILE [--cache-manifest FILE] [--uploads original|verified].");
+  if (!options["--scenario"] || !options["--output"]) {
+    throw new Error("Use --scenario FILE --output FILE [--cache-manifest FILE]. Uploads are read from the sibling archive-gov-ca-gov-site repository.");
   }
   try {
     await lstat(options["--output"]);
@@ -270,21 +269,21 @@ export async function main(args) {
     if (error.code !== "ENOENT") throw error;
   }
   const scenario = validateScenario(JSON.parse(await readFile(options["--scenario"], "utf8")));
-  const original = path.join(root, "imagework/original/wp-content/uploads");
-  const verified = path.join(root, "imagework/verified/wp-content/uploads");
-  const cache = await loadCache(options["--cache-manifest"], path.join(root, "imagework/dependency-cache"));
+  const uploads = archiveUploadsRoot;
+  if (!(await lstat(uploads)).isDirectory()) throw new Error(`Uploads root is not a directory: ${uploads}`);
+  const cacheRoot = options["--cache-manifest"] ? path.dirname(path.resolve(options["--cache-manifest"])) : root;
+  const cache = await loadCache(options["--cache-manifest"], cacheRoot);
   const previousBytes = await readFile(path.join(root, "gov-ca-gov-upload-verification.json"));
   const previous = JSON.parse(previousBytes);
   const urls = [...previous.externalStylesheets,
     ...previous.matched.filter(item => /\.css$/i.test(item.path)).flatMap(item => item.urls)];
-  const stylesheets = await inspectStylesheets(urls, cache, original, verified);
-  const uploadsMode = options["--uploads"] || "original";
+  const stylesheets = await inspectStylesheets(urls, cache, uploads);
   const runs = await auditPages({ site: path.join(root, "docs"),
-    uploads: uploadsMode === "original" ? original : verified, verified, cache, scenario });
+    uploads, cache, scenario });
   const report = {
-    generatedAt: new Date().toISOString(), uploadsMode, scenario,
+    generatedAt: new Date().toISOString(), uploadsRoot: uploads, scenario,
     cachedDependencies: [...cache].map(([url, item]) => ({
-      url, path: path.relative(path.join(root, "imagework/dependency-cache"), item.file).split(path.sep).join("/"),
+      url, path: path.relative(cacheRoot, item.file).split(path.sep).join("/"),
       sha256: createHash("sha256").update(item.bytes).digest("hex"),
     })),
     verificationReport: {

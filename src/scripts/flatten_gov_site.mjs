@@ -6,6 +6,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
 import { flattenCapture, outputPathForUrl, transformationVersion } from "./flatten_gov_transform.mjs";
+import { loadWebpReport, rewriteWebpUrls } from "./convert_uploads_webp.mjs";
+import { processDisplayHtml } from "./display_images.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const site = path.join(root, "docs");
@@ -401,6 +403,7 @@ async function main() {
     throw new Error("Unsupported CSS asset table.");
   }
   const localStylesheets = cssAssetTable.stylesheets;
+  const webpReport = await loadWebpReport();
   if (config.captureOnly) {
     selected = selectCaptureBatch(manifest, urls, config.limit);
   }
@@ -471,6 +474,18 @@ async function main() {
         }
         const result = await flattenCapture(transformer, captured, record.finalUrl || url,
           allowedPaths, linkRedirects, localStylesheets);
+        const webp = webpReport.pages.find(page => page.sourceUrl === url);
+        const webpImages = [...(webpReport.images || []), ...(webp?.images || [])];
+        const originalHtml = result.html;
+        if (webpImages.length) {
+          const legacy = webpImages.filter(image => !image.displayOnly);
+          const modern = webpImages.filter(image => image.displayOnly);
+          const safeLegacy = processDisplayHtml(result.html, record.finalUrl || url, new Set(legacy.map(image => image.path))).text;
+          if (safeLegacy !== rewriteWebpUrls(result.html, legacy)) {
+            throw new Error("Legacy WebP mappings affect non-display references; audit and restore them before regenerating this page.");
+          }
+          result.html = processDisplayHtml(safeLegacy, record.finalUrl || url, new Set(modern.map(image => image.path))).text;
+        }
         const verification = await verifyCandidate(browser, preview, url, result.html, result.pageType);
         const latest = await existingBytes(outputFile);
         if ((latest === null) !== (existing === null) ||
@@ -482,6 +497,10 @@ async function main() {
         record.outputStatus = "generated";
         record.pageType = result.pageType;
         record.transformations = [transformationVersion];
+        if (webp || result.html !== originalHtml) {
+          record.transformations.push("upload-webp-1");
+          record.webpVerification = "Recorded local WebP mappings reapplied; remote targets not verified";
+        }
         record.verification = verification.status;
         record.removedTracking = result.removedTracking;
         if (result.externalDependencies.length) record.externalDependencies = result.externalDependencies;

@@ -1,5 +1,4 @@
-import { constants } from "node:fs";
-import { copyFile, lstat, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { lstat, readFile, readdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import path from "node:path";
@@ -7,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+export const archiveUploadsRoot = path.resolve(root, "../archive-gov-ca-gov-site/archive/gov40/wp-content/uploads");
 const prefix = "/wp-content/uploads/";
 
 export function uploadPath(value, base) {
@@ -142,10 +142,13 @@ async function sha256(file) {
   return hash.digest("hex");
 }
 
-export async function run() {
-  const original = path.join(root, "imagework/original/wp-content/uploads");
-  const verified = path.join(root, "imagework/verified/wp-content/uploads");
-  const output = path.join(root, "gov-ca-gov-upload-verification.json");
+export async function run({
+  site = path.join(root, "docs"),
+  uploads = archiveUploadsRoot,
+  output = path.join(root, "gov-ca-gov-upload-verification.json"),
+  inventoryFile = path.join(root, "gov-ca-gov-external-assets.txt"),
+} = {}) {
+  if (!(await lstat(uploads)).isDirectory()) throw new Error(`Uploads root is not a directory: ${uploads}`);
   const records = new Map();
   const stylesheetQueue = new Set();
   const externalStylesheets = new Set();
@@ -156,12 +159,12 @@ export async function run() {
     records.get(upload.path).urls.add(upload.url);
     records.get(upload.path).sources.add(source);
   };
-  const pages = await filesUnder(path.join(root, "docs"));
+  const pages = await filesUnder(site);
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   try {
     const page = await browser.newPage();
     for (const file of pages) {
-      const relative = path.relative(path.join(root, "docs"), file).split(path.sep).join("/");
+      const relative = path.relative(site, file).split(path.sep).join("/");
       const sourceUrl = new URL(relative.replace(/(^|\/)index\.html$/, "$1"), "https://www.gov.ca.gov/").href;
       const result = await page.evaluate(extractDocumentReferences, { html: await readFile(file, "utf8"), sourceUrl });
       for (const url of result.refs) add(url, `docs/${relative}`);
@@ -176,7 +179,7 @@ export async function run() {
     if (inspectedStylesheets.has(url)) continue;
     inspectedStylesheets.add(url);
     const upload = uploadPath(url, "https://www.gov.ca.gov/");
-    const file = upload && await safeFile(original, upload.path);
+    const file = upload && await safeFile(uploads, upload.path);
     if (!file) {
       externalStylesheets.add(url);
       continue;
@@ -188,7 +191,7 @@ export async function run() {
   }
 
   const inventory = new Map();
-  for (const line of (await readFile(path.join(root, "gov-ca-gov-external-assets.txt"), "utf8")).split(/\r?\n/)) {
+  for (const line of (await readFile(inventoryFile, "utf8")).split(/\r?\n/)) {
     if (!line) continue;
     const upload = uploadPath(line, "https://www.gov.ca.gov/");
     if (upload && !records.has(upload.path)) {
@@ -199,26 +202,18 @@ export async function run() {
   const matched = [], missing = [];
   for (const [relative, record] of [...records].sort(([a], [b]) => a.localeCompare(b))) {
     const details = { path: relative, urls: [...record.urls].sort(), sources: [...record.sources].sort() };
-    const source = await safeFile(original, relative);
+    const source = await safeFile(uploads, relative);
     if (!source) {
       missing.push(details);
       continue;
     }
     const sourceHash = await sha256(source);
-    const destination = path.join(verified, relative);
-    await mkdir(path.dirname(destination), { recursive: true });
-    const existing = await safeFile(verified, relative);
-    if (existing) {
-      if (await sha256(existing) !== sourceHash) throw new Error(`Verified file differs: ${destination}`);
-    } else {
-      await copyFile(source, destination, constants.COPYFILE_EXCL);
-      if (await sha256(destination) !== sourceHash) throw new Error(`Copy verification failed: ${destination}`);
-    }
     const stat = await lstat(source);
     matched.push({ ...details, bytes: stat.size, sha256: sourceHash });
   }
   const report = {
     generatedAt: new Date().toISOString(),
+    uploadsRoot: uploads,
     scope: "Static references in generated HTML and locally available upload stylesheets; not a complete runtime or external stylesheet audit.",
     pagesScanned: pages.length,
     matchedCount: matched.length,

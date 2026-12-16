@@ -5,9 +5,14 @@
   "scripts": {
     "flatten": "node src/scripts/flatten_gov_site.mjs",
     "vendor-css": "node src/scripts/vendor_gov_css.mjs",
+    "webp": "node src/scripts/convert_uploads_webp.mjs",
+    "webp-year": "node src/scripts/process_uploads_webp_year.mjs",
+    "sync-archive": "node src/scripts/sync_docs_to_archive.mjs",
     "test": "node --test src/scripts/*.test.mjs"
   },
   "devDependencies": {
+    "parse5": "^7.3.0",
+    "sharp": "^0.35.6",
     "playwright-core": "^1.66.0"
   }
 }
