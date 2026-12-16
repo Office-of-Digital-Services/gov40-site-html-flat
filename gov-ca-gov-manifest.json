@@ -179269,7 +179269,7 @@
       "captureDate": "2026-12-11T04:30:43.611Z",
       "captureSha256": "5192395f718c2d2dae12a02a85b51219f3eb1a00b6cee8dc18e609f7fe03481c",
       "title": "California envisions a zero-emission, fully connected rail network by 2050 | Governor of California",
-      "outputSha256": "72b2208d6317d5b953b4b513cabc519af71f29009c33d57b7ea93e9a1c1100e8",
+      "outputSha256": "eaa2a7ef259bda9966c8483b478fdfee5c7e7014138e71c1da356e9d724c2363",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -179288,7 +179288,7 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": [],
-      "webpVerification": "Offline 2024 batch: local decode and smaller sizes checked; remote targets not verified"
+      "webpVerification": "Offline user-approved proportional resize; smaller WebP decoded locally; remote target not verified"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2025/01/07/california-secures-federal-assistance-to-support-response-to-eaton-fire-in-los-angeles-county/",

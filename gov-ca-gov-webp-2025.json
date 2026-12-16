@@ -21,7 +21,32 @@
     {
       "path": "2025/01/241206_2050-Vision-Investments-1-1.jpg",
       "status": "failed",
-      "error": "Processed image is too large for the WebP format"
+      "error": "Processed image is too large for the WebP format",
+      "retry": {
+        "status": "deleted",
+        "completedAt": "2026-12-16T20:19:17.610Z",
+        "path": "2025/01/241206_2050-Vision-Investments-1-1.jpg",
+        "sourceSha256": "f125f8bb96399e988f73a80490f4d2ecfe1fd10e48c137975b92723616de3b67",
+        "webpSha256": "1a19562be402c0c1b9274cc005f317d525489c5c8c37b4576e611f8861828827",
+        "sourceBytes": 4666010,
+        "webpBytes": 1856936,
+        "width": 12353,
+        "height": 16383,
+        "hasAlpha": false,
+        "sourceHasAlpha": false,
+        "opaque": true,
+        "frames": 1,
+        "displayOnly": true,
+        "resizedFrom": {
+          "width": 13191,
+          "height": 17494
+        },
+        "resizeReason": "User-approved proportional resize to the WebP dimension limit",
+        "backupBlobHash": "bd5f7a3d1d0e4cca6a1fe0a1330ba13bfd9e8716",
+        "page": "docs/2025/01/07/california-envisions-a-zero-emission-fully-connected-rail-network-by-2050/index.html",
+        "beforeSha256": "72b2208d6317d5b953b4b513cabc519af71f29009c33d57b7ea93e9a1c1100e8",
+        "afterSha256": "eaa2a7ef259bda9966c8483b478fdfee5c7e7014138e71c1da356e9d724c2363"
+      }
     },
     {
       "path": "2025/01/53743893508_4ecf7eb9e3_k-1620x1080.jpg",

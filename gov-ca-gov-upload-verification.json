@@ -193344,5 +193344,8 @@
   },
   "staleAfterDisplayOnlyAudit": {
     "reason": "Original upload files and non-display references were restored; rerun offline upload verification"
+  },
+  "staleAfterWebpRetry": {
+    "reason": "A resized WebP and its display references were added; rerun offline upload verification"
   }
 }
