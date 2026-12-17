@@ -1,0 +1,168 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { AssetResponseError, canonicalAssetUrl, discoverHtmlAssets, rewriteHtmlAssets, runGovAssetsBatch } from "./vendor_gov_assets.mjs";
+
+test("discovers Gov and archive JS/CSS links but leaves third-party references alone", () => {
+  const html = `<base href="https://www.gov.ca.gov/news/"><link rel="stylesheet" href="//gov.ca.gov/wp-content/theme.css?v=1">
+    <script src="https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a11y.js"></script>
+    <script src="https://cdn.example.com/plugin.js"></script><script src="../assets/local.js"></script>
+    <style>@import url("/wp-content/inline.css?v=3");</style>`;
+  const assets = discoverHtmlAssets(html, "https://www.gov.ca.gov/news/story/");
+  assert.deepEqual(assets.map(({ type, url, localPath }) => ({ type, url, localPath })), [
+    { type: "css", url: "https://www.gov.ca.gov/wp-content/theme.css?v=1", localPath: "wp-content/theme.css" },
+    { type: "js", url: "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a11y.js", localPath: "wp-content/uploads/a11y.js" },
+    { type: "css", url: "https://www.gov.ca.gov/wp-content/inline.css?v=3", localPath: "wp-content/inline.css" },
+  ]);
+  const inventoryAssets = discoverHtmlAssets(html, "https://www.gov.ca.gov/news/story/", {
+    sourceLocations: false,
+  });
+  assert.deepEqual(inventoryAssets.map(({ type, url, localPath }) => ({ type, url, localPath })),
+    assets.map(({ type, url, localPath }) => ({ type, url, localPath })));
+  assert.ok(inventoryAssets.every(asset => asset.location === undefined));
+  assert.equal(canonicalAssetUrl("https://www.archive.gov.ca.gov/archive/other/a.js", "https://www.gov.ca.gov/", "js"), null);
+  assert.equal(canonicalAssetUrl("https://www.gov.ca.gov/wp-content/themes/module//module.js",
+    "https://www.gov.ca.gov/", "js").localPath, "wp-content/themes/module/module.js");
+});
+
+test("rewrites only matched attributes to portable page-relative paths", () => {
+  const html = `<link rel=stylesheet href="https://www.gov.ca.gov/wp-content/css/site.css?v=1&amp;x=2#top">
+    <style>@import "https://www.gov.ca.gov/wp-content/css/inline.css?v=2";</style>
+    <script src="https://cdn.example.com/keep.js"></script>`;
+  const assets = discoverHtmlAssets(html, "https://www.gov.ca.gov/a/b/");
+  assert.equal(rewriteHtmlAssets(html, "a/b/index.html", "https://www.gov.ca.gov/a/b/",
+    new Map(assets.map(asset => [asset.url, asset.localPath]))),
+  `<link rel=stylesheet href="../../wp-content/css/site.css?v=1&amp;x=2#top">
+    <style>@import "../../wp-content/css/inline.css?v=2";</style>
+    <script src="https://cdn.example.com/keep.js"></script>`);
+});
+
+test("captures CSS dependency trees and JS in repeatable batches and mirrors relative links", async t => {
+  const workRoot = await mkdtemp(path.join(os.tmpdir(), "vendor-gov-assets-"));
+  t.after(() => rm(workRoot, { recursive: true, force: true }));
+  const site = path.join(workRoot, "docs");
+  const archive = path.join(workRoot, "archive", "gov40");
+  const pagePath = "news/story/index.html";
+  const html = `<html><head><link rel="stylesheet" href="https://www.gov.ca.gov/wp-content/themes/site.css?ver=1">
+    <script src="https://www.gov.ca.gov/wp-content/plugins/site.js?ver=2"></script>
+    <script src="https://cdn.example.com/external.js"></script></head></html>`;
+  await mkdir(path.join(site, path.dirname(pagePath)), { recursive: true });
+  await mkdir(path.join(archive, path.dirname(pagePath)), { recursive: true });
+  await mkdir(path.join(workRoot, "gov-ca-gov-data"), { recursive: true });
+  await writeFile(path.join(site, pagePath), html);
+  await writeFile(path.join(archive, pagePath), html);
+  await writeFile(path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-css-assets.json"),
+    JSON.stringify({ version: 1, stylesheets: [] }));
+  await writeFile(path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-manifest.json"),
+    JSON.stringify({ pages: [{ outputPath: `docs/${pagePath}`, outputSha256: "old" }] }));
+  await writeFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "");
+
+  const sources = new Map([
+    ["https://www.gov.ca.gov/wp-content/themes/site.css?ver=1",
+      '@import "parts/base.css"; .hero{background:url("/wp-content/uploads/hero.jpg?size=2#image")}'],
+    ["https://www.gov.ca.gov/wp-content/themes/parts/base.css", ".base{color:red}"],
+    ["https://www.gov.ca.gov/wp-content/plugins/site.js?ver=2", "window.siteReady = true;"],
+  ]);
+  const fetchRemote = async url => {
+    assert.ok(sources.has(url), `unexpected fetch: ${url}`);
+    return Buffer.from(sources.get(url));
+  };
+  const first = await runGovAssetsBatch({ workRoot, site, archive, limit: 1, fetchRemote, webpImages: new Set() });
+  assert.equal(first.directAssetsCaptured, 1);
+  assert.equal(first.cssDependenciesCaptured, 1);
+  assert.equal(first.pagesRelinked, 1);
+  assert.equal(first.remainingDirectAssets, 1);
+  const linkedAfterFirst = await readFile(path.join(site, pagePath), "utf8");
+  assert.match(linkedAfterFirst, /href="\.\.\/\.\.\/wp-content\/themes\/site\.css\?ver=1"/);
+  assert.match(linkedAfterFirst, /src="https:\/\/www\.gov\.ca\.gov\/wp-content\/plugins\/site\.js\?ver=2"/);
+  assert.equal(await readFile(path.join(archive, pagePath), "utf8"), linkedAfterFirst);
+
+  const second = await runGovAssetsBatch({ workRoot, site, archive, limit: 1, fetchRemote, webpImages: new Set() });
+  assert.equal(second.directAssetsCaptured, 1);
+  assert.equal(second.remainingDirectAssets, 0);
+  const linkedAfterSecond = await readFile(path.join(site, pagePath), "utf8");
+  assert.match(linkedAfterSecond, /src="\.\.\/\.\.\/wp-content\/plugins\/site\.js\?ver=2"/);
+  assert.match(linkedAfterSecond, /https:\/\/cdn\.example\.com\/external\.js/);
+  assert.equal(await readFile(path.join(archive, pagePath), "utf8"), linkedAfterSecond);
+  const css = await readFile(path.join(site, "wp-content/themes/site.css"), "utf8");
+  assert.match(css, /@import "parts\/base\.css"/);
+  assert.match(css, /https:\/\/www\.archive\.gov\.ca\.gov\/archive\/gov40\/wp-content\/uploads\/hero\.jpg\?size=2#image/);
+  assert.equal(await readFile(path.join(archive, "wp-content/themes/site.css"), "utf8"), css);
+  assert.match(await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8"),
+    /https:\/\/www\.gov\.ca\.gov\/wp-content\/uploads\/hero\.jpg\?size=2#image/);
+});
+
+test("records unavailable assets and continues with later batches", async t => {
+  const workRoot = await mkdtemp(path.join(os.tmpdir(), "vendor-gov-assets-404-"));
+  t.after(() => rm(workRoot, { recursive: true, force: true }));
+  const site = path.join(workRoot, "docs");
+  const archive = path.join(workRoot, "archive", "gov40");
+  const htmlPath = "index.html";
+  const html = `<link rel="stylesheet" href="https://www.gov.ca.gov/wp-content/missing.css">
+    <script src="https://www.gov.ca.gov/wp-content/available.js"></script>`;
+  await mkdir(site, { recursive: true });
+  await mkdir(archive, { recursive: true });
+  await mkdir(path.join(workRoot, "gov-ca-gov-data"), { recursive: true });
+  await writeFile(path.join(site, htmlPath), html);
+  await writeFile(path.join(archive, htmlPath), html);
+  await writeFile(path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-css-assets.json"),
+    JSON.stringify({ version: 1, stylesheets: [] }));
+  await writeFile(path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-manifest.json"),
+    JSON.stringify({ pages: [] }));
+  await writeFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "");
+  const fetchRemote = async (url, type) => {
+    if (type === "css") throw new AssetResponseError(url, 404, "text/html", url);
+    return Buffer.from("window.loaded = true;");
+  };
+  const first = await runGovAssetsBatch({ workRoot, site, archive, limit: 1, fetchRemote, webpImages: new Set() });
+  assert.equal(first.directAssetsUnavailable, 1);
+  assert.equal(first.remainingDirectAssets, 1);
+  const second = await runGovAssetsBatch({ workRoot, site, archive, limit: 1, fetchRemote, webpImages: new Set() });
+  assert.equal(second.directAssetsCaptured, 1);
+  assert.equal(second.remainingDirectAssets, 0);
+  const report = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-assets-report.json"), "utf8"));
+  assert.equal(report.unavailable[0].status, 404);
+  assert.equal(report.unavailable[0].url, "https://www.gov.ca.gov/wp-content/missing.css");
+  assert.match(await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8"),
+    /https:\/\/www\.gov\.ca\.gov\/wp-content\/missing\.css/);
+  assert.match(await readFile(path.join(site, htmlPath), "utf8"),
+    /src="wp-content\/available\.js"/);
+  assert.match(await readFile(path.join(site, htmlPath), "utf8"),
+    /href="https:\/\/www\.gov\.ca\.gov\/wp-content\/missing\.css"/);
+});
+
+test("records HTTP 429 and stops before writing partial output", async t => {
+  const workRoot = await mkdtemp(path.join(os.tmpdir(), "vendor-gov-assets-429-"));
+  t.after(() => rm(workRoot, { recursive: true, force: true }));
+  const site = path.join(workRoot, "docs");
+  const archive = path.join(workRoot, "archive", "gov40");
+  const pagePath = "index.html";
+  const html = `<script src="https://www.gov.ca.gov/wp-content/plugins/limited.js"></script>`;
+  await mkdir(site, { recursive: true });
+  await mkdir(archive, { recursive: true });
+  await mkdir(path.join(workRoot, "gov-ca-gov-data"), { recursive: true });
+  await writeFile(path.join(site, pagePath), html);
+  await writeFile(path.join(archive, pagePath), html);
+  await writeFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "");
+
+  await assert.rejects(runGovAssetsBatch({
+    workRoot,
+    site,
+    archive,
+    limit: 1,
+    fetchRemote: async url => {
+      throw new AssetResponseError(url, 429, "text/html", url);
+    },
+    webpImages: new Set(),
+  }), error => error.status === 429);
+
+  const report = JSON.parse(await readFile(
+    path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-assets-report.json"), "utf8",
+  ));
+  assert.equal(report.failures[0].status, 429);
+  assert.equal(report.failures[0].url, "https://www.gov.ca.gov/wp-content/plugins/limited.js");
+  assert.equal(await readFile(path.join(site, pagePath), "utf8"), html);
+  assert.equal(await readFile(path.join(archive, pagePath), "utf8"), html);
+});

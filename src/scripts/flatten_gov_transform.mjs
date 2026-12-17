@@ -1,6 +1,6 @@
 import path from "node:path";
 
-export const transformationVersion = "pilot-15";
+export const transformationVersion = "pilot-16";
 
 export function rewriteUploadUrls(value) {
   return value.replaceAll(
@@ -24,7 +24,7 @@ export function outputPathForUrl(url) {
   return path.posix.join(...segments, "index.html");
 }
 
-export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRedirects = [], localStylesheets = []) {
+export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRedirects = [], localStylesheets = [], localScripts = []) {
   const outputPath = outputPathForUrl(sourceUrl);
   const outputDirectory = path.posix.dirname(outputPath);
   const localScript = name => path.posix.relative(outputDirectory, `assets/${name}`);
@@ -39,8 +39,20 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
       relativePath: path.posix.relative(outputDirectory, stylesheet.localPath),
     };
   });
+  const localScriptEntries = localScripts.map(script => {
+    if (typeof script?.sourceUrl !== "string" || typeof script?.localPath !== "string" ||
+        script.localPath.startsWith("/") || script.localPath.includes("\\") ||
+        script.localPath.split("/").some(part => !part || part === "." || part === "..")) {
+      throw new Error("Invalid local script entry.");
+    }
+    return {
+      sourceUrl: script.sourceUrl,
+      relativePath: path.posix.relative(outputDirectory, script.localPath),
+    };
+  });
 
-  const result = await page.evaluate(({ html, sourceUrl, allowedPaths, linkRedirects, localStylesheets, coreScript, manualScript }) => {
+  const result = await page.evaluate(({ html, sourceUrl, allowedPaths, linkRedirects,
+    localStylesheets, localScripts, coreScript, manualScript }) => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const originalBase = doc.querySelector("base[href]");
     if (originalBase?.hasAttribute("target")) {
@@ -90,10 +102,24 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
         throw new Error("Invalid or duplicate local stylesheet entry.");
       }
       const source = new URL(stylesheet.sourceUrl);
-      if (!isHttp(source) || !isGov(source) || !/\.css$/i.test(stylesheet.relativePath)) {
+      if (!isHttp(source) || (!isGov(source) && source.hostname !== "www.archive.gov.ca.gov") ||
+          !/\.css$/i.test(stylesheet.relativePath)) {
         throw new Error("Local stylesheet source must be a Gov.ca.gov CSS URL.");
       }
       localStylesheetBySource.set(source.href, stylesheet.relativePath);
+    }
+    const localScriptBySource = new Map();
+    for (const script of localScripts) {
+      if (typeof script?.sourceUrl !== "string" || typeof script?.relativePath !== "string" ||
+          script.relativePath.startsWith("/") || script.relativePath.includes("\\") ||
+          localScriptBySource.has(new URL(script.sourceUrl).href)) {
+        throw new Error("Invalid or duplicate local script entry.");
+      }
+      const source = new URL(script.sourceUrl);
+      if (!isHttp(source) || (!isGov(source) && source.hostname !== "www.archive.gov.ca.gov")) {
+        throw new Error("Local script source must be a Gov.ca.gov URL.");
+      }
+      localScriptBySource.set(source.href, script.relativePath);
     }
     const relativePage = pathname => {
       const target = pathname.split("/").filter(Boolean);
@@ -113,10 +139,35 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
       return url.href;
     };
     const localStylesheetUrl = value => {
-      const source = new URL(assetUrl(value, false));
+      const source = new URL(value, base);
+      if (isGov(source)) {
+        source.protocol = "https:";
+        source.hostname = "www.gov.ca.gov";
+      } else if (source.hostname === "archive.gov.ca.gov") {
+        source.protocol = "https:";
+        source.hostname = "www.archive.gov.ca.gov";
+      } else {
+        return null;
+      }
       const fragment = source.hash;
       source.hash = "";
       const localPath = localStylesheetBySource.get(source.href);
+      return localPath ? localPath + source.search + fragment : null;
+    };
+    const localScriptUrl = value => {
+      const source = new URL(value, base);
+      if (isGov(source)) {
+        source.protocol = "https:";
+        source.hostname = "www.gov.ca.gov";
+      } else if (source.hostname === "archive.gov.ca.gov") {
+        source.protocol = "https:";
+        source.hostname = "www.archive.gov.ca.gov";
+      } else {
+        return null;
+      }
+      const fragment = source.hash;
+      source.hash = "";
+      const localPath = localScriptBySource.get(source.href);
       return localPath ? localPath + source.search + fragment : null;
     };
 
@@ -195,8 +246,14 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
             (attribute === "data" && element.tagName !== "OBJECT")) continue;
         const value = element.getAttribute(attribute);
         const isStylesheet = element.tagName === "LINK" && attribute === "href" &&
-          (element.getAttribute("rel") || "").toLowerCase().split(/\s+/).includes("stylesheet");
-        const localStylesheet = isStylesheet && !value.startsWith("//") ? localStylesheetUrl(value) : null;
+          (element.getAttribute("rel") || "").toLowerCase().split(/\s+/).some(token =>
+            token === "stylesheet" || (token === "preload" && element.getAttribute("as") === "style"));
+        const isPreloadedScript = element.tagName === "LINK" && attribute === "href" &&
+          (element.getAttribute("rel") || "").toLowerCase().split(/\s+/).some(token =>
+            token === "modulepreload" || (token === "preload" && element.getAttribute("as") === "script"));
+        const localStylesheet = isStylesheet ? localStylesheetUrl(value) : null;
+        const localScriptAsset = ((element.tagName === "SCRIPT" && attribute === "src") || isPreloadedScript) ?
+          localScriptUrl(value) : null;
         if (element.tagName === "SCRIPT" && /\/themes\/CAWeb\/build\/caweb-core\.min\.js(?:[?#]|$)/i.test(value)) {
           element.setAttribute(attribute, coreScript);
         } else if (element.tagName === "SCRIPT" && /\/caweb-ext\/js\/gov-manual\.js(?:[?#]|$)/i.test(value)) {
@@ -211,6 +268,8 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
           externalDependencies.add("YouTube privacy-enhanced video; provider telemetry may still be sent");
         } else if (localStylesheet !== null) {
           element.setAttribute(attribute, localStylesheet);
+        } else if (localScriptAsset !== null) {
+          element.setAttribute(attribute, localScriptAsset);
         } else {
           const rel = (element.getAttribute("rel") || "").toLowerCase().split(/\s+/);
           const isAssetLink = element.tagName !== "LINK" ||
@@ -378,7 +437,8 @@ document.addEventListener("DOMContentLoaded", () => {
       removedTracking: [...removed].sort(),
       externalDependencies: [...externalDependencies].sort(),
     };
-  }, { html, sourceUrl, allowedPaths, linkRedirects, localStylesheets: localStylesheetEntries,
+  }, { html, sourceUrl, allowedPaths, linkRedirects,
+    localStylesheets: localStylesheetEntries, localScripts: localScriptEntries,
     coreScript: localScript("caweb-core.min.js"),
     manualScript: localScript("gov-manual.js") });
   result.html = rewriteUploadUrls(result.html);

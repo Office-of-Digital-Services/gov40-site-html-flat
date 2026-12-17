@@ -184,6 +184,9 @@ async function run(args) {
     }
   }
 
+  const tablePath = path.join(root, "gov-ca-gov-data", "gov-ca-gov-css-assets.json");
+  const table = await readCssAssetTable(tablePath);
+  const bySource = new Map(table.stylesheets.map(item => [item.sourceUrl, item]));
   const byPath = new Map();
   for (const item of downloaded.values()) {
     const pathname = new URL(item.sourceUrl).pathname;
@@ -196,7 +199,11 @@ async function run(args) {
     if (byPath.get(url.pathname).size > 1) {
       localPath = localPath.replace(/\.css$/i, `.${item.sha256.slice(0, 12)}.css`);
     }
-    item.localPath = localPath;
+    const existing = bySource.get(item.sourceUrl);
+    if (existing && existing.sourceSha256 !== item.sha256) {
+      throw new Error(`Existing CSS source changed for ${item.sourceUrl}`);
+    }
+    item.localPath = existing?.localPath || localPath;
     item.originalPath = `gov-ca-gov-captures/assets/css/${item.sha256}.css`;
   }
 
@@ -223,9 +230,6 @@ async function run(args) {
     });
   }
 
-  const tablePath = path.join(root, "gov-ca-gov-data", "gov-ca-gov-css-assets.json");
-  const table = await readCssAssetTable(tablePath);
-  const bySource = new Map(table.stylesheets.map(item => [item.sourceUrl, item]));
   for (const item of stylesheets) {
     const existing = bySource.get(item.sourceUrl);
     if (existing && (existing.localPath !== item.localPath || existing.sourceSha256 !== item.sourceSha256)) {

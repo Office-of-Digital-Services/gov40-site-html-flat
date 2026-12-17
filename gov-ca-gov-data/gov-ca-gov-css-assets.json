@@ -2,6 +2,30 @@
   "version": 1,
   "stylesheets": [
     {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100187/et-core-unified-deferred-100187.min.css?ver=1796953700",
+      "localPath": "wp-content/et-cache/3/1/100187/et-core-unified-deferred-100187.min.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/587bdd620ffa66024acb03527bcbcd01e9de214276f961ae61342cf7e8190bcb.css",
+      "sourceSha256": "587bdd620ffa66024acb03527bcbcd01e9de214276f961ae61342cf7e8190bcb",
+      "outputSha256": "587bdd620ffa66024acb03527bcbcd01e9de214276f961ae61342cf7e8190bcb",
+      "bytes": 2389
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100220/et-core-unified-deferred-100220.min.css?ver=1796954457",
+      "localPath": "wp-content/et-cache/3/1/100220/et-core-unified-deferred-100220.min.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/5447248622b02f276f2326d700c243f4ca75f36d20f7cac03fae95edbbb7d67a.css",
+      "sourceSha256": "5447248622b02f276f2326d700c243f4ca75f36d20f7cac03fae95edbbb7d67a",
+      "outputSha256": "5447248622b02f276f2326d700c243f4ca75f36d20f7cac03fae95edbbb7d67a",
+      "bytes": 2321
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100294/et-core-unified-deferred-100294.min.css?ver=1796958621",
+      "localPath": "wp-content/et-cache/3/1/100294/et-core-unified-deferred-100294.min.css",
+      "originalPath": "gov-ca-gov-captures/assets/css/ae22e082621b783846041da05aef57dc17d6a5867b3d76ab9bf0973e01786694.css",
+      "sourceSha256": "ae22e082621b783846041da05aef57dc17d6a5867b3d76ab9bf0973e01786694",
+      "outputSha256": "ae22e082621b783846041da05aef57dc17d6a5867b3d76ab9bf0973e01786694",
+      "bytes": 2389
+    },
+    {
       "sourceUrl": "https://www.gov.ca.gov/wp-content/et-cache/3/1/85055/et-core-unified-deferred-85055.min.css?ver=1796922928",
       "localPath": "wp-content/et-cache/3/1/85055/et-core-unified-deferred-85055.min.css",
       "originalPath": "gov-ca-gov-captures/assets/css/df52f3f86c2d109a5e47a6e76f6aa60bf0575d1fccb1123801a78495123f6a8a.css",

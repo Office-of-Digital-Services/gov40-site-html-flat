@@ -92,6 +92,36 @@ non-CSS URLs inside stylesheets are resolved to their live absolute URLs and
 remain in the external asset inventory. External stylesheets such as Google
 Search are not copied.
 
+### Vendor linked JS and CSS in batches
+
+The batch vendor scans generated HTML, captures Gov.ca.gov-hosted scripts and
+stylesheets, follows Gov.ca.gov CSS imports, and rewrites their HTML/CSS
+references to relative local paths. It leaves third-party scripts and
+stylesheets external. CSS images, fonts, and other non-code dependencies are
+not copied; Gov.ca.gov dependencies found in stylesheets remain absolute live
+URLs and are added to the external-assets inventory.
+
+```sh
+npm run vendor-assets -- --limit 100
+```
+
+The first run scans the current `docs/` pages and checkpoints references in
+`gov-ca-gov-data/gov-ca-gov-assets-manifest.json`; later batches reuse that
+inventory. Pass `--refresh` to rebuild it after adding or changing generated
+pages. Repeat the command until `remainingDirectAssets` is zero. Review
+`unresolvedAssets` and `gov-ca-gov-data/gov-ca-gov-assets-report.json` for
+Gov.ca.gov assets that return 404; these stay external for manual follow-up.
+HTTP 403/429 and connection failures stop a batch and are recorded under
+`failures`. Each batch preserves
+the original downloads under `gov-ca-gov-captures/assets/`, writes transformed
+assets under `docs/wp-content/`, and copies the exact same asset and HTML
+output bytes to the matching paths in the archive repository. The archive is
+checked before replacement, and conflicting edits stop the batch. CSS/script
+mappings are recorded for later page generation.
+Review the changed pages and assets before publishing. The batch covers direct
+HTML links and CSS imports; it does not discover JavaScript runtime-loaded
+resources or prove that third-party dependencies are unnecessary.
+
 ### Capture listed pages first
 
 ```sh

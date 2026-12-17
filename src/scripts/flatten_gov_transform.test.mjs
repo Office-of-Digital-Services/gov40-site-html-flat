@@ -99,6 +99,20 @@ test("rewrites copied CSS imports relatively and resolves other Gov assets live"
   '@import "base.css?ver=2"; @font-face{src:url("https://www.gov.ca.gov/wp-content/themes/CAWeb/build/fonts/CaGov.woff")} .image{background:url("https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a.png?q=1#x")}');
 });
 
+test("rewrites mapped scripts to relative links in generated pages", async t => {
+  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const scriptUrl = "https://www.gov.ca.gov/wp-content/plugins/site.js?ver=2";
+  const source = `<html><head><link rel="preload" as="script" href="${scriptUrl}">
+    <script src="${scriptUrl}"></script></head><body><header><button class="nav-toggle"></button>
+    <div class="navigation"></div><input id="search-box"><button id="close_search"></button></header></body></html>`;
+  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/2026/example/",
+    ["/2026/example/"], [], [], [{ sourceUrl: scriptUrl, localPath: "wp-content/plugins/site.js" }]);
+  assert.equal((result.html.match(/src="\.\.\/\.\.\/wp-content\/plugins\/site\.js\?ver=2"/g) || []).length, 1);
+  assert.equal((result.html.match(/href="\.\.\/\.\.\/wp-content\/plugins\/site\.js\?ver=2"/g) || []).length, 1);
+});
+
 test("recognizes WordPress embeds without requiring a site header", async t => {
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   t.after(() => browser.close());
@@ -285,7 +299,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.equal(doc.govRelativeLocal, "../../translate/?q=2#top");
   assert.equal(doc.govRelativeUnlisted, "//gov.ca.gov/unlisted-other?q=3#top");
   assert.equal(doc.govRelativeAsset, "//gov.ca.gov/wp-content/doc.pdf?q=4#top");
-  assert.equal(doc.stylesheetRelative, "//gov.ca.gov/wp-content/theme.css?v=2#top");
+  assert.equal(doc.stylesheetRelative, "../../wp-content/theme.css?v=2#top");
   assert.equal(doc.localCss, "../../wp-content/et-cache/test.css?ver=1#top");
   assert.equal(doc.rootState, "https://ca.gov/path");
   assert.equal(doc.stateQuery, "https://agency.ca.gov/?next=http://other.ca.gov/path");
@@ -312,7 +326,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.ok(!result.assets.includes("https://www.gov.ca.gov/about/cabinet/"));
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/a.png?resize=1280,960"));
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/theme.css?v=1#top"));
-  assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/theme.css?v=2#top"));
+  assert.ok(!result.assets.includes("https://www.gov.ca.gov/wp-content/theme.css?v=2#top"));
   assert.ok(!result.assets.includes(localCssUrl));
   assert.ok(result.assets.includes(redirectTarget));
   assert.ok(result.assets.includes("https://www.gov.ca.gov/wp-content/doc.pdf?q=4#top"));
