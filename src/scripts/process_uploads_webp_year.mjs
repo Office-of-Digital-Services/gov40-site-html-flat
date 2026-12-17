@@ -16,16 +16,18 @@ export const batchByteLimit = 1_000_000_000;
 const validRelativePath = value => typeof value === "string" && !path.isAbsolute(value) &&
   !value.includes("\\") && value.split("/").every(segment => segment && segment !== "." && segment !== "..");
 
-function validateReport(report, year, uploadsRoot) {
+function validateReport(report, year, uploadsRoot, directories) {
   if (report.version !== 1 || report.year !== year || report.uploadsRoot !== uploadsRoot ||
       JSON.stringify(report.options) !== JSON.stringify(webpOptions) ||
+      JSON.stringify(report.directories || [year]) !== JSON.stringify(directories) ||
       !["converting", "rewriting", "deleting", "complete"].includes(report.phase) ||
       !Array.isArray(report.images) || !Array.isArray(report.files) || !Array.isArray(report.scannedFiles) ||
       !report.metadata || typeof report.metadata !== "object") {
     throw new Error("Batch report or options differ; review before resuming.");
   }
   for (const image of report.images) {
-    if (!validRelativePath(image.path) || !image.path.startsWith(`${year}/`) || !/\.(?:jpe?g|png)$/i.test(image.path)) {
+    if (!validRelativePath(image.path) || !directories.some(directory => image.path.startsWith(`${directory}/`)) ||
+        !/\.(?:jpe?g|png)$/i.test(image.path)) {
       throw new Error(`Invalid batch image path: ${image.path}`);
     }
   }
@@ -184,8 +186,10 @@ export function remainingOriginalReferences(text, images) {
   return [...references];
 }
 
-export async function deleteConvertedOriginal(uploads, image, year) {
-  if (!image.path.startsWith(`${year}/`) || !/\.(?:jpe?g|png)$/i.test(image.path) ||
+export async function deleteConvertedOriginal(uploads, image, directories) {
+  const allowedDirectories = Array.isArray(directories) ? directories : [directories];
+  if (!allowedDirectories.some(directory => image.path.startsWith(`${directory}/`)) ||
+      !/\.(?:jpe?g|png)$/i.test(image.path) ||
       image.path.split("/").some(segment => !segment || segment === "." || segment === ".." || segment.includes("\\"))) {
     throw new Error(`Unsafe deletion path: ${image.path}`);
   }
@@ -207,10 +211,12 @@ export async function deleteConvertedOriginal(uploads, image, year) {
   await unlink(source);
 }
 
-async function backupHashes(year, uploads) {
+async function backupHashes(directories, uploads) {
   const archive = path.resolve(uploads, "../../../..");
   const { stdout } = await execFileAsync("git", ["-C", archive, "ls-tree", "-rz", "HEAD", "--",
-    `archive/gov40/wp-content/uploads/${year}`], { maxBuffer: 16 * 1024 * 1024 });
+    ...directories.map(directory => `archive/gov40/wp-content/uploads/${directory}`)], {
+    maxBuffer: 16 * 1024 * 1024,
+  });
   const hashes = new Map();
   for (const entry of stdout.split("\0").filter(Boolean)) {
     const [metadata, file] = entry.split("\t");
@@ -224,14 +230,20 @@ async function backupHashes(year, uploads) {
 
 export async function runYearBatch(year, {
   nextBatch = false, root: workRoot = root, uploads: uploadsRoot = archiveUploadsRoot,
-  maxBatchBytes = batchByteLimit, backups: backupOverride,
+  maxBatchBytes = batchByteLimit, backups: backupOverride, directories: directoryOverride,
 } = {}) {
-  if (!/^\d{4}$/.test(year)) throw new Error("--year must be a four-digit upload year.");
+  const directories = directoryOverride || (year === "slider-assets" ? ["slider", "slider4"] : [year]);
+  if ((!/^\d{4}$/.test(year) && year !== "slider-assets") ||
+      !directories.length || directories.some(directory => !/^[a-zA-Z0-9_-]+$/.test(directory))) {
+    throw new Error("--year must be a four-digit upload year or slider-assets batch.");
+  }
   if (!Number.isSafeInteger(maxBatchBytes) || maxBatchBytes < 1 || maxBatchBytes > batchByteLimit) {
     throw new Error(`Batch limit must be between 1 and ${batchByteLimit} bytes.`);
   }
-  if (!(await lstat(path.join(uploadsRoot, year))).isDirectory()) {
-    throw new Error(`Missing archive upload year: ${year}`);
+  for (const directory of directories) {
+    if (!(await lstat(path.join(uploadsRoot, directory))).isDirectory()) {
+      throw new Error(`Missing archive upload directory: ${directory}`);
+    }
   }
   const lock = path.join(workRoot, ".gov-ca-gov-webp.lock");
   await writeFile(lock, JSON.stringify({ pid: process.pid, year }) + "\n", { flag: "wx" });
@@ -258,6 +270,7 @@ export async function runYearBatch(year, {
       reportFile = path.join(workRoot, `${prefix}-batch-${String(next).padStart(4, "0")}.json`);
       report = {
         version: 1, year, batchNumber: next, startedAt: new Date().toISOString(),
+        directories,
         uploadsRoot, options: webpOptions, maxBatchBytes, phase: "converting", status: "running",
         images: previous.images.filter(image => image.status === "pending").map(image => ({ path: image.path, status: "pending" })),
         files: [], scannedFiles: [], metadata: {}, limitations: previous.limitations,
@@ -271,7 +284,7 @@ export async function runYearBatch(year, {
     } catch (error) {
       if (error.code !== "ENOENT") throw error;
       report = {
-        version: 1, year, batchNumber: 1, startedAt: new Date().toISOString(), uploadsRoot,
+        version: 1, year, batchNumber: 1, startedAt: new Date().toISOString(), directories, uploadsRoot,
         maxBatchBytes,
         selectionPolicy: "display-images-1",
         options: webpOptions, phase: "converting", status: "running", images: [],
@@ -283,13 +296,15 @@ export async function runYearBatch(year, {
           "Files absent from or different from the archive's HEAD Git backup are retained",
         ],
       };
-      for (const file of await listFiles(path.join(uploadsRoot, year))) {
-        if (/\.(?:jpe?g|png)$/i.test(file)) {
-          report.images.push({ path: path.relative(uploadsRoot, file).split(path.sep).join("/"), status: "pending" });
+      for (const directory of directories) {
+        for (const file of await listFiles(path.join(uploadsRoot, directory))) {
+          if (/\.(?:jpe?g|png)$/i.test(file)) {
+            report.images.push({ path: path.relative(uploadsRoot, file).split(path.sep).join("/"), status: "pending" });
+          }
         }
       }
     }
-    validateReport(report, year, uploadsRoot);
+    validateReport(report, year, uploadsRoot, directories);
     if (report.status === "paused-at-limit") {
       throw new Error("Batch is paused at its size limit. Commit/push as appropriate, then use --next-batch.");
     }
@@ -318,7 +333,7 @@ export async function runYearBatch(year, {
     delete report.error;
     processing = true;
     await save();
-    const backups = backupOverride ?? await backupHashes(year, uploadsRoot);
+    const backups = backupOverride ?? await backupHashes(directories, uploadsRoot);
     console.log(`${year}: ${report.images.length} originals; phase ${report.phase}; PID ${process.pid}`);
     if (report.phase === "converting") {
       if (!report.displaySelection) {
@@ -574,7 +589,7 @@ export async function runYearBatch(year, {
           console.error(`Keeping original with unresolved references: ${image.path}`);
         } else {
           if (backups.get(image.path) !== image.backupBlobHash) throw new Error(`Git backup changed: ${image.path}`);
-          await deleteConvertedOriginal(uploadsRoot, image, year);
+          await deleteConvertedOriginal(uploadsRoot, image, directories);
           image.status = "deleted";
           delete image.remainingReferences;
           console.log(`Deleted verified original: ${image.path}`);
@@ -620,7 +635,7 @@ export async function runYearBatch(year, {
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const args = process.argv.slice(2);
   if (![2, 3].includes(args.length) || args[0] !== "--year" || (args.length === 3 && args[2] !== "--next-batch")) {
-    console.error("Usage: npm run webp-year -- --year 2019 [--next-batch]");
+    console.error("Usage: npm run webp-year -- --year 2019|slider-assets [--next-batch]");
     process.exitCode = 1;
   } else {
     runYearBatch(args[1], { nextBatch: args.length === 3 }).catch(error => {

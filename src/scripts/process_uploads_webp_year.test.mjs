@@ -237,3 +237,52 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
   await assert.rejects(runYearBatch("2019", { ...options, nextBatch: true }), /No completed, paused batch/);
 });
 }
+
+test("converts slider folders together, rewrites image wrappers, and keeps originals with download links", async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "webp-slider-batch-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const uploads = path.join(dir, "archive/wp-content/uploads");
+  await mkdir(path.join(uploads, "slider/cache"), { recursive: true });
+  await mkdir(path.join(uploads, "slider4"), { recursive: true });
+  await mkdir(path.join(dir, "docs"));
+  const jpg = await sharp({ create: { width: 120, height: 100, channels: 3, background: "red" } })
+    .jpeg({ quality: 95 }).toBuffer();
+  const png = await sharp({ create: { width: 120, height: 100, channels: 3, background: "blue" } })
+    .png().toBuffer();
+  const paths = [
+    { path: "slider/cache/photo.jpg", bytes: jpg },
+    { path: "slider4/banner.png", bytes: png },
+  ];
+  const backups = new Map();
+  for (const { path: relative, bytes } of paths) {
+    await writeFile(path.join(uploads, relative), bytes);
+    backups.set(relative, createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex"));
+  }
+  const html = `<a href="/wp-content/uploads/slider/cache/photo.jpg"><img src="/wp-content/uploads/slider/cache/photo.jpg"></a>
+<a href="/wp-content/uploads/slider4/banner.png"><img src="/wp-content/uploads/slider4/banner.png"></a>
+<a href="/wp-content/uploads/slider4/banner.png">Download original</a>`;
+  await writeFile(path.join(dir, "docs/index.html"), html);
+  await writeFile(path.join(dir, "archive/index.html"), html);
+  await writeFile(path.join(dir, "gov-ca-gov-manifest.json"), JSON.stringify({ pages: [{
+    sourceUrl: "https://www.gov.ca.gov/", outputPath: "docs/index.html",
+    outputSha256: createHash("sha256").update(html).digest("hex"), transformations: [],
+  }] }));
+  await writeFile(path.join(dir, "gov-ca-gov-css-assets.json"), JSON.stringify({ stylesheets: [] }));
+  await writeFile(path.join(dir, "gov-ca-gov-webp.json"), JSON.stringify({ version: 1, pages: [] }));
+  await writeFile(path.join(dir, "gov-ca-gov-external-assets.txt"), "");
+  await writeFile(path.join(dir, "gov-ca-gov-upload-verification.json"), "{}");
+
+  await runYearBatch("slider-assets", { root: dir, uploads, backups });
+  const report = JSON.parse(await readFile(path.join(dir, "gov-ca-gov-webp-slider-assets.json")));
+  const updated = await readFile(path.join(dir, "docs/index.html"), "utf8");
+  assert.equal(report.summary.deleted, 1);
+  assert.equal(report.summary.retained, 1);
+  assert.equal(report.images.find(image => image.path === "slider/cache/photo.jpg").status, "deleted");
+  assert.equal(report.images.find(image => image.path === "slider4/banner.png").status, "blocked-references");
+  assert.match(updated, /href="\/wp-content\/uploads\/slider\/cache\/photo\.jpg\.webp"><img src="\/wp-content\/uploads\/slider\/cache\/photo\.jpg\.webp"/);
+  assert.match(updated, /href="\/wp-content\/uploads\/slider4\/banner\.png\.webp"><img src="\/wp-content\/uploads\/slider4\/banner\.png\.webp"/);
+  assert.match(updated, /href="\/wp-content\/uploads\/slider4\/banner\.png">Download original/);
+  assert.equal(await readFile(path.join(dir, "archive/index.html"), "utf8"), updated);
+  await assert.rejects(readFile(path.join(uploads, "slider/cache/photo.jpg")), { code: "ENOENT" });
+  assert.deepEqual(await readFile(path.join(uploads, "slider4/banner.png")), png);
+});

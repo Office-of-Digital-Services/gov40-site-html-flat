@@ -199,11 +199,18 @@ to apply any unaudited older mappings that would rewrite non-display references.
 npm run webp-year -- --year 2019
 ```
 
-This resumable offline batch considers only JPG/JPEG/PNG uploads in the
-archive repository's `archive/gov40/wp-content/uploads/2019/` referenced by
-generated-page images, picture sources, video posters, inline CSS or locally
-available linked stylesheets. Unreferenced or metadata-only files are not
-converted. Apple touch icons, favicons, mask icons, and linked web-manifest
+This resumable offline batch considers only JPG/JPEG/PNG uploads under the
+selected upload folder referenced by generated-page images, picture sources,
+video posters, inline CSS or locally available linked stylesheets. For year
+folders, select a four-digit year such as `2019`. The `slider-assets` group
+selects both `slider/` and `slider4/` in one batch:
+
+```sh
+npm run webp-year -- --year slider-assets
+```
+
+Unreferenced or metadata-only files are not converted. Apple touch icons,
+favicons, mask icons, and linked web-manifest
 icons are protected even if also displayed on the page. A linked manifest
 that cannot be inspected locally stops the batch. CSS and dynamic references
 are heuristic; inaccessible external stylesheets and unexecuted scripts are
@@ -248,7 +255,9 @@ created before these archive-copy safeguards must be reviewed before resuming.
 Icon links, social metadata, downloadable links, scripts, and other non-display
 references are not rewritten. If an image is used both on-page and elsewhere,
 the displayed reference can use WebP while the original is retained for the
-other use. Relative CSS image URLs are resolved against the stylesheet source.
+other use. An `<a href>` is also changed when it points to the same image as a
+nested displayed `<img>`; standalone download links and metadata remain
+unchanged. Relative CSS image URLs are resolved against the stylesheet source.
 Unresolved literal filename references, including references in archive-only
 pages and other local deployment files, prevent deletion of the corresponding
 original.
