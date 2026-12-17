@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T21:13:41.575Z",
+  "generatedAt": "2026-12-17T22:55:27.327Z",
   "uploadsRoot": "/Users/cartermedlin/Documents/GitHub.nosync/archive-gov-ca-gov-site/archive/gov40/wp-content/uploads",
   "scope": "Static references in generated HTML, hash-verified mapped local stylesheets, and locally available upload stylesheets; not a complete runtime or external stylesheet audit.",
-  "pagesScanned": 6042,
-  "matchedCount": 12350,
-  "matchedBytes": 4718654355,
+  "pagesScanned": 6058,
+  "matchedCount": 12432,
+  "matchedBytes": 4660623626,
   "missingCount": 21,
   "inventoryOnlyCount": 7894,
   "externalStylesheets": [
@@ -371,6 +371,7 @@
     "https://www.gov.ca.gov/wp-content/et-cache/3/1/taxonomy/post_tag/209/et-divi-dynamic.css?ver=1796969151",
     "https://www.gov.ca.gov/wp-content/et-cache/3/1/taxonomy/post_tag/211/et-divi-dynamic.css?ver=1796969124",
     "https://www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAwA/d=0/rs=AN8SPfr5A_Q1uED1A72FnQgyIjBiwtt_pw/m=el_main_css",
+    "https://www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.zZZZhVqDDCw.L.W.O/am=AgAAAAM/d=0/rs=AN8SPfpt_Ax77yXI30c0RTYHMWUuA6G7lw/m=el_main_css",
     "https://www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.zZZZhVqDDCw.L.W.O/am=AgAAwA/d=0/rs=AN8SPfqnf8gTPw47xmrlaC75Rrd6Fi5kkw/m=el_main_css"
   ],
   "missingLocalStylesheets": [],
@@ -5196,7 +5197,8 @@
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2019/04/4.29.19-EO-N-10-19-Attested.pdf"
       ],
       "sources": [
-        "docs/2019/04/29/water-resilience-portfolio-for-california/index.html"
+        "docs/2019/04/29/water-resilience-portfolio-for-california/index.html",
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html"
       ],
       "bytes": 117993,
       "sha256": "febcc8e10ecc19e3e1781ebcd5eb671fa8caf8427f18669836999783c9dace14"
@@ -22256,8 +22258,8 @@
         "docs/2022/04/25/governor-newsom-convenes-growing-coalition-in-support-of-care-court/index.html",
         "docs/2024/08/30/governor-newsom-unveils-updates-to-state-mental-health-website-to-track-prop-1-successes/index.html"
       ],
-      "bytes": 864733,
-      "sha256": "14e3737af202c496bb1a5c6977494a52b2c64649142a76d1a49be9c42b24bb77"
+      "bytes": 700472,
+      "sha256": "a26805fc6075f80cb18d8a025c55a6a63c5d8b01df4df70cf016b68323ac72b1"
     },
     {
       "path": "2022/03/Justice-Patricia-Guerrero-headshot-scaled.jpg",
@@ -23696,8 +23698,8 @@
       "sources": [
         "docs/2022/08/29/governor-newsom-issues-legislative-update-8-29-22/index.html"
       ],
-      "bytes": 625090,
-      "sha256": "b6f675eaace5fdfd44f629eae781be80c0ad0471aedc2072970f07e0639bca7f"
+      "bytes": 57415,
+      "sha256": "d37c03ef795822c4467c3cfd6953d2c78dc6d65075808f92ab9ccb031ce9c6d1"
     },
     {
       "path": "2022/08/CollegeSavingsAccounts_8.10.22.jpg",
@@ -23878,8 +23880,8 @@
       "sources": [
         "docs/2022/08/22/governor-newsom-issues-legislative-update-8-22-22/index.html"
       ],
-      "bytes": 715633,
-      "sha256": "ca9b5c319884186731c09243f47b9e9b8723579e4b8de04e14a35e4e208c6a29"
+      "bytes": 51815,
+      "sha256": "4bdf8a15e50442be7d4a00ea19ed247dcac717cf0448d05fc1e28396b942e9ea"
     },
     {
       "path": "2022/08/Screenshot-2022-08-11-114134.png",
@@ -24049,8 +24051,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 927582,
-      "sha256": "d1ea77062870631e6df38162aa133c0ca99b0a90936abf42ebf142633e0a80b6"
+      "bytes": 54091,
+      "sha256": "bf4ce5ba513efd9d65157441a4c3edd49876051e9d77cacadd1c73ab0d8053a1"
     },
     {
       "path": "2022/09/AB-1707-VETO-message.pdf",
@@ -24060,8 +24062,8 @@
       "sources": [
         "docs/2022/09/13/governor-newsom-signs-nation-leading-social-media-transparency-measure/index.html"
       ],
-      "bytes": 528818,
-      "sha256": "3b7ad7fc4d66a72f7f6a823769ec1c2f700c597c59e7ebbc8efe50d1669870db"
+      "bytes": 45357,
+      "sha256": "c201bdae0007a22575485b20d9a22801bf9fad6078e7fcd3c92d96f76e2d5c8b"
     },
     {
       "path": "2022/09/AB-1820-VETO-message.pdf",
@@ -24071,8 +24073,8 @@
       "sources": [
         "docs/2022/09/13/governor-newsom-signs-nation-leading-social-media-transparency-measure/index.html"
       ],
-      "bytes": 601350,
-      "sha256": "3bd34940f0bd93790d106039c2ab5eca7c153d5007b086294c96380b366dda05"
+      "bytes": 49420,
+      "sha256": "c8496fcfe47ab550b371d256519e53ff336e26b435626ccf7941832e4d3293cc"
     },
     {
       "path": "2022/09/AB-1856-VETO.pdf",
@@ -24082,8 +24084,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 545416,
-      "sha256": "54148c2a4cd1d58f7fe5bf3cff6d3a1f33bae786d53f4c598a6d0e5a2dc1cbb8"
+      "bytes": 50935,
+      "sha256": "9f4b9263e2b38667911f96a15dc8e346da867b8019bf1d6cc7a2c7f06a2a30d9"
     },
     {
       "path": "2022/09/AB-1879-VETO-message.pdf",
@@ -24104,8 +24106,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 539558,
-      "sha256": "ca46f19c947497927ae172133e46f4f4c02de7a8471af03e4eab668c84aadb10"
+      "bytes": 97414,
+      "sha256": "fa98412888efee985c4d573117b34082fb3fbd7e325daeedaed7fd4bcab8e9e6"
     },
     {
       "path": "2022/09/AB-1919-VETO-message.pdf",
@@ -24115,8 +24117,8 @@
       "sources": [
         "docs/2022/09/13/governor-newsom-signs-nation-leading-social-media-transparency-measure/index.html"
       ],
-      "bytes": 726459,
-      "sha256": "bbc2eaff0117053f842a5c7b519e1537ab6999f6abeb628b0a79a8e502010252"
+      "bytes": 82155,
+      "sha256": "244b2664e3112db52dd71b78d35f865ef7c7c2ce189083303a6ce683bde0b536"
     },
     {
       "path": "2022/09/AB-1965-VETO-SCAN.pdf",
@@ -24126,8 +24128,8 @@
       "sources": [
         "docs/2022/09/19/governor-newsom-announces-new-state-sites-identified-for-affordable-housing-signs-legislation-to-boost-housing-on-state-property/index.html"
       ],
-      "bytes": 775582,
-      "sha256": "995e222201d1a49468a6fac73c4b64a30859e7866f1f0f40f2794e722e8a9d0c"
+      "bytes": 52990,
+      "sha256": "2da440e0159dc0557320cf2912e2292ee43a21c756a6905e0707c9f23b919609"
     },
     {
       "path": "2022/09/AB-1973-VETO.pdf",
@@ -24137,8 +24139,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 978860,
-      "sha256": "29d2b5f8f4f33e14d3a0738493ea763669d268f346f5a1af22a2c6e724f2aa5f"
+      "bytes": 79454,
+      "sha256": "5434066c1396d1012a213153b89cb7faaebc01273291e9074534dc112ed0e4f2"
     },
     {
       "path": "2022/09/AB-2069-VETO.pdf",
@@ -24148,8 +24150,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 874251,
-      "sha256": "6d276fcd5fd7630bcfd08770f1d6c984404ad9f2d255ce225c82af5f347803fa"
+      "bytes": 55831,
+      "sha256": "ab3fcc28e903b776a767253f44273ab3397102842f2354c25d021e1e498b9b61"
     },
     {
       "path": "2022/09/AB-2079-VETO.pdf",
@@ -24159,8 +24161,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 644994,
-      "sha256": "8fbec09448b1d58d85cfbd094500cca9fda5e9601b225b2d510e8c158bde6486"
+      "bytes": 59420,
+      "sha256": "de7986aad221b90d472523a9abf5b4c7edd22bc22f9fef175083d49e644fc710"
     },
     {
       "path": "2022/09/AB-2199-VETO.pdf",
@@ -24170,8 +24172,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 720347,
-      "sha256": "c86312784f5f50dd87b20edda8fad778202ba1fd4a4f4daccd02796fdc8cb047"
+      "bytes": 50902,
+      "sha256": "d4a66d151ae62c345383e0baaaa4f1142fc035f6104395cc9d043a29003f2487"
     },
     {
       "path": "2022/09/AB-2222-VETO.pdf",
@@ -24181,8 +24183,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 717291,
-      "sha256": "3323818a96e1148d74d40c1af20636b1dd8c33c6876334cebd141f03e93da28d"
+      "bytes": 71632,
+      "sha256": "0b2efb999e5ee6260872ad3ec7ecf8d9dc406fccfaa98a859c27a4ef8dfd739b"
     },
     {
       "path": "2022/09/AB-2426-VETO.pdf",
@@ -24192,8 +24194,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 765199,
-      "sha256": "caa12530f15fcb40a2f2eaf3c638f7385dc429ff03434c0e09b7b24332f3687d"
+      "bytes": 46407,
+      "sha256": "9280a1407d086f045d487930fc2e033109805d5aa2d204a4b499f422a0885d8d"
     },
     {
       "path": "2022/09/AB-2514-VETO.pdf",
@@ -24203,8 +24205,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 545031,
-      "sha256": "4dfb3b5cdcf03403dda7348cff698023bed6f91b4518b53579a770558e23ddac"
+      "bytes": 47227,
+      "sha256": "ed5de74abc25acd7621ae337dadf31f159a38b111017bb4cea09b6d35b38b4c4"
     },
     {
       "path": "2022/09/AB-2516-VETO.pdf",
@@ -24214,8 +24216,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 788248,
-      "sha256": "465c3d20da9765d0fdd4018ab0f504246a7c0b46f2a7c81dc1cd70011ca23cfa"
+      "bytes": 50849,
+      "sha256": "7be2592aa3afc5fc63b3add2afc3cf64489f62f0fda63748f82858e7efdd7114"
     },
     {
       "path": "2022/09/AB-2548-VETO-SCAN.pdf",
@@ -24225,8 +24227,8 @@
       "sources": [
         "docs/2022/09/19/governor-newsom-announces-new-state-sites-identified-for-affordable-housing-signs-legislation-to-boost-housing-on-state-property/index.html"
       ],
-      "bytes": 755008,
-      "sha256": "e1f1b6b27d4dcd0ce3bf9b764923c255157bd0bfb0ec15168c5a320717993999"
+      "bytes": 53068,
+      "sha256": "de1c29181b1148ea6bf52f68d4002b134aee874607771eb564ee55090a12f9c3"
     },
     {
       "path": "2022/09/AB-2566-VETO.pdf",
@@ -24236,8 +24238,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 1042774,
-      "sha256": "bed744af3376bf1189a6ad8d8eb65552076f8ebca895ad01b9c23b58f9c8bea8"
+      "bytes": 83936,
+      "sha256": "2b2147f02654493a7fbd43651d28ad030e29789efa21199fd595cd3fa4c82e6c"
     },
     {
       "path": "2022/09/AB-2663-VETO-SCAN.pdf",
@@ -24247,8 +24249,8 @@
       "sources": [
         "docs/2022/09/19/governor-newsom-announces-new-state-sites-identified-for-affordable-housing-signs-legislation-to-boost-housing-on-state-property/index.html"
       ],
-      "bytes": 759304,
-      "sha256": "065112c0ef47597452723335ce8a94a6fbd808648471f00d18831db56492548b"
+      "bytes": 78346,
+      "sha256": "c865ad668ee607c67c57ec9be7168d293fa6d8977373d852720c7fe071a47db7"
     },
     {
       "path": "2022/09/AB-2666-VETO.pdf",
@@ -24258,8 +24260,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 975687,
-      "sha256": "9ece17eff1d9fca168c3dfcc0ed46c21e50cf8031aea031878e4e71cafcd993c"
+      "bytes": 56544,
+      "sha256": "95a06dab0c9a9b59b9ff02ebee051c878000ff1300170951c66545cf922caf2f"
     },
     {
       "path": "2022/09/AB-2677-VETO-SCAN.pdf",
@@ -24269,8 +24271,8 @@
       "sources": [
         "docs/2022/09/19/governor-newsom-announces-new-state-sites-identified-for-affordable-housing-signs-legislation-to-boost-housing-on-state-property/index.html"
       ],
-      "bytes": 708245,
-      "sha256": "755e7cc34d1cee2c5364e95da87d29a9b3d9a289158b4fa54e097859b4cb32dd"
+      "bytes": 51618,
+      "sha256": "60121480c6276004604a20447de8c2fa9ccc2b2bda5895055596879ba71bb5a5"
     },
     {
       "path": "2022/09/AB-2784-VETO-SCAN.pdf",
@@ -24280,8 +24282,8 @@
       "sources": [
         "docs/2022/09/19/governor-newsom-announces-new-state-sites-identified-for-affordable-housing-signs-legislation-to-boost-housing-on-state-property/index.html"
       ],
-      "bytes": 563811,
-      "sha256": "5e4eb9bf76b953d58f66c486cc195ecec40cde3212156f0181351c9b7e60d3bb"
+      "bytes": 47435,
+      "sha256": "9f7fce5032eb7b47692296d291b315e8a0698dc8d146966f6d7fac9dbb3d946a"
     },
     {
       "path": "2022/09/AB-2814-VETO-message.pdf",
@@ -24291,8 +24293,8 @@
       "sources": [
         "docs/2022/09/13/governor-newsom-signs-nation-leading-social-media-transparency-measure/index.html"
       ],
-      "bytes": 934086,
-      "sha256": "7553c0f860645b44e292f5abedf896aec3e5b482afe9f7a9ee2cbbab3c10d965"
+      "bytes": 56911,
+      "sha256": "89d83553b1f8aa3b390843701f011d339dbe00ca1bedd383c8f35a8df78fb374"
     },
     {
       "path": "2022/09/AB-552-VETO-SCAN.pdf",
@@ -24302,8 +24304,8 @@
       "sources": [
         "docs/2022/09/19/governor-newsom-announces-new-state-sites-identified-for-affordable-housing-signs-legislation-to-boost-housing-on-state-property/index.html"
       ],
-      "bytes": 842623,
-      "sha256": "4105371f80243641fab57c2824b0ab6ddfd03451948e7d44e9558056af270edc"
+      "bytes": 54370,
+      "sha256": "d09576032aab5a0e1bfc7baa8dff7b092aca5b090ee7512f79f69d6de0c18ef5"
     },
     {
       "path": "2022/09/AB-587-signing.png",
@@ -24324,8 +24326,8 @@
       "sources": [
         "docs/2022/09/13/governor-newsom-signs-nation-leading-social-media-transparency-measure/index.html"
       ],
-      "bytes": 909667,
-      "sha256": "866f4b32d2802c2ee9f05a4d134ff9e2a2ab56f7a19e42c4813f09990b14653f"
+      "bytes": 53432,
+      "sha256": "a47a602d98e51c833113d30d722b79f28a0116a4f393b829ede6dcc8b3667d99"
     },
     {
       "path": "2022/09/DMV_CA_ID.png",
@@ -24430,8 +24432,8 @@
       "sources": [
         "docs/2022/09/29/new-support-for-small-businesses-and-entrepreneurs-coming-to-california/index.html"
       ],
-      "bytes": 595678,
-      "sha256": "766bc6f286f2d5e3f0e0cf1d451711f47070551c459fac57104b7e8b5990bea6"
+      "bytes": 51823,
+      "sha256": "b8ebbde09efb6e12cd44027688d1eae2b515905f45dcf8c000ccf00dff3c679f"
     },
     {
       "path": "2022/09/SB-1191-VETO-SCAN.pdf",
@@ -24441,8 +24443,8 @@
       "sources": [
         "docs/2022/09/19/governor-newsom-announces-new-state-sites-identified-for-affordable-housing-signs-legislation-to-boost-housing-on-state-property/index.html"
       ],
-      "bytes": 675296,
-      "sha256": "6d122466a5b63fc829be90c4c46a10aaecc667273fe54186a16d2b30c8a577c2"
+      "bytes": 49093,
+      "sha256": "ccb40e267e112534847772ae722755c400a62a985676ef465f7018306955421b"
     },
     {
       "path": "2022/09/SB-1234-VETO.pdf",
@@ -24452,8 +24454,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 850619,
-      "sha256": "eb5d8355156bfc8f9b666e12ccc6195a176a212eee714b128642f3f516cf2b81"
+      "bytes": 80621,
+      "sha256": "852a18529665cc3517fe027181af4dadd6a81fc934f4423ffcae0928acdddb5c"
     },
     {
       "path": "2022/09/SB-70-VETO.pdf",
@@ -24463,8 +24465,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 835877,
-      "sha256": "1566284380976eb238d4b8a3f06f495227455d09440aa6fd55dca21cb4df7adb"
+      "bytes": 55436,
+      "sha256": "bdad43c282a26310c47742e1a8b320e962bd577b6877aacfd5db9392594e4fd7"
     },
     {
       "path": "2022/09/SB-785-Veto-SCAN.pdf",
@@ -24474,8 +24476,8 @@
       "sources": [
         "docs/2022/09/19/governor-newsom-announces-new-state-sites-identified-for-affordable-housing-signs-legislation-to-boost-housing-on-state-property/index.html"
       ],
-      "bytes": 513085,
-      "sha256": "09f68030ad80ea07a0f195dc6c9f6b70f701b17406de129e462461822a5367dc"
+      "bytes": 49348,
+      "sha256": "f72ce1699ba85ce6ae30d9d3a7447ca92d1e2a18311f3cbdbc97c56dba996f7a"
     },
     {
       "path": "2022/09/SB-846-Signing-Message.pdf",
@@ -24485,8 +24487,8 @@
       "sources": [
         "docs/2022/09/02/governor-newsom-signs-legislation-9-2-22/index.html"
       ],
-      "bytes": 568395,
-      "sha256": "dee5663a21adcb3e66630973df0a8d05e691f1714fb0bd3d6ce23696630359d5"
+      "bytes": 46821,
+      "sha256": "cc05a125a57e9db6b4d3e5373f72865ff6991a5018f0fcbdd4a124a395435e37"
     },
     {
       "path": "2022/09/SB-870-VETO-SCAN.pdf",
@@ -24496,8 +24498,8 @@
       "sources": [
         "docs/2022/09/19/governor-newsom-announces-new-state-sites-identified-for-affordable-housing-signs-legislation-to-boost-housing-on-state-property/index.html"
       ],
-      "bytes": 839446,
-      "sha256": "816014ea8f897ab8499375e83d65ea67329fc9b77f2f26cd59d125925fc02aea"
+      "bytes": 79499,
+      "sha256": "a3097cbd472149c20889ea7902a51d0da1ae6e982de3d3de196bc413f67fed71"
     },
     {
       "path": "2022/09/SB-894-VETO.pdf",
@@ -24507,8 +24509,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 578864,
-      "sha256": "c105a8d0829fa70f5caae423868ee3f88070bc7d5b63397769caefffce323145"
+      "bytes": 45553,
+      "sha256": "9991df9d7e7e530543defe5b2d169ef8967488ab2996864cfae6801f8a8b8232"
     },
     {
       "path": "2022/09/SB-944-veto-message.pdf",
@@ -24518,8 +24520,8 @@
       "sources": [
         "docs/2022/09/13/governor-newsom-signs-nation-leading-social-media-transparency-measure/index.html"
       ],
-      "bytes": 857399,
-      "sha256": "cc7fdfadda70748f1daef8d4239a493206e763c1bfb330f3e6705de181906c78"
+      "bytes": 54848,
+      "sha256": "f73d890f4e50152ef600ad000aaf8a5382a8dfade004c6fe58289969ef750b42"
     },
     {
       "path": "2022/09/SB-999-VETO.pdf",
@@ -24529,8 +24531,8 @@
       "sources": [
         "docs/2022/09/25/governor-newsom-issues-legislative-update-9-25-22/index.html"
       ],
-      "bytes": 518507,
-      "sha256": "98202e186490e1df1bbe07ee537e7bada15db415762fd8755af7be05d6c21f57"
+      "bytes": 46264,
+      "sha256": "f3803400ac6628fe48160f2707615c28cc356081aa9c72fd8603c95678ccf6a7"
     },
     {
       "path": "2022/09/ufw-bill-signing-1.jpg",
@@ -25503,8 +25505,8 @@
       "sources": [
         "docs/clemency/pardons/index.html"
       ],
-      "bytes": 1191161,
-      "sha256": "f9239545f32fcd4baa09987457163f516a3ee9ee2ad8c2a73adbdd1c6917895b"
+      "bytes": 1172251,
+      "sha256": "3ec9ab750b644a44ea087970a349cc703ac694803af0e1ee64be1298f6e9c95f"
     },
     {
       "path": "2023/01/Executive-Report-on-Clemency-2022.pdf",
@@ -25525,8 +25527,8 @@
       "sources": [
         "docs/clemency/parole/index.html"
       ],
-      "bytes": 1085458,
-      "sha256": "d4ea54196f8a15b8accc4e80291ad259872ba0682877df623431217a6a1e1288"
+      "bytes": 698477,
+      "sha256": "be3544d9371118b88047c7c19361a60b972fb237fff664ac613b624e74d740f7"
     },
     {
       "path": "2023/01/ezgif-5-1c5aaad213.gif",
@@ -25780,8 +25782,8 @@
       "sources": [
         "docs/2023/02/01/governor-newsom-takes-action-to-strengthen-californias-gun-safety-laws/index.html"
       ],
-      "bytes": 676551,
-      "sha256": "09756074adbfded7349b3bc390a1768a980188156e4842f0faadd1a9e3c91695"
+      "bytes": 215992,
+      "sha256": "e3dc64c02b34a425459fb9cea6d27c0bab07d4ee7d8d9d0b017d52477bfea98d"
     },
     {
       "path": "2023/02/GUN-SAFETY-LAWS-WORK-1.png",
@@ -26094,8 +26096,8 @@
       "sources": [
         "docs/2023/03/18/governor-newsom-announces-30-insulin-through-calrx/index.html"
       ],
-      "bytes": 875248,
-      "sha256": "a8f4db32d636d7f65149d5bfc55e5487ad1d00717df8991e33fd0304671dacf8"
+      "bytes": 657299,
+      "sha256": "471343a970ffb6e9a6c712d00d093c49f04a1e99929e798afb6d068dbf0ccdd2"
     },
     {
       "path": "2023/03/calrx.jpeg",
@@ -26267,8 +26269,8 @@
         "docs/priorities-and-progress/progress/all-progress/index.html",
         "docs/priorities-and-progress/progress/index.html"
       ],
-      "bytes": 811805,
-      "sha256": "02edd806f00e4d82b250e5cb3b3de18fa921eebdc61484ed005bf225b41f8584"
+      "bytes": 726459,
+      "sha256": "9d23da0c09347e659231f56e0269ca177ba33ba91a8b87738a811a86739d4f95"
     },
     {
       "path": "2023/03/Graton-Rancheria-Compact.pdf",
@@ -26371,8 +26373,8 @@
       "sources": [
         "docs/2023/03/30/governor-newsom-signs-tribal-state-gaming-compacts-3-30-23/index.html"
       ],
-      "bytes": 1816386,
-      "sha256": "534ee7719af3f111eaf0efd3603eceda4468b304dfa6001ab6a88819055d2f0c"
+      "bytes": 838641,
+      "sha256": "4c80bebefa006857b15c2e39ebba089d3da93339d0b7eb51beca62c9a46c4b46"
     },
     {
       "path": "2023/03/pajaro-2.jpg.webp",
@@ -27116,8 +27118,8 @@
       "sources": [
         "docs/2023/05/25/governor-newsom-signs-tribal-state-gaming-compacts/index.html"
       ],
-      "bytes": 878327,
-      "sha256": "6e4e5a9705e6bbfc70fa6b76be3dac0270a2e48731dcb00dc283e2adcf977c59"
+      "bytes": 716134,
+      "sha256": "d30461c27c6541dc35904e4804207173ea109443a4964c529e54949d70f5df39"
     },
     {
       "path": "2023/05/Final-Manchester-Compact_Signed.pdf",
@@ -27127,8 +27129,8 @@
       "sources": [
         "docs/2023/05/25/governor-newsom-signs-tribal-state-gaming-compacts/index.html"
       ],
-      "bytes": 1842917,
-      "sha256": "c9452ecaa411f96675b60453f5b1d129333b406899378b5bdf9a67495b703180"
+      "bytes": 1183364,
+      "sha256": "b5ab9fb054fb139f2a9fbcae0839fc9ed0bd2d3cae9a91ba332827ffe40a9414"
     },
     {
       "path": "2023/05/final-may-revise-pic.jpeg",
@@ -27162,8 +27164,8 @@
       "sources": [
         "docs/2023/05/25/governor-newsom-signs-tribal-state-gaming-compacts/index.html"
       ],
-      "bytes": 1369887,
-      "sha256": "5dabc5db10ac4a9f98766f0a565734c9839a5a70bb7c4b97076d191d670d8ef4"
+      "bytes": 1028020,
+      "sha256": "2ac79ad81b73519b28bb67785f11795d083189ad107f8eb8508d4409e253ae03"
     },
     {
       "path": "2023/05/First-Partners-Summer-Book-Club-logo-English.png",
@@ -27419,8 +27421,8 @@
       "sources": [
         "docs/2023/05/22/arizona-california-and-nevada-governors-announce-lower-basin-plan-to-protect-colorado-river/index.html"
       ],
-      "bytes": 579176,
-      "sha256": "ece127061ce85054c2a927fa68f8b9d27f75278ba1d10d5e807365425efb3cc2"
+      "bytes": 155580,
+      "sha256": "6f67a8bddca8f3cb0a0dd0a07bd329992f534c1a057b363d32be6b0313cd1800"
     },
     {
       "path": "2023/05/Museum_of_Tolerance-group.jpg.webp",
@@ -27584,8 +27586,8 @@
       "sources": [
         "docs/2023/06/01/illegal-book-bans-governor-newsom-attorney-general-bonta-and-state-superintendent-thurmond-warn-against-book-bans-statewide/index.html"
       ],
-      "bytes": 1263664,
-      "sha256": "80726c5cb7650e5bdbc27ecfb689f42dd90010771ac7ce259d4e7da9b6b19439"
+      "bytes": 818562,
+      "sha256": "44dd7b795461c728f60e3b774f47e5126bee21408e462a7024d3e01f39291b6e"
     },
     {
       "path": "2023/06/CostPerGallon.jpg.webp",
@@ -28805,8 +28807,8 @@
       "sources": [
         "docs/2023/09/22/governor-newsom-issues-legislative-update-3/index.html"
       ],
-      "bytes": 844379,
-      "sha256": "f3f878f9fab2698c72d8cde01f877f82b126e84ebfde98e1adc1fb300306e7a9"
+      "bytes": 57818,
+      "sha256": "7816612254a48ed66aa685929bc2a57db14e8ca57433ec5c645430259b62a665"
     },
     {
       "path": "2023/09/AB-957-Veto-Message.pdf",
@@ -29140,8 +29142,8 @@
       "sources": [
         "docs/clemency/pardons/index.html"
       ],
-      "bytes": 862331,
-      "sha256": "17823f4748ad7290c39904872a7ec770f9e3728ec931a5adb447d53ccadfdbbd"
+      "bytes": 839171,
+      "sha256": "1710d3ecade002b6b54041e57bfc2d649d51c985c390e027c6bf37909216c10f"
     },
     {
       "path": "2023/09/People-of-the-State-of-CA-V-Big-Oil-slide-3.png.webp",
@@ -29217,8 +29219,8 @@
       "sources": [
         "docs/2023/09/30/governor-newsom-issues-legislative-update-9-30-23/index.html"
       ],
-      "bytes": 713518,
-      "sha256": "ca4ddd75fe8274d0c1ff1fb3083f8bf57d83194f08a4fbee84d36f1cb48f4919"
+      "bytes": 47992,
+      "sha256": "a1f79922011a6041d833ed546271f195f63c0ba3ff537ee2c876067df6d1af69"
     },
     {
       "path": "2023/09/SB-799-Veto-Message.pdf",
@@ -29566,8 +29568,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 1633389,
-      "sha256": "e17154b242b7c9fa59efba45b0b1abe67b8dcf70240deb6aac1d1e7b0a02f810"
+      "bytes": 47691,
+      "sha256": "ce59e5a490299eca98b72a56b4bff088078db5f623fb7f092d50057ad926972b"
     },
     {
       "path": "2023/10/AB-1060-Veto.pdf",
@@ -29577,8 +29579,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 565881,
-      "sha256": "bd167991814507bf609304feff1e0e2594857fbf112854bb84dd16f2634296fb"
+      "bytes": 45444,
+      "sha256": "b902692019d906f0444760f7da12faebf808db9761eb189d7e4cf1aab5fa8645"
     },
     {
       "path": "2023/10/AB-1063-VETO.pdf",
@@ -29599,8 +29601,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 592318,
-      "sha256": "cf0cfd50c89d8524929134f246c47ed9a692a5bb9e57ebacf42f49447edd2349"
+      "bytes": 44346,
+      "sha256": "a1ce3c6420c67aa4484bf9c87dca9c9868af451a5b2c20a2767e2d12185317d2"
     },
     {
       "path": "2023/10/AB-1079-Veto.pdf",
@@ -29610,8 +29612,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 732130,
-      "sha256": "54faedc14b95981b64e7825bba2801fab12c9ffa44de5c48c7bdef0380405102"
+      "bytes": 57548,
+      "sha256": "692f8ea9ab11b351ece55f3bbe2d562d4dfdad5ef2e2bc729798e25127a7a2be"
     },
     {
       "path": "2023/10/AB-1085-Veto.pdf",
@@ -29621,8 +29623,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 529533,
-      "sha256": "2b4d306a26a22fc98187e18001cd4c59225b6babe20140a82134a3784c208956"
+      "bytes": 44473,
+      "sha256": "14a670dd0d6cd5895d9b9538d8a93836d335d2704ba2d596ab3337862cfac47e"
     },
     {
       "path": "2023/10/AB-1112-Veto.pdf",
@@ -29632,8 +29634,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 530533,
-      "sha256": "e157ce8b1fc74f5605b059b8b7ca01f3ed02b546db35f1560c41dec946cc6a7a"
+      "bytes": 37435,
+      "sha256": "a2e2c27b42edd08ad2b13267d00aa51caa92878297d9ddd01e3e0bbb1e32918c"
     },
     {
       "path": "2023/10/AB-1123-Veto.pdf",
@@ -29698,8 +29700,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 518904,
-      "sha256": "aa1bc87833265d335d61cdd4ab15b9754939f031768a3954dee7aacdcc0906af"
+      "bytes": 42825,
+      "sha256": "36c409cbdea97cc90a7953d6ec2a1b311277fcef68125884fbf533e34620e842"
     },
     {
       "path": "2023/10/AB-1213-VETO.pdf",
@@ -29808,8 +29810,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 516930,
-      "sha256": "dba4ca0c871358acbf9cf423cc026b0d75fc6057632271445301796f1a6da52e"
+      "bytes": 44384,
+      "sha256": "2781d6055d277b5f25cc80a77750f23a86ab58d43f6c4df89644d6d94883fe1c"
     },
     {
       "path": "2023/10/AB-1478-Veto.pdf",
@@ -29830,8 +29832,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 625775,
-      "sha256": "95c7cdeeb5d5e91510fe7e8f60bfcf2267f846be80d3930b6cabbc27ae711d25"
+      "bytes": 73134,
+      "sha256": "3e6e8f127b1f2006cdd05e2b65748aeb1d162d8690469c0b40be2104d103b04f"
     },
     {
       "path": "2023/10/AB-1489-VETO.pdf",
@@ -29874,8 +29876,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 552693,
-      "sha256": "687934f91efe8478c228bf9014c39fdc268f65a218ff1bb885ee6cbb5478bd75"
+      "bytes": 45690,
+      "sha256": "4af10f3d253703130f9982e0756d2bfc3cc7e90cedcf9afd019a6ecf01b02411"
     },
     {
       "path": "2023/10/AB-1593-VETO.pdf",
@@ -30017,8 +30019,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 643781,
-      "sha256": "b12d4e476bed2c0b8097fc1e536cbd0f85bb8ac5cec5d0a89d71c84173235e3d"
+      "bytes": 47825,
+      "sha256": "11a2eeacd585c1abc72665dbf07e746e8c95804e95a2e80eb35b109d0444bc3e"
     },
     {
       "path": "2023/10/AB-265-Veto.pdf",
@@ -30028,8 +30030,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 530693,
-      "sha256": "30f576d1f117f4c333569736629ddc9947254fd333277242afca4198048a75c0"
+      "bytes": 47623,
+      "sha256": "21d11bd1c384b8d4087689f2363f1b9a1f172bd8c4fc2ddcf54a6b8204a145ad"
     },
     {
       "path": "2023/10/AB-273-VETO.pdf",
@@ -30039,8 +30041,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 523878,
-      "sha256": "376eee535d2e83417c20377561e2d8f83c9877396bfa20e38985ba967ac5dd33"
+      "bytes": 39359,
+      "sha256": "460ab919197e82596c0aa6cb5e99dbba522e4cdedf6ac4a45fe38abe748000f3"
     },
     {
       "path": "2023/10/AB-299-Veto.pdf",
@@ -30072,8 +30074,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 541572,
-      "sha256": "b98a569d2fdfcc811f72d775c25896baea3091b5e53fcf75f4379b95e431d527"
+      "bytes": 39687,
+      "sha256": "baac687c478bbaaa4560508a99474045e6bed61a84199249279b2f44bb7be885"
     },
     {
       "path": "2023/10/AB-363-SIGN-MSG-2.pdf",
@@ -30105,8 +30107,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 631728,
-      "sha256": "2a84cb66ec8378951f8cb55dad4fa3bcc08f2136d48224765090843ef42601b7"
+      "bytes": 66870,
+      "sha256": "df1e5c861e5f8132ff572a0f9d3d62c63cc003158460178e014b79689eddb4b9"
     },
     {
       "path": "2023/10/AB-372-Veto.pdf",
@@ -30116,8 +30118,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 558372,
-      "sha256": "a77f1da5c2fee28a969675632dffb8986228c59baaae2219853e2c4b21285fe1"
+      "bytes": 68720,
+      "sha256": "ff49008cb6fab177dd44b0749115448b5ea3c12446091cfb1871ba81406d2579"
     },
     {
       "path": "2023/10/AB-374-VETO.pdf",
@@ -30171,8 +30173,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 578179,
-      "sha256": "ae907a7feeb1cb7ce6729c30fe66523e214a8c0725c176879fc5a3b1b510d59d"
+      "bytes": 44969,
+      "sha256": "7d91e6fe4a888a038ef3b69886faf34a05e33ccdb788f1fefb9dae87251f3303"
     },
     {
       "path": "2023/10/AB-407-VETO.pdf",
@@ -30204,8 +30206,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 518149,
-      "sha256": "7126e6f4be90ee6c15d584f6fedf5388653be9289b3eece4c5e3c5025631e6af"
+      "bytes": 41550,
+      "sha256": "c8f872394d00c1620ddc8125681ac809973c697381b4a20059586ea37cd9d475"
     },
     {
       "path": "2023/10/AB-448-VETO-msg.pdf",
@@ -30215,8 +30217,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 664564,
-      "sha256": "987fffd85084da4706a7eadd3b79e3edbf61611bb1cf0b352febbffb81a2d302"
+      "bytes": 62802,
+      "sha256": "542314cb3c1c695ea58c8ee3ae0786b4569c5dcd9b675e3872b4020e3cf436cd"
     },
     {
       "path": "2023/10/AB-464-VETO.pdf",
@@ -30226,8 +30228,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 531146,
-      "sha256": "e7ed11f6b219fc661845a3302f124668bd668fa4c28fbe9e502de6e09152ee6e"
+      "bytes": 44294,
+      "sha256": "d1a215c514e8aaf509086c444ee8454104048ef0d0ac6f228b7609bff945ea4b"
     },
     {
       "path": "2023/10/AB-469-Veto.pdf",
@@ -30237,8 +30239,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 523332,
-      "sha256": "c16181c777d9b2fb31ea5a7cd413842d06a23d88772d6f9e62d0b6049e634373"
+      "bytes": 57708,
+      "sha256": "9368981a706c03f23fa36bd472f0bc3ea2f92efc75facbc7370701961a7319b8"
     },
     {
       "path": "2023/10/AB-474-VETO.pdf",
@@ -30270,8 +30272,8 @@
       "sources": [
         "docs/2023/10/11/governor-newsom-signs-package-to-streamline-housing-and-expand-tenant-protections-in-california/index.html"
       ],
-      "bytes": 555720,
-      "sha256": "697f3ce98b8236cf9c7ccbda062f41d3121b8c90f1d101d0c9ddb0b87b08d046"
+      "bytes": 59856,
+      "sha256": "d1d51e03519d286c3788346c21a7f2ead77e24b76653412e5350afa4e8f814fe"
     },
     {
       "path": "2023/10/AB-524-VETO.pdf",
@@ -30314,8 +30316,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 651300,
-      "sha256": "21e4e31bdbdb85f40e1a5a95fb341da585c107169a3d5fac7e53b9563e4d97c5"
+      "bytes": 61900,
+      "sha256": "21c3c3309ea9d88803340c0acf115e10680e02bf0748f0fd11dc9c9ebdbcee76"
     },
     {
       "path": "2023/10/AB-576-Veto.pdf",
@@ -30380,8 +30382,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 548283,
-      "sha256": "442fa876121e36643fe2f9bdd26e75a88148eea39239bc2d460d1cf676c78220"
+      "bytes": 44400,
+      "sha256": "e01a8887765b0e72c0c6674eb05b98eff4d519125c06ffcb5d78c3f765a2db50"
     },
     {
       "path": "2023/10/AB-616-Veto-Message1.pdf",
@@ -30413,8 +30415,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 548838,
-      "sha256": "286887fd6ff6735ff79cb4af2bed32d3a36996933f4afa7ea88455bb7c7441d5"
+      "bytes": 43913,
+      "sha256": "697ea6bcae7897edb7ff986265e861f124dc350423d31fdc04ff8c333c429c29"
     },
     {
       "path": "2023/10/AB-632-Veto.pdf",
@@ -30468,8 +30470,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 926892,
-      "sha256": "891f0c99d7751c79eb43b5a2e0ac972102200764a522c2a09960143c167b8674"
+      "bytes": 32442,
+      "sha256": "6a7969a75a5ed1a4a5604ef26636cb78ba72e2fbeaa09414c0b9c645b157eb57"
     },
     {
       "path": "2023/10/AB-719-Veto.pdf",
@@ -30523,8 +30525,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 532875,
-      "sha256": "d5b5327b8e05d4b51be4c0b4017c1aa5ee4e5ccb2bd700d15aea177193dbb514"
+      "bytes": 63149,
+      "sha256": "6506e8f0ce197b4ac50cca9df7f1b399d20a4c21e9820e4ceabe076bb65123f4"
     },
     {
       "path": "2023/10/AB-753-VETO.pdf",
@@ -30545,8 +30547,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 925875,
-      "sha256": "616abc48a85bc8efa80c5ac8f945f263c06e8d394d63e3368efa6119e5927d3f"
+      "bytes": 38708,
+      "sha256": "6813ed99609d3e1402a59dfb3078514dc2aabd0fbba7a69e342897db66e86648"
     },
     {
       "path": "2023/10/AB-811-VETO.pdf",
@@ -30589,8 +30591,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 517570,
-      "sha256": "9f1fc65498b3e7702394813884516e3554183894a815039dc617caf6f2809895"
+      "bytes": 37366,
+      "sha256": "b760d762b9bacf7e558ea81fd888607d4f61075b53394ccfda9b167682b598ef"
     },
     {
       "path": "2023/10/AB-843-VETO.pdf",
@@ -30600,8 +30602,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 635370,
-      "sha256": "485d8ba9335dc13b0ba773f49190788e65f22a935a7dae6852540939d775c0af"
+      "bytes": 48055,
+      "sha256": "7346de13e06cd4b46b47c53b1f02dfd00aeef0c8b0deb99a9d0d85d2dcf5cb42"
     },
     {
       "path": "2023/10/AB-85-Veto.pdf",
@@ -30677,8 +30679,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 553143,
-      "sha256": "c642c34e25f891556407282a782e5feafa42e22be01444bdbd6d86bf4e40fc87"
+      "bytes": 73168,
+      "sha256": "3c84e26d1912c3e8b6f712469511d6a9d92aa5712b58be226b6ea2961fa4cb2d"
     },
     {
       "path": "2023/10/AB-931-Veto.pdf",
@@ -30886,8 +30888,8 @@
       "sources": [
         "docs/2023/10/28/saturday-in-china-offshore-wind-wetlands-high-speed-rail/index.html"
       ],
-      "bytes": 1660010,
-      "sha256": "7888205072c17ed6430036e84f4ae68dc40046dd68b1350a3d24fe6f15720bea"
+      "bytes": 167333,
+      "sha256": "60d5a90e1a7020243c2f78a6c4a2a53e6ba4489233a89380f7d07ca9f1626a68"
     },
     {
       "path": "2023/10/CEC-Battery-Storage-10.24.jpg",
@@ -31128,8 +31130,8 @@
       "sources": [
         "docs/2023/10/18/governor-newsom-goes-to-china-next-week/index.html"
       ],
-      "bytes": 648070,
-      "sha256": "2d243e054fd00ef50ed47b13e0db00e55e5db67857c49f936131f5442587da5c"
+      "bytes": 98737,
+      "sha256": "588ac627b8ff372295580723afa44b7e412f29acaf979d5e162851cf6453fbd2"
     },
     {
       "path": "2023/10/FINAL-BHSA-Fact-Sheet.pdf",
@@ -31411,8 +31413,8 @@
         "docs/2025/03/17/california-y-sonora-firman-una-nueva-alianza-para-impulsar-acciones-transfronterizas-sobre-el-aire-y-la-energia-limpia/index.html",
         "docs/2025/08/22/california-and-denmark-sign-new-partnership-on-climate-technology-efforts/index.html"
       ],
-      "bytes": 538905,
-      "sha256": "e9a4ce6a0ea63fb03f7b545d558618ae465b134147db3181944162b34f0d89f5"
+      "bytes": 80027,
+      "sha256": "4c05f96dfadc90ab662b03ecbe203c03264aca74e477a49530960519a2866dfd"
     },
     {
       "path": "2023/10/Map-of-GGN-China-Trip.1-04-min.png.webp",
@@ -31524,8 +31526,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 575538,
-      "sha256": "c164b9cb9632dec120e73c679f463ab54c74eb8bea2bd3f367783f78ca4ee26b"
+      "bytes": 46074,
+      "sha256": "2741c6c96d7a46b7e98109e3f3e34466df46f00efa260a7227ccf943215f188e"
     },
     {
       "path": "2023/10/SB-253-Signing.pdf",
@@ -31590,8 +31592,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 827412,
-      "sha256": "2e471ae6470e2dedf8feaf0d315c2b234779976a9cc7162c03f60b490c652119"
+      "bytes": 60431,
+      "sha256": "fd49bf720c9d2035b349725ea480f32f7eca566e31618ca2805324b40b092cbf"
     },
     {
       "path": "2023/10/SB-354-VETO.pdf",
@@ -31601,8 +31603,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 603003,
-      "sha256": "6fb280db8ee4b9c672236d98053da7e41946fe053ba937129ec36689c602d2a5"
+      "bytes": 75142,
+      "sha256": "d213ea339e201bf9f41f67260c943fef61b1b724aee9e1d6bb66b16b8b473c23"
     },
     {
       "path": "2023/10/SB-373-Veto-Message.pdf",
@@ -31645,8 +31647,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 517035,
-      "sha256": "8a73570799f06d3e6403746db5de41daac8937070186748f124f786d2b5aa8f3"
+      "bytes": 41289,
+      "sha256": "ff5676f393e3ee0e8eebb772e3ecd7bc4fa23e4c62afab7985bb3501776419fc"
     },
     {
       "path": "2023/10/SB-403-Veto-1.pdf",
@@ -31678,8 +31680,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 556616,
-      "sha256": "f738089eb9fb0a6c43206aa0d9dbdc58aec63f3c5e31463208731600e4100592"
+      "bytes": 41859,
+      "sha256": "0c65246594445b693ca4f3796215658524639ad6ca143c54f7bb54c846d16dd0"
     },
     {
       "path": "2023/10/SB-429-VETO.pdf",
@@ -31700,8 +31702,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 552675,
-      "sha256": "eda0924337ac1f9bc4cbe47045eef8b5dcc70067521c503ab96f3ab4c5cb006e"
+      "bytes": 43429,
+      "sha256": "aaf45d83a53a4ac37d51d8160fd17dfe4eb5eb6cd2b74a891dacc279c47d57b2"
     },
     {
       "path": "2023/10/SB-435-VETO.pdf",
@@ -31777,8 +31779,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 520748,
-      "sha256": "a7d76192b87e3decbd399f7b4c1e27068ed6d3923a718c1541bdc3fdc5a1ac71"
+      "bytes": 43474,
+      "sha256": "f712f579567a3426e480154b4df9841ce7214d87c097e5520e4902cd60e65d0e"
     },
     {
       "path": "2023/10/SB-541-Veto-Message.pdf",
@@ -31799,8 +31801,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 545306,
-      "sha256": "d72db1df527c50a5a00b0f91fac7ffab8409db3ac6a2cd5d0a954f7cbd0050c8"
+      "bytes": 44634,
+      "sha256": "1347218a545a118cfdd90569dc2bba29d8f907d2ce348785bf1df9821ab4ad5d"
     },
     {
       "path": "2023/10/SB-565-Veto-Message.pdf",
@@ -31821,8 +31823,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 514058,
-      "sha256": "1250e6e4896bfa31dc02c506a84e72bff27e6acbc78b378870a33f8605e822ce"
+      "bytes": 42174,
+      "sha256": "cf3b54a52fabc1b230a891b041f7c7475932169f45874ed21ec88a6474aa37f2"
     },
     {
       "path": "2023/10/SB-582-VETO.pdf",
@@ -31843,8 +31845,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 546088,
-      "sha256": "59904edc94f1002fbf01ba736358e93064a33ca61b2e5222b166eb728748efe2"
+      "bytes": 57371,
+      "sha256": "fc519c707f80759fb018b53f94e4eea805556116aea826ee31ae7a9182c5cf66"
     },
     {
       "path": "2023/10/SB-619-Veto.pdf",
@@ -31854,8 +31856,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 559223,
-      "sha256": "4c4ee29664fb4daf39a17f83bd7b021a87eb39f069bb458f940c171d7fec79e6"
+      "bytes": 43026,
+      "sha256": "2ae112a99b09efc38af488f70f5740e327392f34a8c53f3cf2f0978637dcf391"
     },
     {
       "path": "2023/10/SB-627-VETO.pdf",
@@ -31876,8 +31878,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 793641,
-      "sha256": "72e10ce4be6ca917dad1b944fa47fce8843845d2c5af77695370813e6fa59d64"
+      "bytes": 49571,
+      "sha256": "75cef48501b59047498fa42b908138963f8e1ece0c8f50b66637117faaecb53e"
     },
     {
       "path": "2023/10/SB-640-VETO.pdf",
@@ -31986,8 +31988,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 931416,
-      "sha256": "3b094e2b766939e9a1fe85bb88597ad668d34c3bdd9f35dc2a753be3c4c0ca20"
+      "bytes": 31265,
+      "sha256": "7779f1347dbcb73a3871e08f4cd8e2787e2854d7a1588a9306b2a175f7590058"
     },
     {
       "path": "2023/10/SB-728-VETO.pdf",
@@ -32008,8 +32010,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 551156,
-      "sha256": "f666421b90fc3d50043f7813d31758126b3e1c98d381b0a1370e63efe04761f9"
+      "bytes": 68002,
+      "sha256": "1a381f52c0eb4e8997274f025d716a4a629cacf00fad29577c0fc23bab781819"
     },
     {
       "path": "2023/10/SB-751-Veto-Message.pdf",
@@ -32052,8 +32054,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23-2/index.html"
       ],
-      "bytes": 538788,
-      "sha256": "66eda8f3b43e90469237b46e6d720ff0945ad93e908e6dca7b42b00ee2f18489"
+      "bytes": 60246,
+      "sha256": "1ed9ec676ecae865628b2bcd5926873bc7368106ca62f86789e81fc82685c047"
     },
     {
       "path": "2023/10/SB-822-Veto-Message.pdf",
@@ -32063,8 +32065,8 @@
       "sources": [
         "docs/2023/10/08/governor-newsom-issues-legislative-update-10-8-23/index.html"
       ],
-      "bytes": 614095,
-      "sha256": "8a28321bbdc131b7b943dc9f51cd4926d9fe9ec50509dc758f88e85c63d973be"
+      "bytes": 45932,
+      "sha256": "9f5958791d745f1e838fb416f1373289a90ef2f0ac0653ba71711550b89ca2d3"
     },
     {
       "path": "2023/10/SB-842-Veto.pdf",
@@ -32074,8 +32076,8 @@
       "sources": [
         "docs/2023/10/07/governor-newsom-issues-legislative-update-10-7-23/index.html"
       ],
-      "bytes": 652211,
-      "sha256": "2923fd2212cbd13cf60d4a44fd4bea0120b8dbb53bc0f4c457e7dba921cf16ea"
+      "bytes": 72266,
+      "sha256": "69f7f60e8006b93aa425e23cd4852828680094e3ba02436e498ea96ad2941f07"
     },
     {
       "path": "2023/10/SB-847-VETO.pdf",
@@ -32613,8 +32615,8 @@
         "docs/2024/05/08/in-los-angeles-first-partner-siebel-newsom-agriculture-secretary-vilsack-highlight-california-child-nutrition-programs-during-visit-to-sotomayor-academies/index.html",
         "docs/about/first-partner/ca-for-all-kids/cafarm2school/index.html"
       ],
-      "bytes": 1820455,
-      "sha256": "6ae7ac825b096c6c3b4523bdf0e77711509c9bb9ef85558708009c7bcc3c432a"
+      "bytes": 732734,
+      "sha256": "e89fb64542773128daa6730437a077628a5124cfe06939d8ced9bb5b028d105f"
     },
     {
       "path": "2023/11/Fixthe10.jpg",
@@ -33115,8 +33117,8 @@
       "sources": [
         "docs/2024/01/16/governor-newsom-signs-tribal-state-gaming-compact-1-16-24/index.html"
       ],
-      "bytes": 2313842,
-      "sha256": "b58540f8ec4db205c14800eb1168a7471334de764c38506f8e63fd842cc52b1b"
+      "bytes": 1335252,
+      "sha256": "a5358a562c0561efb744802eb4e4e8c2eba50396244bfac2e7db9177371e16ed"
     },
     {
       "path": "2024/01/Class-at-Ceremony-Copy-1350x1080.jpg.webp",
@@ -33170,8 +33172,8 @@
       "sources": [
         "docs/clemency/parole/index.html"
       ],
-      "bytes": 623201,
-      "sha256": "a0706f32ea6ee7aed83a6fb66cc4e5625f2ea9b8da2d72bc50b4d85860079689"
+      "bytes": 404460,
+      "sha256": "fcd10c62d0c7f7507a22b125427a0026a1f817a250da889a586a25ecd67d0f60"
     },
     {
       "path": "2024/01/HOFseal1-300x123.jpg.webp",
@@ -34610,8 +34612,8 @@
       "sources": [
         "docs/2024/02/27/governor-newsom-signs-tribal-state-gaming-compact-2-27-24/index.html"
       ],
-      "bytes": 2153859,
-      "sha256": "8b593b253b4275bb0a0be72bdc1018481e70c1aae77770c7d8d7605d3745923f"
+      "bytes": 1044599,
+      "sha256": "fd8b5180586b98d257fa00e5a7f51245b569341daa329bbaf7a806990f214981"
     },
     {
       "path": "2024/02/Oakland-Surge-2.6-1.jpg.webp",
@@ -36188,8 +36190,8 @@
       "sources": [
         "docs/2024/04/23/governor-newsom-signs-tribal-state-gaming-compact-4-23-24/index.html"
       ],
-      "bytes": 2919395,
-      "sha256": "f26b0ccceed96d9c84c6612622ac71a013c9da0ceaf0cd83076556b3d9f034b5"
+      "bytes": 1730604,
+      "sha256": "50046d38fb371ad7f59dd1bd484a6cafcbc05afe04627090deea7faf84cd9ccc"
     },
     {
       "path": "2024/04/canals-1-1620x1080.jpg.webp",
@@ -36953,8 +36955,8 @@
         "docs/2025/10/07/governor-newsom-signs-bills-further-cracking-down-on-hate-and-antisemitism-in-california-schools/index.html",
         "docs/2025/10/13/middle-east-peace/index.html"
       ],
-      "bytes": 2846631,
-      "sha256": "8bf8e502364a88e79cd5f7c59846aad11d610d713e64480e2872bc9c3061ae97"
+      "bytes": 365776,
+      "sha256": "7a4fe4c82f0de457b71498d3c5904cbd4bf8d5a5d9657ccc7a6b59ad69746316"
     },
     {
       "path": "2024/04/gov-seal-about-landing-300x245.png.webp",
@@ -43217,6 +43219,22 @@
         "docs/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/index.html",
         "docs/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html",
         "docs/2026/12/10/what-theyre-saying-broad-coalition-rallies-behind-california-as-trump-targets-our-coast/index.html",
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html",
+        "docs/2026/12/11/during-the-holidays-governor-newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits/index.html",
+        "docs/2026/12/11/governor-newsom-announces-appointments-12-11-2026/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html",
+        "docs/2026/12/11/governor-newsom-delivers-46-million-for-tijuana-and-new-river-cleanup-projects-to-combat-pollution-at-california-mexico-border/index.html",
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html",
+        "docs/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/index.html",
+        "docs/2026/12/15/governor-newsom-announces-appointments-to-ensure-continuity-of-state-government/index.html",
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html",
+        "docs/2026/12/16/california-launches-new-online-marketplace-to-cut-the-cost-of-diapers-and-baby-essentials-for-families/index.html",
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html",
+        "docs/2026/12/16/governor-newsom-announces-appointments-45/index.html",
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html",
+        "docs/2026/12/16/governor-newsom-invests-806-million-statewide-to-build-2091-affordable-homes-and-protect-25308-acres-of-farmland/index.html",
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html",
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html",
         "docs/2026/12/index.html",
         "docs/about/cabinet/index.html",
         "docs/about/first-partner/about-first-partner/index.html",
@@ -43524,8 +43542,8 @@
       "sources": [
         "docs/2024/04/16/california-and-norway-ink-new-climate-partnership/index.html"
       ],
-      "bytes": 1527746,
-      "sha256": "8da0cdcbaa6e68c386cbdebce27b235c9ddebe0d8230b32b9776cf787f321ec5"
+      "bytes": 74443,
+      "sha256": "9a29a293fc5c9c63fecf4e74d82e42eb9b412c4aec093f675d612689ce615396"
     },
     {
       "path": "2024/04/Oakland-Operation-Update.2.jpg.webp",
@@ -45037,7 +45055,10 @@
         "docs/2026/11/30/governor-newsom-announces-appointments-11-30-2026/index.html",
         "docs/2026/12/01/governor-newsom-announces-appointments-12-1-2026/index.html",
         "docs/2026/12/03/governor-newsom-announces-appointments-12-3-2026/index.html",
-        "docs/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html"
+        "docs/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html",
+        "docs/2026/12/11/governor-newsom-announces-appointments-12-11-2026/index.html",
+        "docs/2026/12/15/governor-newsom-announces-appointments-to-ensure-continuity-of-state-government/index.html",
+        "docs/2026/12/16/governor-newsom-announces-appointments-45/index.html"
       ],
       "bytes": 558335,
       "sha256": "7fe8126eedbe89abb2d860e25bc68a8ce3dfabb01f278e79fa6d0e359e7c4feb"
@@ -45493,8 +45514,8 @@
         "docs/2024/06/04/states-law-enforcement-partnership-with-bakersfield-results-in-470-arrests/index.html",
         "docs/2024/07/02/supporting-the-central-valley-chp-partnership-in-bakersfield-results-in-677-arrests/index.html"
       ],
-      "bytes": 927471,
-      "sha256": "53dad980ec05f0aa81ce42d4f19bb622c6b04adfa1582fffc111a0df89471af7"
+      "bytes": 764992,
+      "sha256": "3a73ef8143b92e6cfc22892746b610e5db8504c36de36566d42945cc287028f4"
     },
     {
       "path": "2024/05/Bakersfield-Stats-2-5.14.jpg.webp",
@@ -45916,8 +45937,8 @@
         "docs/2024/05/10/presupuesto-estatal-revisado-2024-25/index.html",
         "docs/2024/05/10/revised-state-budget-may-2024-25/index.html"
       ],
-      "bytes": 774789,
-      "sha256": "ae24809731cae7061c6ac6abf2587de443b8c5babe1037527aebcf13427ee261"
+      "bytes": 133451,
+      "sha256": "78e47af1945248baae32d485dba95a22275eecf87ca0d3c87d78d4e5c0429161"
     },
     {
       "path": "2024/05/Farm_2_School_N2-480x460.png.webp",
@@ -46722,8 +46743,8 @@
       "sources": [
         "docs/2024/05/06/california-partners-with-gyeonggi-province-the-center-of-south-koreas-economy-and-high-tech-industry/index.html"
       ],
-      "bytes": 757858,
-      "sha256": "db27e554840f8e895682c96f394866ebbeff0264e1abf7e3938a03e813be389d"
+      "bytes": 484643,
+      "sha256": "1b963c36862c08095a13613b11e24e4ee8bf9f209226baa6b735a581357e937d"
     },
     {
       "path": "2024/05/hwy-1-1.jpg",
@@ -49714,8 +49735,8 @@
       "sources": [
         "docs/2024/10/17/new-affordable-housing-community-built-on-vacant-state-land-in-south-lake-tahoe-opens-for-residents/index.html"
       ],
-      "bytes": 1831611,
-      "sha256": "5c5de4bd5ff7b26c9f3e1dbf24bbdc24e1ef841fca6dc5c27d45cb389f69ed66"
+      "bytes": 196103,
+      "sha256": "6f1954ca5687c53cb351d77b5e717b94f466ddb217817c53728b1137dc9a0857"
     },
     {
       "path": "2024/07/Inspection-6-400x284.jpg.webp",
@@ -51312,8 +51333,8 @@
         "docs/2024/08/31/gas-price-special-session/index.html",
         "docs/2024/10/14/governor-newsom-signs-legislation-to-prevent-gas-price-spikes-and-save-californians-money/index.html"
       ],
-      "bytes": 586934,
-      "sha256": "26a5b22995a9afb31989ef4eb411eaff9b6c55f3265f9c4f4ddc720b08ec54e9"
+      "bytes": 557729,
+      "sha256": "114181331b0c814f9768e4c913f64be4d3a185f3cca7d064157fa9627d46359d"
     },
     {
       "path": "2024/08/E3ED0D94-94E2-4E5E-8F75-0B7C140C0AD1-608x1080.jpg.webp",
@@ -53847,8 +53868,8 @@
       "sources": [
         "docs/2024/09/29/governor-newsom-issues-legislative-update-9-29-24/index.html"
       ],
-      "bytes": 513563,
-      "sha256": "bc10f2a07f45ed47949b32406e7c2da0333ef6abe4910fd733dff9f957a408d4"
+      "bytes": 34688,
+      "sha256": "140286066921713c08ae7a224a52af1a47a40e159367002899dce5c20c8fbe3a"
     },
     {
       "path": "2024/09/AB-1470-Veto-Message.pdf",
@@ -53880,8 +53901,8 @@
       "sources": [
         "docs/2024/09/29/governor-newsom-issues-legislative-update-9-29-24/index.html"
       ],
-      "bytes": 706124,
-      "sha256": "a6df56366c6c72f4bef156e6efc71fafaaed819bc1b55c2b47d0ed2d3a72beb0"
+      "bytes": 38211,
+      "sha256": "b98da35a54855569668a69bac3ed928115b39eb5baee30aaabde2a1924cb7214"
     },
     {
       "path": "2024/09/AB-1775-SIGNING-Message.pdf",
@@ -53957,8 +53978,8 @@
       "sources": [
         "docs/2024/09/22/governor-newsom-issues-legislative-update-9-22-24/index.html"
       ],
-      "bytes": 518243,
-      "sha256": "67a6888b2065bd3a4718a93b27963d85401ed3b0f6b28206a95de471cbb57d2f"
+      "bytes": 36383,
+      "sha256": "1ae9dd59952f89a37c40c4c7bc56241202bdb93cfe1835b5d5bf6a98d786fe5a"
     },
     {
       "path": "2024/09/AB-1840-Veto-Message.pdf",
@@ -54265,8 +54286,8 @@
       "sources": [
         "docs/2024/09/29/governor-newsom-issues-legislative-update-9-29-24/index.html"
       ],
-      "bytes": 1018049,
-      "sha256": "1bacdef79fe4767b19314812a433a8160e76d2260d8a0ad34fec0ec9b4fae30f"
+      "bytes": 46201,
+      "sha256": "49dbc5b94ff808f85ff8e444029f27bdb27a2ebb1680471dc72cd96aad51bb4b"
     },
     {
       "path": "2024/09/AB-2182-Veto-Message.pdf",
@@ -54353,8 +54374,8 @@
       "sources": [
         "docs/2024/09/22/governor-newsom-issues-legislative-update-9-22-24/index.html"
       ],
-      "bytes": 531856,
-      "sha256": "2f950bf00238c547b4f1843252177d3f2897ae3a9203b5328f1f12e5c5dcfcb4"
+      "bytes": 34418,
+      "sha256": "e317dafd8a3c45cdf416fb80ab1621bb21fc87c6a9449fa4f02457df93df1d57"
     },
     {
       "path": "2024/09/AB-2279-Veto-Message.pdf",
@@ -54375,8 +54396,8 @@
       "sources": [
         "docs/2024/09/27/governor-newsom-issues-legislative-update-9-27-24/index.html"
       ],
-      "bytes": 716501,
-      "sha256": "fdc6c2e110889bb9a303b74776441df61ece92d8ab4848d02fcf4be7f2c92946"
+      "bytes": 41185,
+      "sha256": "eb7b7cbbad135b20124863c13b4ae3b0bafc687393f47c866eaf6aa331df348e"
     },
     {
       "path": "2024/09/AB-2313-Veto-Message.pdf",
@@ -54430,8 +54451,8 @@
       "sources": [
         "docs/2024/09/27/governor-newsom-proclaims-native-american-day-signs-legislation-supporting-california-native-communities/index.html"
       ],
-      "bytes": 519181,
-      "sha256": "8b9d46e842aade03daf355eb9b9fa0432f99ee7214574c1778c22296d4c69b54"
+      "bytes": 37518,
+      "sha256": "0e038d5c6b23595b0e9113259742252617f3df0a4d8c4e30df095cdc1932c9b0"
     },
     {
       "path": "2024/09/AB-2357-SIGNING-Message.pdf",
@@ -54496,8 +54517,8 @@
       "sources": [
         "docs/2024/09/27/governor-newsom-issues-legislative-update-9-27-24/index.html"
       ],
-      "bytes": 543095,
-      "sha256": "74fd2a06c8be37690c4b3631eb8b890a577f05cb895a76367b87f8799a03014e"
+      "bytes": 34755,
+      "sha256": "33e37974f7da7f42a3cfa4a632eaa638c220498c71b9e3118e03996d076f905e"
     },
     {
       "path": "2024/09/AB-2447-Veto-Message.pdf",
@@ -54661,8 +54682,8 @@
       "sources": [
         "docs/2024/09/29/governor-newsom-issues-legislative-update-9-29-24/index.html"
       ],
-      "bytes": 675102,
-      "sha256": "0e5e81b55b1345b604d1e990b61c087bd28ff6f0feba765531f4320554d8c48b"
+      "bytes": 40776,
+      "sha256": "6cfa95d7901b3bdcc0bde354a732c29d514b6f0380ca3aadef015ade4cfbf1e3"
     },
     {
       "path": "2024/09/AB-2704-Veto-Message.pdf",
@@ -54772,8 +54793,8 @@
       "sources": [
         "docs/2024/09/25/governor-newsom-issues-legislative-update-9-25-24/index.html"
       ],
-      "bytes": 634065,
-      "sha256": "fc3a397de9accc703cf7793c43047c8a05557eb729cf8f175200d00e5b54821b"
+      "bytes": 35016,
+      "sha256": "f35a3e5b2224d9eab1975679156e38abd4a381340d3c89105173784b0fcc04eb"
     },
     {
       "path": "2024/09/AB-2773-Veto-Message.pdf",
@@ -54860,8 +54881,8 @@
       "sources": [
         "docs/2024/09/28/governor-newsom-issues-legislative-update-9-28-24/index.html"
       ],
-      "bytes": 702059,
-      "sha256": "51d6433e3a3dcd49e93ecd6a84eb8be826082b9cb6f1a3c271daa3b2ddfcaa0a"
+      "bytes": 38104,
+      "sha256": "37144eebce5b6dec64b85ba89d02bf99fc6eb9dcaacb9027dd8c625cd4fe8515"
     },
     {
       "path": "2024/09/AB-2983-Veto-Message.pdf",
@@ -54970,8 +54991,8 @@
       "sources": [
         "docs/2024/09/28/governor-newsom-issues-legislative-update-9-28-24/index.html"
       ],
-      "bytes": 594029,
-      "sha256": "06e90d3b4c15e65040465c093c1e01e7de203821aedcfbbbe1a1ce7eeab5c3a7"
+      "bytes": 36127,
+      "sha256": "ab236bc96cd77b0cdf67ff2cbf1715d02bad839fce8378aeca6f0cc42fd3121a"
     },
     {
       "path": "2024/09/AB-3129-Veto-Message.pdf",
@@ -54981,8 +55002,8 @@
       "sources": [
         "docs/2024/09/28/governor-newsom-issues-legislative-update-9-28-24/index.html"
       ],
-      "bytes": 526842,
-      "sha256": "5dba763e7a60f3a48371d0bc037b92b27e9e71e56036b9b2f2f0eadfd0f7a06d"
+      "bytes": 34856,
+      "sha256": "aacc8374658809832dded33383f537a1d9c0110b36a754d7bc46b01f67a9cadf"
     },
     {
       "path": "2024/09/AB-3142-Veto-Message.pdf",
@@ -55069,8 +55090,8 @@
       "sources": [
         "docs/2024/09/25/governor-newsom-issues-legislative-update-9-25-24/index.html"
       ],
-      "bytes": 513141,
-      "sha256": "7a8f009b8833ae4b2762ef88299a8877f8c71a9fc9d84b4f15439f01b212f5a5"
+      "bytes": 37998,
+      "sha256": "17bc9abde378d093259015c7bac52a3f6c00605ae77940fbf6c2a76e6cc09aff"
     },
     {
       "path": "2024/09/AB-3282-Veto-Message.pdf",
@@ -55168,8 +55189,8 @@
       "sources": [
         "docs/2024/09/25/governor-newsom-issues-legislative-update-9-25-24/index.html"
       ],
-      "bytes": 513309,
-      "sha256": "4995457c06eb4a895838e27d638fceb8ac14d4f57680d505a8db36f767634ff8"
+      "bytes": 39221,
+      "sha256": "1591e0181c9001444545ac2c15d03de9f1ef3247d9292caf0eb0eab1c3f30d21"
     },
     {
       "path": "2024/09/AB-832-Veto-Message.pdf",
@@ -55190,8 +55211,8 @@
       "sources": [
         "docs/2024/09/27/governor-newsom-issues-legislative-update-9-27-24/index.html"
       ],
-      "bytes": 543482,
-      "sha256": "088110137e30004d4676e630e66f436453d2706bbb53f70ada8169e5dcc8dd65"
+      "bytes": 39527,
+      "sha256": "bd73ce0d7d977540bbbaf1c14aa614cb13555c56c9f0c66945b9bd0d82c36c04"
     },
     {
       "path": "2024/09/AB-884-Veto-Message.pdf",
@@ -55223,8 +55244,8 @@
       "sources": [
         "docs/2024/09/25/governor-newsom-issues-legislative-update-9-25-24/index.html"
       ],
-      "bytes": 635041,
-      "sha256": "5457913e3280ae4998797996ff3c3ee9c51659aca37cda5d44260270d9cbad3a"
+      "bytes": 42685,
+      "sha256": "e6d9586a44d35fe63bb0fb1fabacb78272f1a4e5bc4c60154b00500513fdd472"
     },
     {
       "path": "2024/09/AI-Regulations-SB-1047-300x169.png.webp",
@@ -64501,6 +64522,22 @@
         "docs/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/index.html",
         "docs/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html",
         "docs/2026/12/10/what-theyre-saying-broad-coalition-rallies-behind-california-as-trump-targets-our-coast/index.html",
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html",
+        "docs/2026/12/11/during-the-holidays-governor-newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits/index.html",
+        "docs/2026/12/11/governor-newsom-announces-appointments-12-11-2026/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html",
+        "docs/2026/12/11/governor-newsom-delivers-46-million-for-tijuana-and-new-river-cleanup-projects-to-combat-pollution-at-california-mexico-border/index.html",
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html",
+        "docs/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/index.html",
+        "docs/2026/12/15/governor-newsom-announces-appointments-to-ensure-continuity-of-state-government/index.html",
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html",
+        "docs/2026/12/16/california-launches-new-online-marketplace-to-cut-the-cost-of-diapers-and-baby-essentials-for-families/index.html",
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html",
+        "docs/2026/12/16/governor-newsom-announces-appointments-45/index.html",
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html",
+        "docs/2026/12/16/governor-newsom-invests-806-million-statewide-to-build-2091-affordable-homes-and-protect-25308-acres-of-farmland/index.html",
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html",
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html",
         "docs/2026/12/index.html",
         "docs/about/cabinet/index.html",
         "docs/about/first-partner/about-first-partner/index.html",
@@ -73202,8 +73239,8 @@
       "sources": [
         "docs/clemency/parole/index.html"
       ],
-      "bytes": 1155723,
-      "sha256": "0c994e7d355d230ec5e49674c99f86dd3cc6dc0b3e3f52a78b562fe0e0b87d44"
+      "bytes": 957287,
+      "sha256": "d4aa1de2ff6a38a489da97c9b0849d5981de7d2bb7374e40aa57ed0f7b1e9b33"
     },
     {
       "path": "2025/02/bhm-proc-real-final-1280x2108.png.webp",
@@ -74127,8 +74164,8 @@
       "sources": [
         "docs/2025/02/26/governor-newsom-grants-executive-clemency-2/index.html"
       ],
-      "bytes": 3060268,
-      "sha256": "992fb2092c473a4626107d44332fab00e51bb8cd1ca7b6a415212a58a1ccda9e"
+      "bytes": 178724,
+      "sha256": "5ac61653155f1be8099b38e4aee75bf557f58159468e310f28e54b1f79870543"
     },
     {
       "path": "2025/02/Parise-Louis-Photo-225x300.jpeg.webp",
@@ -74149,8 +74186,8 @@
       "sources": [
         "docs/2025/02/14/governor-newsom-marks-new-milestone-in-delta-conveyance-project/index.html"
       ],
-      "bytes": 2513200,
-      "sha256": "560f0d92ae8dbb136693c105a71cfb786ef6c9462bdb5429c9589579b5022e69"
+      "bytes": 1849095,
+      "sha256": "75aeeaa84dfc772709653dfcaf3b1e0a9ed4c44d8819312ce6d85534b8a7f25a"
     },
     {
       "path": "2025/02/Picture1.gif",
@@ -74259,8 +74296,8 @@
       "sources": [
         "docs/2025/02/14/governor-newsom-issues-emergency-proclamation-to-help-santa-cruz-recover-from-destructive-winter-storms/index.html"
       ],
-      "bytes": 1819292,
-      "sha256": "22cef2c4a71aa837999c4e01457ed26a817a5dabd00196ed8a8ef75aa2ae7a28"
+      "bytes": 119904,
+      "sha256": "5ef10624fc751e730f70ce77ba0d091009e806c8fb6b8d0e002b387d5c8c1612"
     },
     {
       "path": "2025/02/State-Permitting-and-Housing-Laws-EO-ATTESTED.pdf",
@@ -74614,8 +74651,8 @@
       "sources": [
         "docs/2025/03/17/california-and-sonora-sign-new-partnership-advancing-cross-border-action-for-cleaner-air-and-clean-energy/index.html"
       ],
-      "bytes": 2784886,
-      "sha256": "9dc81eca37fd670bc5a7f6165d1c209f6e3ffcb48195def237dc090c12a4f9b8"
+      "bytes": 78707,
+      "sha256": "73de677d6500b72ce9efe9a3c4b608ab3c4fa33bd62ca02568097eee938991b7"
     },
     {
       "path": "2025/03/CEC_Sonora_MOU_ESP.pdf",
@@ -74890,8 +74927,8 @@
         "docs/2025/03/07/governor-newsom-extends-protections-for-la-firestorm-survivors/index.html",
         "docs/2026/01/06/governor-newsom-issues-executive-order-expanding-protections-for-survivors-and-support-for-businesses/index.html"
       ],
-      "bytes": 657674,
-      "sha256": "d0d4fd88be9ce858dec49f38fa49e512ac19101c877e41d5c5c0bc95ce8f10ef"
+      "bytes": 214024,
+      "sha256": "3b3bc7f32d8cd8776979f49e71f85307ed105d6361b7129bde12c9e4dbb83018"
     },
     {
       "path": "2025/03/faye-225x300.jpg.webp",
@@ -81435,8 +81472,8 @@
       "sources": [
         "docs/clemency/commutations/index.html"
       ],
-      "bytes": 711997,
-      "sha256": "9f2d7fd62585b2938a75d18c6e32626794b0aa0641b3527ed2beb84f7c834de1"
+      "bytes": 681830,
+      "sha256": "c9d57ab8331640753e79f8ca082f4213c6e331ca862a80f14efb5be2d40a0150"
     },
     {
       "path": "2025/06/Chavira-Melanie-Photo-1280x1707.jpg.webp",
@@ -88985,6 +89022,22 @@
         "docs/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/index.html",
         "docs/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html",
         "docs/2026/12/10/what-theyre-saying-broad-coalition-rallies-behind-california-as-trump-targets-our-coast/index.html",
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html",
+        "docs/2026/12/11/during-the-holidays-governor-newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits/index.html",
+        "docs/2026/12/11/governor-newsom-announces-appointments-12-11-2026/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html",
+        "docs/2026/12/11/governor-newsom-delivers-46-million-for-tijuana-and-new-river-cleanup-projects-to-combat-pollution-at-california-mexico-border/index.html",
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html",
+        "docs/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/index.html",
+        "docs/2026/12/15/governor-newsom-announces-appointments-to-ensure-continuity-of-state-government/index.html",
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html",
+        "docs/2026/12/16/california-launches-new-online-marketplace-to-cut-the-cost-of-diapers-and-baby-essentials-for-families/index.html",
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html",
+        "docs/2026/12/16/governor-newsom-announces-appointments-45/index.html",
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html",
+        "docs/2026/12/16/governor-newsom-invests-806-million-statewide-to-build-2091-affordable-homes-and-protect-25308-acres-of-farmland/index.html",
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html",
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html",
         "docs/2026/12/index.html",
         "docs/about/cabinet/index.html",
         "docs/about/first-partner/about-first-partner/index.html",
@@ -95420,8 +95473,8 @@
       "sources": [
         "docs/2025/09/30/governor-newsom-signs-executive-order-launching-next-phase-of-whole-of-government-response-to-the-economic-and-insurance-consequences-of-climate-crisis/index.html"
       ],
-      "bytes": 554534,
-      "sha256": "55f49fb06b3d442bd69024b0614ab5af8799e876f10d16264760630d676fcc5e"
+      "bytes": 214506,
+      "sha256": "d79dec5446c0a5a00c85d6e60423ac6425d3f266581761a4b5968a5098eef4cf"
     },
     {
       "path": "2025/09/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-1.jpg",
@@ -95950,8 +96003,8 @@
       "sources": [
         "docs/2025/08/29/governor-newsom-announces-multiple-clemency-actions/index.html"
       ],
-      "bytes": 1275392,
-      "sha256": "7644eeda9c7597f748f9cd2b48e8d062aa6a7d6f8cbab622b988c565987e8e00"
+      "bytes": 684885,
+      "sha256": "d4be615e909d50dbea9a0c614ce4e839de40d52362356bcfb3f4eb96758a92f5"
     },
     {
       "path": "2025/09/constitution-day-2025-1280x2103.png.webp",
@@ -96148,8 +96201,8 @@
       "sources": [
         "docs/2025/09/25/california-and-kenya-join-in-a-historic-partnership-to-curb-emissions-and-boost-trade/index.html"
       ],
-      "bytes": 2062468,
-      "sha256": "d237a1b7fd3c7149cc3857118d9f4fe32e51231d01d4059ef318801bf09218ff"
+      "bytes": 79185,
+      "sha256": "68bd5cc38bbafe9322f9d0e89f028ca4f6d776ccd1a3019a709d3804c7c6fed4"
     },
     {
       "path": "2025/09/FILE_7258.pdf",
@@ -96159,8 +96212,8 @@
       "sources": [
         "docs/2025/09/23/california-and-brazil-ink-new-climate-partnership-to-cut-pollution-protect-public-health-strengthen-economy/index.html"
       ],
-      "bytes": 2470044,
-      "sha256": "ef28e0ebf81b54da71e2eb1f43d1e8e53773df4e9180f3a810d823401ea58690"
+      "bytes": 81975,
+      "sha256": "8d6fa470ffda9cc99d65f2dddc310e64c2a618c03bbd5ac596594532726c0443"
     },
     {
       "path": "2025/09/FOLLOW1.jpg",
@@ -96922,8 +96975,8 @@
       "sources": [
         "docs/2025/08/29/governor-newsom-announces-multiple-clemency-actions/index.html"
       ],
-      "bytes": 2542089,
-      "sha256": "aef4e72814f8f219d055c53bb4c70483d9ea9037b727b4f3e8b247c47c94c5a7"
+      "bytes": 1535496,
+      "sha256": "d353dbaa4805f92daf41cf89c732234dfaaf13c5ba985d68bc294450b0429607"
     },
     {
       "path": "2025/09/patriot-day-2025-1280x2109.jpg.webp",
@@ -100720,8 +100773,8 @@
       "sources": [
         "docs/2026/09/29/governor-newsom-signs-bills-to-push-back-on-trumps-orwellian-immigration-tactics-to-protect-immigrant-communities/index.html"
       ],
-      "bytes": 2468162,
-      "sha256": "ae78777eb7bac093b5c28ec8224e341fbd9bcbb6fd72de75dfa5a0d08a12c4d2"
+      "bytes": 348040,
+      "sha256": "74d58b458c44157d9de521a74532b509365557d0078a36cc1c7489834529a072"
     },
     {
       "path": "2025/10/Federal-reductions-to-critical-services-threaten-public-safety-as-flood-season-gets-underway-in-California-SEO-GFX.png",
@@ -101512,8 +101565,8 @@
       "sources": [
         "docs/2026/01/24/knowyourrights/index.html"
       ],
-      "bytes": 562545,
-      "sha256": "35debf05a16a21c793a0cf4fdb5d62218af92d9cfaa0ccc0ad1eceff05affc1f"
+      "bytes": 550098,
+      "sha256": "f4685d62593e47daad62740dc2169ec5de971f92b34bc5ea2227b5741d3a351d"
     },
     {
       "path": "2025/10/Know-Your-Rights-Factsheet_Punjabi.pdf",
@@ -101545,8 +101598,8 @@
       "sources": [
         "docs/2026/01/24/knowyourrights/index.html"
       ],
-      "bytes": 717094,
-      "sha256": "1ffbd1f087429a99f4b259eca49642055dfb706cbcdbf221ab2eb0b82353667d"
+      "bytes": 685405,
+      "sha256": "a33858bf00d93877b3574e8f9e7aa809c9cc4796446ad592ffb15aa285e2d0d7"
     },
     {
       "path": "2025/10/Know-Your-Rights-Factsheet_Tagalog.pdf",
@@ -106688,8 +106741,8 @@
       "sources": [
         "docs/2025/11/07/governor-newsom-announces-multiple-clemency-actions-2/index.html"
       ],
-      "bytes": 1406397,
-      "sha256": "4a0c1855776fc42603acb106e488d53a1ae73ee37b7b36b9e39259d2ba6d491c"
+      "bytes": 571313,
+      "sha256": "4f7d0d33c600d00879ceb4f8fe75875b9f8adfd840ceafa99f07c4f1fd75a066"
     },
     {
       "path": "2025/11/Paw-and-order-four-new-K-9-teams-join-CHP-to-increase-public-safety-statewide-SEO-GFX.png",
@@ -110061,8 +110114,8 @@
         "docs/2026/01/30/california-mexico-military-partnership-strengthens-with-visit-to-the-golden-state/index.html",
         "docs/2026/03/31/governor-newsoms-border-strategy-intercepts-54-million-lethal-fentanyl-pills-since-2021/index.html"
       ],
-      "bytes": 2467642,
-      "sha256": "d77dc3b6261ca7dcfa2e6cff6de542948736114bc183e460a23f603a07dfff9e"
+      "bytes": 146049,
+      "sha256": "9ea001612633583498fdf223286a28c58f3233be9ef907f8ae30667520af162f"
     },
     {
       "path": "2025/12/Letter-of-Intent-between-the-Secretary-of-National-Defense-of-Mexico-and-the-California-National-Guard-Spanish-Version.pdf",
@@ -110072,8 +110125,8 @@
       "sources": [
         "docs/2025/12/04/los-lideres-militares-de-california-y-mexico-se-unen-para-reforzar-la-resiliencia-ante-desastres-y-la-seguridad-fronteriza/index.html"
       ],
-      "bytes": 2836615,
-      "sha256": "5cf2ad067c1797da4a1b12798b6ea253bcc0f989008383989c2004ec153ef6b5"
+      "bytes": 124308,
+      "sha256": "725a6025bd2284de5e56a97071c54d3fc2384f21500b202bfe332ba174aa347b"
     },
     {
       "path": "2025/12/Lights-camera-action-Governor-Newsom-announces-28-new-films-coming-to-California-set-to-boost-local-economies-SEO-GFX.png",
@@ -110462,8 +110515,8 @@
         "docs/2026/02/06/governor-newsom-announces-funding-for-la-fire-survivors-to-access-pre-built-housing-to-further-speed-recovery-and-maintain-neighborhood-character/index.html",
         "docs/2026/02/12/governor-newsom-announces-major-expansion-of-mortgage-relief-program-with-a-four-fold-increase-in-payments-to-survivors/index.html"
       ],
-      "bytes": 1500108,
-      "sha256": "8362f62898cb95b4ae43950a4a14def90333159b024941791516fa18f85b5bbe"
+      "bytes": 41454,
+      "sha256": "54946c563345ef6d389c5c354b0823e2e126ed36d7f4f780ff6e39c779216363"
     },
     {
       "path": "2025/12/Pre-positioned-storm-resources-12-22-25.png",
@@ -114802,8 +114855,8 @@
       "sources": [
         "docs/2026/02/20/governor-newsom-announces-multiple-clemency-actions-3/index.html"
       ],
-      "bytes": 727437,
-      "sha256": "97af075180137941d9e889529c61fab051b0fdbb3c8ac043a56af39c9e5be722"
+      "bytes": 385468,
+      "sha256": "f6b0385cdff054c6b956b05bebb5d644435f28728ea994dde7c1281c315aab1f"
     },
     {
       "path": "2026/02/Attested-Pardon-Certificates.pdf",
@@ -114813,8 +114866,8 @@
       "sources": [
         "docs/2026/02/20/governor-newsom-announces-multiple-clemency-actions-3/index.html"
       ],
-      "bytes": 840063,
-      "sha256": "162bdd29f86677f1cafaac576b465582f3d34db43747b286c6e51d4d451e4c65"
+      "bytes": 511603,
+      "sha256": "dcd71303e04e18e72cb97fbc1961015ed0a05cb82d16c891aa88bfccfd5e5ece"
     },
     {
       "path": "2026/02/BHM-Proc-2.1.2026_FORMATTED-1280x2109.jpg.webp",
@@ -121567,8 +121620,8 @@
       "sources": [
         "docs/clemency/parole/index.html"
       ],
-      "bytes": 1234796,
-      "sha256": "49e782d683b4d261162424787b7ab525dfd551f36989bda3fd0328c66d3dd4ee"
+      "bytes": 1071232,
+      "sha256": "b256b15eba58e500dc2fda69f18d4f9b6ea55d129db91d927e843d2bdce095fe"
     },
     {
       "path": "2026/04/Anthony-Bertuccelli-and-Brianna-Harrison-1280x960.jpg.webp",
@@ -129832,8 +129885,8 @@
       "sources": [
         "docs/2026/06/26/governor-newsom-signs-executive-order-to-accelerate-new-technologies-and-services-for-californias-local-transit-and-passenger-rail-networks-throughout-the-state/index.html"
       ],
-      "bytes": 962553,
-      "sha256": "5378690f2e805c60ac28fdf8417786aebad04fec1f4bcc2ccd1009cd4e680759"
+      "bytes": 170062,
+      "sha256": "f7081956c373bf0d89d3c0509eac1be04e567ece15b98b6308caf036434b7068"
     },
     {
       "path": "2026/06/ben_fire_image1-1280x749.jpg.webp",
@@ -133024,8 +133077,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 2893820,
-      "sha256": "182f2daf84d2101cabd46bf9376e09110ccd18a511984c0ffea77528e35bfc49"
+      "bytes": 967373,
+      "sha256": "caa0400ccd3678432631a98da71803824df52b0159d86560504af8152805dc5e"
     },
     {
       "path": "2026/06/Weaverville-Joss-House-SHP-2-1-480x320.jpg.webp",
@@ -134131,8 +134184,8 @@
       "sources": [
         "docs/2026/07/29/new-court-documents-expose-trump-administrations-political-targeting-of-governor-newsom/index.html"
       ],
-      "bytes": 3349302,
-      "sha256": "4fc11fd25dc559164b92f130f0a500e0b006a80b164bbc91ef01ade8a904231a"
+      "bytes": 1297660,
+      "sha256": "b1425b2c3c1ac40e098551d5400c5cb982e04130be3e17dc4f6e036c5fdc5d7c"
     },
     {
       "path": "2026/07/farm-1-1280x1600.jpg.webp",
@@ -137061,8 +137114,8 @@
       "sources": [
         "docs/2026/08/06/governor-newsom-proclaims-state-of-emergency-in-calaveras-county-for-the-gann-fire-response/index.html"
       ],
-      "bytes": 615281,
-      "sha256": "7a2493618180704cba0d80edc496db3d66f839ba98be66a5e89f0755bae5e9a0"
+      "bytes": 120156,
+      "sha256": "8fff9868353b27f260dc3647a31dc58dc922a24bb2c5b0c736b4524f10b883b3"
     },
     {
       "path": "2026/08/August-Awardees-1-480x270.png.webp",
@@ -137780,8 +137833,8 @@
       "sources": [
         "docs/2019/06/05/governor-newsom-issues-executive-order-to-support-schools-impacted-by-wildfires/index.html"
       ],
-      "bytes": 657860,
-      "sha256": "f5ba9f6b348fc436f4a780f5a5c0158a15c952725144416ed62009d06e0dd9e5"
+      "bytes": 116727,
+      "sha256": "3866db323e30f50a3549f31af59ad53957386f7b60ed451be37798d8c868892f"
     },
     {
       "path": "2026/08/EO-N-16-19-FINAL-07.31.19.pdf",
@@ -137813,8 +137866,8 @@
       "sources": [
         "docs/2019/11/22/governor-newsom-issues-executive-order-to-support-communities-recovering-from-october-fires/index.html"
       ],
-      "bytes": 1101579,
-      "sha256": "e31f5d21500111d6a055e88bbb641120a3f89857175d7d9fec56b9c97d792e3b"
+      "bytes": 192482,
+      "sha256": "55d671531a9f9f6ace7f78730c2969559d4e3374b3b83d3ef5d0024e9b6a1231"
     },
     {
       "path": "2026/08/ev13-1280x854.jpg.webp",
@@ -139935,8 +139988,8 @@
       "sources": [
         "docs/2026/08/05/governor-newsom-signs-tribal-state-gaming-compact-2/index.html"
       ],
-      "bytes": 2580442,
-      "sha256": "fdee890b9129f1452faecac663be1a5ae3dab88f0682ced7c529106f744566a1"
+      "bytes": 1293303,
+      "sha256": "e9660741a32e8347c96dd55d46e7ab34f84507d8d4c7b17f7e357dea47a8eb34"
     },
     {
       "path": "2026/08/SWAT-Exiles-Poster-480x325.jpg.webp",
@@ -140730,8 +140783,8 @@
       "sources": [
         "docs/2026/07/20/governor-newsom-signs-executive-order-strengthening-statewide-sex-trafficking-prevention-and-response/index.html"
       ],
-      "bytes": 606534,
-      "sha256": "b57aa3e00602bc198780113f7aeaa4ec407b84f479f6bbca6a4125d9e61e5326"
+      "bytes": 109198,
+      "sha256": "3c01069148908ad147aaf7d2e68b8454d8f596ff8fcb68ea4a761ecd90c387e5"
     },
     {
       "path": "2026/09/ATTESTED_Glenn-Humb-Mendo-Feb-Storms-SOE-9.21.26.pdf",
@@ -140796,8 +140849,8 @@
       "sources": [
         "docs/2026/09/21/governor-newsom-proclaims-state-of-emergency-to-bolster-statewide-el-nino-preparedness-protect-california/index.html"
       ],
-      "bytes": 956444,
-      "sha256": "a0d2c34b568e115b63c8eb60cdfb36700f8fe7d563194ddf4cad70ce90a3d687"
+      "bytes": 148158,
+      "sha256": "69bc2fab66685b2bd01dcb7312344bed375cd00e5b1311f96008099ff1916c66"
     },
     {
       "path": "2026/09/AUS_ny12-480x320.jpg.webp",
@@ -141274,8 +141327,8 @@
       "sources": [
         "docs/2026/09/03/california-and-the-australian-state-of-queensland-ink-new-partnership-to-accelerate-climate-resilience-agricultural-technology-and-innovation/index.html"
       ],
-      "bytes": 792990,
-      "sha256": "17d57ad5b58e0b6d581084827edb4f688c579b31bc8f05ece0ee757b3d7b7a9e"
+      "bytes": 235774,
+      "sha256": "038a963733bb344b51fe33bd0e7e0b4b73eeed8d3af55723c875aaa5f3973617"
     },
     {
       "path": "2026/09/Californias-largest-new-water-storage-project-takes-a-major-step-forward-SEO-GFX-v2-300x169.png.webp",
@@ -147658,8 +147711,8 @@
       "sources": [
         "docs/2026/10/22/governor-newsom-announces-interagency-effort-to-coordinate-californias-public-safety-strategy-into-the-future/index.html"
       ],
-      "bytes": 536768,
-      "sha256": "e247a7f855a8588faed3d7f82720effb1b30396f3b4ef75cecb74d74170dd39c"
+      "bytes": 193991,
+      "sha256": "f04b4793a9f54f019ca04067d2cbd192e9a2db3149ccc74c91a3132afc242092"
     },
     {
       "path": "2026/10/ATTESTED_Tropical-Storm-Rachel-10-15-26.pdf",
@@ -148356,8 +148409,8 @@
       "sources": [
         "docs/2026/10/22/governor-newsom-announces-clemency-actions-2/index.html"
       ],
-      "bytes": 2794075,
-      "sha256": "3023f2a02b95a4b944a983fcf0a73dbd5fc04c8eb73b174570dac4585044826f"
+      "bytes": 1117643,
+      "sha256": "cb5933eaf61f271a0e6a4f531a5d508a56ecae44ebc49e7c90c7293d10abe2db"
     },
     {
       "path": "2026/10/CONSTITUTION-DAY-2026-1280x2108.jpg.webp",
@@ -150727,8 +150780,8 @@
       "sources": [
         "docs/2026/10/22/governor-newsom-announces-clemency-actions-2/index.html"
       ],
-      "bytes": 2275599,
-      "sha256": "ed01f51c540a2fe8d0d6244bfa55b31821eb76b19531ef8e1dc68a022e35351f"
+      "bytes": 924662,
+      "sha256": "419c4fa50ccbff0c3689a078ee6d39d9455e629149a87b9f936bd443ddef5e19"
     },
     {
       "path": "2026/10/ParkExpansion.png.webp",
@@ -157958,6 +158011,17 @@
       "sha256": "5a2c70ec80438f22e6164d3bc1e3263623af6eb931c775124283593b21864004"
     },
     {
+      "path": "2026/12/1-480x600.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/1-480x600.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 412321,
+      "sha256": "ff26826fc0547fe9451b674a63d68cb2aedb4bc95537a20791fdcb90c6735ad9"
+    },
+    {
       "path": "2026/12/1-480x631.jpeg.webp",
       "urls": [
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/1-480x631.jpeg.webp"
@@ -157967,6 +158031,17 @@
       ],
       "bytes": 21570,
       "sha256": "a05a9f45e6f4f447128d979f00c4eece56d77470a468d253eca7a4b5f548ef28"
+    },
+    {
+      "path": "2026/12/1-980x1225.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/1-980x1225.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 1592147,
+      "sha256": "38593be868fdaf99541493c05d2aec3f5c3b82e072ac9ae979b0397c7db49619"
     },
     {
       "path": "2026/12/1-980x1288.jpeg.webp",
@@ -157991,12 +158066,57 @@
       "sha256": "47e0113ad8919532d3890ce37c2689cde95feaa4e61ba6b7e0df7f8e8f7ddef9"
     },
     {
+      "path": "2026/12/1.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/1.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 2046449,
+      "sha256": "8e5c1cf07bc6c7b40f27cd2c5158d696911d01f45c7b8ac626cb2a26e1000719"
+    },
+    {
+      "path": "2026/12/2-480x600.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2-480x600.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 405209,
+      "sha256": "9aa3b0a76e466ac12f7d59f83287f3526ef207d4a6e8acb21fbdf1d1cfb533f3"
+    },
+    {
+      "path": "2026/12/2-980x1225.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2-980x1225.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 1573838,
+      "sha256": "bd66e569db624cec649fdf724da1723eb6a28ad9c6de6a608dd78ceb70f9701c"
+    },
+    {
+      "path": "2026/12/2.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 2032899,
+      "sha256": "4d85fa6e8d9f9e77e58d500af49efe0fd2efd18886e18bb91571678565c3521a"
+    },
+    {
       "path": "2026/12/2021-05-27-Desrae-Ruiz-Hanford-Girder-Facility-copy-1280x960.jpg.webp",
       "urls": [
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2021-05-27-Desrae-Ruiz-Hanford-Girder-Facility-copy-1280x960.jpg.webp"
       ],
       "sources": [
-        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html"
+        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html"
       ],
       "bytes": 145424,
       "sha256": "b709e6f652cb41402ea8f3743e0c331e7bddd9f9895f09c42c3b9404745aee6a"
@@ -158007,7 +158127,8 @@
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2021-05-27-Desrae-Ruiz-Hanford-Girder-Facility-copy-480x360.jpg.webp"
       ],
       "sources": [
-        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html"
+        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html"
       ],
       "bytes": 33216,
       "sha256": "c34b128d3350b96b59c01ea061faf4c614a2c1250619ceae457cb61477a0bfa4"
@@ -158018,7 +158139,8 @@
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2021-05-27-Desrae-Ruiz-Hanford-Girder-Facility-copy-980x735.jpg.webp"
       ],
       "sources": [
-        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html"
+        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html"
       ],
       "bytes": 101232,
       "sha256": "d21f4493c8da023e6f3fa5d8b49c152186bcb61052f989c2a30bda26004d1364"
@@ -158029,7 +158151,8 @@
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2021-05-27-Desrae-Ruiz-Hanford-Girder-Facility-copy.jpg.webp"
       ],
       "sources": [
-        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html"
+        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html"
       ],
       "bytes": 241604,
       "sha256": "b2809ec4914579b5c742f98eb71be882267a35402033a489e178261efadfa5f6"
@@ -158112,6 +158235,28 @@
       "sha256": "5bca42668addb2e65ff43cd1032d3e292c39b75e1f2c33b64f91f2d5d469b992"
     },
     {
+      "path": "2026/12/3-480x600.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/3-480x600.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 413049,
+      "sha256": "f5f3ed86e565c96bc2693bfd8602909425cb7610488db2b2fc941181c01f547d"
+    },
+    {
+      "path": "2026/12/3-980x1225.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/3-980x1225.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 1595251,
+      "sha256": "44e50cfb6294364898e50bfc0a8cb0f78db9fa5c1b7377a63e00756afd447ff3"
+    },
+    {
       "path": "2026/12/3.11.2026-Press-Conference-Slides_-Prop-1-Funding-1280x720.png.webp",
       "urls": [
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/3.11.2026-Press-Conference-Slides_-Prop-1-Funding-1280x720.png.webp"
@@ -158154,6 +158299,83 @@
       ],
       "bytes": 254024,
       "sha256": "ae5dbc1ea6d27f5fb84a7ec524c28a728dd0729a5e66f2a4ed8163534974e0fc"
+    },
+    {
+      "path": "2026/12/3.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/3.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 2050813,
+      "sha256": "8bbc5702669466c9478254baa3393c65acbbe24664fb3f0e3891fef1c0693fd5"
+    },
+    {
+      "path": "2026/12/4-480x600.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/4-480x600.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 435151,
+      "sha256": "7edc3c724aadcac8ae08da43bb1992b0371374f067c08765be716b791ed6f2b6"
+    },
+    {
+      "path": "2026/12/4-980x1225.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/4-980x1225.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 1637139,
+      "sha256": "ea4457a5662d9651f62d8b5f6f34df93cd6507fe37d225a5e9ab24b0bf2d324f"
+    },
+    {
+      "path": "2026/12/4.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/4.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 2072414,
+      "sha256": "1c0ce43ce9953a3d38bfef3ac63f2f81b1311b830f588dd5ba1d02685291560d"
+    },
+    {
+      "path": "2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid-480x270.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid-480x270.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html"
+      ],
+      "bytes": 28664,
+      "sha256": "c0ffc9673b991756bcbcb344235890ae9b18ee28564129862e653fb7594a42be"
+    },
+    {
+      "path": "2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid-980x552.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid-980x552.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html"
+      ],
+      "bytes": 85748,
+      "sha256": "10420363c004d3c2777f8f4f1a8a93df22e509f9b2ab015cd362f468e3ce1e4a"
+    },
+    {
+      "path": "2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html"
+      ],
+      "bytes": 358988,
+      "sha256": "a1a611ae0081b51852abf5bd689257c5d0bae730a5e03255a617c518cf76e1fa"
     },
     {
       "path": "2026/12/55681560002_981104ff4c_k-1280x960.jpg.webp",
@@ -158288,6 +158510,17 @@
       "sha256": "1cf8eedceda1a82b28d53da6764602e5244ac2a3005aba48da5870de2e6c1658"
     },
     {
+      "path": "2026/12/99-of-Californians-now-have-access-to-clean-safe-drinking-water-under-Governor-Newsoms-leadership-SEO-GFX-v3.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/99-of-Californians-now-have-access-to-clean-safe-drinking-water-under-Governor-Newsoms-leadership-SEO-GFX-v3.png"
+      ],
+      "sources": [
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html"
+      ],
+      "bytes": 1138510,
+      "sha256": "849e5ae4b7d100ac917010fa05f920107cc86b1169bb7d6163fa66bf765fa849"
+    },
+    {
       "path": "2026/12/9r-_q9Eg-1280x900.jpeg.webp",
       "urls": [
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/9r-_q9Eg-1280x900.jpeg.webp"
@@ -158330,6 +158563,94 @@
       ],
       "bytes": 43768,
       "sha256": "0a702d69f8119661cf380e1f2f93acfb1e812be4e4d5341dc54d4813f25f1af4"
+    },
+    {
+      "path": "2026/12/ca-2-1280x853.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-2-1280x853.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
+      ],
+      "bytes": 105355,
+      "sha256": "4e0ee70e9891fcd39e8773df237fd8adae959dfd68ba921f0c5d803ba2558153"
+    },
+    {
+      "path": "2026/12/ca-2-480x320.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-2-480x320.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
+      ],
+      "bytes": 21767,
+      "sha256": "b7d574fa668e59a5495a81a01bc462548f0692bb141ae6d348c93e06f0f981a2"
+    },
+    {
+      "path": "2026/12/ca-2-980x653.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-2-980x653.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
+      ],
+      "bytes": 67700,
+      "sha256": "7918bcfb2764325e8ca24402d7c992876c5e67af62b097d0d766948c0e6b5f31"
+    },
+    {
+      "path": "2026/12/ca-2.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-2.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
+      ],
+      "bytes": 3019642,
+      "sha256": "61229218eac1af081079cac7c8fbe39787d76f10d4a15585d66f86b477ec2d10"
+    },
+    {
+      "path": "2026/12/ca-3-1280x853.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-3-1280x853.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
+      ],
+      "bytes": 189959,
+      "sha256": "cb899a9738cee9496707145089007cad849b61077761c50877b50ece5b0ff699"
+    },
+    {
+      "path": "2026/12/ca-3-480x320.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-3-480x320.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
+      ],
+      "bytes": 39848,
+      "sha256": "ec01c068ea801bde6da2dd90b788454c14ea8ee8da0ca22d7742a81a349f4457"
+    },
+    {
+      "path": "2026/12/ca-3-980x653.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-3-980x653.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
+      ],
+      "bytes": 124073,
+      "sha256": "826c98866dde47c2abd3b59ba6beccec00e46208ed60e69a91ff2863b1f829fa"
+    },
+    {
+      "path": "2026/12/ca-3.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-3.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
+      ],
+      "bytes": 4318753,
+      "sha256": "721ed50cbcfb19b233060c1736c905a31da87765c571d5955a46dff9268ffd5f"
     },
     {
       "path": "2026/12/ca-times.brightspotcdn-copy-480x270.jpg.webp",
@@ -158389,6 +158710,28 @@
       ],
       "bytes": 1437274,
       "sha256": "8341637f3912fe7f71b1f1839a979f6f930d1aa6f50c6ac3f244f4b975820765"
+    },
+    {
+      "path": "2026/12/California-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually-SEO-GFX.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/California-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually-SEO-GFX.png"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 1132681,
+      "sha256": "1dffb943223508e70406c272fc348ec8d4a30ca33c54059947020c77ab47a714"
+    },
+    {
+      "path": "2026/12/California-launches-new-online-marketplace-to-cut-the-cost-of-diapers-and-baby-essentials-for-families-SEO-GFX.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/California-launches-new-online-marketplace-to-cut-the-cost-of-diapers-and-baby-essentials-for-families-SEO-GFX.png"
+      ],
+      "sources": [
+        "docs/2026/12/16/california-launches-new-online-marketplace-to-cut-the-cost-of-diapers-and-baby-essentials-for-families/index.html"
+      ],
+      "bytes": 1155605,
+      "sha256": "75cb06f3c10af9b4f61532a43655b7ec924ab84b33a6adcd0008025818765001"
     },
     {
       "path": "2026/12/California-opens-worlds-largest-wildlife-crossing-delivering-on-Governor-Newsoms-promise-to-build-more-faster-SEO-GFX-300x169.png.webp",
@@ -158461,6 +158804,28 @@
       "sha256": "60ad5a84421cab6966a31c822b40c6c21111ce562b25a8b0aee23a149f70f44a"
     },
     {
+      "path": "2026/12/Colonel-Allensworth-SHP-Juneteenth-Flag-20260617-480x320.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Colonel-Allensworth-SHP-Juneteenth-Flag-20260617-480x320.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 43756,
+      "sha256": "300e81c004742b7198ca461aa62e66aec880d0223c5de5c070d10d7e88ed5dd4"
+    },
+    {
+      "path": "2026/12/Colonel-Allensworth-SHP-Juneteenth-Flag-20260617.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Colonel-Allensworth-SHP-Juneteenth-Flag-20260617.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 117689,
+      "sha256": "32d982025f3568534abb5a4fa3c0b522f9bed20ce96a588fbac3176e8a2e3b73"
+    },
+    {
       "path": "2026/12/Delta-Conveyance-Project-clears-major-milestone-advances-toward-project-implementation-SEO-GFX-300x169.png.webp",
       "urls": [
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Delta-Conveyance-Project-clears-major-milestone-advances-toward-project-implementation-SEO-GFX-300x169.png.webp"
@@ -158483,6 +158848,138 @@
       ],
       "bytes": 1142462,
       "sha256": "4129620a6dec7fbbc0d1c0bdf48b82baea4d366cf2e89e822c1d89d967ed1048"
+    },
+    {
+      "path": "2026/12/DSC07018-1280x853.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/DSC07018-1280x853.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
+      ],
+      "bytes": 136982,
+      "sha256": "5523a04d9c8443a6d659cdf19b30121da9f8335a74f070a867cf91d799f24020"
+    },
+    {
+      "path": "2026/12/DSC07018-480x320.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/DSC07018-480x320.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
+      ],
+      "bytes": 50700,
+      "sha256": "af62264ad2f5cd9cf5dc367b6fc1dea31e512f6452437d79720a32d3c1c104a0"
+    },
+    {
+      "path": "2026/12/DSC07018-980x653.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/DSC07018-980x653.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
+      ],
+      "bytes": 92711,
+      "sha256": "f804046b12809988a9ad783d76ae4864bee4d4ae568c11c3b6039e78694088da"
+    },
+    {
+      "path": "2026/12/DSC07018.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/DSC07018.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
+      ],
+      "bytes": 2639327,
+      "sha256": "9db0fc826c8de5c9adf2d6a3462c3c4ab1087acfcffddb2d39a6535faf720bb4"
+    },
+    {
+      "path": "2026/12/During-the-holidays-Governor-Newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits-SEO-GFX.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/During-the-holidays-Governor-Newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits-SEO-GFX.png"
+      ],
+      "sources": [
+        "docs/2026/12/11/during-the-holidays-governor-newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits/index.html"
+      ],
+      "bytes": 1161000,
+      "sha256": "d1ecf1d85c1738257db7da26bcbdcd449cdb752bd9c6900120edaca1ca12666a"
+    },
+    {
+      "path": "2026/12/ea12-scaled-1-1280x854.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea12-scaled-1-1280x854.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 120654,
+      "sha256": "e8614c02d59b676da9ccbe1074b6a321b8764d9aaeec730b055b5b7e39c9304e"
+    },
+    {
+      "path": "2026/12/ea12-scaled-1-480x320.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea12-scaled-1-480x320.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 27906,
+      "sha256": "b1eeb8c861ecf8d119e73cdea9df0aedd2b5bf955cf70572da05b6d049b1a71f"
+    },
+    {
+      "path": "2026/12/ea12-scaled-1-980x654.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea12-scaled-1-980x654.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 80120,
+      "sha256": "6b487187dbc5912c89373e1b9d4d6624c379d6a023ea557c943fc89d67621f58"
+    },
+    {
+      "path": "2026/12/ea12-scaled-1.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea12-scaled-1.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 375241,
+      "sha256": "54b0936c58e527c287de0bb7a9b454e2f2f75191c731a3a2ce915de576caf85f"
+    },
+    {
+      "path": "2026/12/ea4-480x320.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea4-480x320.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 38022,
+      "sha256": "892e0eb77b1976db5a01dc74e2e72f7b8ab276e49487d6a4645e7fb8a2d91092"
+    },
+    {
+      "path": "2026/12/ea4-980x653.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea4-980x653.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 138755,
+      "sha256": "913137dc388501ab19b3e55b091fb09a7115aa14df88156493a528588e185e63"
+    },
+    {
+      "path": "2026/12/ea4.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea4.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 333555,
+      "sha256": "52b8442abfe421750083d0370f747a5c844d98fd20d5c1146b952865fcf60f84"
     },
     {
       "path": "2026/12/EXPANDING-JOB-OPPORTUNITIES-Governor-Newsom-launches-Career-Passport-strengthening-Californians-job-pathways-regardless-of-college-degree-SEO-GFX-1080x675.jpeg.webp",
@@ -158545,6 +159042,50 @@
       ],
       "bytes": 1438978,
       "sha256": "66b3ccd58acccd776cb484508c35c5fd72caca25badc540072b87ca56a35433d"
+    },
+    {
+      "path": "2026/12/Family-Agenda-Timeline-Compact-1280x256.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Family-Agenda-Timeline-Compact-1280x256.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 387772,
+      "sha256": "26096356b000d5604d3396869ef67ad25a4ca538533d159831d180bc9244522e"
+    },
+    {
+      "path": "2026/12/Family-Agenda-Timeline-Compact-480x96.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Family-Agenda-Timeline-Compact-480x96.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 54231,
+      "sha256": "438e766241c2306798c2d84c3c33d673f41b8ec52232a20660efa7f69f9a70cd"
+    },
+    {
+      "path": "2026/12/Family-Agenda-Timeline-Compact-980x196.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Family-Agenda-Timeline-Compact-980x196.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 226167,
+      "sha256": "95857466ad37e701bba516763176a8daac689c359c22afe39bafaae29692788b"
+    },
+    {
+      "path": "2026/12/Family-Agenda-Timeline-Compact.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Family-Agenda-Timeline-Compact.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 1249808,
+      "sha256": "5afd5813f9459e72831e7c78f2970af4d1e64f7c2908e18224974586c92a42d7"
     },
     {
       "path": "2026/12/FINAL_SIGNED_Early-December_2026_Storm_SOE_12.01.26.pdf",
@@ -158647,6 +159188,17 @@
       "sha256": "59ae701c26665bd23e77145a4174e4ae6d35bf56eaa29d6e3a4cf20c97d51111"
     },
     {
+      "path": "2026/12/Governor-Newsom-announces-nearly-1-billion-for-transportation-projects-including-El-Nino-storm-protection-on-state-highways-SEO-GFX.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Governor-Newsom-announces-nearly-1-billion-for-transportation-projects-including-El-Nino-storm-protection-on-state-highways-SEO-GFX.png"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html"
+      ],
+      "bytes": 1153760,
+      "sha256": "fb786e8794e57201aaa65418623e6a54c3f5537a4f04647e790dae252529b2cb"
+    },
+    {
       "path": "2026/12/Governor-Newsom-announces-tax-credits-supporting-more-than-1.4-billion-in-private-investment-and-more-than-8500-new-jobs-SEO-GFX-1080x675.png.webp",
       "urls": [
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Governor-Newsom-announces-tax-credits-supporting-more-than-1.4-billion-in-private-investment-and-more-than-8500-new-jobs-SEO-GFX-1080x675.png.webp"
@@ -158732,6 +159284,39 @@
       ],
       "bytes": 897114,
       "sha256": "d90c32a3c6fe0b690fc4890d7eba3b8c83c7337486ef25664fc44ed6e6e644ad"
+    },
+    {
+      "path": "2026/12/Governor-Newsom-delivers-46-million-for-Tijuana-and-New-River-cleanup-projects-to-combat-pollution-at-California-Mexico-border-SEO-GFX-v3.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Governor-Newsom-delivers-46-million-for-Tijuana-and-New-River-cleanup-projects-to-combat-pollution-at-California-Mexico-border-SEO-GFX-v3.png"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-delivers-46-million-for-tijuana-and-new-river-cleanup-projects-to-combat-pollution-at-california-mexico-border/index.html"
+      ],
+      "bytes": 1155981,
+      "sha256": "2d322181f597db740e84c2fbd9042e79222405660e7356cd8e8689065e5649d8"
+    },
+    {
+      "path": "2026/12/Governor-Newsom-invests-806-million-statewide-to-build-2091-affordable-homes-and-protect-25308-acres-of-farmland-SEO-GFX.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Governor-Newsom-invests-806-million-statewide-to-build-2091-affordable-homes-and-protect-25308-acres-of-farmland-SEO-GFX.png"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-invests-806-million-statewide-to-build-2091-affordable-homes-and-protect-25308-acres-of-farmland/index.html"
+      ],
+      "bytes": 1432051,
+      "sha256": "08c8b34881256125e05c4ff9786fd1198648b908dc6a8aa8e43cc8f23cd9f0be"
+    },
+    {
+      "path": "2026/12/Governor-Newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-RSI-and-stronger-encryption-to-inform-pending-legislation-SEO-GFX-v2.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Governor-Newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-RSI-and-stronger-encryption-to-inform-pending-legislation-SEO-GFX-v2.png"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/index.html"
+      ],
+      "bytes": 1204122,
+      "sha256": "3304aad63c7ddb442326fc4af43a200cb2a4fac4036c5dd541d055893cd14da1"
     },
     {
       "path": "2026/12/Governor-Newsom-issues-statement-on-Senate-Republicans-vote-to-poison-the-air-of-California-port-communities-SEO-GFX-300x169.png.webp",
@@ -158842,6 +159427,204 @@
       ],
       "bytes": 1188902,
       "sha256": "4403b22d205b23f7cb80cbcb350f31654d5f1bc3441adf2e1c6bfb5cafdafab3"
+    },
+    {
+      "path": "2026/12/Governor-Newsoms-family-agenda-delivers-thousands-in-savings-for-families-—-from-diapers-to-diplomas-SEO-GFX-v2.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Governor-Newsoms-family-agenda-delivers-thousands-in-savings-for-families-%E2%80%94-from-diapers-to-diplomas-SEO-GFX-v2.png"
+      ],
+      "sources": [
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
+      ],
+      "bytes": 1126473,
+      "sha256": "a25e94b5e87372db0f8df5659ab14572888936fe3f24a462c96f9907a50106d4"
+    },
+    {
+      "path": "2026/12/hof.01-480x259.jpeg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/hof.01-480x259.jpeg"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
+      ],
+      "bytes": 26613,
+      "sha256": "70ac24bc4f091389be78313c65cec3d9c0f93c80e610c52d96b9bb2621eec6b9"
+    },
+    {
+      "path": "2026/12/hof.01-980x528.jpeg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/hof.01-980x528.jpeg"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
+      ],
+      "bytes": 82940,
+      "sha256": "b74bc9d17a6e076d73a07a53f532dfdda0c087d5d910ad0d110b0626643fedc1"
+    },
+    {
+      "path": "2026/12/hof.01.jpeg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/hof.01.jpeg"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
+      ],
+      "bytes": 121232,
+      "sha256": "50f1580e22e3435ff9297a29e73540fd4d7e91b253c1612da2053656cd93d136"
+    },
+    {
+      "path": "2026/12/image-10-1280x960.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-10-1280x960.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 351528,
+      "sha256": "297f6b3020b580d926e89c20257a66e447d84210dd155785c8e4fc483dc0fd9d"
+    },
+    {
+      "path": "2026/12/image-10-480x360.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-10-480x360.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 54781,
+      "sha256": "0cc6d1781fb6c8cc37887e3552aa6dc8c7099b52e63705555c56e28fa24d2be3"
+    },
+    {
+      "path": "2026/12/image-10-980x735.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-10-980x735.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 216006,
+      "sha256": "4f2c3dbc51f317c21275971e4025daa72f95e35f01157f2b932b990bcb40f3d1"
+    },
+    {
+      "path": "2026/12/image-10.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-10.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 4631837,
+      "sha256": "ae4578305e4b0b13d3b5f717034658afb65f0a198b1ea83faf6b9bc7103095af"
+    },
+    {
+      "path": "2026/12/image-12-1280x960.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-12-1280x960.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 370747,
+      "sha256": "4ae608db41b33e6d01b5dc9ad144b5565235d4eca7c6b119ba488cd50a3a695d"
+    },
+    {
+      "path": "2026/12/image-12-480x360.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-12-480x360.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 50339,
+      "sha256": "90434f78eef4f71fe3716aeb5461d83ee2b21cfab29e8b3852f4d0f3052b17c3"
+    },
+    {
+      "path": "2026/12/image-12-980x735.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-12-980x735.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 219304,
+      "sha256": "e7970531ab5d3917e7b3408bdcfd3fc33fb3372cba1c57567752f51f48b5354a"
+    },
+    {
+      "path": "2026/12/image-12.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-12.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 5384368,
+      "sha256": "a68c51e067ce3f2b3448eaf0db95eacd2683b49718ba6907e043c7da0745ad8a"
+    },
+    {
+      "path": "2026/12/image-14-1280x960.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-14-1280x960.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 319937,
+      "sha256": "2fdf4f81db06ba366a77c03a88fbf7bf7ebd1c0bb67898681a8881199b927b5b"
+    },
+    {
+      "path": "2026/12/image-14-480x360.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-14-480x360.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 56272,
+      "sha256": "1dfd304809c96e8865610d708eec4ac9ebee17dd54115d95947c35f055f5e821"
+    },
+    {
+      "path": "2026/12/image-14-980x735.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-14-980x735.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 202259,
+      "sha256": "79c14d662a84522e11093c18523cdc35c7245bd8a2167091ab10de58f8835543"
+    },
+    {
+      "path": "2026/12/image-14.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-14.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 3932375,
+      "sha256": "35d89f01c3fd9bebcef948156d3b3054c3a6c4dfcf82dc866319461c62bc366f"
+    },
+    {
+      "path": "2026/12/image-248x300.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-248x300.png"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 119434,
+      "sha256": "6596ba1504b2b3382cb643067fe7609102dff10a06a95c55818aa890d60fe01d"
+    },
+    {
+      "path": "2026/12/image.png",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image.png"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 379642,
+      "sha256": "6f59bb27674dce07bd855bb5e7b1fd970d4b9b8dd73f434e428f80971d59f56a"
     },
     {
       "path": "2026/12/IMG_0344-1280x855.png.webp",
@@ -159147,6 +159930,17 @@
       "sha256": "1c0c181faa8184cc343843f38708a5a420b45b8c7a5baed824af25b6f52f5ef9"
     },
     {
+      "path": "2026/12/N-16-26-AI-Implementation.FINAL-SIGNED.pdf",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/N-16-26-AI-Implementation.FINAL-SIGNED.pdf"
+      ],
+      "sources": [
+        "docs/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/index.html"
+      ],
+      "bytes": 123401,
+      "sha256": "e2defb26c4f58500aad52236afe3d071c701a750aa9ca159943db3c8934856f9"
+    },
+    {
       "path": "2026/12/Pearl-harbor-26-1280x2108.jpg.webp",
       "urls": [
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Pearl-harbor-26-1280x2108.jpg.webp"
@@ -159332,6 +160126,72 @@
       "sha256": "053bfce6bcc505058db63e9a768d6de1d7b4c2a28b9824044b08caba4ae08b45"
     },
     {
+      "path": "2026/12/rt1-480x320.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt1-480x320.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 30812,
+      "sha256": "c43ec5f16caad8433c48ef2eec492bdfb7e6bb500be895411a3385339d72cdf0"
+    },
+    {
+      "path": "2026/12/rt1-980x653.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt1-980x653.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 96501,
+      "sha256": "2436ed3c737f79a2610da471ae033f07180ac23e5da2babdd335f679fa179475"
+    },
+    {
+      "path": "2026/12/rt1.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt1.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 235264,
+      "sha256": "c4755a1f271412dba3e23d252fc6fc4deff64c3ad8bf659187b644ff4192fd4c"
+    },
+    {
+      "path": "2026/12/rt7-480x320.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt7-480x320.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 32574,
+      "sha256": "9d690800573f3cd1398c22db7a52d6980f3d975d31c156015db439a080ee5819"
+    },
+    {
+      "path": "2026/12/rt7-980x653.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt7-980x653.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 98247,
+      "sha256": "ddf376ae64f4210993802ed183369adcd09c244246205f7ae9164342c06e87aa"
+    },
+    {
+      "path": "2026/12/rt7.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt7.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 227138,
+      "sha256": "ab447f53549af1d7f8550bf69fbb4e1727930781e277c0ffa1aa62113d4555b0"
+    },
+    {
       "path": "2026/12/S1008593-1280x959.jpg.webp",
       "urls": [
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/S1008593-1280x959.jpg.webp"
@@ -159392,7 +160252,8 @@
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Screenshot-2026-12-02-at-2.43.22-PM-1280x855.png.webp"
       ],
       "sources": [
-        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html"
+        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html"
       ],
       "bytes": 71750,
       "sha256": "fab47410898e4c74d0380f8f30df8de4a55e57c96c3e4d69b8a98445805cb6d2"
@@ -159403,7 +160264,8 @@
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Screenshot-2026-12-02-at-2.43.22-PM-480x321.png.webp"
       ],
       "sources": [
-        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html"
+        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html"
       ],
       "bytes": 17544,
       "sha256": "c19ad301c49355e4d1eb49c80730ef9860dc0b919a6badda0b7d8747ffc40393"
@@ -159414,7 +160276,8 @@
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Screenshot-2026-12-02-at-2.43.22-PM-980x655.png.webp"
       ],
       "sources": [
-        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html"
+        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html"
       ],
       "bytes": 51216,
       "sha256": "6e43142865b0a0c7c12c64914914baa440b3c2a785b532acf6e243a6f4f3b971"
@@ -159425,7 +160288,8 @@
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Screenshot-2026-12-02-at-2.43.22-PM.png.webp"
       ],
       "sources": [
-        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html"
+        "docs/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html"
       ],
       "bytes": 179500,
       "sha256": "e116cd20e653d7be972e2551dcd297beff80287bd30f5258a71966e1774ab844"
@@ -159728,6 +160592,50 @@
       "sha256": "83ec5af5ac5286e037a671f91951737c29252878cbda9cc872baa06d0cff3020"
     },
     {
+      "path": "2026/12/tree-lighting-2026-seo-1280x853.jpeg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/tree-lighting-2026-seo-1280x853.jpeg"
+      ],
+      "sources": [
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html"
+      ],
+      "bytes": 184025,
+      "sha256": "15f6d1ff7e775e402850d88e688add67bcb4d5ab125b1ecc2cb706d98ee919b7"
+    },
+    {
+      "path": "2026/12/tree-lighting-2026-seo-480x320.jpeg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/tree-lighting-2026-seo-480x320.jpeg"
+      ],
+      "sources": [
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html"
+      ],
+      "bytes": 36931,
+      "sha256": "c05b1e3168ddd6e2764af9fb0a62fab36b940fa716ab9dd9f7b7ae31d45d4c1f"
+    },
+    {
+      "path": "2026/12/tree-lighting-2026-seo-980x653.jpeg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/tree-lighting-2026-seo-980x653.jpeg"
+      ],
+      "sources": [
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html"
+      ],
+      "bytes": 119489,
+      "sha256": "a547119330ea9d54da75b66ef2ca7cebce04e6961a00a6cd51690d272139d2ef"
+    },
+    {
+      "path": "2026/12/tree-lighting-2026-seo.jpeg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/tree-lighting-2026-seo.jpeg"
+      ],
+      "sources": [
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html"
+      ],
+      "bytes": 744946,
+      "sha256": "c8b69d434db33d3d9d7720e0e74164399a10484c38dd1f3c7656a342a8890f19"
+    },
+    {
       "path": "2026/12/Under-Governor-Newsom-Californias-wage-and-job-growth-is-outpacing-the-nation-SEO-GFX-1080x675.png.webp",
       "urls": [
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Under-Governor-Newsom-Californias-wage-and-job-growth-is-outpacing-the-nation-SEO-GFX-1080x675.png.webp"
@@ -159786,6 +160694,17 @@
       ],
       "bytes": 1554590,
       "sha256": "62e0c813974ae2add776efaa1e6f619b079bc0ea5399183400b97a7220af0644"
+    },
+    {
+      "path": "2026/12/Water-Legacy-ACWA-2026-Conference-5.7.26-PRESS-RELEASE-THUMBNAIL-GIF.gif",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Water-Legacy-ACWA-2026-Conference-5.7.26-PRESS-RELEASE-THUMBNAIL-GIF.gif"
+      ],
+      "sources": [
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html"
+      ],
+      "bytes": 808676,
+      "sha256": "8a54b440d9e993ced3f8d916fa499b435793e6484f476b617e482cdca84a1fdd"
     },
     {
       "path": "2026/12/WH.2020.03.31.picture-1280x960.jpg.webp",
@@ -159852,6 +160771,50 @@
       ],
       "bytes": 1167878,
       "sha256": "6fff371780016b436db8552634d231247ecd33374b0794dc51f1871d2732f969"
+    },
+    {
+      "path": "2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-1280x854.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-1280x854.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
+      ],
+      "bytes": 193299,
+      "sha256": "d2be00bd0958a942032c0be6f5affdf3686e995c3d89a9c8b5faf37d1d3afee8"
+    },
+    {
+      "path": "2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-480x320.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-480x320.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
+      ],
+      "bytes": 67084,
+      "sha256": "79feee028806303b7399993f5cbad52a4d28e9a93cb069a027239b92429d67bb"
+    },
+    {
+      "path": "2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-980x654.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-980x654.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
+      ],
+      "bytes": 122637,
+      "sha256": "194212a09f485c724dfa99d2656fb22a20124f2f6e7580086a1eb16d958b2a9f"
+    },
+    {
+      "path": "2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize.jpg",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize.jpg"
+      ],
+      "sources": [
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
+      ],
+      "bytes": 427625,
+      "sha256": "3152e7282fbee525e712da99a8c8905b79a043bcf27db7cb553b941fec0864e5"
     },
     {
       "path": "2026/12/World-AIDS-Day-1280x2108.jpg.webp",
@@ -165669,6 +166632,22 @@
         "docs/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/index.html",
         "docs/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html",
         "docs/2026/12/10/what-theyre-saying-broad-coalition-rallies-behind-california-as-trump-targets-our-coast/index.html",
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html",
+        "docs/2026/12/11/during-the-holidays-governor-newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits/index.html",
+        "docs/2026/12/11/governor-newsom-announces-appointments-12-11-2026/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html",
+        "docs/2026/12/11/governor-newsom-delivers-46-million-for-tijuana-and-new-river-cleanup-projects-to-combat-pollution-at-california-mexico-border/index.html",
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html",
+        "docs/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/index.html",
+        "docs/2026/12/15/governor-newsom-announces-appointments-to-ensure-continuity-of-state-government/index.html",
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html",
+        "docs/2026/12/16/california-launches-new-online-marketplace-to-cut-the-cost-of-diapers-and-baby-essentials-for-families/index.html",
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html",
+        "docs/2026/12/16/governor-newsom-announces-appointments-45/index.html",
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html",
+        "docs/2026/12/16/governor-newsom-invests-806-million-statewide-to-build-2091-affordable-homes-and-protect-25308-acres-of-farmland/index.html",
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html",
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html",
         "docs/2026/12/index.html",
         "docs/about/cabinet/index.html",
         "docs/about/first-partner/about-first-partner/index.html",
@@ -171707,6 +172686,22 @@
         "docs/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/index.html",
         "docs/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html",
         "docs/2026/12/10/what-theyre-saying-broad-coalition-rallies-behind-california-as-trump-targets-our-coast/index.html",
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html",
+        "docs/2026/12/11/during-the-holidays-governor-newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits/index.html",
+        "docs/2026/12/11/governor-newsom-announces-appointments-12-11-2026/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html",
+        "docs/2026/12/11/governor-newsom-delivers-46-million-for-tijuana-and-new-river-cleanup-projects-to-combat-pollution-at-california-mexico-border/index.html",
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html",
+        "docs/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/index.html",
+        "docs/2026/12/15/governor-newsom-announces-appointments-to-ensure-continuity-of-state-government/index.html",
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html",
+        "docs/2026/12/16/california-launches-new-online-marketplace-to-cut-the-cost-of-diapers-and-baby-essentials-for-families/index.html",
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html",
+        "docs/2026/12/16/governor-newsom-announces-appointments-45/index.html",
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html",
+        "docs/2026/12/16/governor-newsom-invests-806-million-statewide-to-build-2091-affordable-homes-and-protect-25308-acres-of-farmland/index.html",
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html",
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html",
         "docs/2026/12/index.html",
         "docs/about/cabinet/index.html",
         "docs/about/first-partner/about-first-partner/index.html",
@@ -177745,6 +178740,22 @@
         "docs/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/index.html",
         "docs/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html",
         "docs/2026/12/10/what-theyre-saying-broad-coalition-rallies-behind-california-as-trump-targets-our-coast/index.html",
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html",
+        "docs/2026/12/11/during-the-holidays-governor-newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits/index.html",
+        "docs/2026/12/11/governor-newsom-announces-appointments-12-11-2026/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html",
+        "docs/2026/12/11/governor-newsom-delivers-46-million-for-tijuana-and-new-river-cleanup-projects-to-combat-pollution-at-california-mexico-border/index.html",
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html",
+        "docs/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/index.html",
+        "docs/2026/12/15/governor-newsom-announces-appointments-to-ensure-continuity-of-state-government/index.html",
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html",
+        "docs/2026/12/16/california-launches-new-online-marketplace-to-cut-the-cost-of-diapers-and-baby-essentials-for-families/index.html",
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html",
+        "docs/2026/12/16/governor-newsom-announces-appointments-45/index.html",
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html",
+        "docs/2026/12/16/governor-newsom-invests-806-million-statewide-to-build-2091-affordable-homes-and-protect-25308-acres-of-farmland/index.html",
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html",
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html",
         "docs/2026/12/index.html",
         "docs/about/cabinet/index.html",
         "docs/about/first-partner/about-first-partner/index.html",
@@ -183783,6 +184794,22 @@
         "docs/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/index.html",
         "docs/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html",
         "docs/2026/12/10/what-theyre-saying-broad-coalition-rallies-behind-california-as-trump-targets-our-coast/index.html",
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html",
+        "docs/2026/12/11/during-the-holidays-governor-newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits/index.html",
+        "docs/2026/12/11/governor-newsom-announces-appointments-12-11-2026/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html",
+        "docs/2026/12/11/governor-newsom-delivers-46-million-for-tijuana-and-new-river-cleanup-projects-to-combat-pollution-at-california-mexico-border/index.html",
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html",
+        "docs/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/index.html",
+        "docs/2026/12/15/governor-newsom-announces-appointments-to-ensure-continuity-of-state-government/index.html",
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html",
+        "docs/2026/12/16/california-launches-new-online-marketplace-to-cut-the-cost-of-diapers-and-baby-essentials-for-families/index.html",
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html",
+        "docs/2026/12/16/governor-newsom-announces-appointments-45/index.html",
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html",
+        "docs/2026/12/16/governor-newsom-invests-806-million-statewide-to-build-2091-affordable-homes-and-protect-25308-acres-of-farmland/index.html",
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html",
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html",
         "docs/2026/12/index.html",
         "docs/about/cabinet/index.html",
         "docs/about/first-partner/about-first-partner/index.html",
@@ -189566,6 +190593,22 @@
         "docs/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/index.html",
         "docs/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html",
         "docs/2026/12/10/what-theyre-saying-broad-coalition-rallies-behind-california-as-trump-targets-our-coast/index.html",
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html",
+        "docs/2026/12/11/during-the-holidays-governor-newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits/index.html",
+        "docs/2026/12/11/governor-newsom-announces-appointments-12-11-2026/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html",
+        "docs/2026/12/11/governor-newsom-delivers-46-million-for-tijuana-and-new-river-cleanup-projects-to-combat-pollution-at-california-mexico-border/index.html",
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html",
+        "docs/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/index.html",
+        "docs/2026/12/15/governor-newsom-announces-appointments-to-ensure-continuity-of-state-government/index.html",
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html",
+        "docs/2026/12/16/california-launches-new-online-marketplace-to-cut-the-cost-of-diapers-and-baby-essentials-for-families/index.html",
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html",
+        "docs/2026/12/16/governor-newsom-announces-appointments-45/index.html",
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html",
+        "docs/2026/12/16/governor-newsom-invests-806-million-statewide-to-build-2091-affordable-homes-and-protect-25308-acres-of-farmland/index.html",
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html",
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html",
         "docs/about/cabinet/index.html",
         "docs/about/first-partner/about-first-partner/index.html",
         "docs/about/first-partner/ca-for-all-kids/cafarm2school/index.html",
@@ -195498,6 +196541,22 @@
         "docs/2026/12/10/governor-newsoms-clean-california-hauled-away-200000-garbage-trucks-worth-of-trash-and-gave-californians-186-acres-of-new-public-space/index.html",
         "docs/2026/12/10/the-season-finale-governor-newsoms-film-tv-tax-credit-fuels-439-productions-22-4-billion-in-spending-since-2019-announces-11-new-tv-shows/index.html",
         "docs/2026/12/10/what-theyre-saying-broad-coalition-rallies-behind-california-as-trump-targets-our-coast/index.html",
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html",
+        "docs/2026/12/11/during-the-holidays-governor-newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits/index.html",
+        "docs/2026/12/11/governor-newsom-announces-appointments-12-11-2026/index.html",
+        "docs/2026/12/11/governor-newsom-announces-nearly-1-billion-for-transportation-projects-including-el-nino-storm-protection-on-state-highways/index.html",
+        "docs/2026/12/11/governor-newsom-delivers-46-million-for-tijuana-and-new-river-cleanup-projects-to-combat-pollution-at-california-mexico-border/index.html",
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html",
+        "docs/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/index.html",
+        "docs/2026/12/15/governor-newsom-announces-appointments-to-ensure-continuity-of-state-government/index.html",
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html",
+        "docs/2026/12/16/california-launches-new-online-marketplace-to-cut-the-cost-of-diapers-and-baby-essentials-for-families/index.html",
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html",
+        "docs/2026/12/16/governor-newsom-announces-appointments-45/index.html",
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html",
+        "docs/2026/12/16/governor-newsom-invests-806-million-statewide-to-build-2091-affordable-homes-and-protect-25308-acres-of-farmland/index.html",
+        "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html",
+        "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html",
         "docs/2026/12/index.html",
         "docs/about/cabinet/index.html",
         "docs/about/first-partner/about-first-partner/index.html",
