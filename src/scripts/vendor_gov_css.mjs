@@ -223,7 +223,7 @@ async function run(args) {
     });
   }
 
-  const tablePath = path.join(root, "gov-ca-gov-css-assets.json");
+  const tablePath = path.join(root, "gov-ca-gov-data", "gov-ca-gov-css-assets.json");
   const table = await readCssAssetTable(tablePath);
   const bySource = new Map(table.stylesheets.map(item => [item.sourceUrl, item]));
   for (const item of stylesheets) {

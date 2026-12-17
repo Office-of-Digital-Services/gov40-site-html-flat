@@ -11,10 +11,11 @@ import { processDisplayHtml } from "./display_images.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const site = path.join(root, "docs");
-const manifestFile = path.join(root, "gov-ca-gov-manifest.json");
+const metadata = path.join(root, "gov-ca-gov-data");
+const manifestFile = path.join(metadata, "gov-ca-gov-manifest.json");
 const assetFile = path.join(root, "gov-ca-gov-external-assets.txt");
-const redirectFile = path.join(root, "gov-ca-gov-redirects.json");
-const cssAssetFile = path.join(root, "gov-ca-gov-css-assets.json");
+const redirectFile = path.join(metadata, "gov-ca-gov-redirects.json");
+const cssAssetFile = path.join(metadata, "gov-ca-gov-css-assets.json");
 const tracking = /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i;
 
 export function options(args) {

@@ -127253,15 +127253,15 @@
     }
   ],
   "batchReports": [
-    "gov-ca-gov-webp-2018.json",
-    "gov-ca-gov-webp-2019.json",
-    "gov-ca-gov-webp-2020.json",
-    "gov-ca-gov-webp-2021.json",
-    "gov-ca-gov-webp-2022.json",
-    "gov-ca-gov-webp-2023.json",
-    "gov-ca-gov-webp-2024.json",
-    "gov-ca-gov-webp-2025.json",
-    "gov-ca-gov-webp-2026.json",
-    "gov-ca-gov-webp-slider-assets.json"
+    "gov-ca-gov-data/gov-ca-gov-webp-2018.json",
+    "gov-ca-gov-data/gov-ca-gov-webp-2019.json",
+    "gov-ca-gov-data/gov-ca-gov-webp-2020.json",
+    "gov-ca-gov-data/gov-ca-gov-webp-2021.json",
+    "gov-ca-gov-data/gov-ca-gov-webp-2022.json",
+    "gov-ca-gov-data/gov-ca-gov-webp-2023.json",
+    "gov-ca-gov-data/gov-ca-gov-webp-2024.json",
+    "gov-ca-gov-data/gov-ca-gov-webp-2025.json",
+    "gov-ca-gov-data/gov-ca-gov-webp-2026.json",
+    "gov-ca-gov-data/gov-ca-gov-webp-slider-assets.json"
   ]
 }

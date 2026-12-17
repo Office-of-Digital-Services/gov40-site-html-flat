@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
-import { lstat, readFile, readdir, rename, unlink, writeFile } from "node:fs/promises";
+import { lstat, mkdir, readFile, readdir, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
@@ -245,6 +245,8 @@ export async function runYearBatch(year, {
       throw new Error(`Missing archive upload directory: ${directory}`);
     }
   }
+  const metadataDirectory = path.join(workRoot, "gov-ca-gov-data");
+  await mkdir(metadataDirectory, { recursive: true });
   const lock = path.join(workRoot, ".gov-ca-gov-webp.lock");
   await writeFile(lock, JSON.stringify({ pid: process.pid, year }) + "\n", { flag: "wx" });
   let report;
@@ -253,11 +255,11 @@ export async function runYearBatch(year, {
   const save = async () => atomicWrite(reportFile, JSON.stringify(report, null, 2) + "\n");
   try {
     const prefix = `gov-ca-gov-webp-${year}`;
-    const names = await readdir(workRoot);
+    const names = await readdir(metadataDirectory);
     const numbered = names.map(name => new RegExp(`^${prefix}-batch-(\\d{4})\\.json$`).exec(name))
       .filter(Boolean).map(match => Number(match[1]));
     const batchNumber = numbered.length ? Math.max(...numbered) : 1;
-    reportFile = path.join(workRoot, batchNumber === 1 ? `${prefix}.json` :
+    reportFile = path.join(metadataDirectory, batchNumber === 1 ? `${prefix}.json` :
       `${prefix}-batch-${String(batchNumber).padStart(4, "0")}.json`);
     if (nextBatch) {
       const previous = JSON.parse(await readFile(reportFile, "utf8"));
@@ -267,14 +269,15 @@ export async function runYearBatch(year, {
       }
       const next = batchNumber + 1;
       if (next > 9999) throw new Error("Batch number limit reached.");
-      reportFile = path.join(workRoot, `${prefix}-batch-${String(next).padStart(4, "0")}.json`);
+      reportFile = path.join(metadataDirectory, `${prefix}-batch-${String(next).padStart(4, "0")}.json`);
       report = {
         version: 1, year, batchNumber: next, startedAt: new Date().toISOString(),
         directories,
         uploadsRoot, options: webpOptions, maxBatchBytes, phase: "converting", status: "running",
         images: previous.images.filter(image => image.status === "pending").map(image => ({ path: image.path, status: "pending" })),
         files: [], scannedFiles: [], metadata: {}, limitations: previous.limitations,
-        previousBatch: path.basename(batchNumber === 1 ? `${prefix}.json` : `${prefix}-batch-${String(batchNumber).padStart(4, "0")}.json`),
+        previousBatch: `gov-ca-gov-data/${path.basename(batchNumber === 1 ? `${prefix}.json` :
+          `${prefix}-batch-${String(batchNumber).padStart(4, "0")}.json`)}`,
         selectionPolicy: "display-images-1",
       };
       await writeFile(reportFile, JSON.stringify(report, null, 2) + "\n", { flag: "wx" });
@@ -340,7 +343,7 @@ export async function runYearBatch(year, {
         if (report.images.some(image => image.status === "writing" || image.status === "converted")) {
           throw new Error("Cannot resume converted images without a recorded display-image selection.");
         }
-        const css = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-css-assets.json"), "utf8"));
+        const css = JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-css-assets.json"), "utf8"));
         report.displaySelection = await collectDisplayedImages(path.join(workRoot, "docs"), uploadsRoot, css);
         const displayed = new Set(report.displaySelection.paths);
         const icons = new Set(report.displaySelection.icons);
@@ -416,7 +419,7 @@ export async function runYearBatch(year, {
     const deploymentRoot = path.resolve(uploadsRoot, "../..");
     const resolveFile = file => path.join(file.scope === "docs" ? path.join(workRoot, "docs") :
       file.scope === "deployment" ? deploymentRoot : uploadsRoot, file.path);
-    const cssTable = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-css-assets.json"), "utf8"));
+    const cssTable = JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-css-assets.json"), "utf8"));
     const sourceUrl = file => file.scope === "docs" ?
       (file.path.endsWith(".css") ? cssTable.stylesheets.find(item => item.localPath === file.path)?.sourceUrl : null) ||
         new URL(file.path.replace(/(^|\/)index\.html$/, "$1"), "https://www.gov.ca.gov/").href :
@@ -431,7 +434,7 @@ export async function runYearBatch(year, {
       if (!report.scannedFiles.length) {
         const inputs = await referenceFiles(path.join(workRoot, "docs"), uploadsRoot, deploymentRoot);
         const scannedFiles = [], files = [];
-        const manifest = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-manifest.json"), "utf8"));
+        const manifest = JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-manifest.json"), "utf8"));
         const records = new Map(manifest.pages.map(page => [page.outputPath, page]));
         for (const input of inputs) {
           const text = await readFile(resolveFile(input), "utf8");
@@ -494,7 +497,7 @@ export async function runYearBatch(year, {
         await save();
       }
       const metadata = async (name, transform) => {
-        const file = path.join(workRoot, name);
+        const file = path.join(name.endsWith(".json") ? metadataDirectory : workRoot, name);
         const bytes = await readFile(file);
         const state = report.metadata[name];
         if (state && hash(bytes) === state.afterSha256) return;
@@ -519,7 +522,10 @@ export async function runYearBatch(year, {
           const file = report.files.find(file => file.scope === "docs" && page.outputPath === `docs/${file.path}`);
           if (file) page.outputSha256 = file.afterSha256;
         }
-        table.batchReports = [...new Set([...(table.batchReports || []), path.basename(reportFile)])].sort();
+        const existingReports = (table.batchReports || []).map(item =>
+          item.includes("/") ? item : `gov-ca-gov-data/${item}`);
+        const currentReport = path.relative(workRoot, reportFile).split(path.sep).join("/");
+        table.batchReports = [...new Set([...existingReports, currentReport])].sort();
         return JSON.stringify(table, null, 2) + "\n";
       });
       await metadata("gov-ca-gov-manifest.json", text => {
@@ -549,7 +555,8 @@ export async function runYearBatch(year, {
         [...new Set([...text.split(/\r?\n/), ...rewriteWebpUrls(text, images).split(/\r?\n/)].filter(Boolean))].sort().join("\n") + "\n");
       await metadata("gov-ca-gov-upload-verification.json", text => {
         const verification = JSON.parse(text);
-        verification.staleAfterWebpBatch = { year, reportPath: path.basename(reportFile),
+        verification.staleAfterWebpBatch = { year,
+          reportPath: path.relative(workRoot, reportFile).split(path.sep).join("/"),
           reason: "Upload references and binaries changed; rerun verify_uploads.mjs for a fresh inventory" };
         return JSON.stringify(verification, null, 2) + "\n";
       });
