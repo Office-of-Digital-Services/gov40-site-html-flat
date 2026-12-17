@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress//build/fonts/share-facebook.svg",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/plugins/design-system-wordpress/build/fonts/share-facebook.svg",
+      "sha256": "60defae2a2139c04c6d8f80fa4db36c3863dd3d4ac2ef3d2469b96abd44db31e",
+      "bytes": 619
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress//build/fonts/share-instagram.svg",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/plugins/design-system-wordpress/build/fonts/share-instagram.svg",
+      "sha256": "5036ddcdb687902dc8eb9275e74322698a82d33b0651445c910fb9bcfa05b863",
+      "bytes": 986
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress//build/fonts/share-tiktok.svg",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/plugins/design-system-wordpress/build/fonts/share-tiktok.svg",
+      "sha256": "5481a105733b35e2917a0f9a2c1588345aafa1b4ba7b73117825e6f683f72611",
+      "bytes": 898
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress//build/fonts/share-twitter-X.svg",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/plugins/design-system-wordpress/build/fonts/share-twitter-X.svg",
+      "sha256": "544105f4954ecc53a84dae885fcc7b3353380438e29572de7fe21afa209f038a",
+      "bytes": 621
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress//build/fonts/share-youtube.svg",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/plugins/design-system-wordpress/build/fonts/share-youtube.svg",
+      "sha256": "c8c2468f213c230bb267c3879cf1a90676d91e2b50589c07f2fbe557b0833d61",
+      "bytes": 1197
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress/build/fonts/cagov-logo-hover.svg",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/plugins/design-system-wordpress/build/fonts/cagov-logo-hover.svg",
+      "sha256": "71147929104a37e23e505425f5d58b63a733973a54740739e2cd7aa7adbb4737",
+      "bytes": 3812
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress/build/fonts/cagov-logo.svg",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/plugins/design-system-wordpress/build/fonts/cagov-logo.svg",
+      "sha256": "53378c22ae7280847ab2b508d2a42e14638d00e45b42033a248faa2b9d4b6e62",
+      "bytes": 3813
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress/build/fonts/gov-seal.svg",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/plugins/design-system-wordpress/build/fonts/gov-seal.svg",
+      "sha256": "899e1253a5e2d4294c0110c6bf3b1721e0e08a9eda1d7db4d58c1cb33e6a4cc1",
+      "bytes": 164419
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress/build/images/cagov-icon.png",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/plugins/design-system-wordpress/build/images/cagov-icon.png",
+      "sha256": "88e1d9e114440075f2ef8c81a82f9566cf12277842a43ae0ca001c5edf6939e3",
+      "bytes": 1088
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-114x114.png",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-114x114.png",
+      "sha256": "60a8f93add1fc80dcdad132049f09677bc6622ec1306db8bc65f11e9e805d8ba",
+      "bytes": 10082
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-120x120.png",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-120x120.png",
+      "sha256": "945c53274f1b09741f1fda581a2ba47a37309840e4c04340a41e50b6f20c08ba",
+      "bytes": 12284
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-144x144.png",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-144x144.png",
+      "sha256": "4c215a3bee634da83676850e68c3f09435c4f9a51eb5500e661dd07d2b7b3121",
+      "bytes": 13063
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-152x152.png",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-152x152.png",
+      "sha256": "798fe20b1e9e5344bde1c038a41296c3c9a9e4ba8e5c7f611b4670599f12a6cf",
+      "bytes": 20725
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-180x180.png",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-180x180.png",
+      "sha256": "9e4275879dbe409754a77716fb692686c616b1c4ff5f270af80b50448f409d0f",
+      "bytes": 11828
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-192x192.png",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-192x192.png",
+      "sha256": "5c7f6855d4f25c92e34f0f2c620d10d79e15938e8e6ebcce668c4e80abc31aff",
+      "bytes": 14476
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-57x57.png",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-57x57.png",
+      "sha256": "8252d02b1197a229b9a854d5e4043be8e57ffada63ef9c88a248c09d1050f8ff",
+      "bytes": 4223
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-72x72.png",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-72x72.png",
+      "sha256": "256eceae7ca50e865ada1ce73a834b0ccd42b4dd6d9b20a8b18d926c3c65e211",
+      "bytes": 5655
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-precomposed.png",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/themes/CAWeb/src/images/system/apple-touch-icon-precomposed.png",
+      "sha256": "30195419a96362cd0f120c9110061b689fdcfbc7341fa7b4c7647da18f3baeca",
+      "bytes": 10103
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon.png",
+      "archiveUrl": "https://www.archive.gov.ca.gov/archive/gov40/wp-content/themes/CAWeb/src/images/system/apple-touch-icon.png",
+      "sha256": "30195419a96362cd0f120c9110061b689fdcfbc7341fa7b4c7647da18f3baeca",
+      "bytes": 10103
+    }
+  ]
+}

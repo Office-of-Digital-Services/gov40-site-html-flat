@@ -6,6 +6,8 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { createArchivedImageRewriter, loadArchivedImages } from "./archive_image_assets.mjs";
+import { cssQuotedImportPattern, cssUrlPattern } from "./css_patterns.mjs";
 import { cssReferences, extractDocumentReferences } from "./verify_uploads.mjs";
 import { outputPathForUrl, rewriteUploadUrls } from "./flatten_gov_transform.mjs";
 import { loadWebpReport } from "./convert_uploads_webp.mjs";
@@ -118,12 +120,12 @@ function safeLocalStylesheetUrl(value, sourceUrl, sourceLocalPath, localByUrl) {
 export function rewriteCss(text, sourceUrl, sourceLocalPath, localByUrl) {
   const rewrite = value => safeLocalStylesheetUrl(value, sourceUrl, sourceLocalPath, localByUrl);
   return text
-    .replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi, (whole, doubleQuoted, singleQuoted, unquoted) => {
+    .replace(new RegExp(cssUrlPattern, "gi"), (whole, doubleQuoted, singleQuoted, unquoted) => {
       const value = (doubleQuoted ?? singleQuoted ?? unquoted).trim();
       const resolved = rewrite(value);
       return resolved === value ? whole : `url("${resolved.replace(/"/g, "%22")}")`;
     })
-    .replace(/(@import\s+)(["'])([^"']+)\2/gi, (whole, prefix, quote, value) => {
+    .replace(new RegExp(cssQuotedImportPattern, "gi"), (whole, prefix, quote, value) => {
       const resolved = rewrite(value);
       return resolved === value ? whole : `${prefix}${quote}${resolved}${quote}`;
     });
@@ -144,6 +146,7 @@ async function readCssAssetTable(file) {
 
 async function run(args) {
   const pageUrl = parseArgs(args);
+  const rewriteImages = createArchivedImageRewriter(await loadArchivedImages(root));
   const listedPages = new Set((await readFile(path.join(root, "gov-ca-gov-links.txt"), "utf8"))
     .split(/\r?\n/).filter(Boolean));
   if (!listedPages.has(pageUrl)) throw new Error(`Page is not in gov-ca-gov-links.txt: ${pageUrl}`);
@@ -153,7 +156,7 @@ async function run(args) {
   let startingStylesheets;
   try {
     const page = await browser.newPage();
-    const references = await page.evaluate(extractDocumentReferences, { html, sourceUrl: pageUrl });
+    const references = await page.evaluate(extractDocumentReferences, { html, sourceUrl: pageUrl, cssUrlPattern });
     startingStylesheets = [...new Set(references.stylesheets.map(url => canonicalGovUrl(url, pageUrl))
       .filter(isGovCss))].sort();
   } finally {
@@ -184,6 +187,9 @@ async function run(args) {
     }
   }
 
+  const tablePath = path.join(root, "gov-ca-gov-data", "gov-ca-gov-css-assets.json");
+  const table = await readCssAssetTable(tablePath);
+  const bySource = new Map(table.stylesheets.map(item => [item.sourceUrl, item]));
   const byPath = new Map();
   for (const item of downloaded.values()) {
     const pathname = new URL(item.sourceUrl).pathname;
@@ -196,7 +202,11 @@ async function run(args) {
     if (byPath.get(url.pathname).size > 1) {
       localPath = localPath.replace(/\.css$/i, `.${item.sha256.slice(0, 12)}.css`);
     }
-    item.localPath = localPath;
+    const existing = bySource.get(item.sourceUrl);
+    if (existing && existing.sourceSha256 !== item.sha256) {
+      throw new Error(`Existing CSS source changed for ${item.sourceUrl}`);
+    }
+    item.localPath = existing?.localPath || localPath;
     item.originalPath = `gov-ca-gov-captures/assets/css/${item.sha256}.css`;
   }
 
@@ -207,9 +217,9 @@ async function run(args) {
   for (const item of downloaded.values()) {
     const originalFile = path.join(root, item.originalPath);
     const outputFile = path.join(root, "docs", item.localPath);
-    const rewritten = Buffer.from(processDisplayCss(
+    const rewritten = Buffer.from(rewriteImages(processDisplayCss(
       rewriteCss(item.text, item.sourceUrl, item.localPath, localByUrl), item.sourceUrl,
-      new Set((webpReport.images || []).map(image => image.path))).text);
+      new Set((webpReport.images || []).map(image => image.path))).text));
     await writeUnchanged(originalFile, item.bytes);
     await writeUnchanged(outputFile, rewritten);
     totalBytes += item.bytes.length;
@@ -223,9 +233,6 @@ async function run(args) {
     });
   }
 
-  const tablePath = path.join(root, "gov-ca-gov-data", "gov-ca-gov-css-assets.json");
-  const table = await readCssAssetTable(tablePath);
-  const bySource = new Map(table.stylesheets.map(item => [item.sourceUrl, item]));
   for (const item of stylesheets) {
     const existing = bySource.get(item.sourceUrl);
     if (existing && (existing.localPath !== item.localPath || existing.sourceSha256 !== item.sourceSha256)) {
@@ -239,7 +246,7 @@ async function run(args) {
   const assetFile = path.join(root, "gov-ca-gov-external-assets.txt");
   const assets = new Set((await readFile(assetFile, "utf8")).split(/\r?\n/).filter(Boolean));
   for (const item of downloaded.values()) assets.delete(item.sourceUrl);
-  for (const url of externalAssets) assets.add(url);
+  for (const url of externalAssets) if (rewriteImages(url) === url) assets.add(url);
   await writeFile(assetFile, `${[...assets].sort().join("\n")}\n`);
 
   console.log(JSON.stringify({

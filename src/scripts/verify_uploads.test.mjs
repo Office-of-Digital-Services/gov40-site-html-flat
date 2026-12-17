@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, readdir, rm, unlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { chromium } from "playwright-core";
+import { cssUrlPattern } from "./css_patterns.mjs";
 import { cssReferences, extractDocumentReferences, run, uploadPath } from "./verify_uploads.mjs";
 
 test("maps upload URLs without losing filename encoding or allowing separators", () => {
@@ -24,6 +25,7 @@ test("finds responsive, lazy, document and inline CSS references", async t => {
   const page = await browser.newPage();
   const result = await page.evaluate(extractDocumentReferences, {
     sourceUrl: "https://www.gov.ca.gov/example/",
+    cssUrlPattern,
     html: `<meta property="og:image" content="/wp-content/uploads/social.jpg">
       <img src="/wp-content/uploads/a.jpg" srcset="/wp-content/uploads/a-150x150.jpg 150w, /wp-content/uploads/a.jpg?resize=300,200 300w" data-lazy-src="/wp-content/uploads/lazy.png">
       <a href="/wp-content/uploads/document.pdf">Document</a>
@@ -47,6 +49,13 @@ test("resolves stylesheet references against the stylesheet URL", () => {
   ]);
 });
 
+test("ignores data URLs with escaped quotes while finding other CSS references", () => {
+  const css = String.raw`.icon{background:url("data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\"/>")} .image{background:url("/wp-content/uploads/a.jpg")}`;
+  assert.deepEqual(cssReferences(css, "https://www.gov.ca.gov/style.css"), [
+    { url: "https://www.gov.ca.gov/wp-content/uploads/a.jpg", imported: false },
+  ]);
+});
+
 test("verifies archive binaries without copying them or creating staging folders", async t => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "verify-archive-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
@@ -64,15 +73,52 @@ test("verifies archive binaries without copying them or creating staging folders
   const inventoryFile = path.join(dir, "inventory.txt");
   await writeFile(inventoryFile, "");
   const output = path.join(dir, "results.json");
-  await run({ site, uploads, output, inventoryFile });
+  await writeFile(output, JSON.stringify({
+    recoveredUploads: [{ path: "old.pdf", sha256: "historical" }],
+    staleAfterWebpBatch: { reason: "outdated" },
+  }));
+  await run({ site, uploads, output, inventoryFile, cssMappings: [] });
   const report = JSON.parse(await readFile(output, "utf8"));
   assert.equal(report.uploadsRoot, uploads);
   assert.deepEqual(report.matched.map(item => item.path), ["background.png", "photo.jpg.webp", "style.css"]);
   assert.equal(report.matched.find(item => item.path === "photo.jpg.webp").sha256,
     createHash("sha256").update(image).digest("hex"));
+  assert.deepEqual(report.recoveredUploads, [{ path: "old.pdf", sha256: "historical" }]);
+  assert.equal(report.staleAfterWebpBatch, undefined);
   assert.deepEqual(report.missing.map(item => item.path), ["missing.png"]);
   assert.deepEqual(await readdir(uploads), ["background.png", "photo.jpg.webp", "style.css"]);
   assert.deepEqual(await readFile(path.join(uploads, "photo.jpg.webp")), image);
   assert.ok(!(await readdir(dir)).includes("imagework"));
   await assert.rejects(run({ site, uploads: path.join(dir, "absent"), output, inventoryFile }), { code: "ENOENT" });
+});
+
+test("follows hash-verified local stylesheets and keeps absolute links external", async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "verify-local-css-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const site = path.join(dir, "docs"), uploads = path.join(dir, "uploads");
+  await mkdir(path.join(site, "css"), { recursive: true });
+  await mkdir(uploads);
+  await writeFile(path.join(site, "index.html"), `<link rel="stylesheet" href="css/site%23name.css?v=1">
+    <link rel="stylesheet" href="https://www.gov.ca.gov/css/site%23name.css?v=1">`);
+  const stylesheets = [
+    { localPath: "css/site#name.css", text: '@import "nested.css";' },
+    { localPath: "css/nested.css", text: 'a{background:url("https://www.gov.ca.gov/wp-content/uploads/photo.jpg")}' },
+  ];
+  for (const sheet of stylesheets) await writeFile(path.join(site, sheet.localPath), sheet.text);
+  await writeFile(path.join(uploads, "photo.jpg"), "image");
+  const inventoryFile = path.join(dir, "inventory.txt"), output = path.join(dir, "report.json");
+  await writeFile(inventoryFile, "");
+  const cssMappings = stylesheets.map(sheet => ({
+    localPath: sheet.localPath, outputSha256: createHash("sha256").update(sheet.text).digest("hex"),
+  }));
+  await run({ site, uploads, output, inventoryFile, cssMappings });
+  const report = JSON.parse(await readFile(output, "utf8"));
+  assert.deepEqual(report.matched.map(item => item.path), ["photo.jpg"]);
+  assert.deepEqual(report.externalStylesheets, ["https://www.gov.ca.gov/css/site%23name.css?v=1"]);
+  assert.deepEqual(report.missingLocalStylesheets, []);
+  await unlink(path.join(site, "css/nested.css"));
+  await run({ site, uploads, output, inventoryFile, cssMappings });
+  assert.deepEqual(JSON.parse(await readFile(output, "utf8")).missingLocalStylesheets, ["css/nested.css"]);
+  await writeFile(path.join(site, "css/nested.css"), "changed");
+  await assert.rejects(run({ site, uploads, output, inventoryFile, cssMappings }), /differs from its recorded hash/);
 });

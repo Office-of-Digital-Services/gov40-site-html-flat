@@ -16,8 +16,9 @@ export const batchByteLimit = 1_000_000_000;
 const validRelativePath = value => typeof value === "string" && !path.isAbsolute(value) &&
   !value.includes("\\") && value.split("/").every(segment => segment && segment !== "." && segment !== "..");
 
-function validateReport(report, year, uploadsRoot, directories) {
-  if (report.version !== 1 || report.year !== year || report.uploadsRoot !== uploadsRoot ||
+function validateReport(report, year, uploadsRoot, directories, allowDifferentRoot = false) {
+  if (report.version !== 1 || report.year !== year || typeof report.uploadsRoot !== "string" ||
+      (!allowDifferentRoot && report.uploadsRoot !== uploadsRoot) ||
       JSON.stringify(report.options) !== JSON.stringify(webpOptions) ||
       JSON.stringify(report.directories || [year]) !== JSON.stringify(directories) ||
       !["converting", "rewriting", "deleting", "complete"].includes(report.phase) ||
@@ -34,6 +35,50 @@ function validateReport(report, year, uploadsRoot, directories) {
   for (const file of [...report.files, ...report.scannedFiles]) {
     if (!["docs", "archive", "deployment"].includes(file.scope) || !validRelativePath(file.path) || !textExtension.test(file.path)) {
       throw new Error(`Invalid batch reference path: ${file.path}`);
+    }
+  }
+}
+
+async function verifyRelocatedBatch(report, workRoot, uploadsRoot) {
+  for (const image of report.images) {
+    if (["writing", "converted", "blocked-references", "deleted", "not-smaller"].includes(image.status) &&
+        !image.sourceSha256) {
+      throw new Error(`Missing recorded original hash: ${image.path}`);
+    }
+    if (image.sourceSha256) {
+      const source = await safeFile(uploadsRoot, image.path);
+      if ((!source && image.status !== "deleted") ||
+          (source && hash(await readFile(source)) !== image.sourceSha256)) {
+        throw new Error(`Relocated original missing or changed: ${image.path}`);
+      }
+    }
+    if (["writing", "converted", "blocked-references", "deleted"].includes(image.status)) {
+      if (!image.webpSha256) throw new Error(`Missing recorded WebP hash: ${image.path}`);
+      const webp = await safeFile(uploadsRoot, `${image.path}.webp`);
+      if ((!webp && image.status !== "writing") ||
+          (webp && hash(await readFile(webp)) !== image.webpSha256)) {
+        throw new Error(`Relocated WebP missing or changed: ${image.path}`);
+      }
+    }
+  }
+  if (!report.scannedFiles.length) return;
+  const deploymentRoot = path.resolve(uploadsRoot, "../..");
+  const current = await referenceFiles(path.join(workRoot, "docs"), uploadsRoot, deploymentRoot);
+  const expected = new Set(report.scannedFiles.map(file => `${file.scope}/${file.path}`));
+  if (current.length !== expected.size || current.some(file => !expected.has(`${file.scope}/${file.path}`))) {
+    throw new Error("Relocated reference files differ from the checkpoint.");
+  }
+  const changed = new Map(report.files.map(file => [`${file.scope}/${file.path}`, file]));
+  for (const file of report.scannedFiles) {
+    const root = file.scope === "docs" ? path.join(workRoot, "docs") :
+      file.scope === "deployment" ? deploymentRoot : uploadsRoot;
+    const target = await safeFile(root, file.path);
+    if (!target) throw new Error(`Relocated reference file missing: ${file.path}`);
+    const update = changed.get(`${file.scope}/${file.path}`) ||
+      (file.scope === "deployment" ? changed.get(`docs/${file.path}`) : null) ||
+      (file.scope === "archive" ? changed.get(`docs/wp-content/uploads/${file.path}`) : null);
+    if (![file.sha256, update?.beforeSha256, update?.afterSha256].includes(hash(await readFile(target)))) {
+      throw new Error(`Relocated reference file changed: ${file.path}`);
     }
   }
 }
@@ -178,10 +223,25 @@ export function remainingOriginalReferences(text, images) {
   const escaped = [...byName.keys()].sort((a, b) => b.length - a.length)
     .map(value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const pattern = new RegExp(`(?<![\\w.-])(?:${escaped.join("|")})(?!\\.webp)`, "gi");
-  const decoded = normalize(text.replace(/(?:%[0-9a-f]{2})+/gi, decodeURIComponent)
+  let ambiguousEncoding = false;
+  const decoded = normalize(text.replace(/(?:%[0-9a-f]{2})+/gi, value => {
+    try {
+      return decodeURIComponent(value);
+    } catch (error) {
+      if (!(error instanceof URIError)) throw error;
+      ambiguousEncoding = true;
+      return Buffer.from(value.replaceAll("%", ""), "hex").toString("utf8");
+    }
+  })
     .replace(/\\u([0-9a-f]{4})/gi, (_, code) => String.fromCharCode(parseInt(code, 16))));
   for (const match of decoded.matchAll(pattern)) {
     for (const original of byName.get(match[0].toLowerCase())) references.add(original);
+  }
+  // Invalid byte sequences may conceal non-ASCII filenames.
+  if (ambiguousEncoding) {
+    for (const image of images) {
+      if (/[^\x00-\x7f]/.test(path.posix.basename(image.path))) references.add(image.path);
+    }
   }
   return [...references];
 }
@@ -231,6 +291,7 @@ async function backupHashes(directories, uploads) {
 export async function runYearBatch(year, {
   nextBatch = false, root: workRoot = root, uploads: uploadsRoot = archiveUploadsRoot,
   maxBatchBytes = batchByteLimit, backups: backupOverride, directories: directoryOverride,
+  rebindUploads = false,
 } = {}) {
   const directories = directoryOverride || (year === "slider-assets" ? ["slider", "slider4"] : [year]);
   if ((!/^\d{4}$/.test(year) && year !== "slider-assets") ||
@@ -263,6 +324,7 @@ export async function runYearBatch(year, {
       `${prefix}-batch-${String(batchNumber).padStart(4, "0")}.json`);
     if (nextBatch) {
       const previous = JSON.parse(await readFile(reportFile, "utf8"));
+      validateReport(previous, year, uploadsRoot, directories, rebindUploads);
       if (previous.phase !== "complete" || previous.status !== "paused-at-limit" ||
           !previous.images.some(image => image.status === "pending")) {
         throw new Error("No completed, paused batch with pending images; resume it without --next-batch.");
@@ -280,6 +342,7 @@ export async function runYearBatch(year, {
           `${prefix}-batch-${String(batchNumber).padStart(4, "0")}.json`)}`,
         selectionPolicy: "display-images-1",
       };
+      if (previous.uploadsRoot !== uploadsRoot) report.previousUploadsRoot = previous.uploadsRoot;
       await writeFile(reportFile, JSON.stringify(report, null, 2) + "\n", { flag: "wx" });
     }
     try {
@@ -307,7 +370,7 @@ export async function runYearBatch(year, {
         }
       }
     }
-    validateReport(report, year, uploadsRoot, directories);
+    validateReport(report, year, uploadsRoot, directories, rebindUploads);
     if (report.status === "paused-at-limit") {
       throw new Error("Batch is paused at its size limit. Commit/push as appropriate, then use --next-batch.");
     }
@@ -330,6 +393,11 @@ export async function runYearBatch(year, {
         (!Number.isSafeInteger(image.newWebpBytes) || image.newWebpBytes < 0)) ||
         report.images.reduce((sum, image) => sum + (image.newWebpBytes || 0), 0) > maxBatchBytes) {
       throw new Error("Invalid or over-limit batch byte accounting; review before resuming.");
+    }
+    if (report.uploadsRoot !== uploadsRoot) {
+      await verifyRelocatedBatch(report, workRoot, uploadsRoot);
+      report.uploadsRootHistory = [...(report.uploadsRootHistory || []), report.uploadsRoot];
+      report.uploadsRoot = uploadsRoot;
     }
     report.pid = process.pid;
     report.status = "running";
@@ -641,11 +709,14 @@ export async function runYearBatch(year, {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const args = process.argv.slice(2);
-  if (![2, 3].includes(args.length) || args[0] !== "--year" || (args.length === 3 && args[2] !== "--next-batch")) {
-    console.error("Usage: npm run webp-year -- --year 2019|slider-assets [--next-batch]");
+  const flags = args.slice(2);
+  if (args.length < 2 || args[0] !== "--year" ||
+      flags.some(flag => !["--next-batch", "--rebind-uploads"].includes(flag)) ||
+      new Set(flags).size !== flags.length) {
+    console.error("Usage: npm run webp-year -- --year 2019|slider-assets [--next-batch] [--rebind-uploads]");
     process.exitCode = 1;
   } else {
-    runYearBatch(args[1], { nextBatch: args.length === 3 }).catch(error => {
+    runYearBatch(args[1], { nextBatch: flags.includes("--next-batch"), rebindUploads: flags.includes("--rebind-uploads") }).catch(error => {
       console.error(error.message);
       process.exitCode = 1;
     });
