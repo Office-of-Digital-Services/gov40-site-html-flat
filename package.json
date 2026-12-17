@@ -8,6 +8,7 @@
     "vendor-assets": "node --expose-gc src/scripts/vendor_gov_assets.mjs",
     "webp": "node src/scripts/convert_uploads_webp.mjs",
     "webp-year": "node src/scripts/process_uploads_webp_year.mjs",
+    "sitemap": "node src/scripts/generate_sitemaps.mjs",
     "sync-archive": "node src/scripts/sync_docs_to_archive.mjs",
     "test": "node --test src/scripts/*.test.mjs"
   },

@@ -205,6 +205,27 @@ The same preview can be started from a terminal:
 python3 -m http.server 8000 --directory docs
 ```
 
+## Generate the sitemap
+
+```sh
+npm run sitemap
+```
+
+The offline generator reads the manifest and verifies each generated HTML
+page's recorded hash. It lists absolute archive URLs in alphabetical order,
+excluding pages marked `noindex` for robots or Googlebot and pages whose
+canonical URL points elsewhere. Pending pages are not included. It does not
+add modification dates or verify deployed URLs.
+
+The output is `docs/sitemap.xml`. If the site exceeds 50,000 URLs or 50 MiB
+per sitemap, the same file becomes an index of numbered sitemaps in `docs/`.
+Generated sitemap files are managed by the command; do not edit them manually.
+If a later run reports stale numbered files, review and remove those files
+from both repositories separately; the archive sync does not prune files.
+After syncing and publishing, advertise
+`https://www.archive.gov.ca.gov/archive/gov40/sitemap.xml` in the archive
+site's `robots.txt` or submit it to search engines.
+
 ## Sync the archive deployment tree
 
 The deployable archive site lives in the sibling repository at
