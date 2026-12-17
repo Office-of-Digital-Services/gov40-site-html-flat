@@ -15,10 +15,9 @@ the rendered HTML pages, separate from the Eleventy source repository.
   pages that have not yet been copied locally, recorded by source URL.
   Some uploads now point to the external archive instead; nested and runtime
   dependencies still need further inspection.
-- `gov-ca-gov-redirects.json` — explicit, confirmed link redirects applied
-  during regeneration; separate from HTTP validation results.
-- `gov-ca-gov-css-assets.json` — Gov.ca.gov stylesheets copied under
-  `docs/wp-content/` and mapped to local links during regeneration.
+- `gov-ca-gov-data/` — generated JSON manifests, redirect and CSS mappings,
+  upload verification, and WebP provenance/checkpoints. These records are
+  separate from the published pages and HTTP validation results.
 - `gov-ca-gov-validation/` — resumable validation results and URL lists grouped
   by HTTP status. `results.json` retains redirect destinations and final
   statuses.
@@ -28,8 +27,6 @@ the rendered HTML pages, separate from the Eleventy source repository.
 - `gov-ca-gov-captures/` — original rendered captures,
   kept separate from the rewritten site. These are not ready-to-serve pages
   and can contain the source site's production tracking code.
-- `gov-ca-gov-manifest.json` — pilot capture and output provenance, verification
-  status, and exceptions; the manifest format is not yet finalized.
 - `src/scripts/flatten_gov_site.mjs` — pilot capture, rewriting, and
   automated verification runner.
 - `src/scripts/validate_gov_links.mjs` — resumable HEAD-request validator.
@@ -160,7 +157,7 @@ media images, and linked documents, and follows locally available upload
 stylesheets. It reads the archive files in place and records their SHA-256
 hashes without copying, modifying or deleting binaries. A missing archive
 uploads directory is an error, not an empty successful scan. The
-`gov-ca-gov-upload-verification.json` report lists
+`gov-ca-gov-data/gov-ca-gov-upload-verification.json` report lists
 source directory, matches, missing files, references only in the existing
 inventory, and stylesheets that could not be inspected locally.
 
@@ -189,7 +186,8 @@ transparency, frame counts and decoding are checked locally. Fully opaque
 alpha channels may be omitted by the WebP encoder. Outputs use
 collision-safe names such as `photo.jpg.webp` in
 `archive/gov40/wp-content/uploads/`. Original captures are untouched.
-`gov-ca-gov-webp.json` records image hashes, sizes and mapping provenance.
+`gov-ca-gov-data/gov-ca-gov-webp.json` records image hashes, sizes and mapping
+provenance.
 Regeneration reapplies display-only mappings to display references; it refuses
 to apply any unaudited older mappings that would rewrite non-display references.
 
@@ -199,11 +197,18 @@ to apply any unaudited older mappings that would rewrite non-display references.
 npm run webp-year -- --year 2019
 ```
 
-This resumable offline batch considers only JPG/JPEG/PNG uploads in the
-archive repository's `archive/gov40/wp-content/uploads/2019/` referenced by
-generated-page images, picture sources, video posters, inline CSS or locally
-available linked stylesheets. Unreferenced or metadata-only files are not
-converted. Apple touch icons, favicons, mask icons, and linked web-manifest
+This resumable offline batch considers only JPG/JPEG/PNG uploads under the
+selected upload folder referenced by generated-page images, picture sources,
+video posters, inline CSS or locally available linked stylesheets. For year
+folders, select a four-digit year such as `2019`. The `slider-assets` group
+selects both `slider/` and `slider4/` in one batch:
+
+```sh
+npm run webp-year -- --year slider-assets
+```
+
+Unreferenced or metadata-only files are not converted. Apple touch icons,
+favicons, mask icons, and linked web-manifest
 icons are protected even if also displayed on the page. A linked manifest
 that cannot be inspected locally stops the batch. CSS and dynamic references
 are heuristic; inaccessible external stylesheets and unexecuted scripts are
@@ -248,7 +253,9 @@ created before these archive-copy safeguards must be reviewed before resuming.
 Icon links, social metadata, downloadable links, scripts, and other non-display
 references are not rewritten. If an image is used both on-page and elsewhere,
 the displayed reference can use WebP while the original is retained for the
-other use. Relative CSS image URLs are resolved against the stylesheet source.
+other use. An `<a href>` is also changed when it points to the same image as a
+nested displayed `<img>`; standalone download links and metadata remain
+unchanged. Relative CSS image URLs are resolved against the stylesheet source.
 Unresolved literal filename references, including references in archive-only
 pages and other local deployment files, prevent deletion of the corresponding
 original.
@@ -256,8 +263,8 @@ Before deleting a successful original, the runner verifies its pinned WebP
 hash, smaller size, unchanged reference files and matching committed blob in
 the archive repository's local `HEAD`. It does not verify a remote backup.
 
-`gov-ca-gov-webp-2019.json` checkpoints conversions, changed-file hashes,
-deletions, errors and exceptions. Re-run the same command to resume.
+`gov-ca-gov-data/gov-ca-gov-webp-2019.json` checkpoints conversions,
+changed-file hashes, deletions, errors and exceptions. Re-run the same command to resume.
 `.gov-ca-gov-webp.lock` prevents concurrent year batches; do not run other
 archive transformations concurrently. After an abrupt termination, inspect the
 lock's PID and remove the lock only after confirming that process has stopped.
@@ -429,8 +436,8 @@ unlisted sources to the allowlist.
 
 For a confirmed redirect from a page link to an asset that should be rewritten
 during regeneration, add an exact `sourceUrl`/`targetUrl` entry to
-`gov-ca-gov-redirects.json`. The runner applies only these explicit mappings;
-HTTP validation results alone do not rewrite links.
+`gov-ca-gov-data/gov-ca-gov-redirects.json`. The runner applies only these
+explicit mappings; HTTP validation results alone do not rewrite links.
 
 Record Gov.ca.gov asset source URLs in `gov-ca-gov-external-assets.txt` for
 eventual copying. Resolve relative asset references against their source

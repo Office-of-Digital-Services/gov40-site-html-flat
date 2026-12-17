@@ -12,7 +12,8 @@ test("rewrites displayed image URLs without changing icons, metadata, links or s
 <link rel="icon" href="/wp-content/uploads/icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:image" content="/wp-content/uploads/photo.jpg">
-<a href="/wp-content/uploads/photo.jpg">Download</a>
+<a href="/wp-content/uploads/photo.jpg"><img src="/wp-content/uploads/photo.jpg"></a>
+<a href="/wp-content/uploads/photo.jpg">Download the original</a>
 <img src="/wp-content/uploads/photo.jpg?x=1&amp;y=2#top"
  srcset="/wp-content/uploads/photo.jpg?resize=1,2 1x, /wp-content/uploads/small.png 2x">
 <picture><source srcset="/wp-content/uploads/small.png 2x"></picture>
@@ -26,7 +27,8 @@ test("rewrites displayed image URLs without changing icons, metadata, links or s
   assert.deepEqual(result.manifests, ["https://www.gov.ca.gov/site.webmanifest"]);
   assert.match(result.text, /apple-touch-icon" href="\/wp-content\/uploads\/icon\.png"/);
   assert.match(result.text, /og:image" content="\/wp-content\/uploads\/photo\.jpg"/);
-  assert.match(result.text, /<a href="\/wp-content\/uploads\/photo\.jpg">/);
+  assert.match(result.text, /<a href="\/wp-content\/uploads\/photo\.jpg\.webp"><img src="\/wp-content\/uploads\/photo\.jpg\.webp"><\/a>/);
+  assert.match(result.text, /<a href="\/wp-content\/uploads\/photo\.jpg">Download the original<\/a>/);
   assert.match(result.text, /src="\/wp-content\/uploads\/photo\.jpg\.webp\?x=1&amp;y=2#top"/);
   assert.match(result.text, /photo\.jpg\.webp\?resize=1,2 1x, \/wp-content\/uploads\/small\.png\.webp 2x/);
   assert.match(result.text, /<script>const url="\/wp-content\/uploads\/photo\.jpg";/);

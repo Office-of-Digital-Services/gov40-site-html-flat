@@ -68,9 +68,9 @@ without addressing and verifying that replay issue. `/feed/` returns RSS.
 
 ## Agent-managed updates
 
-The pilot runner and `gov-ca-gov-manifest.json` record capture and output
-provenance and verification status. See `README.md` for batch commands and
-their limitations. The format is not finalized. The runner records unlisted
+The pilot runner and `gov-ca-gov-data/gov-ca-gov-manifest.json` record capture
+and output provenance and verification status. See `README.md` for batch
+commands and their limitations. The format is not finalized. The runner records unlisted
 links but does not investigate them or add them to the list. Keep existing HTTP
 validation results in `gov-ca-gov-validation/results.json` as the source for
 their recorded status and redirect information. The runner's automated checks

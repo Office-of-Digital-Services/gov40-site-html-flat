@@ -145,7 +145,7 @@ async function sha256(file) {
 export async function run({
   site = path.join(root, "docs"),
   uploads = archiveUploadsRoot,
-  output = path.join(root, "gov-ca-gov-upload-verification.json"),
+  output = path.join(root, "gov-ca-gov-data", "gov-ca-gov-upload-verification.json"),
   inventoryFile = path.join(root, "gov-ca-gov-external-assets.txt"),
 } = {}) {
   if (!(await lstat(uploads)).isDirectory()) throw new Error(`Uploads root is not a directory: ${uploads}`);

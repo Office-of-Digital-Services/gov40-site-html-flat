@@ -273,7 +273,7 @@ export async function main(args) {
   if (!(await lstat(uploads)).isDirectory()) throw new Error(`Uploads root is not a directory: ${uploads}`);
   const cacheRoot = options["--cache-manifest"] ? path.dirname(path.resolve(options["--cache-manifest"])) : root;
   const cache = await loadCache(options["--cache-manifest"], cacheRoot);
-  const previousBytes = await readFile(path.join(root, "gov-ca-gov-upload-verification.json"));
+  const previousBytes = await readFile(path.join(root, "gov-ca-gov-data", "gov-ca-gov-upload-verification.json"));
   const previous = JSON.parse(previousBytes);
   const urls = [...previous.externalStylesheets,
     ...previous.matched.filter(item => /\.css$/i.test(item.path)).flatMap(item => item.urls)];
@@ -287,7 +287,7 @@ export async function main(args) {
       sha256: createHash("sha256").update(item.bytes).digest("hex"),
     })),
     verificationReport: {
-      path: "gov-ca-gov-upload-verification.json",
+      path: "gov-ca-gov-data/gov-ca-gov-upload-verification.json",
       sha256: createHash("sha256").update(previousBytes).digest("hex"),
       generatedAt: previous.generatedAt,
       missing: previous.missing,

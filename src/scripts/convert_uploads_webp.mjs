@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { uploadPath } from "./verify_uploads.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const reportFile = path.join(root, "gov-ca-gov-webp.json");
+const reportFile = path.join(root, "gov-ca-gov-data", "gov-ca-gov-webp.json");
 export const webpOptions = {
   quality: 50,
   effort: 6,

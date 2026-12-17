@@ -31,6 +31,25 @@ function mapSrcset(value, base, paths, found) {
   return output;
 }
 
+function nestedImagePaths(node, base) {
+  const found = new Set();
+  const walk = current => {
+    if (current.tagName === "img") {
+      const attrs = new Map((current.attrs || []).map(attr => [attr.name, attr.value]));
+      for (const name of ["src", "data-src", "data-lazy-src"]) {
+        const item = uploadPath((attrs.get(name) || "").replaceAll("&amp;", "&"), base);
+        if (item && /\.(?:jpe?g|png)$/i.test(item.path)) found.add(item.path);
+      }
+      for (const name of ["srcset", "data-srcset"]) {
+        if (attrs.has(name)) mapSrcset(attrs.get(name), base, new Set(), found);
+      }
+    }
+    for (const child of current.childNodes || []) walk(child);
+  };
+  walk(node);
+  return found;
+}
+
 export function processDisplayCss(text, base, paths = new Set()) {
   const found = new Set();
   const rewritten = text.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi,
@@ -85,6 +104,11 @@ export function processDisplayHtml(html, sourceUrl, paths = new Set()) {
       for (const attr of ["srcset", "data-srcset"]) replaceAttr(attr, set);
     }
     if (tag === "video") replaceAttr("poster", single);
+    if (tag === "a" && attrs.has("href")) {
+      const linked = mapValue(attrs.get("href"), sourceUrl, paths);
+      const displayed = nestedImagePaths(node, sourceUrl);
+      if (linked.path && displayed.has(linked.path)) replaceAttr("href", single);
+    }
     replaceAttr("style", css);
     if (tag === "style" && node.sourceCodeLocation?.startTag && node.sourceCodeLocation?.endTag) {
       const start = node.sourceCodeLocation.startTag.endOffset, end = node.sourceCodeLocation.endTag.startOffset;
