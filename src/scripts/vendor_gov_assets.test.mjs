@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { AssetResponseError, canonicalAssetUrl, discoverHtmlAssets, removeWpformsAnalytics, rewriteHtmlAssets, runGovAssetsBatch } from "./vendor_gov_assets.mjs";
+import { createHash } from "node:crypto";
+import { AssetResponseError, canonicalAssetUrl, discoverHtmlAssets, removeWpformsAnalytics, rewriteHtmlAssets, runGovAssetsBatch, updateFailureStatus } from "./vendor_gov_assets.mjs";
 
 test("discovers Gov and archive JS/CSS links but leaves third-party references alone", () => {
   const html = `<base href="https://www.gov.ca.gov/news/"><link rel="stylesheet" href="//gov.ca.gov/wp-content/theme.css?v=1">
@@ -49,6 +50,28 @@ test("removes only the confirmed Gov WPForms analytics scripts", () => {
   assert.doesNotMatch(result.html, /www\.gov\.ca\.gov\/wp-content\/plugins\/wpforms\/assets\/pro/);
   assert.match(result.html, /example\.com/);
   assert.match(result.html, /wpforms\.min\.js/);
+});
+
+test("classifies historical failures without masking missing or changed copies", async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "vendor-failure-status-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const site = path.join(dir, "docs"), archive = path.join(dir, "archive");
+  await mkdir(site);
+  await mkdir(archive);
+  await writeFile(path.join(site, "a.css"), "good");
+  await writeFile(path.join(archive, "a.css"), "changed");
+  const record = { localPath: "a.css", outputSha256: createHash("sha256").update("good").digest("hex") };
+  const report = { failures: [{ url: "a" }, { url: "a" }, { url: "b" }], unavailable: [{ url: "b" }] };
+  await updateFailureStatus(report, new Map([["a", record]]), site, archive);
+  assert.deepEqual(report.currentFailures, ["a"]);
+  assert.deepEqual(report.inactiveFailures, [{ url: "b", disposition: "unavailable" }]);
+  assert.equal(report.failures.length, 3);
+  await writeFile(path.join(archive, "a.css"), "good");
+  await updateFailureStatus(report, new Map([["a", record]]), site, archive);
+  assert.deepEqual(report.currentFailures, []);
+  assert.deepEqual(report.inactiveFailures, [
+    { url: "a", disposition: "localized" }, { url: "b", disposition: "unavailable" },
+  ]);
 });
 
 test("captures CSS dependency trees and JS in repeatable batches and mirrors relative links", async t => {
@@ -175,6 +198,22 @@ test("records HTTP 429 and stops before writing partial output", async t => {
   ));
   assert.equal(report.failures[0].status, 429);
   assert.equal(report.failures[0].url, "https://www.gov.ca.gov/wp-content/plugins/limited.js");
+  assert.deepEqual(report.currentFailures, ["https://www.gov.ca.gov/wp-content/plugins/limited.js"]);
   assert.equal(await readFile(path.join(site, pagePath), "utf8"), html);
   assert.equal(await readFile(path.join(archive, pagePath), "utf8"), html);
+
+  const resumed = await runGovAssetsBatch({
+    workRoot, site, archive, limit: 1,
+    fetchRemote: async () => Buffer.from("window.loaded = true;"),
+    webpImages: new Set(),
+  });
+  assert.equal(resumed.failedAssets, 0);
+  const updated = JSON.parse(await readFile(
+    path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-assets-report.json"), "utf8",
+  ));
+  assert.equal(updated.failures.length, 1);
+  assert.deepEqual(updated.currentFailures, []);
+  assert.deepEqual(updated.inactiveFailures, [{
+    url: "https://www.gov.ca.gov/wp-content/plugins/limited.js", disposition: "localized",
+  }]);
 });

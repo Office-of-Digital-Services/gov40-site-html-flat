@@ -1,0 +1,57 @@
+# Flattening rules
+
+`gov-ca-gov-links.txt` is the allowlist for rewriting Gov.ca.gov page links.
+List membership decides whether a link becomes local, even when that page has
+not yet been captured; links may therefore point to pages that will be added
+later.
+
+- Rewrite listed page links in `<a href>` only. Do not make asset references
+  such as stylesheet, script, image, or font URLs local until they are copied.
+- Match `gov.ca.gov` and `www.gov.ca.gov` URLs by path, treating HTTP and HTTPS
+  as the same site and ignoring query strings and fragments for the lookup.
+  If an extensionless path has no trailing slash and is not an exact match,
+  also try it with a trailing slash. Paths with a file extension are not
+  changed for matching.
+- Normalize Gov.ca.gov URLs that remain absolute to `https://www.gov.ca.gov`.
+  This also applies to asset URLs and URL-valued metadata; preserve their paths,
+  query strings, and fragments, except for protocol-relative `href` values.
+  Listed page links still become local routes.
+- Replace the exact `https://www.gov.ca.gov/wp-content/uploads/` prefix in
+  generated output with `https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/`.
+  This replacement does not verify that the archive target exists.
+- Use HTTPS for links and other URL references to `ca.gov` and its subdomains,
+  retaining their hostnames, paths, query strings, and fragments except for the
+  Gov.ca.gov canonicalization above. Preserve protocol-relative `href` values;
+  other protocol-relative references are converted.
+- For a listed page, use a relative route to the matching page under
+  `docs/`. Map `/` to `index.html` and `/section/page/` to
+  `section/page/index.html`; omit `index.html` from links. Preserve the
+  original query string and fragment in the rewritten link.
+- If a Gov.ca.gov page link is not in the list, keep it as an absolute URL on
+  `https://www.gov.ca.gov`, or preserve its protocol-relative `href`. This
+  includes redirect sources removed from the list; the validator's redirect
+  results do not implicitly add rewrite rules.
+- Leave links to non-California domains and non-HTTP schemes unchanged.
+- Divi AJAX pagination controls become ordinary links; their query strings and
+  fragments are preserved.
+
+When flattening reveals an unlisted Gov.ca.gov HTML page, check the redirect
+records in `gov-ca-gov-validation/results.json` and investigate its final
+target. Add confirmed new pages to the sorted, deduplicated page list; retain
+the redirect records for future checks. Redirect records alone do not add
+unlisted sources to the allowlist.
+
+For a confirmed redirect from a page link to an asset that should be rewritten
+during regeneration, add an exact `sourceUrl`/`targetUrl` entry to
+`gov-ca-gov-data/gov-ca-gov-redirects.json`. The runner applies only these
+explicit mappings; HTTP validation results alone do not rewrite links.
+
+Record Gov.ca.gov asset source URLs in `gov-ca-gov-external-assets.txt` for
+eventual copying. Resolve relative asset references against their source
+document or stylesheet URL; apply the upload prefix replacement above and
+preserve queries and fragments. This includes linked documents, `srcset`, and
+CSS `url()` references. Keep original captures unchanged.
+
+Keep original rendered captures separate from rewritten output so rewriting
+can be repeated without losing the source. The batch runner is a pilot rather
+than a general-purpose exporter.

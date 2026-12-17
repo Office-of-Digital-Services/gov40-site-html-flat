@@ -1,4 +1,5 @@
 import path from "node:path";
+import { cssQuotedImportPattern, cssUrlPattern } from "./css_patterns.mjs";
 
 export const transformationVersion = "pilot-17";
 
@@ -57,7 +58,8 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
   });
 
   const result = await page.evaluate(({ html, sourceUrl, allowedPaths, linkRedirects,
-    localStylesheets, localScripts, coreScript, manualScript, wpformsAnalyticsPaths }) => {
+    localStylesheets, localScripts, coreScript, manualScript, wpformsAnalyticsPaths,
+    cssUrlPattern, cssQuotedImportPattern }) => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const originalBase = doc.querySelector("base[href]");
     if (originalBase?.hasAttribute("target")) {
@@ -324,13 +326,13 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
       }
     }
 
-    const rewriteCss = value => value.replace(/url\(\s*(?:"((?:\\[\s\S]|[^"\\])*)"|'((?:\\[\s\S]|[^'\\])*)'|((?:\\[\s\S]|[^)])*))\s*\)/gi,
+    const rewriteCss = value => value.replace(new RegExp(cssUrlPattern, "gi"),
       (whole, doubleQuoted, singleQuoted, unquoted) => {
         const url = (doubleQuoted ?? singleQuoted ?? unquoted).trim();
         if (!url || url.startsWith("#") || url.startsWith("data:")) return whole;
         const resolved = assetUrl(url);
         return resolved === url ? whole : `url("${resolved.replace(/"/g, "%22")}")`;
-      }).replace(/(@import\s+)(["'])([^"']+)\2/gi, (whole, prefix, quote, url) => {
+      }).replace(new RegExp(cssQuotedImportPattern, "gi"), (whole, prefix, quote, url) => {
         const resolved = assetUrl(url);
         return resolved === url ? whole : `${prefix}${quote}${resolved}${quote}`;
       });
@@ -446,7 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }, { html, sourceUrl, allowedPaths, linkRedirects,
     localStylesheets: localStylesheetEntries, localScripts: localScriptEntries,
-    wpformsAnalyticsPaths,
+    wpformsAnalyticsPaths, cssUrlPattern, cssQuotedImportPattern,
     coreScript: localScript("caweb-core.min.js"),
     manualScript: localScript("gov-manual.js") });
   result.html = rewriteUploadUrls(result.html);

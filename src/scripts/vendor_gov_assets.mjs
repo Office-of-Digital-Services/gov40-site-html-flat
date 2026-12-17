@@ -30,6 +30,30 @@ function hash(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
+export async function updateFailureStatus(report, recordsByUrl, site, archive) {
+  const unavailable = new Set(report.unavailable.map(item => item.url));
+  const current = [], inactive = [];
+  for (const url of new Set(report.failures.map(item => item.url))) {
+    const record = recordsByUrl.get(url);
+    let localized = Boolean(record?.outputSha256);
+    if (localized) {
+      for (const base of [site, archive]) {
+        try {
+          if (hash(await readFile(path.join(base, record.localPath))) !== record.outputSha256) localized = false;
+        } catch (error) {
+          if (error.code !== "ENOENT") throw error;
+          localized = false;
+        }
+      }
+    }
+    if (localized) inactive.push({ url, disposition: "localized" });
+    else if (unavailable.has(url)) inactive.push({ url, disposition: "unavailable" });
+    else current.push(url);
+  }
+  report.currentFailures = current;
+  report.inactiveFailures = inactive;
+}
+
 function collectIfHeapHigh() {
   if (globalThis.gc && process.memoryUsage().heapUsed > 768 * 1024 * 1024) globalThis.gc();
 }
@@ -575,6 +599,7 @@ export async function runGovAssetsBatch({
           reason: error.message,
           failedAt: new Date().toISOString(),
         });
+        await updateFailureStatus(batchReport, existingRecordsByUrl, site, archive);
         await writeAtomic(batchReportFile, `${JSON.stringify(batchReport, null, 2)}\n`);
         throw error;
       }
@@ -807,6 +832,10 @@ export async function runGovAssetsBatch({
         `${JSON.stringify(manifest, null, 2)}\n`);
     }
     for (const item of newlyUnavailable.values()) batchReport.unavailable.push(item);
+    await updateFailureStatus(batchReport, new Map([
+      ...cssTable.stylesheets.map(record => [record.sourceUrl, record]),
+      ...scriptTable.scripts.map(record => [record.sourceUrl, record]),
+    ]), site, archive);
     const result = {
       pagesScanned: assetInventory.pagesScanned,
       directAssetsFound: assetInventory.assets.length,
@@ -819,7 +848,7 @@ export async function runGovAssetsBatch({
       pagesRelinked: pageUpdates.length,
       remainingDirectAssets: pending.length - selected.length,
       unresolvedAssets: batchReport.unavailable.length,
-      failedAssets: batchReport.failures.length,
+      failedAssets: batchReport.currentFailures.length,
       externalGovDependenciesRecorded: externalAssets.size,
     };
     batchReport.batches.push({ ...result, completedAt: new Date().toISOString() });

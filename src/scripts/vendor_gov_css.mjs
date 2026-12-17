@@ -6,6 +6,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { cssQuotedImportPattern, cssUrlPattern } from "./css_patterns.mjs";
 import { cssReferences, extractDocumentReferences } from "./verify_uploads.mjs";
 import { outputPathForUrl, rewriteUploadUrls } from "./flatten_gov_transform.mjs";
 import { loadWebpReport } from "./convert_uploads_webp.mjs";
@@ -118,12 +119,12 @@ function safeLocalStylesheetUrl(value, sourceUrl, sourceLocalPath, localByUrl) {
 export function rewriteCss(text, sourceUrl, sourceLocalPath, localByUrl) {
   const rewrite = value => safeLocalStylesheetUrl(value, sourceUrl, sourceLocalPath, localByUrl);
   return text
-    .replace(/url\(\s*(?:"((?:\\[\s\S]|[^"\\])*)"|'((?:\\[\s\S]|[^'\\])*)'|((?:\\[\s\S]|[^)])*))\s*\)/gi, (whole, doubleQuoted, singleQuoted, unquoted) => {
+    .replace(new RegExp(cssUrlPattern, "gi"), (whole, doubleQuoted, singleQuoted, unquoted) => {
       const value = (doubleQuoted ?? singleQuoted ?? unquoted).trim();
       const resolved = rewrite(value);
       return resolved === value ? whole : `url("${resolved.replace(/"/g, "%22")}")`;
     })
-    .replace(/(@import\s+)(["'])([^"']+)\2/gi, (whole, prefix, quote, value) => {
+    .replace(new RegExp(cssQuotedImportPattern, "gi"), (whole, prefix, quote, value) => {
       const resolved = rewrite(value);
       return resolved === value ? whole : `${prefix}${quote}${resolved}${quote}`;
     });
@@ -153,7 +154,7 @@ async function run(args) {
   let startingStylesheets;
   try {
     const page = await browser.newPage();
-    const references = await page.evaluate(extractDocumentReferences, { html, sourceUrl: pageUrl });
+    const references = await page.evaluate(extractDocumentReferences, { html, sourceUrl: pageUrl, cssUrlPattern });
     startingStylesheets = [...new Set(references.stylesheets.map(url => canonicalGovUrl(url, pageUrl))
       .filter(isGovCss))].sort();
   } finally {

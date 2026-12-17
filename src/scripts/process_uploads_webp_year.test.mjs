@@ -78,7 +78,34 @@ test("deletes only backed-up originals with intact smaller WebPs", async t => {
   await assert.rejects(runYearBatch("../2019"), /four-digit/);
 });
 
-for (const scenario of ["exact-limit", "would-exceed", "single-over-remaining", "resume-reservation", "archive-conflict", "archive-missing",
+test("refuses to relocate an unfinished checkpoint when a scanned archive file changed", async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "webp-rebind-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const uploads = path.join(dir, "archive/wp-content/uploads");
+  await mkdir(path.join(uploads, "2019"), { recursive: true });
+  await mkdir(path.join(dir, "docs"));
+  await mkdir(path.join(dir, "gov-ca-gov-data"));
+  const html = "<p>recorded</p>", digest = value => createHash("sha256").update(value).digest("hex");
+  await writeFile(path.join(dir, "docs/index.html"), html);
+  await writeFile(path.join(dir, "archive/index.html"), "<p>changed</p>");
+  const report = {
+    version: 1, year: "2019", uploadsRoot: "/old/archive/uploads", options: webpOptions,
+    maxBatchBytes: 100, phase: "rewriting", status: "failed", selectionPolicy: "display-images-1",
+    images: [], files: [], metadata: {},
+    scannedFiles: [
+      { scope: "docs", path: "index.html", sha256: digest(html) },
+      { scope: "deployment", path: "index.html", sha256: digest(html) },
+    ],
+  };
+  const file = metadataFile(dir, "gov-ca-gov-webp-2019.json");
+  await writeFile(file, JSON.stringify(report));
+  await assert.rejects(runYearBatch("2019", {
+    root: dir, uploads, maxBatchBytes: 100, backups: new Map(), rebindUploads: true,
+  }), /Relocated reference file changed/);
+  assert.deepEqual(JSON.parse(await readFile(file, "utf8")), report);
+});
+
+for (const scenario of ["exact-limit", "would-exceed", "single-over-remaining", "resume-reservation", "resume-relocated", "archive-conflict", "archive-missing",
   "upload-css-conflict", "archive-only"]) {
 test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "webp-year-batch-"));
@@ -137,7 +164,7 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
   await writeFile(metadataFile(dir, "gov-ca-gov-upload-verification.json"), "{}");
   const maxBatchBytes = webp.length + (scenario === "would-exceed" ? 1 : scenario === "single-over-remaining" ? -1 : 0);
   const options = { root: dir, uploads, backups, maxBatchBytes };
-  if (scenario === "resume-reservation") {
+  if (["resume-reservation", "resume-relocated"].includes(scenario)) {
     await writeFile(path.join(uploads, "2019/b.png.webp"), webp);
     const details = {
       sourceSha256: createHash("sha256").update(png).digest("hex"),
@@ -145,7 +172,7 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
       sourceBytes: png.length, webpBytes: webp.length, backupBlobHash: blob,
     };
     await writeFile(metadataFile(dir, "gov-ca-gov-webp-2019.json"), JSON.stringify({
-      version: 1, year: "2019", uploadsRoot: uploads, options: webpOptions, maxBatchBytes,
+      version: 1, year: "2019", uploadsRoot: scenario === "resume-relocated" ? "/old/archive/uploads" : uploads, options: webpOptions, maxBatchBytes,
       selectionPolicy: "display-images-1",
       displaySelection: { paths: ["2019/a.png", "2019/b.png", "2019/c.png", "2019/icon.png"],
         icons: ["2019/icon.png"], unresolvedStylesheets: [] },
@@ -173,9 +200,19 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
     }
     await writeFile(path.join(dir, "archive/index.html"), html);
   }
-  await runYearBatch("2019", options);
+  if (scenario === "resume-relocated") {
+    await assert.rejects(runYearBatch("2019", options), /Batch report or options differ/);
+    await writeFile(path.join(uploads, "2019/b.png.webp"), "different");
+    await assert.rejects(runYearBatch("2019", { ...options, rebindUploads: true }), /Relocated WebP missing or changed/);
+    await writeFile(path.join(uploads, "2019/b.png.webp"), webp);
+  }
+  await runYearBatch("2019", { ...options, rebindUploads: scenario === "resume-relocated" });
   const first = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp-2019.json")));
   assert.equal(first.status, "paused-at-limit");
+  if (scenario === "resume-relocated") {
+    assert.equal(first.uploadsRoot, uploads);
+    assert.deepEqual(first.uploadsRootHistory, ["/old/archive/uploads"]);
+  }
   if (scenario === "single-over-remaining") {
     assert.equal(first.summary.newWebpBytes, 0);
     assert.equal(first.summary.pending, 2);
@@ -225,8 +262,15 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
   }
   await assert.rejects(runYearBatch("2019", options), /--next-batch/);
   assert.equal(JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp-2019.json"))).status, "paused-at-limit");
-  await runYearBatch("2019", { ...options, nextBatch: true });
+  if (scenario === "resume-relocated") {
+    const checkpoint = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp-2019.json")));
+    checkpoint.uploadsRoot = "/old/archive/uploads";
+    await writeFile(metadataFile(dir, "gov-ca-gov-webp-2019.json"), JSON.stringify(checkpoint));
+    await assert.rejects(runYearBatch("2019", { ...options, nextBatch: true }), /Batch report or options differ/);
+  }
+  await runYearBatch("2019", { ...options, nextBatch: true, rebindUploads: scenario === "resume-relocated" });
   const second = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp-2019-batch-0002.json")));
+  if (scenario === "resume-relocated") assert.equal(second.previousUploadsRoot, "/old/archive/uploads");
   assert.equal(second.status, scenario === "archive-only" ? "completed-with-exceptions" : "completed");
   assert.equal(second.summary.newWebpBytes, webp.length);
   assert.equal(second.summary.pending, 0);

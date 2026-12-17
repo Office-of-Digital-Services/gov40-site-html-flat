@@ -2892,5 +2892,12 @@
       "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101347/et-core-unified-deferred-101347.min.css?ver=1796952891: 429 text/html; charset=UTF-8 https://www.gov.ca.gov/wp-content/et-cache/3/1/101347/et-core-unified-deferred-101347.min.css?ver=1796952891",
       "failedAt": "2026-12-17T17:52:14.687Z"
     }
+  ],
+  "currentFailures": [],
+  "inactiveFailures": [
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101347/et-core-unified-deferred-101347.min.css?ver=1796952891",
+      "disposition": "localized"
+    }
   ]
 }

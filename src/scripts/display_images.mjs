@@ -1,4 +1,5 @@
 import { parse } from "parse5";
+import { cssUrlPattern } from "./css_patterns.mjs";
 import { uploadPath } from "./verify_uploads.mjs";
 
 function mapValue(value, base, paths) {
@@ -52,7 +53,7 @@ function nestedImagePaths(node, base) {
 
 export function processDisplayCss(text, base, paths = new Set()) {
   const found = new Set();
-  const rewritten = text.replace(/url\(\s*(?:"((?:\\[\s\S]|[^"\\])*)"|'((?:\\[\s\S]|[^'\\])*)'|((?:\\[\s\S]|[^)])*))\s*\)/gi,
+  const rewritten = text.replace(new RegExp(cssUrlPattern, "gi"),
     (whole, double, single, bare) => {
       const value = (double ?? single ?? bare).trim();
       if (!value || value.startsWith("#") || value.startsWith("data:")) return whole;
