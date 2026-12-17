@@ -115,6 +115,7 @@ references remain unchanged. Conversion failures are recorded and originals
 are kept. Existing WebP files are never recompressed or overwritten with
 different bytes. PDF, SVG, GIF, existing WebP and other upload types are not
 deleted.
+Never convert animated GIFs into WebP.
 
 The runner updates display references in generated HTML and local CSS only.
 For each changed file in `docs/`, it also updates the matching HTML or CSS

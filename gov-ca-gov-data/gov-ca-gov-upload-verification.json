@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T22:55:27.327Z",
+  "generatedAt": "2026-12-17T23:19:48.266Z",
   "uploadsRoot": "/Users/cartermedlin/Documents/GitHub.nosync/archive-gov-ca-gov-site/archive/gov40/wp-content/uploads",
   "scope": "Static references in generated HTML, hash-verified mapped local stylesheets, and locally available upload stylesheets; not a complete runtime or external stylesheet audit.",
   "pagesScanned": 6058,
-  "matchedCount": 12432,
-  "matchedBytes": 4660623626,
+  "matchedCount": 12436,
+  "matchedBytes": 4564103898,
   "missingCount": 21,
   "inventoryOnlyCount": 7894,
   "externalStylesheets": [
@@ -22302,8 +22302,8 @@
       "sources": [
         "docs/2022/03/28/as-western-drought-worsens-governor-newsom-moves-to-bolster-regional-conservation-efforts/index.html"
       ],
-      "bytes": 5865622,
-      "sha256": "06e58e4aa0eb4356bec71b8320820b1586decfb79ec7a32810edb3b9d4ed600b"
+      "bytes": 419307,
+      "sha256": "9ab54c0fbce563d8791ec04de9e1b193a3a95488578b567d7ef8215503e537b6"
     },
     {
       "path": "2022/03/mark-davis.jpg.webp",
@@ -23845,8 +23845,8 @@
         "docs/priorities-and-progress/progress/all-progress/index.html",
         "docs/priorities-and-progress/progress/index.html"
       ],
-      "bytes": 3742396,
-      "sha256": "efe0551712d8f027a47236beb32a01929aed5f7bb99c42fbf8db46e1f367dfaa"
+      "bytes": 184908,
+      "sha256": "f497827333103296a6d1d209c513e8734b33a97945558b2bbe389901c36a7039"
     },
     {
       "path": "2022/08/May-2022-SanFrancisco-EngineExercises-021.jpg",
@@ -25771,8 +25771,8 @@
       "sources": [
         "docs/2023/02/13/governor-newsom-signs-order-to-build-water-resilience-amid-climate-driven-extreme-weather/index.html"
       ],
-      "bytes": 3741361,
-      "sha256": "f3a6b259f6d2c79b9004bb9aa4c99165f35f5d42f7bbf52e08414b6f6ac902c7"
+      "bytes": 272011,
+      "sha256": "30e3e717dc80a4463d9203ecb1775ee37677da2c047e32ffec04ef85cb473ced"
     },
     {
       "path": "2023/02/Gun-Safety-Factsheet.pdf",
@@ -26280,8 +26280,8 @@
       "sources": [
         "docs/2023/03/09/governor-newsom-signs-tribal-state-gaming-compact-3-9-23/index.html"
       ],
-      "bytes": 4065394,
-      "sha256": "f086b49920a39e8eb94a7167b4dcf8e03e991b6de963559eba6af1ec0a356da4"
+      "bytes": 861042,
+      "sha256": "ecc92bf8e291e0241c5307fc8b0a47bfe80891ace7826464b79ca74e56c3a0ff"
     },
     {
       "path": "2023/03/groundwater-eo.png",
@@ -27052,8 +27052,8 @@
         "docs/2023/05/25/governor-newsom-updates-the-roadmap-to-californias-clean-energy-future/index.html",
         "docs/priorities-and-progress/progress/all-progress/index.html"
       ],
-      "bytes": 5409445,
-      "sha256": "72383d2889559c5464a99469a4fe1b9f1b3900f3baaacf4d7b004105a51f8b20"
+      "bytes": 1515441,
+      "sha256": "a2340494805d0a1080abb2719ea00c5b2c83f643c0e70a4b8089b0ce4183f192"
     },
     {
       "path": "2023/05/calenviroscreen-pic.png",
@@ -28850,8 +28850,8 @@
         "docs/2026/09/10/governor-newsom-signs-the-strongest-child-safety-chatbot-and-social-media-laws-in-the-nation/index.html",
         "docs/2026/10/19/governor-newsom-announces-new-tool-to-make-it-easier-to-access-and-find-a-state-job/index.html"
       ],
-      "bytes": 4437328,
-      "sha256": "62b2f985ebde0a397679162aed5b66e1403a1c10a92e636eda6683cdf8886b2e"
+      "bytes": 371069,
+      "sha256": "726442f8233af2bbd1a22df843efec4dd9fd8b769b9fea343e7d6e1df69cb392"
     },
     {
       "path": "2023/09/Brandons-Designs-20.png.webp",
@@ -33161,8 +33161,8 @@
       "sources": [
         "docs/clemency/index.html"
       ],
-      "bytes": 4566008,
-      "sha256": "dd24e293c0e8c4f2b5465d906d8e798519e4650bf79262317276676ba8f6e718"
+      "bytes": 1652502,
+      "sha256": "b15e51e146a8524c3d072d47e81241a8ee0ea7b38a5c7f4665b890c8bc50ea7a"
     },
     {
       "path": "2024/01/Executive-Parole-Report-2023.pdf",
@@ -34172,8 +34172,8 @@
       "sources": [
         "docs/2024/02/07/governor-newsom-requests-presidential-major-disaster-declaration-to-help-san-diego-recover-from-january-storm/index.html"
       ],
-      "bytes": 4124080,
-      "sha256": "6e2359fa9c57648dcca4671fbe7843728e5843da1c133b6f03b27a589a2d0381"
+      "bytes": 123984,
+      "sha256": "c4d07a3f3db93b30c4b288cd811c816b182d8596dc524094f6287a4a85e79347"
     },
     {
       "path": "2024/02/Fed-Climate-Investments-1-480x480.png.webp",
@@ -35279,8 +35279,8 @@
       "sources": [
         "docs/2024/03/01/governor-newsom-announces-10-point-action-plan-to-improve-oaklands-streets/index.html"
       ],
-      "bytes": 4201174,
-      "sha256": "11e5b0ae561dc44efa5e0ce07ba13d50c550e9863979ab104dec4f8dfd7078bb"
+      "bytes": 1621086,
+      "sha256": "c1afd897956b0e262b65a5988bb25e2717d7f8f67b06c6d4aa1b402f12382e2a"
     },
     {
       "path": "2024/03/Plastic-Recycling.1.2-480x480.jpg.webp",
@@ -45749,8 +45749,8 @@
         "docs/2024/06/04/states-law-enforcement-partnership-with-bakersfield-results-in-470-arrests/index.html",
         "docs/2024/07/02/supporting-the-central-valley-chp-partnership-in-bakersfield-results-in-677-arrests/index.html"
       ],
-      "bytes": 3355786,
-      "sha256": "d23b389b06b9d0a3b2a8303bc8e343d964558feaad35c68dbff8c4d7362558af"
+      "bytes": 562930,
+      "sha256": "45c1022a99e08933cbd409ab7edb0bea601db207cb60fac75f4e598dda05688f"
     },
     {
       "path": "2024/05/Cannabis-Enforcement-Update.2.jpg.webp",
@@ -52656,8 +52656,8 @@
         "docs/2024/08/16/governor-newsom-signs-landmark-legislative-package-cracking-down-on-retail-crime-and-property-theft/index.html",
         "docs/2026/09/03/california-prioritized-fighting-organized-retail-theft-those-results-are-paying-off-with-36000-arrests-and-293-million-in-stolen-goods-recovered/index.html"
       ],
-      "bytes": 3446998,
-      "sha256": "bcbb9e4f11e5bf4babf4c54687c069ed712e9016eda467890a9e7e438ba48aa4"
+      "bytes": 179454,
+      "sha256": "3b3dda6aa110028d14d8bfb27faea80d6e8b99d29b07c66dc3120b2c5f5964c4"
     },
     {
       "path": "2024/08/rt1-1280x854.jpeg.webp",
@@ -53427,8 +53427,8 @@
         "docs/2024/09/19/governor-newsom-signs-bipartisan-housing-package-and-launches-prop-1-homekey-initiative/index.html",
         "docs/2024/09/29/governor-newsom-signs-legislation-to-support-californias-veterans/index.html"
       ],
-      "bytes": 3638900,
-      "sha256": "033884291185bb1ae903ccc398ecad2ec4940efe345af9de85ff01ca37a8d4e8"
+      "bytes": 3172356,
+      "sha256": "96b90c4a450576192c77e028fafad6b44737446ee73553784d6f4ebca1bf00fb"
     },
     {
       "path": "2024/09/3-480x600.png.webp",
@@ -74308,8 +74308,8 @@
         "docs/2025/02/13/governor-newsom-cuts-more-red-tape-by-further-streamlining-permitting-laws-to-accelerate-rebuilding-los-angeles/index.html",
         "docs/2026/01/06/governor-newsom-issues-executive-order-expanding-protections-for-survivors-and-support-for-businesses/index.html"
       ],
-      "bytes": 6020321,
-      "sha256": "c7c165047518e99f2b9df08d54ef2028e1d2546e62416de4228aad0f6f8f54f5"
+      "bytes": 419819,
+      "sha256": "836a3ee3430058509d30bc30fdb2d449a74692f016aac932c894288c6c99db0d"
     },
     {
       "path": "2025/02/STATEMENT-ON-NORWALK-2.19.png",
@@ -75654,8 +75654,8 @@
       "sources": [
         "docs/2025/03/03/governor-newsom-orders-return-to-office/index.html"
       ],
-      "bytes": 3856169,
-      "sha256": "95234189100c30fd8591bd3b632db8d6ae3204a94332d21207bc0883160bb09e"
+      "bytes": 196081,
+      "sha256": "9fa274618538062614598f4a23c2461c8c0c4d530eac5edc6c7dc7a4a207b0d2"
     },
     {
       "path": "2025/03/SAFEGUARD-LOCAL-FAITH-COMMUNITIES-AND-NONPROFITS-2048x1152.png",
@@ -136044,8 +136044,8 @@
       "sources": [
         "docs/2026/07/21/governor-newsom-signs-tribal-state-gaming-compact-7-21-26/index.html"
       ],
-      "bytes": 4788170,
-      "sha256": "5eb59cb46a91f71b4ee6fad48dccb77722e0422e93642ec97f3758e3868c699d"
+      "bytes": 2750848,
+      "sha256": "805f05ec969b89c38e37787e12cdc79db7a3ca5d39d0329d5058144d6ac27621"
     },
     {
       "path": "2026/07/sq1125_s38_f443_cc_5K-copy-1280x544.jpg.webp",
@@ -152309,8 +152309,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 5517819,
-      "sha256": "583a018ee20d072c8f9178451d531d3c5d34e51c9dc72731bd79c68fb123d07e"
+      "bytes": 1385335,
+      "sha256": "46322d617e62c8af34593bbfd7ab2819927ec5fd5d5759c7369c696fe349d0f4"
     },
     {
       "path": "2026/10/Vol2_RW.pdf",
@@ -154064,8 +154064,8 @@
         "docs/2026/11/13/from-the-united-nations-climate-summit-governor-newsom-declares-to-the-world-that-americas-climate-fight-is-far-from-over/index.html",
         "docs/2026/12/04/california-deepens-its-climate-cooperation-with-mexico-through-two-new-partnerships/index.html"
       ],
-      "bytes": 4147382,
-      "sha256": "e9aa96413b385f714c8d790aab5266fbb9ade73eefb0274ef3388aaa1db5ea33"
+      "bytes": 578280,
+      "sha256": "6f610d92acae0e3945a45a59966ba1d96fe33569aa1ddeaffebc8cc06ae71780"
     },
     {
       "path": "2026/11/California-sues-Berkshire-Hathaway-subsidiaries-alleging-widespread-gas-price-manipulation-SEO-GFX-v3-300x169.png.webp",
@@ -158011,15 +158011,15 @@
       "sha256": "5a2c70ec80438f22e6164d3bc1e3263623af6eb931c775124283593b21864004"
     },
     {
-      "path": "2026/12/1-480x600.png",
+      "path": "2026/12/1-480x600.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/1-480x600.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/1-480x600.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 412321,
-      "sha256": "ff26826fc0547fe9451b674a63d68cb2aedb4bc95537a20791fdcb90c6735ad9"
+      "bytes": 19726,
+      "sha256": "7fb2492a1a5160280c0896ee13385507b048ba1dc161b331a83686a6be5bad11"
     },
     {
       "path": "2026/12/1-480x631.jpeg.webp",
@@ -158033,15 +158033,15 @@
       "sha256": "a05a9f45e6f4f447128d979f00c4eece56d77470a468d253eca7a4b5f548ef28"
     },
     {
-      "path": "2026/12/1-980x1225.png",
+      "path": "2026/12/1-980x1225.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/1-980x1225.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/1-980x1225.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 1592147,
-      "sha256": "38593be868fdaf99541493c05d2aec3f5c3b82e072ac9ae979b0397c7db49619"
+      "bytes": 67910,
+      "sha256": "a2be819be05acd62cee87850bd359519bcf63903a422bed1488ab016ea19feaf"
     },
     {
       "path": "2026/12/1-980x1288.jpeg.webp",
@@ -158066,48 +158066,48 @@
       "sha256": "47e0113ad8919532d3890ce37c2689cde95feaa4e61ba6b7e0df7f8e8f7ddef9"
     },
     {
-      "path": "2026/12/1.png",
+      "path": "2026/12/1.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/1.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/1.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 2046449,
-      "sha256": "8e5c1cf07bc6c7b40f27cd2c5158d696911d01f45c7b8ac626cb2a26e1000719"
+      "bytes": 101788,
+      "sha256": "c18fb6a92b47f31b9c1e829724ed571344c6b68ce5b73da2f57924c3ce4804d1"
     },
     {
-      "path": "2026/12/2-480x600.png",
+      "path": "2026/12/2-480x600.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2-480x600.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2-480x600.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 405209,
-      "sha256": "9aa3b0a76e466ac12f7d59f83287f3526ef207d4a6e8acb21fbdf1d1cfb533f3"
+      "bytes": 18286,
+      "sha256": "83c8a997aa20a1f784b427b1fc4c6485def66aab2e4dedb211d17b04a3c3f6a7"
     },
     {
-      "path": "2026/12/2-980x1225.png",
+      "path": "2026/12/2-980x1225.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2-980x1225.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2-980x1225.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 1573838,
-      "sha256": "bd66e569db624cec649fdf724da1723eb6a28ad9c6de6a608dd78ceb70f9701c"
+      "bytes": 62504,
+      "sha256": "406a2d19a59880ffca092fb6e4035967cb021e50aa8b8ffa3f74faff9980d9b6"
     },
     {
-      "path": "2026/12/2.png",
+      "path": "2026/12/2.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/2.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 2032899,
-      "sha256": "4d85fa6e8d9f9e77e58d500af49efe0fd2efd18886e18bb91571678565c3521a"
+      "bytes": 93736,
+      "sha256": "72c8d7597a4c18c048dc1dd1c57dacf123d30eeed2faae735d1fcc3b5cb26a3f"
     },
     {
       "path": "2026/12/2021-05-27-Desrae-Ruiz-Hanford-Girder-Facility-copy-1280x960.jpg.webp",
@@ -158235,26 +158235,26 @@
       "sha256": "5bca42668addb2e65ff43cd1032d3e292c39b75e1f2c33b64f91f2d5d469b992"
     },
     {
-      "path": "2026/12/3-480x600.png",
+      "path": "2026/12/3-480x600.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/3-480x600.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/3-480x600.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 413049,
-      "sha256": "f5f3ed86e565c96bc2693bfd8602909425cb7610488db2b2fc941181c01f547d"
+      "bytes": 19628,
+      "sha256": "c527d285c3c42bcbdb43eb918c917b32a09e5c7a5ef9dc5716a9357824390b54"
     },
     {
-      "path": "2026/12/3-980x1225.png",
+      "path": "2026/12/3-980x1225.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/3-980x1225.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/3-980x1225.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 1595251,
-      "sha256": "44e50cfb6294364898e50bfc0a8cb0f78db9fa5c1b7377a63e00756afd447ff3"
+      "bytes": 67814,
+      "sha256": "c8fac35da9eef07ab89b160e75a9028dd63089ec89847cdf75970d7281f04659"
     },
     {
       "path": "2026/12/3.11.2026-Press-Conference-Slides_-Prop-1-Funding-1280x720.png.webp",
@@ -158301,81 +158301,81 @@
       "sha256": "ae5dbc1ea6d27f5fb84a7ec524c28a728dd0729a5e66f2a4ed8163534974e0fc"
     },
     {
-      "path": "2026/12/3.png",
+      "path": "2026/12/3.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/3.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/3.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 2050813,
-      "sha256": "8bbc5702669466c9478254baa3393c65acbbe24664fb3f0e3891fef1c0693fd5"
+      "bytes": 101242,
+      "sha256": "93b0dd022aa1b3afbe8b543ac2c46e9d2e54651efb929d1dc1e23396ddfe7122"
     },
     {
-      "path": "2026/12/4-480x600.png",
+      "path": "2026/12/4-480x600.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/4-480x600.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/4-480x600.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 435151,
-      "sha256": "7edc3c724aadcac8ae08da43bb1992b0371374f067c08765be716b791ed6f2b6"
+      "bytes": 28520,
+      "sha256": "d696e0579beb4396f2c55342e726a479944ce917e3545f4dcfdf4775af3e3658"
     },
     {
-      "path": "2026/12/4-980x1225.png",
+      "path": "2026/12/4-980x1225.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/4-980x1225.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/4-980x1225.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 1637139,
-      "sha256": "ea4457a5662d9651f62d8b5f6f34df93cd6507fe37d225a5e9ab24b0bf2d324f"
+      "bytes": 88804,
+      "sha256": "4bbece00d8964964cc68ac4b9e89a5b14b37c3944183a2e88b51cd7239c94d19"
     },
     {
-      "path": "2026/12/4.png",
+      "path": "2026/12/4.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/4.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/4.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 2072414,
-      "sha256": "1c0ce43ce9953a3d38bfef3ac63f2f81b1311b830f588dd5ba1d02685291560d"
+      "bytes": 127634,
+      "sha256": "b754a044a603d26bd2fb51430cd2d4b72b24d089faee9b6b5ed3024f1fe725bc"
     },
     {
-      "path": "2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid-480x270.jpg",
+      "path": "2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid-480x270.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid-480x270.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid-480x270.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html"
       ],
-      "bytes": 28664,
-      "sha256": "c0ffc9673b991756bcbcb344235890ae9b18ee28564129862e653fb7594a42be"
+      "bytes": 12024,
+      "sha256": "f33a496bd26e5eb1101acd623be14b372647ed0473c6a9040ca6f4ce3c571b0f"
     },
     {
-      "path": "2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid-980x552.jpg",
+      "path": "2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid-980x552.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid-980x552.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid-980x552.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html"
       ],
-      "bytes": 85748,
-      "sha256": "10420363c004d3c2777f8f4f1a8a93df22e509f9b2ab015cd362f468e3ce1e4a"
+      "bytes": 33484,
+      "sha256": "e8c4b88dd3d70e9877836414625367ce1c6ecae95b361ac324342b472917b986"
     },
     {
-      "path": "2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid.jpg",
+      "path": "2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/5416970_072419-kfsn-4p-gavin-newsom-vid.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/under-governor-newsom-99-of-californians-now-have-access-to-clean-safe-drinking-water/index.html"
       ],
-      "bytes": 358988,
-      "sha256": "a1a611ae0081b51852abf5bd689257c5d0bae730a5e03255a617c518cf76e1fa"
+      "bytes": 40332,
+      "sha256": "fa2d596c9781ba00758449652235e7349d68440b50fc3118d1810f18cab5125d"
     },
     {
       "path": "2026/12/55681560002_981104ff4c_k-1280x960.jpg.webp",
@@ -158565,92 +158565,92 @@
       "sha256": "0a702d69f8119661cf380e1f2f93acfb1e812be4e4d5341dc54d4813f25f1af4"
     },
     {
-      "path": "2026/12/ca-2-1280x853.jpg",
+      "path": "2026/12/ca-2-1280x853.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-2-1280x853.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-2-1280x853.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
       ],
-      "bytes": 105355,
-      "sha256": "4e0ee70e9891fcd39e8773df237fd8adae959dfd68ba921f0c5d803ba2558153"
+      "bytes": 26110,
+      "sha256": "db3ccd12dec542b6afefaa58cfc7f76881569ac329201f5028e50d2aa02636a8"
     },
     {
-      "path": "2026/12/ca-2-480x320.jpg",
+      "path": "2026/12/ca-2-480x320.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-2-480x320.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-2-480x320.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
       ],
-      "bytes": 21767,
-      "sha256": "b7d574fa668e59a5495a81a01bc462548f0692bb141ae6d348c93e06f0f981a2"
+      "bytes": 6222,
+      "sha256": "f6efe8d0154dfe18f950489b62505465d7cb9c9339fdd33eb6f0ab17a502900f"
     },
     {
-      "path": "2026/12/ca-2-980x653.jpg",
+      "path": "2026/12/ca-2-980x653.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-2-980x653.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-2-980x653.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
       ],
-      "bytes": 67700,
-      "sha256": "7918bcfb2764325e8ca24402d7c992876c5e67af62b097d0d766948c0e6b5f31"
+      "bytes": 17588,
+      "sha256": "d7ee0e70e7908f60ed1aa5fab3fbea178d62641b015ea22407df2c46013a980d"
     },
     {
-      "path": "2026/12/ca-2.jpg",
+      "path": "2026/12/ca-2.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-2.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-2.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
       ],
-      "bytes": 3019642,
-      "sha256": "61229218eac1af081079cac7c8fbe39787d76f10d4a15585d66f86b477ec2d10"
+      "bytes": 244136,
+      "sha256": "f9fb1e54a7ee1575f442c92e4db64fdf355f09f1d9a2c7e85087eee8b51bb07a"
     },
     {
-      "path": "2026/12/ca-3-1280x853.jpg",
+      "path": "2026/12/ca-3-1280x853.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-3-1280x853.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-3-1280x853.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
       ],
-      "bytes": 189959,
-      "sha256": "cb899a9738cee9496707145089007cad849b61077761c50877b50ece5b0ff699"
+      "bytes": 52486,
+      "sha256": "1d724026522571e8b7683e1cabbc2702313e02d0a0193938d87dc04712ed1a5d"
     },
     {
-      "path": "2026/12/ca-3-480x320.jpg",
+      "path": "2026/12/ca-3-480x320.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-3-480x320.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-3-480x320.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
       ],
-      "bytes": 39848,
-      "sha256": "ec01c068ea801bde6da2dd90b788454c14ea8ee8da0ca22d7742a81a349f4457"
+      "bytes": 14418,
+      "sha256": "0c138eddc3c5502d01e27696f1d82bb1d6fdd684b72ea412e8c6d9f0f7332078"
     },
     {
-      "path": "2026/12/ca-3-980x653.jpg",
+      "path": "2026/12/ca-3-980x653.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-3-980x653.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-3-980x653.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
       ],
-      "bytes": 124073,
-      "sha256": "826c98866dde47c2abd3b59ba6beccec00e46208ed60e69a91ff2863b1f829fa"
+      "bytes": 37478,
+      "sha256": "2f25afd13ef0d413907a4bfbe84a7f8f5f479ac5fa081bbdd0bea35aabc28763"
     },
     {
-      "path": "2026/12/ca-3.jpg",
+      "path": "2026/12/ca-3.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-3.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ca-3.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
       ],
-      "bytes": 4318753,
-      "sha256": "721ed50cbcfb19b233060c1736c905a31da87765c571d5955a46dff9268ffd5f"
+      "bytes": 372940,
+      "sha256": "f6114c1f8ab1587ad4f0922922ee1e8ae17e1f1bce9b71cb71fc4aaa8ba6630c"
     },
     {
       "path": "2026/12/ca-times.brightspotcdn-copy-480x270.jpg.webp",
@@ -158804,26 +158804,26 @@
       "sha256": "60ad5a84421cab6966a31c822b40c6c21111ce562b25a8b0aee23a149f70f44a"
     },
     {
-      "path": "2026/12/Colonel-Allensworth-SHP-Juneteenth-Flag-20260617-480x320.jpg",
+      "path": "2026/12/Colonel-Allensworth-SHP-Juneteenth-Flag-20260617-480x320.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Colonel-Allensworth-SHP-Juneteenth-Flag-20260617-480x320.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Colonel-Allensworth-SHP-Juneteenth-Flag-20260617-480x320.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 43756,
-      "sha256": "300e81c004742b7198ca461aa62e66aec880d0223c5de5c070d10d7e88ed5dd4"
+      "bytes": 17606,
+      "sha256": "1ea76bb3131396d4f472cf8b4840b4a87e0d0b1af7c949b9f17072dad7691e34"
     },
     {
-      "path": "2026/12/Colonel-Allensworth-SHP-Juneteenth-Flag-20260617.jpg",
+      "path": "2026/12/Colonel-Allensworth-SHP-Juneteenth-Flag-20260617.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Colonel-Allensworth-SHP-Juneteenth-Flag-20260617.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Colonel-Allensworth-SHP-Juneteenth-Flag-20260617.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 117689,
-      "sha256": "32d982025f3568534abb5a4fa3c0b522f9bed20ce96a588fbac3176e8a2e3b73"
+      "bytes": 48812,
+      "sha256": "4efbfcac3ba17728004db6e028e6896c3e0219085a99ca9e40e6887a67632ef5"
     },
     {
       "path": "2026/12/Delta-Conveyance-Project-clears-major-milestone-advances-toward-project-implementation-SEO-GFX-300x169.png.webp",
@@ -158850,37 +158850,37 @@
       "sha256": "4129620a6dec7fbbc0d1c0bdf48b82baea4d366cf2e89e822c1d89d967ed1048"
     },
     {
-      "path": "2026/12/DSC07018-1280x853.jpg",
+      "path": "2026/12/DSC07018-1280x853.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/DSC07018-1280x853.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/DSC07018-1280x853.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
       ],
-      "bytes": 136982,
-      "sha256": "5523a04d9c8443a6d659cdf19b30121da9f8335a74f070a867cf91d799f24020"
+      "bytes": 34468,
+      "sha256": "5a770f66746331723b142f1d85054183dc238913f91dd2d29da064caae647e8f"
     },
     {
-      "path": "2026/12/DSC07018-480x320.jpg",
+      "path": "2026/12/DSC07018-480x320.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/DSC07018-480x320.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/DSC07018-480x320.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
       ],
-      "bytes": 50700,
-      "sha256": "af62264ad2f5cd9cf5dc367b6fc1dea31e512f6452437d79720a32d3c1c104a0"
+      "bytes": 9788,
+      "sha256": "0a89c940af16d7fee150cfcf90c85a0cc11adb0d69fe8a1a8adf0885fe52e2a7"
     },
     {
-      "path": "2026/12/DSC07018-980x653.jpg",
+      "path": "2026/12/DSC07018-980x653.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/DSC07018-980x653.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/DSC07018-980x653.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
       ],
-      "bytes": 92711,
-      "sha256": "f804046b12809988a9ad783d76ae4864bee4d4ae568c11c3b6039e78694088da"
+      "bytes": 24600,
+      "sha256": "c0a52cebebf591bbfe5113bfe96cfd3e9179989de719281250f544ac93dd262c"
     },
     {
       "path": "2026/12/DSC07018.jpg",
@@ -158894,6 +158894,17 @@
       "sha256": "9db0fc826c8de5c9adf2d6a3462c3c4ab1087acfcffddb2d39a6535faf720bb4"
     },
     {
+      "path": "2026/12/DSC07018.jpg.webp",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/DSC07018.jpg.webp"
+      ],
+      "sources": [
+        "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
+      ],
+      "bytes": 109302,
+      "sha256": "c63100a57b1f8cb6542f716bd72d129d189439daea8dda8273858c27827df1aa"
+    },
+    {
       "path": "2026/12/During-the-holidays-Governor-Newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits-SEO-GFX.png",
       "urls": [
         "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/During-the-holidays-Governor-Newsom-opens-80-million-in-grants-to-faith-communities-and-nonprofits-SEO-GFX.png"
@@ -158905,81 +158916,81 @@
       "sha256": "d1ecf1d85c1738257db7da26bcbdcd449cdb752bd9c6900120edaca1ca12666a"
     },
     {
-      "path": "2026/12/ea12-scaled-1-1280x854.jpg",
+      "path": "2026/12/ea12-scaled-1-1280x854.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea12-scaled-1-1280x854.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea12-scaled-1-1280x854.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 120654,
-      "sha256": "e8614c02d59b676da9ccbe1074b6a321b8764d9aaeec730b055b5b7e39c9304e"
+      "bytes": 31804,
+      "sha256": "4e78f7be5fd63706a9ec1cb174463db5ae9b1e708d23949626dc906e59404aa2"
     },
     {
-      "path": "2026/12/ea12-scaled-1-480x320.jpg",
+      "path": "2026/12/ea12-scaled-1-480x320.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea12-scaled-1-480x320.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea12-scaled-1-480x320.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 27906,
-      "sha256": "b1eeb8c861ecf8d119e73cdea9df0aedd2b5bf955cf70572da05b6d049b1a71f"
+      "bytes": 8784,
+      "sha256": "fbba2daa08afa298411e37516418e724b5c36cf30e2145e43d85e72490c7f04f"
     },
     {
-      "path": "2026/12/ea12-scaled-1-980x654.jpg",
+      "path": "2026/12/ea12-scaled-1-980x654.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea12-scaled-1-980x654.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea12-scaled-1-980x654.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 80120,
-      "sha256": "6b487187dbc5912c89373e1b9d4d6624c379d6a023ea557c943fc89d67621f58"
+      "bytes": 22478,
+      "sha256": "a0708afa7830ac6b6a7d05307f3708511431eb613b6073962a2f06800f52eb4d"
     },
     {
-      "path": "2026/12/ea12-scaled-1.jpg",
+      "path": "2026/12/ea12-scaled-1.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea12-scaled-1.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea12-scaled-1.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 375241,
-      "sha256": "54b0936c58e527c287de0bb7a9b454e2f2f75191c731a3a2ce915de576caf85f"
+      "bytes": 102044,
+      "sha256": "919fda3368570de4b45acaa6dd1dba01209f480c4627a058cfc8eef56e6b61f5"
     },
     {
-      "path": "2026/12/ea4-480x320.jpg",
+      "path": "2026/12/ea4-480x320.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea4-480x320.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea4-480x320.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 38022,
-      "sha256": "892e0eb77b1976db5a01dc74e2e72f7b8ab276e49487d6a4645e7fb8a2d91092"
+      "bytes": 19414,
+      "sha256": "e65bcf8a3708fa319ecfef11fff85f5f7bed0a08e44409a65f83649dfa82c2df"
     },
     {
-      "path": "2026/12/ea4-980x653.jpg",
+      "path": "2026/12/ea4-980x653.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea4-980x653.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea4-980x653.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 138755,
-      "sha256": "913137dc388501ab19b3e55b091fb09a7115aa14df88156493a528588e185e63"
+      "bytes": 70764,
+      "sha256": "a81974acadc2b439a7806141ace601cbdb1176b9484bb211abe086da43e52f3b"
     },
     {
-      "path": "2026/12/ea4.jpg",
+      "path": "2026/12/ea4.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea4.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/ea4.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 333555,
-      "sha256": "52b8442abfe421750083d0370f747a5c844d98fd20d5c1146b952865fcf60f84"
+      "bytes": 98634,
+      "sha256": "34103952e655e7f739fcb818c3e4b319b5740a727060071a0322721bc2d37493"
     },
     {
       "path": "2026/12/EXPANDING-JOB-OPPORTUNITIES-Governor-Newsom-launches-Career-Passport-strengthening-Californians-job-pathways-regardless-of-college-degree-SEO-GFX-1080x675.jpeg.webp",
@@ -159044,48 +159055,48 @@
       "sha256": "66b3ccd58acccd776cb484508c35c5fd72caca25badc540072b87ca56a35433d"
     },
     {
-      "path": "2026/12/Family-Agenda-Timeline-Compact-1280x256.png",
+      "path": "2026/12/Family-Agenda-Timeline-Compact-1280x256.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Family-Agenda-Timeline-Compact-1280x256.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Family-Agenda-Timeline-Compact-1280x256.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 387772,
-      "sha256": "26096356b000d5604d3396869ef67ad25a4ca538533d159831d180bc9244522e"
+      "bytes": 12166,
+      "sha256": "e2ec8d49ba01c74a493aad332d333d49a2c163e2cb906747ebc64d5dc62c43a9"
     },
     {
-      "path": "2026/12/Family-Agenda-Timeline-Compact-480x96.png",
+      "path": "2026/12/Family-Agenda-Timeline-Compact-480x96.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Family-Agenda-Timeline-Compact-480x96.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Family-Agenda-Timeline-Compact-480x96.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 54231,
-      "sha256": "438e766241c2306798c2d84c3c33d673f41b8ec52232a20660efa7f69f9a70cd"
+      "bytes": 4120,
+      "sha256": "c578a6b5ea10a3436cf2cc010ee81e09c5d5142e0a841e00d408ade5c53da83a"
     },
     {
-      "path": "2026/12/Family-Agenda-Timeline-Compact-980x196.png",
+      "path": "2026/12/Family-Agenda-Timeline-Compact-980x196.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Family-Agenda-Timeline-Compact-980x196.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Family-Agenda-Timeline-Compact-980x196.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 226167,
-      "sha256": "95857466ad37e701bba516763176a8daac689c359c22afe39bafaae29692788b"
+      "bytes": 9018,
+      "sha256": "ac489e5eef71716568cf4b2f4442a7222af5be878bf564dee9f7cdf7f91bd937"
     },
     {
-      "path": "2026/12/Family-Agenda-Timeline-Compact.png",
+      "path": "2026/12/Family-Agenda-Timeline-Compact.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Family-Agenda-Timeline-Compact.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Family-Agenda-Timeline-Compact.png.webp"
       ],
       "sources": [
         "docs/2026/12/17/from-diaper-to-degree-governor-newsoms-family-agenda-delivers-billions-in-savings-for-families/index.html"
       ],
-      "bytes": 1249808,
-      "sha256": "5afd5813f9459e72831e7c78f2970af4d1e64f7c2908e18224974586c92a42d7"
+      "bytes": 28462,
+      "sha256": "a3efea824fa8c2847032aff9d939c88b5dd9fe9f87369a56ec249f3732134d46"
     },
     {
       "path": "2026/12/FINAL_SIGNED_Early-December_2026_Storm_SOE_12.01.26.pdf",
@@ -159440,26 +159451,26 @@
       "sha256": "a25e94b5e87372db0f8df5659ab14572888936fe3f24a462c96f9907a50106d4"
     },
     {
-      "path": "2026/12/hof.01-480x259.jpeg",
+      "path": "2026/12/hof.01-480x259.jpeg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/hof.01-480x259.jpeg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/hof.01-480x259.jpeg.webp"
       ],
       "sources": [
         "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
       ],
-      "bytes": 26613,
-      "sha256": "70ac24bc4f091389be78313c65cec3d9c0f93c80e610c52d96b9bb2621eec6b9"
+      "bytes": 10780,
+      "sha256": "fdb5ed2408a35e78f95f32d0dd8275cea6537e2f63846a4d2950e84546086ce5"
     },
     {
-      "path": "2026/12/hof.01-980x528.jpeg",
+      "path": "2026/12/hof.01-980x528.jpeg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/hof.01-980x528.jpeg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/hof.01-980x528.jpeg.webp"
       ],
       "sources": [
         "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
       ],
-      "bytes": 82940,
-      "sha256": "b74bc9d17a6e076d73a07a53f532dfdda0c087d5d910ad0d110b0626643fedc1"
+      "bytes": 28412,
+      "sha256": "0d9351b3bd553bbb241e160019f4cc5a4834a4622482f1a33a4a97fc27e61076"
     },
     {
       "path": "2026/12/hof.01.jpeg",
@@ -159473,158 +159484,169 @@
       "sha256": "50f1580e22e3435ff9297a29e73540fd4d7e91b253c1612da2053656cd93d136"
     },
     {
-      "path": "2026/12/image-10-1280x960.jpg",
+      "path": "2026/12/hof.01.jpeg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-10-1280x960.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/hof.01.jpeg.webp"
       ],
       "sources": [
-        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+        "docs/2026/12/11/governor-newsom-first-partner-siebel-newsom-induct-historic-20th-class-of-the-california-hall-of-fame/index.html"
       ],
-      "bytes": 351528,
-      "sha256": "297f6b3020b580d926e89c20257a66e447d84210dd155785c8e4fc483dc0fd9d"
+      "bytes": 35364,
+      "sha256": "23fcb5e12677c7e12adba617e805e468c45be32f02a0854c089208e054c76515"
     },
     {
-      "path": "2026/12/image-10-480x360.jpg",
+      "path": "2026/12/image-10-1280x960.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-10-480x360.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-10-1280x960.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 54781,
-      "sha256": "0cc6d1781fb6c8cc37887e3552aa6dc8c7099b52e63705555c56e28fa24d2be3"
+      "bytes": 198520,
+      "sha256": "003dc8faf532e06fbe26f7a2d5e152d578544a9134aa443f59af006eb55b8587"
     },
     {
-      "path": "2026/12/image-10-980x735.jpg",
+      "path": "2026/12/image-10-480x360.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-10-980x735.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-10-480x360.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 216006,
-      "sha256": "4f2c3dbc51f317c21275971e4025daa72f95e35f01157f2b932b990bcb40f3d1"
+      "bytes": 31368,
+      "sha256": "7ee5fa4b3c64681a96c0b75cf1d8f591538dcf437cc28b7f1fb7c2e234adf1ea"
     },
     {
-      "path": "2026/12/image-10.jpg",
+      "path": "2026/12/image-10-980x735.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-10.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-10-980x735.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 4631837,
-      "sha256": "ae4578305e4b0b13d3b5f717034658afb65f0a198b1ea83faf6b9bc7103095af"
+      "bytes": 123512,
+      "sha256": "0e77494d59a4464ee8cec742b9983e60297d99e6cac437b7964f466b64dde7af"
     },
     {
-      "path": "2026/12/image-12-1280x960.jpg",
+      "path": "2026/12/image-10.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-12-1280x960.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-10.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 370747,
-      "sha256": "4ae608db41b33e6d01b5dc9ad144b5565235d4eca7c6b119ba488cd50a3a695d"
+      "bytes": 1285194,
+      "sha256": "54ace15fd38a46b2fd8ed989d36153c241294ac65c0ce96df34d39b4acf5d6e4"
     },
     {
-      "path": "2026/12/image-12-480x360.jpg",
+      "path": "2026/12/image-12-1280x960.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-12-480x360.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-12-1280x960.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 50339,
-      "sha256": "90434f78eef4f71fe3716aeb5461d83ee2b21cfab29e8b3852f4d0f3052b17c3"
+      "bytes": 231850,
+      "sha256": "dfb6a81b1a46a8e209be0b53d6f81b60cab89ab53d977a4b5843c0526a60784c"
     },
     {
-      "path": "2026/12/image-12-980x735.jpg",
+      "path": "2026/12/image-12-480x360.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-12-980x735.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-12-480x360.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 219304,
-      "sha256": "e7970531ab5d3917e7b3408bdcfd3fc33fb3372cba1c57567752f51f48b5354a"
+      "bytes": 29254,
+      "sha256": "05c8e3a94975f0778d50a32f861ade9befe49397f3e82208181d74a0b3816ee1"
     },
     {
-      "path": "2026/12/image-12.jpg",
+      "path": "2026/12/image-12-980x735.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-12.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-12-980x735.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 5384368,
-      "sha256": "a68c51e067ce3f2b3448eaf0db95eacd2683b49718ba6907e043c7da0745ad8a"
+      "bytes": 134700,
+      "sha256": "8e49f9bbd49f055500b73f87dc7c08991adff02393049fafffb3c97e15c7f839"
     },
     {
-      "path": "2026/12/image-14-1280x960.jpg",
+      "path": "2026/12/image-12.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-14-1280x960.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-12.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 319937,
-      "sha256": "2fdf4f81db06ba366a77c03a88fbf7bf7ebd1c0bb67898681a8881199b927b5b"
+      "bytes": 1837652,
+      "sha256": "ce1210ce9f6befd2329296ba6caec85b6fe55a980b111c5be374246f59149ba9"
     },
     {
-      "path": "2026/12/image-14-480x360.jpg",
+      "path": "2026/12/image-14-1280x960.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-14-480x360.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-14-1280x960.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 56272,
-      "sha256": "1dfd304809c96e8865610d708eec4ac9ebee17dd54115d95947c35f055f5e821"
+      "bytes": 171998,
+      "sha256": "6948cee524a52365735b80817cd753ee2e2b3583c0497fda5065c55c075c5263"
     },
     {
-      "path": "2026/12/image-14-980x735.jpg",
+      "path": "2026/12/image-14-480x360.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-14-980x735.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-14-480x360.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 202259,
-      "sha256": "79c14d662a84522e11093c18523cdc35c7245bd8a2167091ab10de58f8835543"
+      "bytes": 33274,
+      "sha256": "82f7e207a48edf9b64bca8bd5382f98fff4974d591635d08b5904a148ea2ec82"
     },
     {
-      "path": "2026/12/image-14.jpg",
+      "path": "2026/12/image-14-980x735.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-14.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-14-980x735.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 3932375,
-      "sha256": "35d89f01c3fd9bebcef948156d3b3054c3a6c4dfcf82dc866319461c62bc366f"
+      "bytes": 111828,
+      "sha256": "4182a1523ad5a55017af6cbbc290c98c28105afd9ff6d9c03858de9cfba82c0b"
     },
     {
-      "path": "2026/12/image-248x300.png",
+      "path": "2026/12/image-14.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-248x300.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-14.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 119434,
-      "sha256": "6596ba1504b2b3382cb643067fe7609102dff10a06a95c55818aa890d60fe01d"
+      "bytes": 991656,
+      "sha256": "cd6936739e4a37be6f86bc5e469df3d92d76fd6020495e808e203cdf0f90b05a"
     },
     {
-      "path": "2026/12/image.png",
+      "path": "2026/12/image-248x300.png.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image.png"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image-248x300.png.webp"
       ],
       "sources": [
         "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
       ],
-      "bytes": 379642,
-      "sha256": "6f59bb27674dce07bd855bb5e7b1fd970d4b9b8dd73f434e428f80971d59f56a"
+      "bytes": 6784,
+      "sha256": "d544e126af1a97c3cd2dfd81de8c16b80975308e1a9caf1c1183d4977600f762"
+    },
+    {
+      "path": "2026/12/image.png.webp",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/image.png.webp"
+      ],
+      "sources": [
+        "docs/2026/12/11/california-dismantles-massive-illicit-cannabis-operation-capable-of-producing-3-billion-in-illegal-cannabis-annually/index.html"
+      ],
+      "bytes": 19432,
+      "sha256": "728eabf3a2fd2d6bce76cb4f4ea24f77db43327ff283d9559feeb8928c9c0a7b"
     },
     {
       "path": "2026/12/IMG_0344-1280x855.png.webp",
@@ -160126,59 +160148,59 @@
       "sha256": "053bfce6bcc505058db63e9a768d6de1d7b4c2a28b9824044b08caba4ae08b45"
     },
     {
-      "path": "2026/12/rt1-480x320.jpg",
+      "path": "2026/12/rt1-480x320.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt1-480x320.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt1-480x320.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 30812,
-      "sha256": "c43ec5f16caad8433c48ef2eec492bdfb7e6bb500be895411a3385339d72cdf0"
+      "bytes": 11510,
+      "sha256": "fe2045f97a2637df132da868041f32ff0a0d3836a2e80e2f6326f2e0f071a134"
     },
     {
-      "path": "2026/12/rt1-980x653.jpg",
+      "path": "2026/12/rt1-980x653.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt1-980x653.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt1-980x653.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 96501,
-      "sha256": "2436ed3c737f79a2610da471ae033f07180ac23e5da2babdd335f679fa179475"
+      "bytes": 33118,
+      "sha256": "3dbbc9ae613f93316db1970821eb352e403edb038cf9e1e3e8570457317d861b"
     },
     {
-      "path": "2026/12/rt1.jpg",
+      "path": "2026/12/rt1.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt1.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt1.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 235264,
-      "sha256": "c4755a1f271412dba3e23d252fc6fc4deff64c3ad8bf659187b644ff4192fd4c"
+      "bytes": 42268,
+      "sha256": "c08da56e9cd38dbaa037ebe3a469ab1631bb4ad5d8cb289f1862a4a5c4446557"
     },
     {
-      "path": "2026/12/rt7-480x320.jpg",
+      "path": "2026/12/rt7-480x320.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt7-480x320.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt7-480x320.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 32574,
-      "sha256": "9d690800573f3cd1398c22db7a52d6980f3d975d31c156015db439a080ee5819"
+      "bytes": 14546,
+      "sha256": "406c5539c463dd00c9a3a93980c2707cbf4fced0ed3e2f4fd38c53d8c859268c"
     },
     {
-      "path": "2026/12/rt7-980x653.jpg",
+      "path": "2026/12/rt7-980x653.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt7-980x653.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt7-980x653.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
       ],
-      "bytes": 98247,
-      "sha256": "ddf376ae64f4210993802ed183369adcd09c244246205f7ae9164342c06e87aa"
+      "bytes": 38626,
+      "sha256": "b6e72f78fb902674abb02e31a1730c36303e74ad8173ef4b7e49116b1a2ed3ad"
     },
     {
       "path": "2026/12/rt7.jpg",
@@ -160190,6 +160212,17 @@
       ],
       "bytes": 227138,
       "sha256": "ab447f53549af1d7f8550bf69fbb4e1727930781e277c0ffa1aa62113d4555b0"
+    },
+    {
+      "path": "2026/12/rt7.jpg.webp",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/rt7.jpg.webp"
+      ],
+      "sources": [
+        "docs/2026/12/16/governor-newsom-announces-full-funding-to-turn-golden-gate-fields-into-a-huge-new-san-francisco-bay-area-shoreline-park/index.html"
+      ],
+      "bytes": 48498,
+      "sha256": "0ddc3bda01c2e051c3d1658ed9c1f5a624ab5934437cc93de148eea6072601c6"
     },
     {
       "path": "2026/12/S1008593-1280x959.jpg.webp",
@@ -160592,37 +160625,37 @@
       "sha256": "83ec5af5ac5286e037a671f91951737c29252878cbda9cc872baa06d0cff3020"
     },
     {
-      "path": "2026/12/tree-lighting-2026-seo-1280x853.jpeg",
+      "path": "2026/12/tree-lighting-2026-seo-1280x853.jpeg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/tree-lighting-2026-seo-1280x853.jpeg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/tree-lighting-2026-seo-1280x853.jpeg.webp"
       ],
       "sources": [
         "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html"
       ],
-      "bytes": 184025,
-      "sha256": "15f6d1ff7e775e402850d88e688add67bcb4d5ab125b1ecc2cb706d98ee919b7"
+      "bytes": 74794,
+      "sha256": "4892fb8bc170432ec6eb6446f2139cc7595aed7fe7eec6d35b5cae00957b90dd"
     },
     {
-      "path": "2026/12/tree-lighting-2026-seo-480x320.jpeg",
+      "path": "2026/12/tree-lighting-2026-seo-480x320.jpeg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/tree-lighting-2026-seo-480x320.jpeg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/tree-lighting-2026-seo-480x320.jpeg.webp"
       ],
       "sources": [
         "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html"
       ],
-      "bytes": 36931,
-      "sha256": "c05b1e3168ddd6e2764af9fb0a62fab36b940fa716ab9dd9f7b7ae31d45d4c1f"
+      "bytes": 16930,
+      "sha256": "50d650ec62a089482070097cd85943f6cedaa49242ec68e0e522eda6c5a99c4c"
     },
     {
-      "path": "2026/12/tree-lighting-2026-seo-980x653.jpeg",
+      "path": "2026/12/tree-lighting-2026-seo-980x653.jpeg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/tree-lighting-2026-seo-980x653.jpeg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/tree-lighting-2026-seo-980x653.jpeg.webp"
       ],
       "sources": [
         "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html"
       ],
-      "bytes": 119489,
-      "sha256": "a547119330ea9d54da75b66ef2ca7cebce04e6961a00a6cd51690d272139d2ef"
+      "bytes": 49950,
+      "sha256": "2dc3f3342431f0b5295adedaf086715ee268bc7dace040bd1f9d2026c45904de"
     },
     {
       "path": "2026/12/tree-lighting-2026-seo.jpeg",
@@ -160634,6 +160667,17 @@
       ],
       "bytes": 744946,
       "sha256": "c8b69d434db33d3d9d7720e0e74164399a10484c38dd1f3c7656a342a8890f19"
+    },
+    {
+      "path": "2026/12/tree-lighting-2026-seo.jpeg.webp",
+      "urls": [
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/tree-lighting-2026-seo.jpeg.webp"
+      ],
+      "sources": [
+        "docs/2026/12/15/governor-newsom-first-partner-host-the-95th-annual-capitol-tree-lighting-ceremony/index.html"
+      ],
+      "bytes": 152614,
+      "sha256": "cb712e785b638ef197cd1a3468809df218991b402820c47539f0a70bd8dd1bee"
     },
     {
       "path": "2026/12/Under-Governor-Newsom-Californias-wage-and-job-growth-is-outpacing-the-nation-SEO-GFX-1080x675.png.webp",
@@ -160773,48 +160817,48 @@
       "sha256": "6fff371780016b436db8552634d231247ecd33374b0794dc51f1871d2732f969"
     },
     {
-      "path": "2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-1280x854.jpg",
+      "path": "2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-1280x854.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-1280x854.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-1280x854.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
       ],
-      "bytes": 193299,
-      "sha256": "d2be00bd0958a942032c0be6f5affdf3686e995c3d89a9c8b5faf37d1d3afee8"
+      "bytes": 60016,
+      "sha256": "ab7c843a7176ff7b1eb5b2d1d1ac8bbba47c6565f3d126c7c73a94779725cde3"
     },
     {
-      "path": "2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-480x320.jpg",
+      "path": "2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-480x320.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-480x320.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-480x320.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
       ],
-      "bytes": 67084,
-      "sha256": "79feee028806303b7399993f5cbad52a4d28e9a93cb069a027239b92429d67bb"
+      "bytes": 11266,
+      "sha256": "55a2334f1dfec7458c9f46f09506c89297f817d1a1f78eea1f0e06f7d00dc370"
     },
     {
-      "path": "2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-980x654.jpg",
+      "path": "2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-980x654.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-980x654.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize-980x654.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
       ],
-      "bytes": 122637,
-      "sha256": "194212a09f485c724dfa99d2656fb22a20124f2f6e7580086a1eb16d958b2a9f"
+      "bytes": 37830,
+      "sha256": "4f2bb340e605e78933d7d65b2b32f2e8a0f1b06618c3ddb4b1998f9ace800062"
     },
     {
-      "path": "2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize.jpg",
+      "path": "2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize.jpg.webp",
       "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize.jpg"
+        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2026/12/Women-Inspire-Ribbon-Cutting-Lumina-Studio-13_websize.jpg.webp"
       ],
       "sources": [
         "docs/2026/12/16/first-partner-siebel-newsom-unveils-update-to-women-inspire-exhibit-bringing-california-womens-achievements-to-life/index.html"
       ],
-      "bytes": 427625,
-      "sha256": "3152e7282fbee525e712da99a8c8905b79a043bcf27db7cb553b941fec0864e5"
+      "bytes": 101670,
+      "sha256": "974ca3a5fb00f4f0b0853331f3ef4b2307223ded13ef0cc48c8ccea3619cef0b"
     },
     {
       "path": "2026/12/World-AIDS-Day-1280x2108.jpg.webp",

@@ -35,6 +35,8 @@ test("rewrites year references and relative CSS while retaining unresolved names
   assert.deepEqual(remainingOriginalReferences(rewriteBatchReferences(html, images, "https://www.gov.ca.gov/"), images), []);
   assert.deepEqual(remainingOriginalReferences('const src = "photo.jpg";', images), ["2019/01/photo.jpg"]);
   assert.deepEqual(remainingOriginalReferences('url("odd%20name.png")', images), ["2019/02/odd\u202fname.png"]);
+  assert.deepEqual(remainingOriginalReferences('unrelated=%FF; const image = "%FF%70%68%6F%74%6F.jpg";', images),
+    ["2019/01/photo.jpg", "2019/02/odd\u202fname.png"]);
   const collisions = [{ path: "2019/02/EO.jpg" }, { path: "2019/06/Bear.png" }];
   assert.deepEqual(remainingOriginalReferences(`
     <img src="/wp-content/uploads/2025/01/EO.jpg">

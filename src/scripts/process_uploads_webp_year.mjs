@@ -223,10 +223,25 @@ export function remainingOriginalReferences(text, images) {
   const escaped = [...byName.keys()].sort((a, b) => b.length - a.length)
     .map(value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const pattern = new RegExp(`(?<![\\w.-])(?:${escaped.join("|")})(?!\\.webp)`, "gi");
-  const decoded = normalize(text.replace(/(?:%[0-9a-f]{2})+/gi, decodeURIComponent)
+  let ambiguousEncoding = false;
+  const decoded = normalize(text.replace(/(?:%[0-9a-f]{2})+/gi, value => {
+    try {
+      return decodeURIComponent(value);
+    } catch (error) {
+      if (!(error instanceof URIError)) throw error;
+      ambiguousEncoding = true;
+      return Buffer.from(value.replaceAll("%", ""), "hex").toString("utf8");
+    }
+  })
     .replace(/\\u([0-9a-f]{4})/gi, (_, code) => String.fromCharCode(parseInt(code, 16))));
   for (const match of decoded.matchAll(pattern)) {
     for (const original of byName.get(match[0].toLowerCase())) references.add(original);
+  }
+  // Invalid byte sequences may conceal non-ASCII filenames.
+  if (ambiguousEncoding) {
+    for (const image of images) {
+      if (/[^\x00-\x7f]/.test(path.posix.basename(image.path))) references.add(image.path);
+    }
   }
   return [...references];
 }
