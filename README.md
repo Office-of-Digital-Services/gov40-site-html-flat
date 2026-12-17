@@ -16,8 +16,8 @@ the rendered HTML pages, separate from the Eleventy source repository.
   Some uploads now point to the external archive instead; nested and runtime
   dependencies still need further inspection.
 - `gov-ca-gov-data/` — generated JSON manifests, redirect and CSS mappings,
-  upload verification, and WebP provenance/checkpoints. These records are
-  separate from the published pages and HTTP validation results.
+  archived-image mappings, upload verification, and WebP provenance/checkpoints.
+  These records are separate from the published pages and HTTP validation results.
 - `gov-ca-gov-validation/` — resumable validation results and URL lists grouped
   by HTTP status. `results.json` retains redirect destinations and final
   statuses.

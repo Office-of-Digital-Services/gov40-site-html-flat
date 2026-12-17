@@ -193,13 +193,20 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   const redirectSource = "https://www.gov.ca.gov/safety-and-accountability-for-californias-energy-future-status-update/";
   const redirectTarget = "https://www.gov.ca.gov/wp-content/uploads/2019/06/Strike-Force-Progress-Report-6-21-19.pdf";
   const localCssUrl = "https://www.gov.ca.gov/wp-content/et-cache/test.css?ver=1#top";
+  const sharedImage = "https://www.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon.png";
+  const archivedImage = "https://www.archive.gov.ca.gov/archive/gov40/wp-content/themes/CAWeb/src/images/system/apple-touch-icon.png";
   const source = `<!doctype html><html><head>
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="dns-prefetch" href="//alert.cdt.ca.gov">
     <link rel="canonical" href="https://gov.ca.gov/about/cabinet/">
+    <link rel="alternate canonical" href="//gov.ca.gov/about/?a=1#top">
+    <link rel="canonical" href="https://example.com/other/">
+    <meta property="og:url" content="http://gov.ca.gov/about/cabinet/?q=1#top">
+    <meta property="og:url" content="https://example.com/other/">
     <link rel="stylesheet" href="//gov.ca.gov/wp-content/theme.css?v=2#top">
     <link rel="stylesheet" href="${localCssUrl}">
     <meta property="og:image" content="http://gov.ca.gov/wp-content/social.png?q=1#image">
+    <link rel="apple-touch-icon" href="${sharedImage}?ver=1#icon">
     <meta name="description" content="Visit http://leginfo.legislature.ca.gov for details">
     <style>@import "http://www.gov.ca.gov/wp-content/theme.css?v=1#top"; .x { background: url('http://gov.ca.gov/wp-content/a.png?x=1#y') } .y { background: url('http://images.example.ca.gov/a.png?x=1#y') }</style>
     </head><body><a class="skip-link" href="#main-content">Skip to content</a><header>
@@ -244,7 +251,11 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     [{ sourceUrl: "https://www.gov.ca.gov/wp-content/et-cache/test.css?ver=1",
       localPath: "wp-content/et-cache/test.css" },
     { sourceUrl: "https://www.gov.ca.gov/wp-content/theme.css?v=2",
-      localPath: "wp-content/theme.css" }]);
+      localPath: "wp-content/theme.css" }], [],
+    [{ sourceUrl: sharedImage, archiveUrl: archivedImage, sha256: "a".repeat(64) }]);
+  assert.ok(result.archivedImagesApplied);
+  assert.match(result.html, new RegExp(`${archivedImage.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\?ver=1#icon`));
+  assert.ok(!result.assets.some(url => url.startsWith(sharedImage)));
   assert.deepEqual(result.linkedPaths, ["/about/", "/translate/", "/version.2/page/"]);
   const doc = await page.evaluate(html => {
     const parsed = new DOMParser().parseFromString(html, "text/html");
@@ -260,6 +271,9 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
       pdf: parsed.querySelector("#pdf").getAttribute("href"),
       pdfTitle: parsed.querySelector("#pdf").getAttribute("title"),
       canonical: parsed.querySelector('link[rel="canonical"]').getAttribute("href"),
+      ogUrl: parsed.querySelector('meta[property="og:url"]').getAttribute("content"),
+      otherCanonicals: [...parsed.querySelectorAll('link[rel~="canonical"]')].slice(1).map(link => link.getAttribute("href")),
+      otherOgUrl: parsed.querySelectorAll('meta[property="og:url"]')[1].getAttribute("content"),
       socialImage: parsed.querySelector('meta[property="og:image"]').getAttribute("content"),
       description: parsed.querySelector('meta[name="description"]').getAttribute("content"),
       thirdPartyQuery: parsed.querySelector("#third-party-query").getAttribute("href"),
@@ -297,7 +311,13 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.equal(doc.redirect, rewriteUploadUrls(redirectTarget));
   assert.equal(doc.pdf, "https://www.gov.ca.gov/wp-content/doc.pdf");
   assert.equal(doc.pdfTitle, "https://www.gov.ca.gov/wp-content/doc.pdf");
-  assert.equal(doc.canonical, "https://www.gov.ca.gov/about/cabinet/");
+  assert.equal(doc.canonical, "https://www.archive.gov.ca.gov/archive/gov40/about/cabinet/");
+  assert.equal(doc.ogUrl, "https://www.archive.gov.ca.gov/archive/gov40/about/cabinet/?q=1#top");
+  assert.deepEqual(doc.otherCanonicals, [
+    "https://www.archive.gov.ca.gov/archive/gov40/about/?a=1#top",
+    "https://example.com/other/",
+  ]);
+  assert.equal(doc.otherOgUrl, "https://example.com/other/");
   assert.equal(doc.socialImage, "https://www.gov.ca.gov/wp-content/social.png?q=1#image");
   assert.equal(doc.description, "Visit https://leginfo.legislature.ca.gov for details");
   assert.equal(doc.thirdPartyQuery, "https://example.com/?next=http://gov.ca.gov/path");

@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import * as parse5 from "parse5";
+import { createArchivedImageRewriter, loadArchivedImages } from "./archive_image_assets.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { cssReferences, safeFile } from "./verify_uploads.mjs";
 import { rewriteCss } from "./vendor_gov_css.mjs";
@@ -495,9 +496,11 @@ export async function runGovAssetsBatch({
   progress,
   fetchRemote = downloadGovAsset,
   webpImages,
+  archivedImages,
 } = {}) {
   if (!Number.isSafeInteger(limit) || limit < 1) throw new Error("Asset batch limit must be a positive integer.");
   if (type !== undefined && !["css", "js"].includes(type)) throw new Error("Asset type must be css or js.");
+  const rewriteImages = createArchivedImageRewriter(archivedImages ?? await loadArchivedImages(workRoot));
   const lock = path.join(workRoot, ".gov-ca-gov-assets.lock");
   await writeFile(lock, JSON.stringify({ pid: process.pid }) + "\n", { flag: "wx" });
   try {
@@ -672,10 +675,10 @@ export async function runGovAssetsBatch({
     const displayedImages = webpImages || new Set((report.images || []).map(image => image.path));
     for (const item of downloaded.values()) {
       if (item.type !== "css") continue;
-      item.outputBytes = Buffer.from(processDisplayCss(
+      item.outputBytes = Buffer.from(rewriteImages(processDisplayCss(
         rewriteCss(item.bytes.toString("utf8"), item.url, item.localPath, outputPathByUrl),
         item.url, displayedImages,
-      ).text);
+      ).text));
       item.outputSha256 = hash(item.outputBytes);
     }
     for (const item of downloaded.values()) {
@@ -792,7 +795,7 @@ export async function runGovAssetsBatch({
       if (canonical && mappedUrls.has(canonical.url)) removeFromInventory.add(existing);
     }
     for (const existing of removeFromInventory) inventory.delete(existing);
-    for (const url of externalAssets) inventory.add(url);
+    for (const url of externalAssets) if (rewriteImages(url) === url) inventory.add(url);
     await writeAtomic(path.join(workRoot, "gov-ca-gov-external-assets.txt"),
       `${[...inventory].sort().join("\n")}\n`);
 

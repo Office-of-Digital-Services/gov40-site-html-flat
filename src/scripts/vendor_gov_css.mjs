@@ -6,6 +6,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { createArchivedImageRewriter, loadArchivedImages } from "./archive_image_assets.mjs";
 import { cssQuotedImportPattern, cssUrlPattern } from "./css_patterns.mjs";
 import { cssReferences, extractDocumentReferences } from "./verify_uploads.mjs";
 import { outputPathForUrl, rewriteUploadUrls } from "./flatten_gov_transform.mjs";
@@ -145,6 +146,7 @@ async function readCssAssetTable(file) {
 
 async function run(args) {
   const pageUrl = parseArgs(args);
+  const rewriteImages = createArchivedImageRewriter(await loadArchivedImages(root));
   const listedPages = new Set((await readFile(path.join(root, "gov-ca-gov-links.txt"), "utf8"))
     .split(/\r?\n/).filter(Boolean));
   if (!listedPages.has(pageUrl)) throw new Error(`Page is not in gov-ca-gov-links.txt: ${pageUrl}`);
@@ -215,9 +217,9 @@ async function run(args) {
   for (const item of downloaded.values()) {
     const originalFile = path.join(root, item.originalPath);
     const outputFile = path.join(root, "docs", item.localPath);
-    const rewritten = Buffer.from(processDisplayCss(
+    const rewritten = Buffer.from(rewriteImages(processDisplayCss(
       rewriteCss(item.text, item.sourceUrl, item.localPath, localByUrl), item.sourceUrl,
-      new Set((webpReport.images || []).map(image => image.path))).text);
+      new Set((webpReport.images || []).map(image => image.path))).text));
     await writeUnchanged(originalFile, item.bytes);
     await writeUnchanged(outputFile, rewritten);
     totalBytes += item.bytes.length;
@@ -244,7 +246,7 @@ async function run(args) {
   const assetFile = path.join(root, "gov-ca-gov-external-assets.txt");
   const assets = new Set((await readFile(assetFile, "utf8")).split(/\r?\n/).filter(Boolean));
   for (const item of downloaded.values()) assets.delete(item.sourceUrl);
-  for (const url of externalAssets) assets.add(url);
+  for (const url of externalAssets) if (rewriteImages(url) === url) assets.add(url);
   await writeFile(assetFile, `${[...assets].sort().join("\n")}\n`);
 
   console.log(JSON.stringify({

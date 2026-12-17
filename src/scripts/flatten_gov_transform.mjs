@@ -1,7 +1,8 @@
 import path from "node:path";
+import { createArchivedImageRewriter } from "./archive_image_assets.mjs";
 import { cssQuotedImportPattern, cssUrlPattern } from "./css_patterns.mjs";
 
-export const transformationVersion = "pilot-17";
+export const transformationVersion = "pilot-19";
 
 export const wpformsAnalyticsPaths = [
   "/wp-content/plugins/wpforms/assets/js/frontend/analytics.min.js",
@@ -30,7 +31,7 @@ export function outputPathForUrl(url) {
   return path.posix.join(...segments, "index.html");
 }
 
-export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRedirects = [], localStylesheets = [], localScripts = []) {
+export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRedirects = [], localStylesheets = [], localScripts = [], archivedImages = []) {
   const outputPath = outputPathForUrl(sourceUrl);
   const outputDirectory = path.posix.dirname(outputPath);
   const localScript = name => path.posix.relative(outputDirectory, `assets/${name}`);
@@ -380,6 +381,18 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
       node.nodeValue = normalizeStateReferences(node.nodeValue);
     }
 
+    for (const element of doc.querySelectorAll("link[href], meta[content]")) {
+      const rel = (element.getAttribute("rel") || "").toLowerCase().split(/\s+/);
+      const attribute = element.tagName === "LINK" && rel.includes("canonical") ? "href" :
+        element.tagName === "META" && (element.getAttribute("property") || "").toLowerCase() === "og:url" ?
+          "content" : null;
+      if (!attribute || !element.getAttribute(attribute)) continue;
+      const url = new URL(element.getAttribute(attribute), base);
+      if (isHttp(url) && isGov(url)) {
+        element.setAttribute(attribute, `https://www.archive.gov.ca.gov/archive/gov40${url.pathname}${url.search}${url.hash}`);
+      }
+    }
+
     const navigation = doc.querySelector("header .navigation");
     const search = doc.querySelector("header #search-box");
     const close = doc.querySelector("header #close_search");
@@ -452,5 +465,10 @@ document.addEventListener("DOMContentLoaded", () => {
     coreScript: localScript("caweb-core.min.js"),
     manualScript: localScript("gov-manual.js") });
   result.html = rewriteUploadUrls(result.html);
+  const rewriteImages = createArchivedImageRewriter(archivedImages);
+  const beforeImages = result.html;
+  result.html = rewriteImages(result.html);
+  result.archivedImagesApplied = result.html !== beforeImages;
+  result.assets = result.assets.filter(url => rewriteImages(url) === url);
   return result;
 }

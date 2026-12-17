@@ -13,12 +13,20 @@ later.
   also try it with a trailing slash. Paths with a file extension are not
   changed for matching.
 - Normalize Gov.ca.gov URLs that remain absolute to `https://www.gov.ca.gov`.
-  This also applies to asset URLs and URL-valued metadata; preserve their paths,
-  query strings, and fragments, except for protocol-relative `href` values.
-  Listed page links still become local routes.
+  This also applies to asset URLs and other URL-valued metadata; preserve their
+  paths, query strings, and fragments, except for protocol-relative `href`
+  values. Listed page links still become local routes.
+- Rewrite Gov.ca.gov canonical link and Open Graph `og:url` metadata to
+  absolute `https://www.archive.gov.ca.gov/archive/gov40/` URLs, preserving
+  paths, query strings, and fragments. Never make these metadata URLs relative.
 - Replace the exact `https://www.gov.ca.gov/wp-content/uploads/` prefix in
   generated output with `https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/`.
   This replacement does not verify that the archive target exists.
+- Rewrite only the recorded shared images in
+  `gov-ca-gov-data/gov-ca-gov-archived-images.json` to their full archive URLs.
+  Their image files are stored only in the sibling archive repository; the
+  mapping records their source URLs and SHA-256 hashes. Preserve queries and
+  fragments, and do not rewrite unrecorded assets under the same prefixes.
 - Use HTTPS for links and other URL references to `ca.gov` and its subdomains,
   retaining their hostnames, paths, query strings, and fragments except for the
   Gov.ca.gov canonicalization above. Preserve protocol-relative `href` values;
@@ -46,8 +54,8 @@ during regeneration, add an exact `sourceUrl`/`targetUrl` entry to
 `gov-ca-gov-data/gov-ca-gov-redirects.json`. The runner applies only these
 explicit mappings; HTTP validation results alone do not rewrite links.
 
-Record Gov.ca.gov asset source URLs in `gov-ca-gov-external-assets.txt` for
-eventual copying. Resolve relative asset references against their source
+Record Gov.ca.gov asset source URLs that have not been archived in
+`gov-ca-gov-external-assets.txt` for eventual copying. Resolve relative asset references against their source
 document or stylesheet URL; apply the upload prefix replacement above and
 preserve queries and fragments. This includes linked documents, `srcset`, and
 CSS `url()` references. Keep original captures unchanged.

@@ -94,9 +94,12 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
     JSON.stringify({ pages: [{ outputPath: `docs/${pagePath}`, outputSha256: "old" }] }));
   await writeFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "");
 
+  const image = "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress/build/fonts/gov-seal.svg";
+  const archivedImage = "https://www.archive.gov.ca.gov/archive/gov40/wp-content/plugins/design-system-wordpress/build/fonts/gov-seal.svg";
+  const archivedImages = [{ sourceUrl: image, archiveUrl: archivedImage, sha256: "a".repeat(64) }];
   const sources = new Map([
     ["https://www.gov.ca.gov/wp-content/themes/site.css?ver=1",
-      '@import "parts/base.css"; .hero{background:url("/wp-content/uploads/hero.jpg?size=2#image")}'],
+      `@import "parts/base.css"; .hero{background:url("/wp-content/uploads/hero.jpg?size=2#image")} .seal{background:url("${image}")}`],
     ["https://www.gov.ca.gov/wp-content/themes/parts/base.css", ".base{color:red}"],
     ["https://www.gov.ca.gov/wp-content/plugins/site.js?ver=2", "window.siteReady = true;"],
   ]);
@@ -104,7 +107,7 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
     assert.ok(sources.has(url), `unexpected fetch: ${url}`);
     return Buffer.from(sources.get(url));
   };
-  const first = await runGovAssetsBatch({ workRoot, site, archive, limit: 10, type: "css", fetchRemote, webpImages: new Set() });
+  const first = await runGovAssetsBatch({ workRoot, site, archive, limit: 10, type: "css", fetchRemote, webpImages: new Set(), archivedImages });
   assert.equal(first.directAssetsCaptured, 1);
   assert.equal(first.cssDependenciesCaptured, 1);
   assert.equal(first.pagesRelinked, 1);
@@ -114,7 +117,7 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
   assert.match(linkedAfterFirst, /src="https:\/\/www\.gov\.ca\.gov\/wp-content\/plugins\/site\.js\?ver=2"/);
   assert.equal(await readFile(path.join(archive, pagePath), "utf8"), linkedAfterFirst);
 
-  const second = await runGovAssetsBatch({ workRoot, site, archive, limit: 10, type: "js", fetchRemote, webpImages: new Set() });
+  const second = await runGovAssetsBatch({ workRoot, site, archive, limit: 10, type: "js", fetchRemote, webpImages: new Set(), archivedImages: [] });
   assert.equal(second.directAssetsCaptured, 1);
   assert.equal(second.remainingDirectAssets, 0);
   const linkedAfterSecond = await readFile(path.join(site, pagePath), "utf8");
@@ -124,9 +127,11 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
   const css = await readFile(path.join(site, "wp-content/themes/site.css"), "utf8");
   assert.match(css, /@import "parts\/base\.css"/);
   assert.match(css, /https:\/\/www\.archive\.gov\.ca\.gov\/archive\/gov40\/wp-content\/uploads\/hero\.jpg\?size=2#image/);
+  assert.ok(css.includes(archivedImage));
   assert.equal(await readFile(path.join(archive, "wp-content/themes/site.css"), "utf8"), css);
   assert.match(await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8"),
     /https:\/\/www\.gov\.ca\.gov\/wp-content\/uploads\/hero\.jpg\?size=2#image/);
+  assert.ok(!(await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8")).includes(image));
 });
 
 test("records unavailable assets and continues with later batches", async t => {
@@ -151,10 +156,10 @@ test("records unavailable assets and continues with later batches", async t => {
     if (type === "css") throw new AssetResponseError(url, 404, "text/html", url);
     return Buffer.from("window.loaded = true;");
   };
-  const first = await runGovAssetsBatch({ workRoot, site, archive, limit: 1, fetchRemote, webpImages: new Set() });
+  const first = await runGovAssetsBatch({ workRoot, site, archive, limit: 1, fetchRemote, webpImages: new Set(), archivedImages: [] });
   assert.equal(first.directAssetsUnavailable, 1);
   assert.equal(first.remainingDirectAssets, 1);
-  const second = await runGovAssetsBatch({ workRoot, site, archive, limit: 1, fetchRemote, webpImages: new Set() });
+  const second = await runGovAssetsBatch({ workRoot, site, archive, limit: 1, fetchRemote, webpImages: new Set(), archivedImages: [] });
   assert.equal(second.directAssetsCaptured, 1);
   assert.equal(second.remainingDirectAssets, 0);
   const report = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-assets-report.json"), "utf8"));
@@ -191,6 +196,7 @@ test("records HTTP 429 and stops before writing partial output", async t => {
       throw new AssetResponseError(url, 429, "text/html", url);
     },
     webpImages: new Set(),
+    archivedImages: [],
   }), error => error.status === 429);
 
   const report = JSON.parse(await readFile(
@@ -206,6 +212,7 @@ test("records HTTP 429 and stops before writing partial output", async t => {
     workRoot, site, archive, limit: 1,
     fetchRemote: async () => Buffer.from("window.loaded = true;"),
     webpImages: new Set(),
+    archivedImages: [],
   });
   assert.equal(resumed.failedAssets, 0);
   const updated = JSON.parse(await readFile(

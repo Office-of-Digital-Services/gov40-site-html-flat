@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
+import { createArchivedImageRewriter, loadArchivedImages } from "./archive_image_assets.mjs";
 import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
 import { flattenCapture, outputPathForUrl, transformationVersion } from "./flatten_gov_transform.mjs";
 import { loadWebpReport, rewriteWebpUrls } from "./convert_uploads_webp.mjs";
@@ -329,12 +330,12 @@ async function verifyCandidate(browser, preview, sourceUrl, html, pageType) {
   }
 }
 
-async function addAssets(urls) {
+async function addAssets(urls, rewriteImages) {
   const current = await readFile(assetFile, "utf8");
   const all = new Set(current.split(/\r?\n/).filter(Boolean));
   for (const url of urls) {
     const parsed = new URL(url);
-    if (["gov.ca.gov", "www.gov.ca.gov"].includes(parsed.hostname) && !tracking.test(url) &&
+    if (["gov.ca.gov", "www.gov.ca.gov"].includes(parsed.hostname) && rewriteImages(url) === url && !tracking.test(url) &&
         !/\/(?:caweb-core\.min|gov-manual|siteimprove)\.js(?:[?#]|$)/i.test(url)) all.add(url);
   }
   await atomicWrite(assetFile, [...all].sort().join("\n") + "\n");
@@ -416,6 +417,8 @@ async function main() {
     throw new Error("Unsupported script asset table.");
   }
   const localScripts = scriptAssetTable.scripts;
+  const archivedImages = config.captureOnly ? [] : await loadArchivedImages(root);
+  const rewriteImages = createArchivedImageRewriter(archivedImages);
   const webpReport = await loadWebpReport();
   if (config.captureOnly) {
     selected = selectCaptureBatch(manifest, urls, config.limit);
@@ -432,7 +435,7 @@ async function main() {
           throw new Error(`Capture differs from manifest: ${record.capturePath}`);
         }
         return (await flattenCapture(transformer, captured.toString("utf8"), record.finalUrl || record.sourceUrl,
-          allowedPaths, linkRedirects, localStylesheets, localScripts)).linkedPaths;
+          allowedPaths, linkRedirects, localStylesheets, localScripts, archivedImages)).linkedPaths;
       });
       selected = crawl.selected;
       if (crawl.skipped.length) console.warn(`Skipped pages requiring review: ${crawl.skipped.join(", ")}`);
@@ -486,7 +489,7 @@ async function main() {
           await saveManifest(manifest);
         }
         const result = await flattenCapture(transformer, captured, record.finalUrl || url,
-          allowedPaths, linkRedirects, localStylesheets, localScripts);
+          allowedPaths, linkRedirects, localStylesheets, localScripts, archivedImages);
         const webp = webpReport.pages.find(page => page.sourceUrl === url);
         const webpImages = [...(webpReport.images || []), ...(webp?.images || [])];
         const originalHtml = result.html;
@@ -510,6 +513,7 @@ async function main() {
         record.outputStatus = "generated";
         record.pageType = result.pageType;
         record.transformations = [transformationVersion];
+        if (result.archivedImagesApplied) record.transformations.push("archive-shared-images-1");
         if (webp || result.html !== originalHtml) {
           record.transformations.push("upload-webp-1");
           record.webpVerification = "Recorded local WebP mappings reapplied; remote targets not verified";
@@ -520,7 +524,7 @@ async function main() {
         else delete record.externalDependencies;
         record.unlistedLinksForReview = result.discoveries;
         delete record.error;
-        await addAssets([...result.assets, ...verification.resources]);
+        await addAssets([...result.assets, ...verification.resources], rewriteImages);
         await saveManifest(manifest);
         console.log(`Generated ${record.outputPath}; ${result.discoveries.length} unlisted links need review.`);
       } catch (error) {
