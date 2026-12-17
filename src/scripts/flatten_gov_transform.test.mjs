@@ -99,6 +99,11 @@ test("rewrites copied CSS imports relatively and resolves other Gov assets live"
   '@import "base.css?ver=2"; @font-face{src:url("https://www.gov.ca.gov/wp-content/themes/CAWeb/build/fonts/CaGov.woff")} .image{background:url("https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a.png?q=1#x")}');
 });
 
+test("preserves SVG data URLs containing escaped quotes", () => {
+  const css = String.raw`.icon{background:url("data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0\"/></svg>")}`;
+  assert.equal(rewriteCss(css, "https://www.gov.ca.gov/style.css", "style.css", new Map()), css);
+});
+
 test("rewrites mapped scripts to relative links in generated pages", async t => {
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   t.after(() => browser.close());
@@ -223,6 +228,8 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     <img src="https://gov.ca.gov/wp-content/a.png" srcset="http://gov.ca.gov/wp-content/a.png?resize=1280,960 1x, http://www.gov.ca.gov/wp-content/b.png 2x, //images.example.ca.gov/c.png 3x">
     <iframe src="https://www.youtube.com/embed/example?rel=0#video" title="Video"></iframe>
     <script src="https://www.google-analytics.com/analytics.js"></script>
+    <script src="/wp-content/plugins/wpforms/assets/js/frontend/analytics.min.js?v=1"></script>
+    <script src="https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/pro/js/frontend/analytics-pro.min.js?v=1"></script>
     <script src="/wp-content/uploads/caweb-ext/js/siteimprove.js"></script>
     <script src="/wp-content/themes/CAWeb/build/caweb-core.min.js?ver=1"></script>
     <script>function skipTo(target) {} skipTo('#main-content');</script>

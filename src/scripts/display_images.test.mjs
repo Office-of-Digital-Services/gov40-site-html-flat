@@ -6,6 +6,11 @@ import path from "node:path";
 import { processDisplayCss, processDisplayHtml } from "./display_images.mjs";
 import { collectDisplayedImages } from "./process_uploads_webp_year.mjs";
 
+test("preserves SVG data URLs containing escaped quotes", () => {
+  const css = String.raw`.icon{background:url("data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\"/>")}`;
+  assert.equal(processDisplayCss(css, "https://www.gov.ca.gov/style.css").text, css);
+});
+
 test("rewrites displayed image URLs without changing icons, metadata, links or scripts", () => {
   const html = `<!doctype html>
 <link rel="apple-touch-icon" href="/wp-content/uploads/icon.png">

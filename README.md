@@ -105,6 +105,8 @@ URLs and are added to the external-assets inventory.
 npm run vendor-assets -- --limit 100
 ```
 
+Pass `--type js` or `--type css` to select one asset type. Remote requests are
+spaced at least two seconds apart to reduce load on the source site.
 The first run scans the current `docs/` pages and checkpoints references in
 `gov-ca-gov-data/gov-ca-gov-assets-manifest.json`; later batches reuse that
 inventory. Pass `--refresh` to rebuild it after adding or changing generated

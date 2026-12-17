@@ -47,6 +47,13 @@ test("resolves stylesheet references against the stylesheet URL", () => {
   ]);
 });
 
+test("ignores data URLs with escaped quotes while finding other CSS references", () => {
+  const css = String.raw`.icon{background:url("data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\"/>")} .image{background:url("/wp-content/uploads/a.jpg")}`;
+  assert.deepEqual(cssReferences(css, "https://www.gov.ca.gov/style.css"), [
+    { url: "https://www.gov.ca.gov/wp-content/uploads/a.jpg", imported: false },
+  ]);
+});
+
 test("verifies archive binaries without copying them or creating staging folders", async t => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "verify-archive-"));
   t.after(() => rm(dir, { recursive: true, force: true }));

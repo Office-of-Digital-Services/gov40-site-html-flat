@@ -118,7 +118,7 @@ function safeLocalStylesheetUrl(value, sourceUrl, sourceLocalPath, localByUrl) {
 export function rewriteCss(text, sourceUrl, sourceLocalPath, localByUrl) {
   const rewrite = value => safeLocalStylesheetUrl(value, sourceUrl, sourceLocalPath, localByUrl);
   return text
-    .replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi, (whole, doubleQuoted, singleQuoted, unquoted) => {
+    .replace(/url\(\s*(?:"((?:\\[\s\S]|[^"\\])*)"|'((?:\\[\s\S]|[^'\\])*)'|((?:\\[\s\S]|[^)])*))\s*\)/gi, (whole, doubleQuoted, singleQuoted, unquoted) => {
       const value = (doubleQuoted ?? singleQuoted ?? unquoted).trim();
       const resolved = rewrite(value);
       return resolved === value ? whole : `url("${resolved.replace(/"/g, "%22")}")`;

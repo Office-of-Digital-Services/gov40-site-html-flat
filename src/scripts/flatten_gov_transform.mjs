@@ -1,6 +1,11 @@
 import path from "node:path";
 
-export const transformationVersion = "pilot-16";
+export const transformationVersion = "pilot-17";
+
+export const wpformsAnalyticsPaths = [
+  "/wp-content/plugins/wpforms/assets/js/frontend/analytics.min.js",
+  "/wp-content/plugins/wpforms/assets/pro/js/frontend/analytics-pro.min.js",
+];
 
 export function rewriteUploadUrls(value) {
   return value.replaceAll(
@@ -52,7 +57,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
   });
 
   const result = await page.evaluate(({ html, sourceUrl, allowedPaths, linkRedirects,
-    localStylesheets, localScripts, coreScript, manualScript }) => {
+    localStylesheets, localScripts, coreScript, manualScript, wpformsAnalyticsPaths }) => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const originalBase = doc.querySelector("base[href]");
     if (originalBase?.hasAttribute("target")) {
@@ -197,7 +202,9 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
       const reference = element.getAttribute("src") || element.getAttribute("href") || "";
       const content = element.tagName === "NOSCRIPT" ? element.innerHTML :
         element.tagName === "SCRIPT" && !reference ? element.textContent : "";
+      const source = element.tagName === "SCRIPT" && reference ? new URL(reference, base) : null;
       if (tracker(reference) || tracker(content) ||
+          (source && isGov(source) && wpformsAnalyticsPaths.includes(source.pathname)) ||
           (element.tagName === "SCRIPT" && /\/siteimprove\.js(?:[?#]|$)/i.test(reference)) ||
           (element.tagName === "SCRIPT" && /ca_google_analytic|caweb_multi_ga|ca_google_tag_manager/i.test(content))) {
         removed.add(reference || `${element.tagName.toLowerCase()}:inline-tracking`);
@@ -317,7 +324,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
       }
     }
 
-    const rewriteCss = value => value.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi,
+    const rewriteCss = value => value.replace(/url\(\s*(?:"((?:\\[\s\S]|[^"\\])*)"|'((?:\\[\s\S]|[^'\\])*)'|((?:\\[\s\S]|[^)])*))\s*\)/gi,
       (whole, doubleQuoted, singleQuoted, unquoted) => {
         const url = (doubleQuoted ?? singleQuoted ?? unquoted).trim();
         if (!url || url.startsWith("#") || url.startsWith("data:")) return whole;
@@ -439,6 +446,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }, { html, sourceUrl, allowedPaths, linkRedirects,
     localStylesheets: localStylesheetEntries, localScripts: localScriptEntries,
+    wpformsAnalyticsPaths,
     coreScript: localScript("caweb-core.min.js"),
     manualScript: localScript("gov-manual.js") });
   result.html = rewriteUploadUrls(result.html);

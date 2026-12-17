@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { AssetResponseError, canonicalAssetUrl, discoverHtmlAssets, rewriteHtmlAssets, runGovAssetsBatch } from "./vendor_gov_assets.mjs";
+import { AssetResponseError, canonicalAssetUrl, discoverHtmlAssets, removeWpformsAnalytics, rewriteHtmlAssets, runGovAssetsBatch } from "./vendor_gov_assets.mjs";
 
 test("discovers Gov and archive JS/CSS links but leaves third-party references alone", () => {
   const html = `<base href="https://www.gov.ca.gov/news/"><link rel="stylesheet" href="//gov.ca.gov/wp-content/theme.css?v=1">
@@ -39,6 +39,18 @@ test("rewrites only matched attributes to portable page-relative paths", () => {
     <script src="https://cdn.example.com/keep.js"></script>`);
 });
 
+test("removes only the confirmed Gov WPForms analytics scripts", () => {
+  const html = `<script src="/wp-content/plugins/wpforms/assets/js/frontend/analytics.min.js?v=1"></script>
+<script src="https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/pro/js/frontend/analytics-pro.min.js?v=1"></script>
+<script src="https://example.com/wp-content/plugins/wpforms/assets/js/frontend/analytics.min.js"></script>
+<script src="/wp-content/plugins/wpforms/assets/js/frontend/wpforms.min.js"></script>`;
+  const result = removeWpformsAnalytics(html, "https://www.gov.ca.gov/contact/");
+  assert.equal(result.removed.length, 2);
+  assert.doesNotMatch(result.html, /www\.gov\.ca\.gov\/wp-content\/plugins\/wpforms\/assets\/pro/);
+  assert.match(result.html, /example\.com/);
+  assert.match(result.html, /wpforms\.min\.js/);
+});
+
 test("captures CSS dependency trees and JS in repeatable batches and mirrors relative links", async t => {
   const workRoot = await mkdtemp(path.join(os.tmpdir(), "vendor-gov-assets-"));
   t.after(() => rm(workRoot, { recursive: true, force: true }));
@@ -69,7 +81,7 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
     assert.ok(sources.has(url), `unexpected fetch: ${url}`);
     return Buffer.from(sources.get(url));
   };
-  const first = await runGovAssetsBatch({ workRoot, site, archive, limit: 1, fetchRemote, webpImages: new Set() });
+  const first = await runGovAssetsBatch({ workRoot, site, archive, limit: 10, type: "css", fetchRemote, webpImages: new Set() });
   assert.equal(first.directAssetsCaptured, 1);
   assert.equal(first.cssDependenciesCaptured, 1);
   assert.equal(first.pagesRelinked, 1);
@@ -79,7 +91,7 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
   assert.match(linkedAfterFirst, /src="https:\/\/www\.gov\.ca\.gov\/wp-content\/plugins\/site\.js\?ver=2"/);
   assert.equal(await readFile(path.join(archive, pagePath), "utf8"), linkedAfterFirst);
 
-  const second = await runGovAssetsBatch({ workRoot, site, archive, limit: 1, fetchRemote, webpImages: new Set() });
+  const second = await runGovAssetsBatch({ workRoot, site, archive, limit: 10, type: "js", fetchRemote, webpImages: new Set() });
   assert.equal(second.directAssetsCaptured, 1);
   assert.equal(second.remainingDirectAssets, 0);
   const linkedAfterSecond = await readFile(path.join(site, pagePath), "utf8");

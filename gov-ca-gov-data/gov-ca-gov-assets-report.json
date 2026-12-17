@@ -70,6 +70,1280 @@
       "status": 404,
       "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100341/et-core-unified-deferred-100341.min.css?ver=1796953936: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100341/et-core-unified-deferred-100341.min.css?ver=1796953936",
       "recordedAt": "2026-12-17T17:48:08.912Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100352/et-core-unified-deferred-100352.min.css?ver=1796954965",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100352/et-core-unified-deferred-100352.min.css?ver=1796954965: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100352/et-core-unified-deferred-100352.min.css?ver=1796954965",
+      "recordedAt": "2026-12-17T18:49:27.247Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100456/et-core-unified-deferred-100456.min.css?ver=1796962030",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100456/et-core-unified-deferred-100456.min.css?ver=1796962030: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100456/et-core-unified-deferred-100456.min.css?ver=1796962030",
+      "recordedAt": "2026-12-17T18:49:33.218Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100474/et-core-unified-deferred-100474.min.css?ver=1796962034",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100474/et-core-unified-deferred-100474.min.css?ver=1796962034: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100474/et-core-unified-deferred-100474.min.css?ver=1796962034",
+      "recordedAt": "2026-12-17T18:49:37.240Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100478/et-core-unified-deferred-100478.min.css?ver=1796962630",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100478/et-core-unified-deferred-100478.min.css?ver=1796962630: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100478/et-core-unified-deferred-100478.min.css?ver=1796962630",
+      "recordedAt": "2026-12-17T18:49:39.223Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100481/et-core-unified-deferred-100481.min.css?ver=1796956321",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100481/et-core-unified-deferred-100481.min.css?ver=1796956321: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100481/et-core-unified-deferred-100481.min.css?ver=1796956321",
+      "recordedAt": "2026-12-17T18:49:41.140Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100494/et-core-unified-deferred-100494.min.css?ver=1796960114",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100494/et-core-unified-deferred-100494.min.css?ver=1796960114: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100494/et-core-unified-deferred-100494.min.css?ver=1796960114",
+      "recordedAt": "2026-12-17T18:49:45.204Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100507/et-core-unified-deferred-100507.min.css?ver=1796959326",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100507/et-core-unified-deferred-100507.min.css?ver=1796959326: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100507/et-core-unified-deferred-100507.min.css?ver=1796959326",
+      "recordedAt": "2026-12-17T18:49:47.209Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100602/et-core-unified-deferred-100602.min.css?ver=1796955470",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100602/et-core-unified-deferred-100602.min.css?ver=1796955470: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100602/et-core-unified-deferred-100602.min.css?ver=1796955470",
+      "recordedAt": "2026-12-17T18:49:49.176Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100650/et-core-unified-deferred-100650.min.css?ver=1796955026",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100650/et-core-unified-deferred-100650.min.css?ver=1796955026: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100650/et-core-unified-deferred-100650.min.css?ver=1796955026",
+      "recordedAt": "2026-12-17T18:49:53.198Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100666/et-core-unified-deferred-100666.min.css?ver=1796952648",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100666/et-core-unified-deferred-100666.min.css?ver=1796952648: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100666/et-core-unified-deferred-100666.min.css?ver=1796952648",
+      "recordedAt": "2026-12-17T18:49:57.250Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100669/et-core-unified-deferred-100669.min.css?ver=1796954066",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100669/et-core-unified-deferred-100669.min.css?ver=1796954066: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100669/et-core-unified-deferred-100669.min.css?ver=1796954066",
+      "recordedAt": "2026-12-17T18:49:59.211Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100676/et-core-unified-deferred-100676.min.css?ver=1796958255",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100676/et-core-unified-deferred-100676.min.css?ver=1796958255: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100676/et-core-unified-deferred-100676.min.css?ver=1796958255",
+      "recordedAt": "2026-12-17T18:50:01.200Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100695/et-core-unified-deferred-100695.min.css?ver=1796955464",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100695/et-core-unified-deferred-100695.min.css?ver=1796955464: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100695/et-core-unified-deferred-100695.min.css?ver=1796955464",
+      "recordedAt": "2026-12-17T18:50:03.227Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100717/et-core-unified-deferred-100717.min.css?ver=1796952739",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100717/et-core-unified-deferred-100717.min.css?ver=1796952739: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100717/et-core-unified-deferred-100717.min.css?ver=1796952739",
+      "recordedAt": "2026-12-17T18:50:05.241Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100759/et-core-unified-deferred-100759.min.css?ver=1796956123",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100759/et-core-unified-deferred-100759.min.css?ver=1796956123: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100759/et-core-unified-deferred-100759.min.css?ver=1796956123",
+      "recordedAt": "2026-12-17T18:50:07.222Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100762/et-core-unified-deferred-100762.min.css?ver=1796955045",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100762/et-core-unified-deferred-100762.min.css?ver=1796955045: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100762/et-core-unified-deferred-100762.min.css?ver=1796955045",
+      "recordedAt": "2026-12-17T18:50:09.314Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100764/et-core-unified-deferred-100764.min.css?ver=1796961363",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100764/et-core-unified-deferred-100764.min.css?ver=1796961363: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100764/et-core-unified-deferred-100764.min.css?ver=1796961363",
+      "recordedAt": "2026-12-17T18:50:11.243Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100841/et-core-unified-deferred-100841.min.css?ver=1796955264",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100841/et-core-unified-deferred-100841.min.css?ver=1796955264: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100841/et-core-unified-deferred-100841.min.css?ver=1796955264",
+      "recordedAt": "2026-12-17T18:50:41.441Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100854/et-core-unified-deferred-100854.min.css?ver=1796959710",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100854/et-core-unified-deferred-100854.min.css?ver=1796959710: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100854/et-core-unified-deferred-100854.min.css?ver=1796959710",
+      "recordedAt": "2026-12-17T18:50:45.412Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100856/et-core-unified-deferred-100856.min.css?ver=1796952606",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100856/et-core-unified-deferred-100856.min.css?ver=1796952606: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100856/et-core-unified-deferred-100856.min.css?ver=1796952606",
+      "recordedAt": "2026-12-17T18:50:47.443Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100867/et-core-unified-deferred-100867.min.css?ver=1796955885",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100867/et-core-unified-deferred-100867.min.css?ver=1796955885: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100867/et-core-unified-deferred-100867.min.css?ver=1796955885",
+      "recordedAt": "2026-12-17T18:50:49.371Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100904/et-core-unified-deferred-100904.min.css?ver=1796958003",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100904/et-core-unified-deferred-100904.min.css?ver=1796958003: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100904/et-core-unified-deferred-100904.min.css?ver=1796958003",
+      "recordedAt": "2026-12-17T18:50:57.401Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100929/et-core-unified-deferred-100929.min.css?ver=1796963397",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100929/et-core-unified-deferred-100929.min.css?ver=1796963397: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100929/et-core-unified-deferred-100929.min.css?ver=1796963397",
+      "recordedAt": "2026-12-17T18:51:03.421Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100937/et-core-unified-deferred-100937.min.css?ver=1796952680",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100937/et-core-unified-deferred-100937.min.css?ver=1796952680: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100937/et-core-unified-deferred-100937.min.css?ver=1796952680",
+      "recordedAt": "2026-12-17T18:51:05.415Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100952/et-core-unified-deferred-100952.min.css?ver=1796955464",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100952/et-core-unified-deferred-100952.min.css?ver=1796955464: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100952/et-core-unified-deferred-100952.min.css?ver=1796955464",
+      "recordedAt": "2026-12-17T18:51:09.429Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100955/et-core-unified-deferred-100955.min.css?ver=1796960661",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100955/et-core-unified-deferred-100955.min.css?ver=1796960661: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100955/et-core-unified-deferred-100955.min.css?ver=1796960661",
+      "recordedAt": "2026-12-17T18:51:11.421Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100960/et-core-unified-deferred-100960.min.css?ver=1796953395",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100960/et-core-unified-deferred-100960.min.css?ver=1796953395: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100960/et-core-unified-deferred-100960.min.css?ver=1796953395",
+      "recordedAt": "2026-12-17T18:51:13.421Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/100963/et-core-unified-deferred-100963.min.css?ver=1796955595",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/100963/et-core-unified-deferred-100963.min.css?ver=1796955595: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/100963/et-core-unified-deferred-100963.min.css?ver=1796955595",
+      "recordedAt": "2026-12-17T18:51:15.435Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101009/et-core-unified-deferred-101009.min.css?ver=1796958229",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101009/et-core-unified-deferred-101009.min.css?ver=1796958229: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101009/et-core-unified-deferred-101009.min.css?ver=1796958229",
+      "recordedAt": "2026-12-17T18:51:21.504Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101011/et-core-unified-deferred-101011.min.css?ver=1796961652",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101011/et-core-unified-deferred-101011.min.css?ver=1796961652: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101011/et-core-unified-deferred-101011.min.css?ver=1796961652",
+      "recordedAt": "2026-12-17T18:51:23.504Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101046/et-core-unified-deferred-101046.min.css?ver=1796953493",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101046/et-core-unified-deferred-101046.min.css?ver=1796953493: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101046/et-core-unified-deferred-101046.min.css?ver=1796953493",
+      "recordedAt": "2026-12-17T18:51:25.484Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101083/et-core-unified-deferred-101083.min.css?ver=1796958138",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101083/et-core-unified-deferred-101083.min.css?ver=1796958138: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101083/et-core-unified-deferred-101083.min.css?ver=1796958138",
+      "recordedAt": "2026-12-17T18:51:35.504Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101123/et-core-unified-deferred-101123.min.css?ver=1796956847",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101123/et-core-unified-deferred-101123.min.css?ver=1796956847: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101123/et-core-unified-deferred-101123.min.css?ver=1796956847",
+      "recordedAt": "2026-12-17T18:51:39.462Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101136/et-core-unified-deferred-101136.min.css?ver=1796953098",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101136/et-core-unified-deferred-101136.min.css?ver=1796953098: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101136/et-core-unified-deferred-101136.min.css?ver=1796953098",
+      "recordedAt": "2026-12-17T18:51:43.465Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101139/et-core-unified-deferred-101139.min.css?ver=1796953590",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101139/et-core-unified-deferred-101139.min.css?ver=1796953590: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101139/et-core-unified-deferred-101139.min.css?ver=1796953590",
+      "recordedAt": "2026-12-17T18:51:45.469Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101146/et-core-unified-deferred-101146.min.css?ver=1796953859",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101146/et-core-unified-deferred-101146.min.css?ver=1796953859: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101146/et-core-unified-deferred-101146.min.css?ver=1796953859",
+      "recordedAt": "2026-12-17T18:51:47.416Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101156/et-core-unified-deferred-101156.min.css?ver=1796960207",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101156/et-core-unified-deferred-101156.min.css?ver=1796960207: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101156/et-core-unified-deferred-101156.min.css?ver=1796960207",
+      "recordedAt": "2026-12-17T18:51:49.449Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101167/et-core-unified-deferred-101167.min.css?ver=1796957099",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101167/et-core-unified-deferred-101167.min.css?ver=1796957099: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101167/et-core-unified-deferred-101167.min.css?ver=1796957099",
+      "recordedAt": "2026-12-17T18:51:51.487Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101273/et-core-unified-deferred-101273.min.css?ver=1796952616",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101273/et-core-unified-deferred-101273.min.css?ver=1796952616: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101273/et-core-unified-deferred-101273.min.css?ver=1796952616",
+      "recordedAt": "2026-12-17T18:52:07.452Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101320/et-core-unified-deferred-101320.min.css?ver=1796953942",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101320/et-core-unified-deferred-101320.min.css?ver=1796953942: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101320/et-core-unified-deferred-101320.min.css?ver=1796953942",
+      "recordedAt": "2026-12-17T18:52:17.555Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101336/et-core-unified-deferred-101336.min.css?ver=1796956084",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101336/et-core-unified-deferred-101336.min.css?ver=1796956084: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101336/et-core-unified-deferred-101336.min.css?ver=1796956084",
+      "recordedAt": "2026-12-17T18:52:19.402Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101507/et-core-unified-deferred-101507.min.css?ver=1796962127",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101507/et-core-unified-deferred-101507.min.css?ver=1796962127: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101507/et-core-unified-deferred-101507.min.css?ver=1796962127",
+      "recordedAt": "2026-12-17T19:01:34.951Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101517/et-core-unified-deferred-101517.min.css?ver=1796954824",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101517/et-core-unified-deferred-101517.min.css?ver=1796954824: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101517/et-core-unified-deferred-101517.min.css?ver=1796954824",
+      "recordedAt": "2026-12-17T19:01:38.942Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101524/et-core-unified-deferred-101524.min.css?ver=1796954340",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101524/et-core-unified-deferred-101524.min.css?ver=1796954340: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101524/et-core-unified-deferred-101524.min.css?ver=1796954340",
+      "recordedAt": "2026-12-17T19:01:40.960Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101562/et-core-unified-deferred-101562.min.css?ver=1796954057",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101562/et-core-unified-deferred-101562.min.css?ver=1796954057: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101562/et-core-unified-deferred-101562.min.css?ver=1796954057",
+      "recordedAt": "2026-12-17T19:01:46.940Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101582/et-core-unified-deferred-101582.min.css?ver=1796959088",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101582/et-core-unified-deferred-101582.min.css?ver=1796959088: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101582/et-core-unified-deferred-101582.min.css?ver=1796959088",
+      "recordedAt": "2026-12-17T19:01:48.967Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101625/et-core-unified-deferred-101625.min.css?ver=1796956543",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101625/et-core-unified-deferred-101625.min.css?ver=1796956543: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101625/et-core-unified-deferred-101625.min.css?ver=1796956543",
+      "recordedAt": "2026-12-17T19:01:54.927Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101663/et-core-unified-deferred-101663.min.css?ver=1796953054",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101663/et-core-unified-deferred-101663.min.css?ver=1796953054: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101663/et-core-unified-deferred-101663.min.css?ver=1796953054",
+      "recordedAt": "2026-12-17T19:01:58.957Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101678/et-core-unified-deferred-101678.min.css?ver=1796954383",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101678/et-core-unified-deferred-101678.min.css?ver=1796954383: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101678/et-core-unified-deferred-101678.min.css?ver=1796954383",
+      "recordedAt": "2026-12-17T19:02:02.848Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101698/et-core-unified-deferred-101698.min.css?ver=1796956122",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101698/et-core-unified-deferred-101698.min.css?ver=1796956122: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101698/et-core-unified-deferred-101698.min.css?ver=1796956122",
+      "recordedAt": "2026-12-17T19:02:06.982Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101706/et-core-unified-deferred-101706.min.css?ver=1796957820",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101706/et-core-unified-deferred-101706.min.css?ver=1796957820: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101706/et-core-unified-deferred-101706.min.css?ver=1796957820",
+      "recordedAt": "2026-12-17T19:02:09.215Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101719/et-core-unified-deferred-101719.min.css?ver=1796960689",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101719/et-core-unified-deferred-101719.min.css?ver=1796960689: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101719/et-core-unified-deferred-101719.min.css?ver=1796960689",
+      "recordedAt": "2026-12-17T19:02:12.920Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101737/et-core-unified-deferred-101737.min.css?ver=1796960362",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101737/et-core-unified-deferred-101737.min.css?ver=1796960362: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101737/et-core-unified-deferred-101737.min.css?ver=1796960362",
+      "recordedAt": "2026-12-17T19:02:15.223Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101752/et-core-unified-deferred-101752.min.css?ver=1796954018",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101752/et-core-unified-deferred-101752.min.css?ver=1796954018: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101752/et-core-unified-deferred-101752.min.css?ver=1796954018",
+      "recordedAt": "2026-12-17T19:02:18.920Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101760/et-core-unified-deferred-101760.min.css?ver=1796928943",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101760/et-core-unified-deferred-101760.min.css?ver=1796928943: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101760/et-core-unified-deferred-101760.min.css?ver=1796928943",
+      "recordedAt": "2026-12-17T19:02:22.988Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101795/et-core-unified-deferred-101795.min.css?ver=1796963746",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101795/et-core-unified-deferred-101795.min.css?ver=1796963746: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101795/et-core-unified-deferred-101795.min.css?ver=1796963746",
+      "recordedAt": "2026-12-17T19:02:30.939Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101816/et-core-unified-deferred-101816.min.css?ver=1796956235",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101816/et-core-unified-deferred-101816.min.css?ver=1796956235: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101816/et-core-unified-deferred-101816.min.css?ver=1796956235",
+      "recordedAt": "2026-12-17T19:02:34.958Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101822/et-core-unified-deferred-101822.min.css?ver=1796955185",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101822/et-core-unified-deferred-101822.min.css?ver=1796955185: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101822/et-core-unified-deferred-101822.min.css?ver=1796955185",
+      "recordedAt": "2026-12-17T19:02:36.949Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101837/et-core-unified-deferred-101837.min.css?ver=1796962974",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101837/et-core-unified-deferred-101837.min.css?ver=1796962974: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101837/et-core-unified-deferred-101837.min.css?ver=1796962974",
+      "recordedAt": "2026-12-17T19:02:40.990Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101853/et-core-unified-deferred-101853.min.css?ver=1796955915",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101853/et-core-unified-deferred-101853.min.css?ver=1796955915: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101853/et-core-unified-deferred-101853.min.css?ver=1796955915",
+      "recordedAt": "2026-12-17T19:06:31.899Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/101911/et-core-unified-deferred-101911.min.css?ver=1796955142",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/101911/et-core-unified-deferred-101911.min.css?ver=1796955142: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/101911/et-core-unified-deferred-101911.min.css?ver=1796955142",
+      "recordedAt": "2026-12-17T19:06:41.954Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102027/et-core-unified-deferred-102027.min.css?ver=1796963572",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102027/et-core-unified-deferred-102027.min.css?ver=1796963572: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102027/et-core-unified-deferred-102027.min.css?ver=1796963572",
+      "recordedAt": "2026-12-17T19:06:57.962Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102066/et-core-unified-deferred-102066.min.css?ver=1796959028",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102066/et-core-unified-deferred-102066.min.css?ver=1796959028: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102066/et-core-unified-deferred-102066.min.css?ver=1796959028",
+      "recordedAt": "2026-12-17T19:07:07.929Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102087/et-core-unified-deferred-102087.min.css?ver=1796958505",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102087/et-core-unified-deferred-102087.min.css?ver=1796958505: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102087/et-core-unified-deferred-102087.min.css?ver=1796958505",
+      "recordedAt": "2026-12-17T19:07:16.107Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102093/et-core-unified-deferred-102093.min.css?ver=1796953254",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102093/et-core-unified-deferred-102093.min.css?ver=1796953254: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102093/et-core-unified-deferred-102093.min.css?ver=1796953254",
+      "recordedAt": "2026-12-17T19:07:17.908Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102098/et-core-unified-deferred-102098.min.css?ver=1796958536",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102098/et-core-unified-deferred-102098.min.css?ver=1796958536: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102098/et-core-unified-deferred-102098.min.css?ver=1796958536",
+      "recordedAt": "2026-12-17T19:07:19.905Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102126/et-core-unified-deferred-102126.min.css?ver=1796960051",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102126/et-core-unified-deferred-102126.min.css?ver=1796960051: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102126/et-core-unified-deferred-102126.min.css?ver=1796960051",
+      "recordedAt": "2026-12-17T19:07:25.925Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102183/et-core-unified-deferred-102183.min.css?ver=1796964230",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102183/et-core-unified-deferred-102183.min.css?ver=1796964230: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102183/et-core-unified-deferred-102183.min.css?ver=1796964230",
+      "recordedAt": "2026-12-17T19:07:34.107Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102228/et-core-unified-deferred-102228.min.css?ver=1796953782",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102228/et-core-unified-deferred-102228.min.css?ver=1796953782: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102228/et-core-unified-deferred-102228.min.css?ver=1796953782",
+      "recordedAt": "2026-12-17T19:07:46.159Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102257/et-core-unified-deferred-102257.min.css?ver=1796960627",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102257/et-core-unified-deferred-102257.min.css?ver=1796960627: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102257/et-core-unified-deferred-102257.min.css?ver=1796960627",
+      "recordedAt": "2026-12-17T19:07:52.942Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102259/et-core-unified-deferred-102259.min.css?ver=1796953626",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102259/et-core-unified-deferred-102259.min.css?ver=1796953626: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102259/et-core-unified-deferred-102259.min.css?ver=1796953626",
+      "recordedAt": "2026-12-17T19:07:53.970Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102281/et-core-unified-deferred-102281.min.css?ver=1796957896",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102281/et-core-unified-deferred-102281.min.css?ver=1796957896: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102281/et-core-unified-deferred-102281.min.css?ver=1796957896",
+      "recordedAt": "2026-12-17T19:07:58.143Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102303/et-core-unified-deferred-102303.min.css?ver=1796953041",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102303/et-core-unified-deferred-102303.min.css?ver=1796953041: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102303/et-core-unified-deferred-102303.min.css?ver=1796953041",
+      "recordedAt": "2026-12-17T19:08:03.954Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102330/et-core-unified-deferred-102330.min.css?ver=1796958679",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102330/et-core-unified-deferred-102330.min.css?ver=1796958679: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102330/et-core-unified-deferred-102330.min.css?ver=1796958679",
+      "recordedAt": "2026-12-17T19:08:10.200Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102339/et-core-unified-deferred-102339.min.css?ver=1796957551",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102339/et-core-unified-deferred-102339.min.css?ver=1796957551: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102339/et-core-unified-deferred-102339.min.css?ver=1796957551",
+      "recordedAt": "2026-12-17T19:08:13.917Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102355/et-core-unified-deferred-102355.min.css?ver=1796923980",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102355/et-core-unified-deferred-102355.min.css?ver=1796923980: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102355/et-core-unified-deferred-102355.min.css?ver=1796923980",
+      "recordedAt": "2026-12-17T19:08:17.970Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102377/et-core-unified-deferred-102377.min.css?ver=1796956858",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102377/et-core-unified-deferred-102377.min.css?ver=1796956858: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102377/et-core-unified-deferred-102377.min.css?ver=1796956858",
+      "recordedAt": "2026-12-17T19:08:23.852Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102380/et-core-unified-deferred-102380.min.css?ver=1796953403",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102380/et-core-unified-deferred-102380.min.css?ver=1796953403: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102380/et-core-unified-deferred-102380.min.css?ver=1796953403",
+      "recordedAt": "2026-12-17T19:08:25.918Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102396/et-core-unified-deferred-102396.min.css?ver=1796957647",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102396/et-core-unified-deferred-102396.min.css?ver=1796957647: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102396/et-core-unified-deferred-102396.min.css?ver=1796957647",
+      "recordedAt": "2026-12-17T19:08:29.966Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102422/et-core-unified-deferred-102422.min.css?ver=1796954557",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102422/et-core-unified-deferred-102422.min.css?ver=1796954557: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102422/et-core-unified-deferred-102422.min.css?ver=1796954557",
+      "recordedAt": "2026-12-17T19:08:33.912Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102438/et-core-unified-deferred-102438.min.css?ver=1796953782",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102438/et-core-unified-deferred-102438.min.css?ver=1796953782: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102438/et-core-unified-deferred-102438.min.css?ver=1796953782",
+      "recordedAt": "2026-12-17T19:08:40.257Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102441/et-core-unified-deferred-102441.min.css?ver=1796955943",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102441/et-core-unified-deferred-102441.min.css?ver=1796955943: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102441/et-core-unified-deferred-102441.min.css?ver=1796955943",
+      "recordedAt": "2026-12-17T19:08:41.953Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102451/et-core-unified-deferred-102451.min.css?ver=1796953644",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102451/et-core-unified-deferred-102451.min.css?ver=1796953644: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102451/et-core-unified-deferred-102451.min.css?ver=1796953644",
+      "recordedAt": "2026-12-17T19:08:45.980Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102455/et-core-unified-deferred-102455.min.css?ver=1796957626",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102455/et-core-unified-deferred-102455.min.css?ver=1796957626: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102455/et-core-unified-deferred-102455.min.css?ver=1796957626",
+      "recordedAt": "2026-12-17T19:08:47.933Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102461/et-core-unified-deferred-102461.min.css?ver=1796959116",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102461/et-core-unified-deferred-102461.min.css?ver=1796959116: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102461/et-core-unified-deferred-102461.min.css?ver=1796959116",
+      "recordedAt": "2026-12-17T19:08:49.958Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102463/et-core-unified-deferred-102463.min.css?ver=1796957400",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102463/et-core-unified-deferred-102463.min.css?ver=1796957400: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102463/et-core-unified-deferred-102463.min.css?ver=1796957400",
+      "recordedAt": "2026-12-17T19:08:52.203Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102467/et-core-unified-deferred-102467.min.css?ver=1796963749",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102467/et-core-unified-deferred-102467.min.css?ver=1796963749: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102467/et-core-unified-deferred-102467.min.css?ver=1796963749",
+      "recordedAt": "2026-12-17T19:08:53.997Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102471/et-core-unified-deferred-102471.min.css?ver=1796957650",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102471/et-core-unified-deferred-102471.min.css?ver=1796957650: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102471/et-core-unified-deferred-102471.min.css?ver=1796957650",
+      "recordedAt": "2026-12-17T19:08:55.971Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102531/et-core-unified-deferred-102531.min.css?ver=1796957750",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102531/et-core-unified-deferred-102531.min.css?ver=1796957750: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102531/et-core-unified-deferred-102531.min.css?ver=1796957750",
+      "recordedAt": "2026-12-17T19:09:04.313Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102541/et-core-unified-deferred-102541.min.css?ver=1796954002",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102541/et-core-unified-deferred-102541.min.css?ver=1796954002: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102541/et-core-unified-deferred-102541.min.css?ver=1796954002",
+      "recordedAt": "2026-12-17T19:09:05.973Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102545/et-core-unified-deferred-102545.min.css?ver=1796957731",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102545/et-core-unified-deferred-102545.min.css?ver=1796957731: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102545/et-core-unified-deferred-102545.min.css?ver=1796957731",
+      "recordedAt": "2026-12-17T19:09:07.944Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102548/et-core-unified-deferred-102548.min.css?ver=1796953022",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102548/et-core-unified-deferred-102548.min.css?ver=1796953022: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102548/et-core-unified-deferred-102548.min.css?ver=1796953022",
+      "recordedAt": "2026-12-17T19:09:09.952Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102550/et-core-unified-deferred-102550.min.css?ver=1796953411",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102550/et-core-unified-deferred-102550.min.css?ver=1796953411: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102550/et-core-unified-deferred-102550.min.css?ver=1796953411",
+      "recordedAt": "2026-12-17T19:09:11.975Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102570/et-core-unified-deferred-102570.min.css?ver=1796954749",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102570/et-core-unified-deferred-102570.min.css?ver=1796954749: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102570/et-core-unified-deferred-102570.min.css?ver=1796954749",
+      "recordedAt": "2026-12-17T19:09:16.208Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102572/et-core-unified-deferred-102572.min.css?ver=1796952676",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102572/et-core-unified-deferred-102572.min.css?ver=1796952676: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102572/et-core-unified-deferred-102572.min.css?ver=1796952676",
+      "recordedAt": "2026-12-17T19:09:17.934Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102652/et-core-unified-deferred-102652.min.css?ver=1796964058",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102652/et-core-unified-deferred-102652.min.css?ver=1796964058: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102652/et-core-unified-deferred-102652.min.css?ver=1796964058",
+      "recordedAt": "2026-12-17T19:09:41.955Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102675/et-core-unified-deferred-102675.min.css?ver=1796962524",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102675/et-core-unified-deferred-102675.min.css?ver=1796962524: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102675/et-core-unified-deferred-102675.min.css?ver=1796962524",
+      "recordedAt": "2026-12-17T19:09:43.954Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102699/et-core-unified-deferred-102699.min.css?ver=1796961895",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102699/et-core-unified-deferred-102699.min.css?ver=1796961895: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102699/et-core-unified-deferred-102699.min.css?ver=1796961895",
+      "recordedAt": "2026-12-17T19:09:46.354Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102704/et-core-unified-deferred-102704.min.css?ver=1796956655",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102704/et-core-unified-deferred-102704.min.css?ver=1796956655: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102704/et-core-unified-deferred-102704.min.css?ver=1796956655",
+      "recordedAt": "2026-12-17T19:09:47.924Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102725/et-core-unified-deferred-102725.min.css?ver=1796957754",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102725/et-core-unified-deferred-102725.min.css?ver=1796957754: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102725/et-core-unified-deferred-102725.min.css?ver=1796957754",
+      "recordedAt": "2026-12-17T19:13:00.935Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102887/et-core-unified-deferred-102887.min.css?ver=1796959480",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102887/et-core-unified-deferred-102887.min.css?ver=1796959480: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102887/et-core-unified-deferred-102887.min.css?ver=1796959480",
+      "recordedAt": "2026-12-17T19:13:31.028Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102896/et-core-unified-deferred-102896.min.css?ver=1796952656",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102896/et-core-unified-deferred-102896.min.css?ver=1796952656: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102896/et-core-unified-deferred-102896.min.css?ver=1796952656",
+      "recordedAt": "2026-12-17T19:13:32.612Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/102969/et-core-unified-deferred-102969.min.css?ver=1796954051",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/102969/et-core-unified-deferred-102969.min.css?ver=1796954051: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/102969/et-core-unified-deferred-102969.min.css?ver=1796954051",
+      "recordedAt": "2026-12-17T19:13:44.578Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103096/et-core-unified-deferred-103096.min.css?ver=1796954461",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103096/et-core-unified-deferred-103096.min.css?ver=1796954461: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103096/et-core-unified-deferred-103096.min.css?ver=1796954461",
+      "recordedAt": "2026-12-17T19:14:08.559Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103176/et-core-unified-deferred-103176.min.css?ver=1796963736",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103176/et-core-unified-deferred-103176.min.css?ver=1796963736: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103176/et-core-unified-deferred-103176.min.css?ver=1796963736",
+      "recordedAt": "2026-12-17T19:14:28.550Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103206/et-core-unified-deferred-103206.min.css?ver=1796961704",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103206/et-core-unified-deferred-103206.min.css?ver=1796961704: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103206/et-core-unified-deferred-103206.min.css?ver=1796961704",
+      "recordedAt": "2026-12-17T19:14:38.558Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103315/et-core-unified-deferred-103315.min.css?ver=1796963728",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103315/et-core-unified-deferred-103315.min.css?ver=1796963728: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103315/et-core-unified-deferred-103315.min.css?ver=1796963728",
+      "recordedAt": "2026-12-17T19:14:58.684Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103461/et-core-unified-deferred-103461.min.css?ver=1796955215",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103461/et-core-unified-deferred-103461.min.css?ver=1796955215: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103461/et-core-unified-deferred-103461.min.css?ver=1796955215",
+      "recordedAt": "2026-12-17T19:15:02.562Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103468/et-core-unified-deferred-103468.min.css?ver=1796954327",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103468/et-core-unified-deferred-103468.min.css?ver=1796954327: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103468/et-core-unified-deferred-103468.min.css?ver=1796954327",
+      "recordedAt": "2026-12-17T19:15:04.702Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103470/et-core-unified-deferred-103470.min.css?ver=1796954319",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103470/et-core-unified-deferred-103470.min.css?ver=1796954319: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103470/et-core-unified-deferred-103470.min.css?ver=1796954319",
+      "recordedAt": "2026-12-17T19:15:07.034Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103482/et-core-unified-deferred-103482.min.css?ver=1796953845",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103482/et-core-unified-deferred-103482.min.css?ver=1796953845: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103482/et-core-unified-deferred-103482.min.css?ver=1796953845",
+      "recordedAt": "2026-12-17T19:15:13.034Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103486/et-core-unified-deferred-103486.min.css?ver=1796953828",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103486/et-core-unified-deferred-103486.min.css?ver=1796953828: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103486/et-core-unified-deferred-103486.min.css?ver=1796953828",
+      "recordedAt": "2026-12-17T19:15:14.612Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103494/et-core-unified-deferred-103494.min.css?ver=1796963815",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103494/et-core-unified-deferred-103494.min.css?ver=1796963815: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103494/et-core-unified-deferred-103494.min.css?ver=1796963815",
+      "recordedAt": "2026-12-17T19:15:16.702Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103562/et-core-unified-deferred-103562.min.css?ver=1796953733",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103562/et-core-unified-deferred-103562.min.css?ver=1796953733: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103562/et-core-unified-deferred-103562.min.css?ver=1796953733",
+      "recordedAt": "2026-12-17T19:15:34.644Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103569/et-core-unified-deferred-103569.min.css?ver=1796952861",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103569/et-core-unified-deferred-103569.min.css?ver=1796952861: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103569/et-core-unified-deferred-103569.min.css?ver=1796952861",
+      "recordedAt": "2026-12-17T19:15:37.035Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103595/et-core-unified-deferred-103595.min.css?ver=1796953246",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103595/et-core-unified-deferred-103595.min.css?ver=1796953246: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103595/et-core-unified-deferred-103595.min.css?ver=1796953246",
+      "recordedAt": "2026-12-17T19:15:43.082Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103608/et-core-unified-deferred-103608.min.css?ver=1796953227",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103608/et-core-unified-deferred-103608.min.css?ver=1796953227: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103608/et-core-unified-deferred-103608.min.css?ver=1796953227",
+      "recordedAt": "2026-12-17T19:15:46.616Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103613/et-core-unified-deferred-103613.min.css?ver=1796953209",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103613/et-core-unified-deferred-103613.min.css?ver=1796953209: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103613/et-core-unified-deferred-103613.min.css?ver=1796953209",
+      "recordedAt": "2026-12-17T19:15:48.592Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103640/et-core-unified-deferred-103640.min.css?ver=1796953181",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103640/et-core-unified-deferred-103640.min.css?ver=1796953181: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103640/et-core-unified-deferred-103640.min.css?ver=1796953181",
+      "recordedAt": "2026-12-17T19:15:54.592Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103679/et-core-unified-deferred-103679.min.css?ver=1796953083",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103679/et-core-unified-deferred-103679.min.css?ver=1796953083: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103679/et-core-unified-deferred-103679.min.css?ver=1796953083",
+      "recordedAt": "2026-12-17T19:16:06.608Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103682/et-core-unified-deferred-103682.min.css?ver=1796953066",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103682/et-core-unified-deferred-103682.min.css?ver=1796953066: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103682/et-core-unified-deferred-103682.min.css?ver=1796953066",
+      "recordedAt": "2026-12-17T19:16:08.640Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103688/et-core-unified-deferred-103688.min.css?ver=1796953057",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103688/et-core-unified-deferred-103688.min.css?ver=1796953057: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103688/et-core-unified-deferred-103688.min.css?ver=1796953057",
+      "recordedAt": "2026-12-17T19:16:10.786Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103708/et-core-unified-deferred-103708.min.css?ver=1796953038",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103708/et-core-unified-deferred-103708.min.css?ver=1796953038: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103708/et-core-unified-deferred-103708.min.css?ver=1796953038",
+      "recordedAt": "2026-12-17T19:16:14.615Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103716/et-core-unified-deferred-103716.min.css?ver=1796953029",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103716/et-core-unified-deferred-103716.min.css?ver=1796953029: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103716/et-core-unified-deferred-103716.min.css?ver=1796953029",
+      "recordedAt": "2026-12-17T19:16:16.817Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103736/et-core-unified-deferred-103736.min.css?ver=1796953000",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103736/et-core-unified-deferred-103736.min.css?ver=1796953000: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103736/et-core-unified-deferred-103736.min.css?ver=1796953000",
+      "recordedAt": "2026-12-17T19:16:25.792Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103748/et-core-unified-deferred-103748.min.css?ver=1796952980",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103748/et-core-unified-deferred-103748.min.css?ver=1796952980: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103748/et-core-unified-deferred-103748.min.css?ver=1796952980",
+      "recordedAt": "2026-12-17T19:16:29.828Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103770/et-core-unified-deferred-103770.min.css?ver=1796952968",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103770/et-core-unified-deferred-103770.min.css?ver=1796952968: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103770/et-core-unified-deferred-103770.min.css?ver=1796952968",
+      "recordedAt": "2026-12-17T19:16:34.130Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103772/et-core-unified-deferred-103772.min.css?ver=1796952933",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103772/et-core-unified-deferred-103772.min.css?ver=1796952933: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103772/et-core-unified-deferred-103772.min.css?ver=1796952933",
+      "recordedAt": "2026-12-17T19:16:35.846Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103779/et-core-unified-deferred-103779.min.css?ver=1796952952",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103779/et-core-unified-deferred-103779.min.css?ver=1796952952: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103779/et-core-unified-deferred-103779.min.css?ver=1796952952",
+      "recordedAt": "2026-12-17T19:16:37.770Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103819/et-core-unified-deferred-103819.min.css?ver=1796957359",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103819/et-core-unified-deferred-103819.min.css?ver=1796957359: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103819/et-core-unified-deferred-103819.min.css?ver=1796957359",
+      "recordedAt": "2026-12-17T19:16:47.790Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103846/et-core-unified-deferred-103846.min.css?ver=1796959937",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103846/et-core-unified-deferred-103846.min.css?ver=1796959937: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103846/et-core-unified-deferred-103846.min.css?ver=1796959937",
+      "recordedAt": "2026-12-17T19:16:52.185Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103850/et-core-unified-deferred-103850.min.css?ver=1796960200",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103850/et-core-unified-deferred-103850.min.css?ver=1796960200: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103850/et-core-unified-deferred-103850.min.css?ver=1796960200",
+      "recordedAt": "2026-12-17T19:16:53.847Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103852/et-core-unified-deferred-103852.min.css?ver=1796958250",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103852/et-core-unified-deferred-103852.min.css?ver=1796958250: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103852/et-core-unified-deferred-103852.min.css?ver=1796958250",
+      "recordedAt": "2026-12-17T19:16:55.789Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103885/et-core-unified-deferred-103885.min.css?ver=1796960514",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103885/et-core-unified-deferred-103885.min.css?ver=1796960514: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103885/et-core-unified-deferred-103885.min.css?ver=1796960514",
+      "recordedAt": "2026-12-17T19:17:05.819Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103896/et-core-unified-deferred-103896.min.css?ver=1796953193",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103896/et-core-unified-deferred-103896.min.css?ver=1796953193: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103896/et-core-unified-deferred-103896.min.css?ver=1796953193",
+      "recordedAt": "2026-12-17T19:17:07.816Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103977/et-core-unified-deferred-103977.min.css?ver=1796959373",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103977/et-core-unified-deferred-103977.min.css?ver=1796959373: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103977/et-core-unified-deferred-103977.min.css?ver=1796959373",
+      "recordedAt": "2026-12-17T19:17:13.833Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103983/et-core-unified-deferred-103983.min.css?ver=1796954982",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103983/et-core-unified-deferred-103983.min.css?ver=1796954982: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103983/et-core-unified-deferred-103983.min.css?ver=1796954982",
+      "recordedAt": "2026-12-17T19:17:16.191Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/103990/et-core-unified-deferred-103990.min.css?ver=1796957393",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/103990/et-core-unified-deferred-103990.min.css?ver=1796957393: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/103990/et-core-unified-deferred-103990.min.css?ver=1796957393",
+      "recordedAt": "2026-12-17T19:17:18.226Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104039/et-core-unified-deferred-104039.min.css?ver=1796954106",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104039/et-core-unified-deferred-104039.min.css?ver=1796954106: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104039/et-core-unified-deferred-104039.min.css?ver=1796954106",
+      "recordedAt": "2026-12-17T19:17:25.931Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104148/et-core-unified-deferred-104148.min.css?ver=1796955160",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104148/et-core-unified-deferred-104148.min.css?ver=1796955160: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104148/et-core-unified-deferred-104148.min.css?ver=1796955160",
+      "recordedAt": "2026-12-17T19:17:43.780Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104175/et-core-unified-deferred-104175.min.css?ver=1796962829",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104175/et-core-unified-deferred-104175.min.css?ver=1796962829: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104175/et-core-unified-deferred-104175.min.css?ver=1796962829",
+      "recordedAt": "2026-12-17T19:17:49.834Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104187/et-core-unified-deferred-104187.min.css?ver=1796958070",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104187/et-core-unified-deferred-104187.min.css?ver=1796958070: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104187/et-core-unified-deferred-104187.min.css?ver=1796958070",
+      "recordedAt": "2026-12-17T19:17:52.177Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104236/et-core-unified-deferred-104236.min.css?ver=1796962992",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104236/et-core-unified-deferred-104236.min.css?ver=1796962992: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104236/et-core-unified-deferred-104236.min.css?ver=1796962992",
+      "recordedAt": "2026-12-17T19:17:57.858Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104267/et-core-unified-deferred-104267.min.css?ver=1796953494",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104267/et-core-unified-deferred-104267.min.css?ver=1796953494: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104267/et-core-unified-deferred-104267.min.css?ver=1796953494",
+      "recordedAt": "2026-12-17T19:18:03.740Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104285/et-core-unified-deferred-104285.min.css?ver=1796960875",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104285/et-core-unified-deferred-104285.min.css?ver=1796960875: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104285/et-core-unified-deferred-104285.min.css?ver=1796960875",
+      "recordedAt": "2026-12-17T19:18:09.842Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104289/et-core-unified-deferred-104289.min.css?ver=1796956460",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104289/et-core-unified-deferred-104289.min.css?ver=1796956460: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104289/et-core-unified-deferred-104289.min.css?ver=1796956460",
+      "recordedAt": "2026-12-17T19:18:11.836Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104436/et-core-unified-deferred-104436.min.css?ver=1796961743",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104436/et-core-unified-deferred-104436.min.css?ver=1796961743: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104436/et-core-unified-deferred-104436.min.css?ver=1796961743",
+      "recordedAt": "2026-12-17T19:18:29.841Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104453/et-core-unified-deferred-104453.min.css?ver=1796958615",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104453/et-core-unified-deferred-104453.min.css?ver=1796958615: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104453/et-core-unified-deferred-104453.min.css?ver=1796958615",
+      "recordedAt": "2026-12-17T19:18:35.823Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104464/et-core-unified-deferred-104464.min.css?ver=1796955106",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104464/et-core-unified-deferred-104464.min.css?ver=1796955106: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104464/et-core-unified-deferred-104464.min.css?ver=1796955106",
+      "recordedAt": "2026-12-17T19:18:39.850Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104504/et-core-unified-deferred-104504.min.css?ver=1796962240",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104504/et-core-unified-deferred-104504.min.css?ver=1796962240: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104504/et-core-unified-deferred-104504.min.css?ver=1796962240",
+      "recordedAt": "2026-12-17T19:18:45.790Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104564/et-core-unified-deferred-104564.min.css?ver=1796954318",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104564/et-core-unified-deferred-104564.min.css?ver=1796954318: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104564/et-core-unified-deferred-104564.min.css?ver=1796954318",
+      "recordedAt": "2026-12-17T19:18:55.859Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104610/et-core-unified-deferred-104610.min.css?ver=1796959095",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104610/et-core-unified-deferred-104610.min.css?ver=1796959095: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104610/et-core-unified-deferred-104610.min.css?ver=1796959095",
+      "recordedAt": "2026-12-17T19:19:05.820Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104618/et-core-unified-deferred-104618.min.css?ver=1796956622",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104618/et-core-unified-deferred-104618.min.css?ver=1796956622: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104618/et-core-unified-deferred-104618.min.css?ver=1796956622",
+      "recordedAt": "2026-12-17T19:19:07.843Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104634/et-core-unified-deferred-104634.min.css?ver=1796957141",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104634/et-core-unified-deferred-104634.min.css?ver=1796957141: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104634/et-core-unified-deferred-104634.min.css?ver=1796957141",
+      "recordedAt": "2026-12-17T19:19:11.867Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104653/et-core-unified-deferred-104653.min.css?ver=1796953358",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104653/et-core-unified-deferred-104653.min.css?ver=1796953358: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104653/et-core-unified-deferred-104653.min.css?ver=1796953358",
+      "recordedAt": "2026-12-17T19:19:15.874Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104664/et-core-unified-deferred-104664.min.css?ver=1796964067",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104664/et-core-unified-deferred-104664.min.css?ver=1796964067: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104664/et-core-unified-deferred-104664.min.css?ver=1796964067",
+      "recordedAt": "2026-12-17T19:19:19.847Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104731/et-core-unified-deferred-104731.min.css?ver=1796958245",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104731/et-core-unified-deferred-104731.min.css?ver=1796958245: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104731/et-core-unified-deferred-104731.min.css?ver=1796958245",
+      "recordedAt": "2026-12-17T19:19:25.872Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104734/et-core-unified-deferred-104734.min.css?ver=1796955841",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104734/et-core-unified-deferred-104734.min.css?ver=1796955841: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104734/et-core-unified-deferred-104734.min.css?ver=1796955841",
+      "recordedAt": "2026-12-17T19:19:27.821Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104754/et-core-unified-deferred-104754.min.css?ver=1796952608",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104754/et-core-unified-deferred-104754.min.css?ver=1796952608: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104754/et-core-unified-deferred-104754.min.css?ver=1796952608",
+      "recordedAt": "2026-12-17T19:19:33.820Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104757/et-core-unified-deferred-104757.min.css?ver=1796963976",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104757/et-core-unified-deferred-104757.min.css?ver=1796963976: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104757/et-core-unified-deferred-104757.min.css?ver=1796963976",
+      "recordedAt": "2026-12-17T19:19:35.826Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104771/et-core-unified-deferred-104771.min.css?ver=1796962781",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104771/et-core-unified-deferred-104771.min.css?ver=1796962781: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104771/et-core-unified-deferred-104771.min.css?ver=1796962781",
+      "recordedAt": "2026-12-17T19:19:39.880Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104786/et-core-unified-deferred-104786.min.css?ver=1796953352",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104786/et-core-unified-deferred-104786.min.css?ver=1796953352: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104786/et-core-unified-deferred-104786.min.css?ver=1796953352",
+      "recordedAt": "2026-12-17T19:19:43.843Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104802/et-core-unified-deferred-104802.min.css?ver=1796958533",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104802/et-core-unified-deferred-104802.min.css?ver=1796958533: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104802/et-core-unified-deferred-104802.min.css?ver=1796958533",
+      "recordedAt": "2026-12-17T19:19:52.642Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104811/et-core-unified-deferred-104811.min.css?ver=1796956525",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104811/et-core-unified-deferred-104811.min.css?ver=1796956525: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104811/et-core-unified-deferred-104811.min.css?ver=1796956525",
+      "recordedAt": "2026-12-17T19:19:54.657Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104825/et-core-unified-deferred-104825.min.css?ver=1796954288",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104825/et-core-unified-deferred-104825.min.css?ver=1796954288: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104825/et-core-unified-deferred-104825.min.css?ver=1796954288",
+      "recordedAt": "2026-12-17T19:19:58.604Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104878/et-core-unified-deferred-104878.min.css?ver=1796963434",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104878/et-core-unified-deferred-104878.min.css?ver=1796963434: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104878/et-core-unified-deferred-104878.min.css?ver=1796963434",
+      "recordedAt": "2026-12-17T19:20:12.659Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104882/et-core-unified-deferred-104882.min.css?ver=1796956976",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104882/et-core-unified-deferred-104882.min.css?ver=1796956976: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104882/et-core-unified-deferred-104882.min.css?ver=1796956976",
+      "recordedAt": "2026-12-17T19:20:14.675Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104933/et-core-unified-deferred-104933.min.css?ver=1796954720",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104933/et-core-unified-deferred-104933.min.css?ver=1796954720: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104933/et-core-unified-deferred-104933.min.css?ver=1796954720",
+      "recordedAt": "2026-12-17T19:20:26.673Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104936/et-core-unified-deferred-104936.min.css?ver=1796957737",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104936/et-core-unified-deferred-104936.min.css?ver=1796957737: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104936/et-core-unified-deferred-104936.min.css?ver=1796957737",
+      "recordedAt": "2026-12-17T19:20:28.627Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104970/et-core-unified-deferred-104970.min.css?ver=1796927598",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104970/et-core-unified-deferred-104970.min.css?ver=1796927598: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104970/et-core-unified-deferred-104970.min.css?ver=1796927598",
+      "recordedAt": "2026-12-17T19:20:36.630Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/104995/et-core-unified-deferred-104995.min.css?ver=1796953797",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/104995/et-core-unified-deferred-104995.min.css?ver=1796953797: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/104995/et-core-unified-deferred-104995.min.css?ver=1796953797",
+      "recordedAt": "2026-12-17T19:20:44.668Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/105079/et-core-unified-deferred-105079.min.css?ver=1796954426",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/105079/et-core-unified-deferred-105079.min.css?ver=1796954426: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/105079/et-core-unified-deferred-105079.min.css?ver=1796954426",
+      "recordedAt": "2026-12-17T19:21:06.649Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/105135/et-core-unified-deferred-105135.min.css?ver=1796928534",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/105135/et-core-unified-deferred-105135.min.css?ver=1796928534: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/105135/et-core-unified-deferred-105135.min.css?ver=1796928534",
+      "recordedAt": "2026-12-17T19:21:22.661Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/105266/et-core-unified-deferred-105266.min.css?ver=1796960029",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/105266/et-core-unified-deferred-105266.min.css?ver=1796960029: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/105266/et-core-unified-deferred-105266.min.css?ver=1796960029",
+      "recordedAt": "2026-12-17T19:21:48.667Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/105298/et-core-unified-deferred-105298.min.css?ver=1796957123",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/105298/et-core-unified-deferred-105298.min.css?ver=1796957123: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/105298/et-core-unified-deferred-105298.min.css?ver=1796957123",
+      "recordedAt": "2026-12-17T19:21:56.680Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/105305/et-core-unified-deferred-105305.min.css?ver=1796959087",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/105305/et-core-unified-deferred-105305.min.css?ver=1796959087: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/105305/et-core-unified-deferred-105305.min.css?ver=1796959087",
+      "recordedAt": "2026-12-17T19:21:58.670Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/105327/et-core-unified-deferred-105327.min.css?ver=1796961654",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/105327/et-core-unified-deferred-105327.min.css?ver=1796961654: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/105327/et-core-unified-deferred-105327.min.css?ver=1796961654",
+      "recordedAt": "2026-12-17T19:22:06.681Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/105332/et-core-unified-deferred-105332.min.css?ver=1796955710",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/105332/et-core-unified-deferred-105332.min.css?ver=1796955710: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/105332/et-core-unified-deferred-105332.min.css?ver=1796955710",
+      "recordedAt": "2026-12-17T19:22:08.657Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/105388/et-core-unified-deferred-105388.min.css?ver=1796958526",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/105388/et-core-unified-deferred-105388.min.css?ver=1796958526: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/105388/et-core-unified-deferred-105388.min.css?ver=1796958526",
+      "recordedAt": "2026-12-17T19:22:20.652Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/105439/et-core-unified-deferred-105439.min.css?ver=1796952907",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/105439/et-core-unified-deferred-105439.min.css?ver=1796952907: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/105439/et-core-unified-deferred-105439.min.css?ver=1796952907",
+      "recordedAt": "2026-12-17T19:22:34.658Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/105444/et-core-unified-deferred-105444.min.css?ver=1796958669",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/105444/et-core-unified-deferred-105444.min.css?ver=1796958669: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/105444/et-core-unified-deferred-105444.min.css?ver=1796958669",
+      "recordedAt": "2026-12-17T19:22:36.683Z"
+    },
+    {
+      "url": "https://www.gov.ca.gov/wp-content/et-cache/3/1/105549/et-core-unified-deferred-105549.min.css?ver=1796954085",
+      "type": "css",
+      "status": 404,
+      "reason": "Unexpected asset response for https://www.gov.ca.gov/wp-content/et-cache/3/1/105549/et-core-unified-deferred-105549.min.css?ver=1796954085: 404 text/html https://www.gov.ca.gov/wp-content/et-cache/3/1/105549/et-core-unified-deferred-105549.min.css?ver=1796954085",
+      "recordedAt": "2026-12-17T19:22:56.762Z"
     }
   ],
   "batches": [
@@ -100,6 +1374,171 @@
       "unresolvedAssets": 10,
       "externalGovDependenciesRecorded": 7,
       "completedAt": "2026-12-17T17:48:09.634Z"
+    },
+    {
+      "pagesScanned": 6042,
+      "directAssetsFound": 1819,
+      "directAssetsAttempted": 3,
+      "directAssetsCaptured": 3,
+      "directAssetsUnavailable": 0,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 3,
+      "pagesRelinked": 6028,
+      "remainingDirectAssets": 1802,
+      "unresolvedAssets": 10,
+      "failedAssets": 1,
+      "externalGovDependenciesRecorded": 0,
+      "completedAt": "2026-12-17T18:21:51.468Z"
+    },
+    {
+      "pagesScanned": 6042,
+      "directAssetsFound": 1819,
+      "directAssetsAttempted": 9,
+      "directAssetsCaptured": 9,
+      "directAssetsUnavailable": 0,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 9,
+      "pagesRelinked": 6028,
+      "remainingDirectAssets": 1793,
+      "unresolvedAssets": 10,
+      "failedAssets": 1,
+      "externalGovDependenciesRecorded": 0,
+      "completedAt": "2026-12-17T18:27:16.848Z"
+    },
+    {
+      "pagesScanned": 6042,
+      "directAssetsFound": 1817,
+      "directAssetsAttempted": 10,
+      "directAssetsCaptured": 10,
+      "directAssetsUnavailable": 0,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 10,
+      "pagesRelinked": 6028,
+      "remainingDirectAssets": 1781,
+      "unresolvedAssets": 10,
+      "failedAssets": 1,
+      "externalGovDependenciesRecorded": 0,
+      "completedAt": "2026-12-17T18:38:12.384Z"
+    },
+    {
+      "pagesScanned": 6042,
+      "directAssetsFound": 1817,
+      "directAssetsAttempted": 18,
+      "directAssetsCaptured": 18,
+      "directAssetsUnavailable": 0,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 18,
+      "pagesRelinked": 6042,
+      "remainingDirectAssets": 1763,
+      "unresolvedAssets": 10,
+      "failedAssets": 1,
+      "externalGovDependenciesRecorded": 0,
+      "completedAt": "2026-12-17T18:46:18.925Z"
+    },
+    {
+      "pagesScanned": 6042,
+      "directAssetsFound": 1817,
+      "directAssetsAttempted": 25,
+      "directAssetsCaptured": 8,
+      "directAssetsUnavailable": 17,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 8,
+      "pagesRelinked": 8,
+      "remainingDirectAssets": 1738,
+      "unresolvedAssets": 27,
+      "failedAssets": 1,
+      "externalGovDependenciesRecorded": 17,
+      "completedAt": "2026-12-17T18:50:16.453Z"
+    },
+    {
+      "pagesScanned": 6042,
+      "directAssetsFound": 1817,
+      "directAssetsAttempted": 50,
+      "directAssetsCaptured": 26,
+      "directAssetsUnavailable": 24,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 26,
+      "pagesRelinked": 26,
+      "remainingDirectAssets": 1688,
+      "unresolvedAssets": 51,
+      "failedAssets": 1,
+      "externalGovDependenciesRecorded": 24,
+      "completedAt": "2026-12-17T18:52:21.735Z"
+    },
+    {
+      "pagesScanned": 6042,
+      "directAssetsFound": 1817,
+      "directAssetsAttempted": 50,
+      "directAssetsCaptured": 32,
+      "directAssetsUnavailable": 18,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 32,
+      "pagesRelinked": 32,
+      "remainingDirectAssets": 1638,
+      "unresolvedAssets": 69,
+      "failedAssets": 1,
+      "externalGovDependenciesRecorded": 18,
+      "completedAt": "2026-12-17T19:02:49.479Z"
+    },
+    {
+      "pagesScanned": 6042,
+      "directAssetsFound": 1817,
+      "directAssetsAttempted": 100,
+      "directAssetsCaptured": 60,
+      "directAssetsUnavailable": 40,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 60,
+      "pagesRelinked": 60,
+      "remainingDirectAssets": 1538,
+      "unresolvedAssets": 109,
+      "failedAssets": 1,
+      "externalGovDependenciesRecorded": 40,
+      "completedAt": "2026-12-17T19:09:56.040Z"
+    },
+    {
+      "pagesScanned": 6042,
+      "directAssetsFound": 1817,
+      "directAssetsAttempted": 100,
+      "directAssetsCaptured": 75,
+      "directAssetsUnavailable": 25,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 75,
+      "pagesRelinked": 75,
+      "remainingDirectAssets": 1438,
+      "unresolvedAssets": 134,
+      "failedAssets": 1,
+      "externalGovDependenciesRecorded": 25,
+      "completedAt": "2026-12-17T19:16:24.192Z"
+    },
+    {
+      "pagesScanned": 6042,
+      "directAssetsFound": 1817,
+      "directAssetsAttempted": 100,
+      "directAssetsCaptured": 62,
+      "directAssetsUnavailable": 38,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 62,
+      "pagesRelinked": 62,
+      "remainingDirectAssets": 1338,
+      "unresolvedAssets": 172,
+      "failedAssets": 1,
+      "externalGovDependenciesRecorded": 38,
+      "completedAt": "2026-12-17T19:19:50.438Z"
+    },
+    {
+      "pagesScanned": 6042,
+      "directAssetsFound": 1817,
+      "directAssetsAttempted": 100,
+      "directAssetsCaptured": 80,
+      "directAssetsUnavailable": 20,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 80,
+      "pagesRelinked": 80,
+      "remainingDirectAssets": 1238,
+      "unresolvedAssets": 192,
+      "failedAssets": 1,
+      "externalGovDependenciesRecorded": 20,
+      "completedAt": "2026-12-17T19:23:17.461Z"
     }
   ],
   "failures": [

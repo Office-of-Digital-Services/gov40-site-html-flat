@@ -51,7 +51,7 @@ export function extractDocumentReferences({ html, sourceUrl }) {
     }
   };
   const css = text => {
-    for (const match of text.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi)) {
+    for (const match of text.matchAll(/url\(\s*(?:"((?:\\[\s\S]|[^"\\])*)"|'((?:\\[\s\S]|[^'\\])*)'|((?:\\[\s\S]|[^)])*))\s*\)/gi)) {
       add((match[1] ?? match[2] ?? match[3]).trim());
     }
   };
@@ -98,7 +98,7 @@ export function extractDocumentReferences({ html, sourceUrl }) {
 
 export function cssReferences(text, base) {
   const refs = [];
-  const pattern = /(@import\s+)?url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)|@import\s+(?:"([^"]*)"|'([^']*)')/gi;
+  const pattern = /(@import\s+)?url\(\s*(?:"((?:\\[\s\S]|[^"\\])*)"|'((?:\\[\s\S]|[^'\\])*)'|((?:\\[\s\S]|[^)])*))\s*\)|@import\s+(?:"([^"]*)"|'([^']*)')/gi;
   for (const match of text.matchAll(pattern)) {
     const value = (match[2] ?? match[3] ?? match[4] ?? match[5] ?? match[6]).trim();
     if (!value || value.startsWith("#") || value.startsWith("data:")) continue;

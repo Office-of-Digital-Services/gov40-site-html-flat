@@ -10,10 +10,12 @@ import { cssReferences, safeFile } from "./verify_uploads.mjs";
 import { rewriteCss } from "./vendor_gov_css.mjs";
 import { loadWebpReport } from "./convert_uploads_webp.mjs";
 import { processDisplayCss } from "./display_images.mjs";
+import { wpformsAnalyticsPaths } from "./flatten_gov_transform.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const redirectPattern = /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i;
 const execFileAsync = promisify(execFile);
+let lastRemoteRequest = 0;
 
 export class AssetResponseError extends Error {
   constructor(url, status, contentType, finalUrl) {
@@ -38,6 +40,31 @@ function govHost(hostname) {
 
 function archiveHost(hostname) {
   return hostname === "archive.gov.ca.gov" || hostname === "www.archive.gov.ca.gov";
+}
+
+export function removeWpformsAnalytics(html, sourceUrl) {
+  const document = parse5.parse(html, { sourceCodeLocationInfo: true });
+  const removed = [];
+  const locations = [];
+  const visit = node => {
+    if (node.tagName === "script") {
+      const source = node.attrs?.find(attr => attr.name === "src")?.value;
+      if (source) {
+        const url = new URL(source, sourceUrl);
+        if (govHost(url.hostname) && wpformsAnalyticsPaths.includes(url.pathname)) {
+          if (!node.sourceCodeLocation?.endTag) throw new Error(`Cannot safely remove analytics from ${sourceUrl}`);
+          removed.push(url.href);
+          locations.push(node.sourceCodeLocation);
+        }
+      }
+    }
+    for (const child of node.childNodes || []) visit(child);
+  };
+  visit(document);
+  for (const location of locations.sort((a, b) => b.startOffset - a.startOffset)) {
+    html = html.slice(0, location.startOffset) + html.slice(location.endOffset);
+  }
+  return { html, removed };
 }
 
 function normalizeHost(url) {
@@ -302,6 +329,9 @@ async function writeIfExpected(file, bytes, allowedHashes = []) {
 async function downloadGovAsset(url, type) {
   const temporary = path.join(os.tmpdir(), `gov-asset-${randomUUID()}`);
   try {
+    const wait = Math.max(0, 2000 - (Date.now() - lastRemoteRequest));
+    if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+    lastRemoteRequest = Date.now();
     const { stdout } = await execFileAsync("curl", [
       "--silent", "--show-error", "--location", "--max-redirs", "5",
       "--connect-timeout", "15", "--max-time", "90", "--output", temporary,
@@ -340,6 +370,9 @@ function assertNoTracking(bytes, url, type) {
 
 async function fetchAsset(asset, archive, fetchRemote) {
   const url = new URL(asset.url);
+  if (govHost(url.hostname) && wpformsAnalyticsPaths.includes(url.pathname)) {
+    throw new Error(`Production analytics must be removed, not localized: ${asset.url}`);
+  }
   if (archiveHost(url.hostname)) {
     const sourcePath = asset.localPath;
     const file = await safeFile(archive, sourcePath);
@@ -413,16 +446,19 @@ function readAssetTable(table, type) {
 function parseArgs(args) {
   let limit = 100;
   let refreshInventory = false;
+  let type;
   for (let index = 0; index < args.length; index++) {
     if (args[index] === "--limit" && /^\d+$/.test(args[index + 1] || "") && Number(args[index + 1]) >= 1) {
       limit = Number(args[++index]);
     } else if (args[index] === "--refresh") {
       refreshInventory = true;
+    } else if (args[index] === "--type" && ["css", "js"].includes(args[index + 1])) {
+      type = args[++index];
     } else {
-      throw new Error("Usage: npm run vendor-assets -- [--limit POSITIVE_INTEGER] [--refresh]");
+      throw new Error("Usage: npm run vendor-assets -- [--limit POSITIVE_INTEGER] [--type css|js] [--refresh]");
     }
   }
-  return { limit, refreshInventory };
+  return { limit, refreshInventory, type };
 }
 
 export async function runGovAssetsBatch({
@@ -431,11 +467,13 @@ export async function runGovAssetsBatch({
   archive = path.resolve(workRoot, "../archive-gov-ca-gov-site/archive/gov40"),
   limit = 100,
   refreshInventory = false,
+  type,
   progress,
   fetchRemote = downloadGovAsset,
   webpImages,
 } = {}) {
   if (!Number.isSafeInteger(limit) || limit < 1) throw new Error("Asset batch limit must be a positive integer.");
+  if (type !== undefined && !["css", "js"].includes(type)) throw new Error("Asset type must be css or js.");
   const lock = path.join(workRoot, ".gov-ca-gov-assets.lock");
   await writeFile(lock, JSON.stringify({ pid: process.pid }) + "\n", { flag: "wx" });
   try {
@@ -508,7 +546,7 @@ export async function runGovAssetsBatch({
       }
       pending.push(file ? { ...task, localPath: file } : task);
     }
-    const selected = pending.slice(0, limit);
+    const selected = pending.filter(asset => !type || asset.type === type).slice(0, limit);
     progress?.(`Capturing ${selected.length} of ${pending.length} pending direct assets.`);
     const downloaded = new Map();
     const externalAssets = new Set();
