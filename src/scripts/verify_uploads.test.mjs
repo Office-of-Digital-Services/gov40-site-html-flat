@@ -19,19 +19,25 @@ test("maps upload URLs without losing filename encoding or allowing separators",
   assert.throws(() => uploadPath("https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a%2fb.jpg", "https://www.gov.ca.gov/"), /Unsafe/);
 });
 
-test("keeps unresolved inventory candidates and excludes locally present uploads and archive URLs", async t => {
-  const uploads = await mkdtemp(path.join(os.tmpdir(), "outstanding-uploads-"));
-  t.after(() => rm(uploads, { recursive: true, force: true }));
+test("keeps unresolved inventory candidates and excludes locally present assets and archive URLs", async t => {
+  const deployment = await mkdtemp(path.join(os.tmpdir(), "outstanding-assets-"));
+  t.after(() => rm(deployment, { recursive: true, force: true }));
+  const uploads = path.join(deployment, "wp-content/uploads");
+  await mkdir(uploads, { recursive: true });
+  await mkdir(path.join(deployment, "wp-includes/images"), { recursive: true });
   await writeFile(path.join(uploads, "photo.jpg"), "image");
+  await writeFile(path.join(deployment, "wp-includes/images/icon.png"), "image");
   const urls = [
     "https://www.gov.ca.gov/wp-content/uploads/photo.jpg#detail",
     "https://www.gov.ca.gov/wp-content/uploads/photo.jpg?size=2",
     "https://www.gov.ca.gov/wp-content/uploads/missing.jpg",
     "https://www.gov.ca.gov/wp-content/themes/site/font.woff",
     "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/photo.jpg.webp",
+    "https://www.gov.ca.gov/wp-includes/images/icon.png",
   ];
   assert.deepEqual(await outstandingAssetUrls(urls, uploads), urls.slice(1, 4));
-  await assert.rejects(outstandingAssetUrls([urls[0]], path.join(uploads, "missing-root")), { code: "ENOENT" });
+  await assert.rejects(outstandingAssetUrls([urls[0]], path.join(deployment, "missing/wp-content/uploads")), { code: "ENOENT" });
+  await assert.rejects(outstandingAssetUrls(["https://www.gov.ca.gov/wp-content/uploads/a%2fb.jpg"], uploads), /Unsafe/);
 });
 
 test("finds responsive, lazy, document and inline CSS references", async t => {

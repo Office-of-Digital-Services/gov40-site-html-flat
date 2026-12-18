@@ -12,10 +12,11 @@ the rendered HTML pages, separate from the Eleventy source repository.
 - `gov-ca-gov-links.txt` — the current filtered, sorted list of Gov.ca.gov page
   URLs. It excludes URLs under `/wp-content/` and `/wp-includes/`.
 - `gov-ca-gov-external-assets.txt` — candidate Gov.ca.gov assets still to
-  download, recorded by source URL. Locally present uploads without query
-  strings and archive-host URLs are excluded. Query-bearing URLs and
-  unresolved candidates need review; nested and runtime dependencies are
-  incomplete. Local presence does not mean all live links have been rewritten.
+  download, recorded by source URL. Locally present `wp-content` and
+  `wp-includes` assets without query strings and archive-host URLs are excluded.
+  Query-bearing URLs and unresolved candidates need review; nested and runtime
+  dependencies are incomplete. Local presence does not mean all live links
+  have been rewritten.
 - `gov-ca-gov-data/` — generated JSON manifests, redirect and CSS mappings,
   archived-image mappings, upload verification, and WebP provenance/checkpoints.
   These records are separate from the published pages and HTTP validation results.

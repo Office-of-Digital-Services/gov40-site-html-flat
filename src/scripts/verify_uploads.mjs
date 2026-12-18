@@ -145,17 +145,29 @@ export async function safeFile(base, relative) {
 
 export async function outstandingAssetUrls(urls, uploads = archiveUploadsRoot) {
   const result = [];
+  const deployment = path.resolve(uploads, "../..");
+  let checkedDeployment = false;
   let checkedUploads = false;
   for (const value of urls) {
     const url = new URL(value);
     if (["archive.gov.ca.gov", "www.archive.gov.ca.gov"].includes(url.hostname)) continue;
-    const upload = uploadPath(value, "https://www.gov.ca.gov/");
-    if (upload && !url.search) {
-      if (!checkedUploads) {
+    if (["http:", "https:"].includes(url.protocol) &&
+        ["gov.ca.gov", "www.gov.ca.gov"].includes(url.hostname) &&
+        /^\/(?:wp-content|wp-includes)\//.test(url.pathname) && !url.search) {
+      const segments = url.pathname.slice(1).split("/").map(segment => decodeURIComponent(segment));
+      if (segments.some(segment => !segment || segment === "." || segment === ".." ||
+          segment.includes("/") || segment.includes("\\") || segment.includes("\0"))) {
+        throw new Error(`Unsafe or invalid asset URL: ${url.href}`);
+      }
+      if (!checkedDeployment) {
+        if (!(await lstat(deployment)).isDirectory()) throw new Error(`Deployment root is not a directory: ${deployment}`);
+        checkedDeployment = true;
+      }
+      if (url.pathname.startsWith(prefix) && !checkedUploads) {
         if (!(await lstat(uploads)).isDirectory()) throw new Error(`Uploads root is not a directory: ${uploads}`);
         checkedUploads = true;
       }
-      if (await safeFile(uploads, upload.path)) continue;
+      if (await safeFile(deployment, segments.join("/"))) continue;
     }
     result.push(value);
   }

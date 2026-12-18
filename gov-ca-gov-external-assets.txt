@@ -356,7 +356,6 @@ https://www.gov.ca.gov/wp-content/et-cache/3/1/99946/et-core-unified-deferred-99
 https://www.gov.ca.gov/wp-content/et-cache/3/1/99950/et-core-unified-deferred-99950.min.css?ver=1796957858
 https://www.gov.ca.gov/wp-content/et-cache/3/1/taxonomy/post_tag/209/et-divi-dynamic.css?ver=1796969151
 https://www.gov.ca.gov/wp-content/et-cache/3/1/taxonomy/post_tag/211/et-divi-dynamic.css?ver=1796969124
-https://www.gov.ca.gov/wp-content/plugins/feedzy-rss-feeds/img/external-link.png
 https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/css/integrations/images/cross-inverse.svg
 https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/css/integrations/images/cross.svg
 https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/images/cross-inverse.svg
@@ -371,7 +370,6 @@ https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/images/richtext/tinymce
 https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/images/richtext/tinymce-toolbar-basic.png
 https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/images/richtext/tinymce-toolbar-full-mb.png
 https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/images/richtext/tinymce-toolbar-full.png
-https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/images/submit-spin.svg
 https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/pro/css/integrations/img/flags.webp
 https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/pro/css/integrations/img/flags@2x.webp
 https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/pro/images/camera-rotate.svg
@@ -412,7 +410,6 @@ https://www.gov.ca.gov/wp-content/themes/Divi/core/admin/fonts/modules/all/modul
 https://www.gov.ca.gov/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.svg#ETmodules
 https://www.gov.ca.gov/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.ttf
 https://www.gov.ca.gov/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.woff
-https://www.gov.ca.gov/wp-content/themes/Divi/includes/builder/styles/images/preloader.gif
 https://www.gov.ca.gov/wp-content/themes/Divi/includes/builder/styles/images/subscribe-loader.gif
 https://www.gov.ca.gov/wp-content/uploads/2018/11/11-4.jpg.webp?resize=300,199
 https://www.gov.ca.gov/wp-content/uploads/2018/11/11-4.jpg?resize=300,199
