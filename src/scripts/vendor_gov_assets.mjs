@@ -12,6 +12,7 @@ import { rewriteCss } from "./vendor_gov_css.mjs";
 import { loadWebpReport } from "./convert_uploads_webp.mjs";
 import { processDisplayCss } from "./display_images.mjs";
 import { filterAssetsRewrittenToWebp } from "./process_uploads_webp_year.mjs";
+import { isLocalWpIncludesAsset, rewriteLocalWpIncludes } from "./local_wp_includes_assets.mjs";
 import { wpformsAnalyticsPaths } from "./flatten_gov_transform.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -676,10 +677,10 @@ export async function runGovAssetsBatch({
     const displayedImages = webpImages || new Set((report.images || []).map(image => image.path));
     for (const item of downloaded.values()) {
       if (item.type !== "css") continue;
-      item.outputBytes = Buffer.from(rewriteImages(processDisplayCss(
+      item.outputBytes = Buffer.from(rewriteLocalWpIncludes(rewriteImages(processDisplayCss(
         rewriteCss(item.bytes.toString("utf8"), item.url, item.localPath, outputPathByUrl),
         item.url, displayedImages,
-      ).text));
+      ).text), item.localPath));
       item.outputSha256 = hash(item.outputBytes);
     }
     for (const [sourcePath, items] of newCssByPath) {
@@ -809,7 +810,7 @@ export async function runGovAssetsBatch({
     const remainingAssets = filterAssetsRewrittenToWebp([...externalAssets], outputCss,
       [...displayedImages].map(imagePath => ({ path: imagePath, displayOnly: true })));
     for (const url of await outstandingAssetUrls(remainingAssets, path.join(archive, "wp-content/uploads"))) {
-      if (rewriteImages(url) === url) inventory.add(url);
+      if (!isLocalWpIncludesAsset(url) && rewriteImages(url) === url) inventory.add(url);
     }
     await writeAtomic(path.join(workRoot, "gov-ca-gov-external-assets.txt"),
       `${[...inventory].sort().join("\n")}\n`);

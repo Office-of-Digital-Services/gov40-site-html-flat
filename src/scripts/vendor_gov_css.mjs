@@ -13,6 +13,7 @@ import { outputPathForUrl, rewriteUploadUrls } from "./flatten_gov_transform.mjs
 import { loadWebpReport } from "./convert_uploads_webp.mjs";
 import { processDisplayCss } from "./display_images.mjs";
 import { filterAssetsRewrittenToWebp } from "./process_uploads_webp_year.mjs";
+import { isLocalWpIncludesAsset, rewriteLocalWpIncludes } from "./local_wp_includes_assets.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const execFileAsync = promisify(execFile);
@@ -219,9 +220,9 @@ async function run(args) {
   for (const item of downloaded.values()) {
     const originalFile = path.join(root, item.originalPath);
     const outputFile = path.join(root, "docs", item.localPath);
-    const rewritten = Buffer.from(rewriteImages(processDisplayCss(
+    const rewritten = Buffer.from(rewriteLocalWpIncludes(rewriteImages(processDisplayCss(
       rewriteCss(item.text, item.sourceUrl, item.localPath, localByUrl), item.sourceUrl,
-      new Set((webpReport.images || []).map(image => image.path))).text));
+      new Set((webpReport.images || []).map(image => image.path))).text), item.localPath));
     await writeUnchanged(originalFile, item.bytes);
     await writeUnchanged(outputFile, rewritten);
     stylesheetOutputs.push(rewritten.toString("utf8"));
@@ -251,7 +252,9 @@ async function run(args) {
   for (const item of downloaded.values()) assets.delete(item.sourceUrl);
   const remainingAssets = filterAssetsRewrittenToWebp([...externalAssets], stylesheetOutputs.join("\n"),
     (webpReport.images || []).map(image => ({ ...image, displayOnly: true })));
-  for (const url of await outstandingAssetUrls(remainingAssets)) if (rewriteImages(url) === url) assets.add(url);
+  for (const url of await outstandingAssetUrls(remainingAssets)) {
+    if (!isLocalWpIncludesAsset(url) && rewriteImages(url) === url) assets.add(url);
+  }
   await writeFile(assetFile, `${[...assets].sort().join("\n")}\n`);
 
   console.log(JSON.stringify({

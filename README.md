@@ -105,6 +105,10 @@ references to relative local paths. It leaves third-party scripts and
 stylesheets external. CSS images, fonts, and other non-code dependencies are
 not copied; Gov.ca.gov dependencies found in stylesheets remain absolute live
 URLs and are added to the external-assets inventory when still outstanding.
+The six localized WordPress includes listed in
+`gov-ca-gov-data/gov-ca-gov-local-wp-includes.json` are exceptions: fonts and
+the emoji script use relative paths, while the three images use archive URLs.
+The emoji script may still load emoji images from external providers.
 
 ```sh
 npm run vendor-assets -- --limit 100
