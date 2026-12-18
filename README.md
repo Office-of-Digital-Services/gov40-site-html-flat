@@ -16,7 +16,9 @@ the rendered HTML pages, separate from the Eleventy source repository.
   `wp-includes` assets without query strings and archive-host URLs are excluded.
   Query-bearing URLs and unresolved candidates need review; nested and runtime
   dependencies are incomplete. Local presence does not mean all live links
-  have been rewritten.
+  have been rewritten. Originals replaced by verified WebPs are omitted when
+  no remaining local reference was found; referenced or ambiguous originals
+  are retained.
 - `gov-ca-gov-data/` — generated JSON manifests, redirect and CSS mappings,
   archived-image mappings, upload verification, and WebP provenance/checkpoints.
   These records are separate from the published pages and HTTP validation results.

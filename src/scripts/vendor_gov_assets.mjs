@@ -11,6 +11,7 @@ import { cssReferences, outstandingAssetUrls, safeFile } from "./verify_uploads.
 import { rewriteCss } from "./vendor_gov_css.mjs";
 import { loadWebpReport } from "./convert_uploads_webp.mjs";
 import { processDisplayCss } from "./display_images.mjs";
+import { filterAssetsRewrittenToWebp } from "./process_uploads_webp_year.mjs";
 import { wpformsAnalyticsPaths } from "./flatten_gov_transform.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -803,7 +804,11 @@ export async function runGovAssetsBatch({
       if (canonical && mappedUrls.has(canonical.url)) removeFromInventory.add(existing);
     }
     for (const existing of removeFromInventory) inventory.delete(existing);
-    for (const url of await outstandingAssetUrls(externalAssets, path.join(archive, "wp-content/uploads"))) {
+    const outputCss = [...downloaded.values()].filter(item => item.type === "css")
+      .map(item => item.outputBytes.toString("utf8")).join("\n");
+    const remainingAssets = filterAssetsRewrittenToWebp([...externalAssets], outputCss,
+      [...displayedImages].map(imagePath => ({ path: imagePath, displayOnly: true })));
+    for (const url of await outstandingAssetUrls(remainingAssets, path.join(archive, "wp-content/uploads"))) {
       if (rewriteImages(url) === url) inventory.add(url);
     }
     await writeAtomic(path.join(workRoot, "gov-ca-gov-external-assets.txt"),

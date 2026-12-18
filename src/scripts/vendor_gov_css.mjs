@@ -12,6 +12,7 @@ import { cssReferences, extractDocumentReferences, outstandingAssetUrls } from "
 import { outputPathForUrl, rewriteUploadUrls } from "./flatten_gov_transform.mjs";
 import { loadWebpReport } from "./convert_uploads_webp.mjs";
 import { processDisplayCss } from "./display_images.mjs";
+import { filterAssetsRewrittenToWebp } from "./process_uploads_webp_year.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const execFileAsync = promisify(execFile);
@@ -213,6 +214,7 @@ async function run(args) {
   const localByUrl = new Map([...downloaded.values()].map(item => [item.sourceUrl, item.localPath]));
   const webpReport = await loadWebpReport();
   const stylesheets = [];
+  const stylesheetOutputs = [];
   let totalBytes = 0;
   for (const item of downloaded.values()) {
     const originalFile = path.join(root, item.originalPath);
@@ -222,6 +224,7 @@ async function run(args) {
       new Set((webpReport.images || []).map(image => image.path))).text));
     await writeUnchanged(originalFile, item.bytes);
     await writeUnchanged(outputFile, rewritten);
+    stylesheetOutputs.push(rewritten.toString("utf8"));
     totalBytes += item.bytes.length;
     stylesheets.push({
       sourceUrl: item.sourceUrl,
@@ -246,7 +249,9 @@ async function run(args) {
   const assetFile = path.join(root, "gov-ca-gov-external-assets.txt");
   const assets = new Set((await readFile(assetFile, "utf8")).split(/\r?\n/).filter(Boolean));
   for (const item of downloaded.values()) assets.delete(item.sourceUrl);
-  for (const url of await outstandingAssetUrls(externalAssets)) if (rewriteImages(url) === url) assets.add(url);
+  const remainingAssets = filterAssetsRewrittenToWebp([...externalAssets], stylesheetOutputs.join("\n"),
+    (webpReport.images || []).map(image => ({ ...image, displayOnly: true })));
+  for (const url of await outstandingAssetUrls(remainingAssets)) if (rewriteImages(url) === url) assets.add(url);
   await writeFile(assetFile, `${[...assets].sort().join("\n")}\n`);
 
   console.log(JSON.stringify({

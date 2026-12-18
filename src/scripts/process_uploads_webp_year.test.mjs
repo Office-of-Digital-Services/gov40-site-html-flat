@@ -6,7 +6,7 @@ import path from "node:path";
 import os from "node:os";
 import sharp from "sharp";
 import { webpOptions } from "./convert_uploads_webp.mjs";
-import { deleteConvertedOriginal, referenceFiles, remainingOriginalReferences, rewriteBatchReferences, runYearBatch } from "./process_uploads_webp_year.mjs";
+import { createOriginalReferenceScanner, deleteConvertedOriginal, filterAssetsRewrittenToWebp, referenceFiles, remainingOriginalReferences, rewriteBatchReferences, runYearBatch } from "./process_uploads_webp_year.mjs";
 
 const metadataFile = (dir, name) => path.join(dir, "gov-ca-gov-data", name);
 
@@ -47,6 +47,20 @@ test("rewrites year references and relative CSS while retaining unresolved names
     ["2019/02/EO.jpg"]);
   assert.deepEqual(remainingOriginalReferences('const unresolved = "bear.png";', collisions),
     ["2019/06/Bear.png"]);
+  const scan = createOriginalReferenceScanner(images);
+  assert.deepEqual(scan("photo.jpg"), ["2019/01/photo.jpg"]);
+  assert.deepEqual(scan("photo.jpg.webp"), []);
+  assert.deepEqual(scan("photo.jpg"), ["2019/01/photo.jpg"]);
+});
+
+test("does not re-inventory rewritten originals unless the output still references them", () => {
+  const images = [{ path: "2019/01/photo.jpg", displayOnly: true }];
+  const original = "https://www.gov.ca.gov/wp-content/uploads/2019/01/photo.jpg?size=2";
+  const other = "https://www.gov.ca.gov/wp-content/uploads/2019/01/document.pdf";
+  const webp = '<img src="https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2019/01/photo.jpg.webp?size=2">';
+  assert.deepEqual(filterAssetsRewrittenToWebp([original, other], webp, images), [other]);
+  assert.deepEqual(filterAssetsRewrittenToWebp([original], `${webp}<meta content="${original}">`, images), [original]);
+  assert.deepEqual(filterAssetsRewrittenToWebp([original], "<img>", images), [original]);
 });
 
 test("deletes only backed-up originals with intact smaller WebPs", async t => {

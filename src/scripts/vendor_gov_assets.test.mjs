@@ -139,7 +139,7 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
   const archivedImages = [{ sourceUrl: image, archiveUrl: archivedImage, sha256: "a".repeat(64) }];
   const sources = new Map([
     ["https://www.gov.ca.gov/wp-content/themes/site.css?ver=1",
-      `@import "parts/base.css?v=3#section"; .hero{background:url("/wp-content/uploads/hero.jpg?size=2#image")} .seal{background:url("${image}")} .present{background:url("/wp-content/uploads/present.jpg")} .missing{background:url("/wp-content/uploads/missing.jpg")}`],
+      `@import "parts/base.css?v=3#section"; .hero{background:url("/wp-content/uploads/hero.jpg?size=2#image")} .seal{background:url("${image}")} .present{background:url("/wp-content/uploads/present.jpg")} .missing{background:url("/wp-content/uploads/missing.jpg")} .converted{background:url("/wp-content/uploads/2019/asset.png")}`],
     ["https://www.gov.ca.gov/wp-content/themes/parts/base.css?v=3", ".base{color:red}"],
     ["https://www.gov.ca.gov/wp-content/plugins/site.js?ver=2", "window.siteReady = true;"],
   ]);
@@ -147,7 +147,7 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
     assert.ok(sources.has(url), `unexpected fetch: ${url}`);
     return Buffer.from(sources.get(url));
   };
-  const first = await runGovAssetsBatch({ workRoot, site, archive, limit: 10, type: "css", fetchRemote, webpImages: new Set(), archivedImages });
+  const first = await runGovAssetsBatch({ workRoot, site, archive, limit: 10, type: "css", fetchRemote, webpImages: new Set(["2019/asset.png"]), archivedImages });
   assert.equal(first.directAssetsCaptured, 1);
   assert.equal(first.cssDependenciesCaptured, 1);
   assert.equal(first.pagesRelinked, 1);
@@ -174,6 +174,8 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
   const inventory = await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8");
   assert.ok(inventory.includes("https://www.gov.ca.gov/wp-content/uploads/missing.jpg"));
   assert.ok(!inventory.includes("https://www.gov.ca.gov/wp-content/uploads/present.jpg"));
+  assert.ok(!inventory.includes("https://www.gov.ca.gov/wp-content/uploads/2019/asset.png"));
+  assert.match(css, /2019\/asset\.png\.webp/);
   assert.ok(!(await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8")).includes(image));
 });
 

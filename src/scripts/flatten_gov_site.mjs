@@ -10,6 +10,7 @@ import { flattenCapture, outputPathForUrl, transformationVersion } from "./flatt
 import { loadWebpReport, rewriteWebpUrls } from "./convert_uploads_webp.mjs";
 import { processDisplayHtml } from "./display_images.mjs";
 import { outstandingAssetUrls } from "./verify_uploads.mjs";
+import { filterAssetsRewrittenToWebp } from "./process_uploads_webp_year.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const site = path.join(root, "docs");
@@ -525,7 +526,8 @@ async function main() {
         else delete record.externalDependencies;
         record.unlistedLinksForReview = result.discoveries;
         delete record.error;
-        await addAssets([...result.assets, ...verification.resources], rewriteImages);
+        const remainingAssets = filterAssetsRewrittenToWebp(result.assets, result.html, webpImages);
+        await addAssets([...remainingAssets, ...verification.resources], rewriteImages);
         await saveManifest(manifest);
         console.log(`Generated ${record.outputPath}; ${result.discoveries.length} unlisted links need review.`);
       } catch (error) {
