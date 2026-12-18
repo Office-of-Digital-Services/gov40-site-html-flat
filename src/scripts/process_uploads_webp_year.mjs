@@ -108,13 +108,25 @@ export async function referenceFiles(site = path.join(root, "docs"), uploads = a
   ];
 }
 
-export async function collectDisplayedImages(site, uploads, cssTable) {
+export async function collectDisplayedImages(site, uploads, cssTable, {
+  baseUrl = "https://www.gov.ca.gov/", resolveUpload = uploadPath,
+} = {}) {
   const found = new Set(), icons = new Set(), queue = new Set(), manifests = new Set(), unresolved = new Set();
+  const siteBase = new URL(baseUrl);
+  const siteFile = async parsed => {
+    const sameOrigin = parsed.origin === siteBase.origin ||
+      (baseUrl === "https://www.gov.ca.gov/" && ["http:", "https:"].includes(parsed.protocol) &&
+        ["gov.ca.gov", "www.gov.ca.gov"].includes(parsed.hostname));
+    if (!sameOrigin || !parsed.pathname.startsWith(siteBase.pathname)) return null;
+    const parts = parsed.pathname.slice(siteBase.pathname.length).split("/").filter(Boolean).map(decodeURIComponent);
+    if (!parts.length || parts.some(part => part === "." || part === ".." || /[\\/]/.test(part))) return null;
+    return safeFile(site, parts.join("/"));
+  };
   for (const file of await listFiles(site)) {
     if (!file.endsWith(".html")) continue;
     const relative = path.relative(site, file).split(path.sep).join("/");
-    const url = new URL(relative.replace(/(^|\/)index\.html$/, "$1"), "https://www.gov.ca.gov/").href;
-    const result = processDisplayHtml(await readFile(file, "utf8"), url);
+    const url = new URL(relative.replace(/(^|\/)index\.html$/, "$1"), baseUrl).href;
+    const result = processDisplayHtml(await readFile(file, "utf8"), url, new Set(), resolveUpload);
     for (const item of result.paths) found.add(item);
     for (const item of result.icons) icons.add(item);
     for (const item of result.stylesheets) queue.add(item);
@@ -122,14 +134,9 @@ export async function collectDisplayedImages(site, uploads, cssTable) {
   }
   for (const url of manifests) {
     const parsed = new URL(url);
-    const upload = uploadPath(url, "https://www.gov.ca.gov/");
+    const upload = resolveUpload(url, baseUrl);
     let file = upload && await safeFile(uploads, upload.path);
-    if (!file && ["gov.ca.gov", "www.gov.ca.gov"].includes(parsed.hostname)) {
-      const parts = parsed.pathname.split("/").filter(Boolean).map(decodeURIComponent);
-      if (parts.every(part => part && part !== "." && part !== ".." && !/[\\/]/.test(part))) {
-        file = await safeFile(site, parts.join("/"));
-      }
-    }
+    if (!file) file = await siteFile(parsed);
     if (!file) throw new Error(`Cannot inspect linked web manifest icons offline: ${url}`);
     const manifest = JSON.parse(await readFile(file, "utf8"));
     const visit = value => {
@@ -141,7 +148,7 @@ export async function collectDisplayedImages(site, uploads, cssTable) {
       if (Array.isArray(value.icons)) {
         for (const icon of value.icons) {
           if (typeof icon?.src !== "string") throw new Error(`Invalid icon in web manifest: ${url}`);
-          const item = uploadPath(icon.src, url);
+          const item = resolveUpload(icon.src, url);
           if (item) icons.add(item.path);
         }
       }
@@ -151,25 +158,20 @@ export async function collectDisplayedImages(site, uploads, cssTable) {
   }
   for (const url of queue) {
     const parsed = new URL(url);
-    const upload = uploadPath(url, "https://www.gov.ca.gov/");
+    const upload = resolveUpload(url, baseUrl);
     let file = upload && await safeFile(uploads, upload.path);
     if (!file) {
       parsed.hash = "";
       const mapping = cssTable.stylesheets.find(item => item.sourceUrl === parsed.href);
       if (mapping) file = await safeFile(site, mapping.localPath);
-      else if (["gov.ca.gov", "www.gov.ca.gov"].includes(parsed.hostname)) {
-        const parts = parsed.pathname.split("/").filter(Boolean).map(decodeURIComponent);
-        if (parts.every(part => part && part !== "." && part !== ".." && !/[\\/]/.test(part))) {
-          file = await safeFile(site, parts.join("/"));
-        }
-      }
+      else file = await siteFile(parsed);
     }
     if (!file) {
       unresolved.add(url);
       continue;
     }
     const text = await readFile(file, "utf8");
-    const display = processDisplayCss(text, url);
+    const display = processDisplayCss(text, url, new Set(), resolveUpload);
     for (const item of display.paths) found.add(item);
     for (const ref of cssReferences(text, url)) {
       if (ref.imported) queue.add(ref.url);
@@ -195,11 +197,11 @@ async function atomicWrite(file, content, expectedHash) {
   }
 }
 
-export function rewriteBatchReferences(text, images, sourceUrl, isCss = false) {
+export function rewriteBatchReferences(text, images, sourceUrl, isCss = false, resolveUpload = uploadPath) {
   const paths = new Set(images.map(image => image.path));
   if (!sourceUrl) throw new Error("A source URL is required for display-image rewriting.");
-  return isCss ? processDisplayCss(text, sourceUrl, paths).text :
-    processDisplayHtml(text, sourceUrl, paths).text;
+  return isCss ? processDisplayCss(text, sourceUrl, paths, resolveUpload).text :
+    processDisplayHtml(text, sourceUrl, paths, resolveUpload).text;
 }
 
 export function createOriginalReferenceScanner(images) {
@@ -296,32 +298,90 @@ export async function deleteConvertedOriginal(uploads, image, directories) {
   await unlink(source);
 }
 
-async function backupHashes(directories, uploads) {
-  const archive = path.resolve(uploads, "../../../..");
+async function backupHashes(directories, uploads, archive = path.resolve(uploads, "../../../..")) {
+  const uploadsPath = path.relative(archive, uploads).split(path.sep).join("/");
   const { stdout } = await execFileAsync("git", ["-C", archive, "ls-tree", "-rz", "HEAD", "--",
-    ...directories.map(directory => `archive/gov40/wp-content/uploads/${directory}`)], {
+    ...directories.map(directory => `${uploadsPath}/${directory}`)], {
     maxBuffer: 16 * 1024 * 1024,
   });
   const hashes = new Map();
   for (const entry of stdout.split("\0").filter(Boolean)) {
-    const [metadata, file] = entry.split("\t");
+    const separator = entry.indexOf("\t");
+    if (separator < 0) throw new Error("Invalid Git backup entry.");
+    const metadata = entry.slice(0, separator), file = entry.slice(separator + 1);
     const [mode, type, blob] = metadata.split(" ");
     if (type === "blob" && ["100644", "100755"].includes(mode)) {
-      hashes.set(file.replace(/^archive\/gov40\/wp-content\/uploads\//, ""), blob);
+      if (!file.startsWith(`${uploadsPath}/`)) throw new Error(`Unexpected Git backup path: ${file}`);
+      hashes.set(file.slice(uploadsPath.length + 1), blob);
     }
   }
   return hashes;
 }
 
+export function createGov39UploadResolver(externalImages = new Set(), otherLocalImages = new Set(), siteAssets = false) {
+  const site = new URL("https://www.archive.gov.ca.gov/archive/gov39/");
+  return (value, base) => {
+    let url;
+    try { url = new URL(value, base); } catch { return null; }
+    if (!["http:", "https:"].includes(url.protocol)) return null;
+    const prefix = `${site.pathname}${siteAssets ? "wp-content/themes/" : "wp-content/uploads/"}`;
+    if (url.protocol === "https:" && ["archive.gov.ca.gov", "www.archive.gov.ca.gov"].includes(url.hostname) &&
+        url.pathname.startsWith(prefix)) {
+      const decoded = url.pathname.slice(prefix.length).split("/").map(segment => decodeURIComponent(segment));
+      if (decoded.some(segment => !segment || segment === "." || segment === ".." || /[\\/\0]/.test(segment))) {
+        throw new Error(`Unsafe or invalid upload URL: ${url.href}`);
+      }
+      return { path: `${siteAssets ? "wp-content/themes/" : ""}${decoded.join("/")}`, url: url.href };
+    }
+    if (/\.(?:jpe?g|png)(?:[?#]|$)/i.test(url.href)) {
+      if (url.protocol === "https:" && ["archive.gov.ca.gov", "www.archive.gov.ca.gov"].includes(url.hostname) &&
+          url.pathname.startsWith(site.pathname)) otherLocalImages.add(url.href);
+      else externalImages.add(url.href);
+    }
+    return null;
+  };
+}
+
+export async function inspectGov39(site, uploads, year) {
+  const siteAssets = year === "site-assets";
+  if (!/^\d{4}$/.test(year) && !siteAssets) throw new Error("Gov39 inspection requires an upload year or site-assets.");
+  const directory = siteAssets ? "wp-content/themes" : year;
+  if (!(await lstat(path.join(uploads, directory))).isDirectory()) throw new Error(`Missing archive image directory: ${directory}`);
+  const externalImages = new Set(), otherLocalImages = new Set();
+  const baseUrl = "https://www.archive.gov.ca.gov/archive/gov39/";
+  const selection = await collectDisplayedImages(site, uploads, { stylesheets: [] }, {
+    baseUrl, resolveUpload: createGov39UploadResolver(externalImages, otherLocalImages, siteAssets),
+  });
+  selection.externalImages = [...externalImages].sort();
+  selection.otherLocalImages = [...otherLocalImages].sort();
+  selection.missingImages = [];
+  for (const imagePath of selection.paths.filter(value => value.startsWith(`${directory}/`))) {
+    if (!await safeFile(uploads, imagePath)) selection.missingImages.push(imagePath);
+  }
+  return selection;
+}
+
 export async function runYearBatch(year, {
   nextBatch = false, root: workRoot = root, uploads: uploadsRoot = archiveUploadsRoot,
   maxBatchBytes = batchByteLimit, backups: backupOverride, directories: directoryOverride,
-  rebindUploads = false,
+  rebindUploads = false, profile = "gov40",
 } = {}) {
-  const directories = directoryOverride || (year === "slider-assets" ? ["slider", "slider4"] : [year]);
-  if ((!/^\d{4}$/.test(year) && year !== "slider-assets") ||
-      !directories.length || directories.some(directory => !/^[a-zA-Z0-9_-]+$/.test(directory))) {
-    throw new Error("--year must be a four-digit upload year or slider-assets batch.");
+  if (!["gov39", "gov40"].includes(profile)) throw new Error(`Unsupported archive profile: ${profile}`);
+  if (profile === "gov39" && rebindUploads) throw new Error("Gov39 batch relocation requires manual review.");
+  const gov39 = profile === "gov39";
+  const siteAssets = gov39 && year === "site-assets";
+  const siteRoot = gov39 ? (siteAssets ? uploadsRoot : path.resolve(uploadsRoot, "../..")) : path.join(workRoot, "docs");
+  const baseUrl = gov39 ? "https://www.archive.gov.ca.gov/archive/gov39/" : "https://www.gov.ca.gov/";
+  const resolveUpload = gov39 ? createGov39UploadResolver(new Set(), new Set(), siteAssets) : uploadPath;
+  const listReferences = async deployment => gov39 ?
+    (await referenceFiles(siteRoot, uploadsRoot)).filter(file => file.scope === "docs") :
+    referenceFiles(siteRoot, uploadsRoot, deployment);
+  const directories = directoryOverride || (siteAssets ? ["wp-content/themes"] :
+    year === "slider-assets" ? ["slider", "slider4"] : [year]);
+  if ((!/^\d{4}$/.test(year) && !(year === "slider-assets" && !gov39) && !siteAssets) ||
+      !directories.length || directories.some(directory =>
+        !/^[a-zA-Z0-9_-]+$/.test(directory) && !(siteAssets && directory === "wp-content/themes"))) {
+    throw new Error("--year must be a four-digit upload year or a supported asset group.");
   }
   if (!Number.isSafeInteger(maxBatchBytes) || maxBatchBytes < 1 || maxBatchBytes > batchByteLimit) {
     throw new Error(`Batch limit must be between 1 and ${batchByteLimit} bytes.`);
@@ -340,7 +400,7 @@ export async function runYearBatch(year, {
   let reportFile;
   const save = async () => atomicWrite(reportFile, JSON.stringify(report, null, 2) + "\n");
   try {
-    const prefix = `gov-ca-gov-webp-${year}`;
+    const prefix = `gov-ca-gov-webp-${gov39 ? "gov39-" : ""}${year}`;
     const names = await readdir(metadataDirectory);
     const numbered = names.map(name => new RegExp(`^${prefix}-batch-(\\d{4})\\.json$`).exec(name))
       .filter(Boolean).map(match => Number(match[1]));
@@ -350,6 +410,7 @@ export async function runYearBatch(year, {
     if (nextBatch) {
       const previous = JSON.parse(await readFile(reportFile, "utf8"));
       validateReport(previous, year, uploadsRoot, directories, rebindUploads);
+      if ((previous.profile || "gov40") !== profile) throw new Error("Batch archive profile differs.");
       if (previous.phase !== "complete" || previous.status !== "paused-at-limit" ||
           !previous.images.some(image => image.status === "pending")) {
         throw new Error("No completed, paused batch with pending images; resume it without --next-batch.");
@@ -358,7 +419,7 @@ export async function runYearBatch(year, {
       if (next > 9999) throw new Error("Batch number limit reached.");
       reportFile = path.join(metadataDirectory, `${prefix}-batch-${String(next).padStart(4, "0")}.json`);
       report = {
-        version: 1, year, batchNumber: next, startedAt: new Date().toISOString(),
+        version: 1, year, profile, batchNumber: next, startedAt: new Date().toISOString(),
         directories,
         uploadsRoot, options: webpOptions, maxBatchBytes, phase: "converting", status: "running",
         images: previous.images.filter(image => image.status === "pending").map(image => ({ path: image.path, status: "pending" })),
@@ -375,7 +436,7 @@ export async function runYearBatch(year, {
     } catch (error) {
       if (error.code !== "ENOENT") throw error;
       report = {
-        version: 1, year, batchNumber: 1, startedAt: new Date().toISOString(), directories, uploadsRoot,
+        version: 1, year, profile, batchNumber: 1, startedAt: new Date().toISOString(), directories, uploadsRoot,
         maxBatchBytes,
         selectionPolicy: "display-images-1",
         options: webpOptions, phase: "converting", status: "running", images: [],
@@ -396,6 +457,7 @@ export async function runYearBatch(year, {
       }
     }
     validateReport(report, year, uploadsRoot, directories, rebindUploads);
+    if ((report.profile || "gov40") !== profile) throw new Error("Batch archive profile differs.");
     if (report.status === "paused-at-limit") {
       throw new Error("Batch is paused at its size limit. Commit/push as appropriate, then use --next-batch.");
     }
@@ -429,15 +491,17 @@ export async function runYearBatch(year, {
     delete report.error;
     processing = true;
     await save();
-    const backups = backupOverride ?? await backupHashes(directories, uploadsRoot);
+    const backups = backupOverride ?? await backupHashes(directories, uploadsRoot,
+      siteAssets ? path.resolve(siteRoot, "../..") : undefined);
     console.log(`${year}: ${report.images.length} originals; phase ${report.phase}; PID ${process.pid}`);
     if (report.phase === "converting") {
       if (!report.displaySelection) {
         if (report.images.some(image => image.status === "writing" || image.status === "converted")) {
           throw new Error("Cannot resume converted images without a recorded display-image selection.");
         }
-        const css = JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-css-assets.json"), "utf8"));
-        report.displaySelection = await collectDisplayedImages(path.join(workRoot, "docs"), uploadsRoot, css);
+        const css = gov39 ? null : JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-css-assets.json"), "utf8"));
+        report.displaySelection = gov39 ? await inspectGov39(siteRoot, uploadsRoot, year) :
+          await collectDisplayedImages(siteRoot, uploadsRoot, css, { baseUrl, resolveUpload });
         const displayed = new Set(report.displaySelection.paths);
         const icons = new Set(report.displaySelection.icons);
         for (const image of report.images) {
@@ -510,24 +574,26 @@ export async function runYearBatch(year, {
     }
     const images = report.images.filter(image => ["converted", "blocked-references", "deleted"].includes(image.status));
     const deploymentRoot = path.resolve(uploadsRoot, "../..");
-    const resolveFile = file => path.join(file.scope === "docs" ? path.join(workRoot, "docs") :
+    const resolveFile = file => path.join(file.scope === "docs" ? siteRoot :
       file.scope === "deployment" ? deploymentRoot : uploadsRoot, file.path);
-    const cssTable = JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-css-assets.json"), "utf8"));
+    const cssTable = gov39 ? { stylesheets: [] } :
+      JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-css-assets.json"), "utf8"));
     const sourceUrl = file => file.scope === "docs" ?
       (file.path.endsWith(".css") ? cssTable.stylesheets.find(item => item.localPath === file.path)?.sourceUrl : null) ||
-        new URL(file.path.replace(/(^|\/)index\.html$/, "$1"), "https://www.gov.ca.gov/").href :
-      new URL(`wp-content/uploads/${file.path}`, "https://www.gov.ca.gov/").href;
+        new URL(file.path.replace(/(^|\/)index\.html$/, "$1"), baseUrl).href :
+      new URL(`wp-content/uploads/${file.path}`, baseUrl).href;
     const rewrite = (text, file) => {
       if (file.scope === "deployment") return text;
-      if (file.path.endsWith(".html")) return rewriteBatchReferences(text, images, sourceUrl(file));
-      if (file.path.endsWith(".css")) return rewriteBatchReferences(text, images, sourceUrl(file), true);
+      if (file.path.endsWith(".html")) return rewriteBatchReferences(text, images, sourceUrl(file), false, resolveUpload);
+      if (file.path.endsWith(".css")) return rewriteBatchReferences(text, images, sourceUrl(file), true, resolveUpload);
       return text;
     };
     if (report.phase === "rewriting") {
       if (!report.scannedFiles.length) {
-        const inputs = await referenceFiles(path.join(workRoot, "docs"), uploadsRoot, deploymentRoot);
+        const inputs = await listReferences(deploymentRoot);
         const scannedFiles = [], files = [];
-        const manifest = JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-manifest.json"), "utf8"));
+        const manifest = gov39 ? { pages: [] } :
+          JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-manifest.json"), "utf8"));
         const records = new Map(manifest.pages.map(page => [page.outputPath, page]));
         for (const input of inputs) {
           const text = await readFile(resolveFile(input), "utf8");
@@ -543,7 +609,7 @@ export async function runYearBatch(year, {
             }
           }
           if (rewritten === text) continue;
-          if (input.scope === "docs" && input.path.endsWith(".html") &&
+          if (!gov39 && input.scope === "docs" && input.path.endsWith(".html") &&
               records.get(`docs/${input.path}`)?.outputSha256 !== hash(text)) {
             throw new Error(`Edited or unrecorded generated page: docs/${input.path}`);
           }
@@ -551,7 +617,7 @@ export async function runYearBatch(year, {
         }
         const deployed = new Map(scannedFiles.filter(file => file.scope === "deployment" || file.scope === "archive")
           .map(file => [file.scope === "archive" ? `wp-content/uploads/${file.path}` : file.path, file.sha256]));
-        for (const file of files.filter(file => file.scope === "docs")) {
+        for (const file of files.filter(file => !gov39 && file.scope === "docs")) {
           if (deployed.get(file.path) !== file.beforeSha256) {
             throw new Error(`Archive copy missing or differs from docs/${file.path}; review and synchronize it before resuming.`);
           }
@@ -564,7 +630,7 @@ export async function runYearBatch(year, {
       if (report.deploymentScanVersion !== 1) {
         throw new Error("Unfinished batch predates archive-copy safeguards; review before resuming.");
       }
-      for (const file of report.files.filter(file => file.scope === "docs")) {
+      for (const file of report.files.filter(file => !gov39 && file.scope === "docs")) {
         const archive = await safeFile(deploymentRoot, file.path);
         if (!archive || ![file.beforeSha256, file.afterSha256].includes(hash(await readFile(archive)))) {
           throw new Error(`Archive copy missing or changed: ${file.path}`);
@@ -578,7 +644,7 @@ export async function runYearBatch(year, {
         }
         const rewritten = hash(text) === file.afterSha256 ? text : rewrite(text, file);
         if (hash(rewritten) !== file.afterSha256) throw new Error(`Rewrite plan changed: ${target}`);
-        if (file.scope === "docs") {
+        if (!gov39 && file.scope === "docs") {
           const archive = await safeFile(deploymentRoot, file.path);
           if (!archive) throw new Error(`Archive copy missing: ${file.path}`);
           const archiveHash = hash(await readFile(archive));
@@ -601,7 +667,7 @@ export async function runYearBatch(year, {
         await save();
         await atomicWrite(file, content, hash(bytes));
       };
-      await metadata("gov-ca-gov-webp.json", text => {
+      if (!gov39) await metadata("gov-ca-gov-webp.json", text => {
         const table = JSON.parse(text);
         const byPath = new Map((table.images || []).map(image => [image.path, image]));
         for (const image of images) {
@@ -621,7 +687,7 @@ export async function runYearBatch(year, {
         table.batchReports = [...new Set([...existingReports, currentReport])].sort();
         return JSON.stringify(table, null, 2) + "\n";
       });
-      await metadata("gov-ca-gov-manifest.json", text => {
+      if (!gov39) await metadata("gov-ca-gov-manifest.json", text => {
         const manifest = JSON.parse(text);
         for (const file of report.files.filter(file => file.scope === "docs" && file.path.endsWith(".html"))) {
           const page = manifest.pages.find(page => page.outputPath === `docs/${file.path}`);
@@ -634,7 +700,7 @@ export async function runYearBatch(year, {
         }
         return JSON.stringify(manifest, null, 2) + "\n";
       });
-      await metadata("gov-ca-gov-css-assets.json", text => {
+      if (!gov39) await metadata("gov-ca-gov-css-assets.json", text => {
         const table = JSON.parse(text);
         for (const file of report.files.filter(file => file.scope === "docs" && file.path.endsWith(".css"))) {
           for (const item of table.stylesheets.filter(item => item.localPath === file.path)) {
@@ -644,7 +710,7 @@ export async function runYearBatch(year, {
         }
         return JSON.stringify(table, null, 2) + "\n";
       });
-      await metadata("gov-ca-gov-upload-verification.json", text => {
+      if (!gov39) await metadata("gov-ca-gov-upload-verification.json", text => {
         const verification = JSON.parse(text);
         verification.staleAfterWebpBatch = { year,
           reportPath: path.relative(workRoot, reportFile).split(path.sep).join("/"),
@@ -658,7 +724,7 @@ export async function runYearBatch(year, {
       if (report.deploymentScanVersion !== 1) {
         throw new Error("Unfinished batch predates archive-copy safeguards; review before resuming.");
       }
-      const currentFiles = await referenceFiles(path.join(workRoot, "docs"), uploadsRoot, deploymentRoot);
+      const currentFiles = await listReferences(deploymentRoot);
       const expectedFiles = new Set(report.scannedFiles.map(file => `${file.scope}/${file.path}`));
       if (currentFiles.length !== expectedFiles.size ||
           currentFiles.some(file => !expectedFiles.has(`${file.scope}/${file.path}`))) {
@@ -666,6 +732,7 @@ export async function runYearBatch(year, {
       }
       const changed = new Map(report.files.map(file => [`${file.scope}/${file.path}`, file.afterSha256]));
       const remaining = new Map();
+      const scanReferences = createOriginalReferenceScanner(images);
       for (const file of report.scannedFiles) {
         const text = await readFile(resolveFile(file), "utf8");
         const expected = changed.get(`${file.scope}/${file.path}`) ||
@@ -675,7 +742,7 @@ export async function runYearBatch(year, {
         if (hash(text) !== expected) {
           throw new Error(`Scanned dependency changed before deletion: ${file.path}`);
         }
-        for (const original of remainingOriginalReferences(text, images)) {
+        for (const original of scanReferences(text)) {
           if (!remaining.has(original)) remaining.set(original, []);
           remaining.get(original).push(`${file.scope}/${file.path}`);
         }

@@ -6,7 +6,7 @@ import path from "node:path";
 import os from "node:os";
 import sharp from "sharp";
 import { webpOptions } from "./convert_uploads_webp.mjs";
-import { createOriginalReferenceScanner, deleteConvertedOriginal, filterAssetsRewrittenToWebp, referenceFiles, remainingOriginalReferences, rewriteBatchReferences, runYearBatch } from "./process_uploads_webp_year.mjs";
+import { createOriginalReferenceScanner, deleteConvertedOriginal, filterAssetsRewrittenToWebp, inspectGov39, referenceFiles, remainingOriginalReferences, rewriteBatchReferences, runYearBatch } from "./process_uploads_webp_year.mjs";
 
 const metadataFile = (dir, name) => path.join(dir, "gov-ca-gov-data", name);
 
@@ -92,6 +92,95 @@ test("deletes only backed-up originals with intact smaller WebPs", async t => {
   assert.deepEqual(await readFile(webpFile), webp);
   await deleteConvertedOriginal(uploads, image, "2019");
   await assert.rejects(runYearBatch("../2019"), /four-digit/);
+});
+
+test("Gov39 batch rewrites local display references and retains protected originals", async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "webp-gov39-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const site = path.join(dir, "archive/gov39");
+  const uploads = path.join(site, "wp-content/uploads");
+  await mkdir(path.join(uploads, "2017/01"), { recursive: true });
+  await mkdir(path.join(site, "nested"));
+  await mkdir(path.join(site, "css"));
+  const png = await sharp({ create: { width: 120, height: 100, channels: 3, background: "red" } }).png().toBuffer();
+  const blob = createHash("sha1").update(`blob ${png.length}\0`).update(png).digest("hex");
+  const backups = new Map();
+  for (const name of ["display.png", "metadata.png", "favicon.png", "uncommitted.png", "only.png"]) {
+    const relative = `2017/01/${name}`;
+    await writeFile(path.join(uploads, relative), png);
+    if (name !== "uncommitted.png") backups.set(relative, blob);
+  }
+  await writeFile(path.join(site, "nested/index.html"), [
+    '<link rel="stylesheet" href="../css/site.css">',
+    '<link rel="icon" href="../wp-content/uploads/2017/01/favicon.png">',
+    '<img src="../wp-content/uploads/2017/01/display.png?x=1#top">',
+    '<img src="../wp-content/uploads/2017/01/metadata.png">',
+    '<img src="../wp-content/uploads/2017/01/uncommitted.png">',
+    '<img src="../wp-content/uploads/2017/01/only.png">',
+    '<img src="../wp-content/uploads/2017/01/missing.png">',
+    '<img src="../wp-content/themes/theme/image.jpg">',
+    '<meta property="og:image" content="../wp-content/uploads/2017/01/metadata.png">',
+    '<img src="https://www.gov.ca.gov/wp-content/uploads/2017/01/display.png">',
+    '<img src="https://external.example/photo.jpg">',
+  ].join("\n"));
+  await writeFile(path.join(site, "css/site.css"),
+    'a{background:url("../wp-content/uploads/2017/01/display.png")}');
+  const inspection = await inspectGov39(site, uploads, "2017");
+  assert.deepEqual(inspection.missingImages, ["2017/01/missing.png"]);
+  assert.ok(inspection.otherLocalImages.includes("https://www.archive.gov.ca.gov/archive/gov39/wp-content/themes/theme/image.jpg"));
+  assert.ok(inspection.externalImages.includes("https://external.example/photo.jpg"));
+  await assert.rejects(readFile(metadataFile(dir, "gov-ca-gov-webp-gov39-2017.json")), { code: "ENOENT" });
+  const converted = await sharp(png).webp(webpOptions).toBuffer();
+  const options = { profile: "gov39", root: dir, uploads, backups, maxBatchBytes: converted.length * 2 };
+  await runYearBatch("2017", options);
+  const first = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp-gov39-2017.json")));
+  assert.equal(first.status, "paused-at-limit");
+  await runYearBatch("2017", { ...options, nextBatch: true });
+  const html = await readFile(path.join(site, "nested/index.html"), "utf8");
+  assert.match(html, /display\.png\.webp\?x=1#top/);
+  assert.match(html, /metadata\.png\.webp/);
+  assert.match(html, /og:image" content="\.\.\/wp-content\/uploads\/2017\/01\/metadata\.png"/);
+  assert.match(html, /https:\/\/www\.gov\.ca\.gov\/wp-content\/uploads\/2017\/01\/display\.png"/);
+  assert.match(await readFile(path.join(site, "css/site.css"), "utf8"), /display\.png\.webp/);
+  assert.deepEqual(await readFile(path.join(uploads, "2017/01/metadata.png")), png);
+  assert.deepEqual(await readFile(path.join(uploads, "2017/01/favicon.png")), png);
+  assert.deepEqual(await readFile(path.join(uploads, "2017/01/uncommitted.png")), png);
+  await assert.rejects(readFile(path.join(uploads, "2017/01/only.png")), { code: "ENOENT" });
+  const report = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp-gov39-2017-batch-0002.json")));
+  assert.equal(report.profile, "gov39");
+  assert.equal(report.images.find(image => image.path.endsWith("uncommitted.png")).status, "not-backed-up");
+  assert.equal(first.images.find(image => image.path.endsWith("favicon.png")).status, "protected-icon");
+  assert.ok(report.displaySelection.externalImages.includes("https://external.example/photo.jpg"));
+  assert.ok(report.displaySelection.externalImages.includes("https://www.gov.ca.gov/wp-content/uploads/2017/01/display.png"));
+});
+
+test("Gov39 site-assets batch processes displayed theme images without touching upload images or icons", async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "webp-gov39-themes-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const site = path.join(dir, "archive/gov39");
+  await mkdir(path.join(site, "wp-content/themes/test"), { recursive: true });
+  const png = await sharp({ create: { width: 120, height: 100, channels: 3, background: "blue" } }).png().toBuffer();
+  const blob = createHash("sha1").update(`blob ${png.length}\0`).update(png).digest("hex");
+  const backups = new Map();
+  for (const name of ["hero.png", "icon.png"]) {
+    const relative = `wp-content/themes/test/${name}`;
+    await writeFile(path.join(site, relative), png);
+    backups.set(relative, blob);
+  }
+  await writeFile(path.join(site, "index.html"), [
+    '<link rel="icon" href="wp-content/themes/test/icon.png">',
+    '<img src="wp-content/themes/test/icon.png">',
+    '<img src="wp-content/uploads/2017/unrelated.png">',
+    '<link rel="stylesheet" href="wp-content/themes/test/style.css">',
+  ].join("\n"));
+  await writeFile(path.join(site, "wp-content/themes/test/style.css"), 'a{background:url("hero.png")}');
+  await runYearBatch("site-assets", { profile: "gov39", root: dir, uploads: site, backups });
+  assert.match(await readFile(path.join(site, "wp-content/themes/test/style.css"), "utf8"), /hero\.png\.webp/);
+  await assert.rejects(readFile(path.join(site, "wp-content/themes/test/hero.png")), { code: "ENOENT" });
+  assert.deepEqual(await readFile(path.join(site, "wp-content/themes/test/icon.png")), png);
+  assert.match(await readFile(path.join(site, "index.html"), "utf8"), /wp-content\/uploads\/2017\/unrelated\.png"/);
+  const report = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp-gov39-site-assets.json")));
+  assert.equal(report.images.find(image => image.path.endsWith("icon.png")).status, "protected-icon");
 });
 
 test("refuses to relocate an unfinished checkpoint when a scanned archive file changed", async t => {

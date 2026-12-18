@@ -150,6 +150,56 @@ The runner does not commit, push or publish anything. Deploy the new WebP
 files before publishing the rewritten pages. Background runs remain attached
 to the current Copilot session and stop if the session shuts down.
 
+### Gov39 WebP batches
+
+The Gov39 runner uses the same encoder, 1 GB batch limit, resumable checkpoints,
+Git-backup checks, display-only rewriting and conservative deletion safeguards.
+It operates directly on the sibling archive repository's `archive/gov39/`
+tree; it does not change `docs/` or the Gov40 reports. For example:
+
+```sh
+npm run webp-gov39 -- --year 2017
+```
+
+Select one four-digit uploads year at a time. Inspect references without
+writing files before running a batch:
+
+```sh
+npm run webp-gov39 -- --year 2017 --inspect
+```
+
+For displayed images under `wp-content/themes/`, use `--year site-assets`
+instead. Icons remain protected. Other local image locations are reported for
+review rather than assumed to be safe to convert.
+
+Review and commit/push a
+completed, size-limited batch before explicitly starting the next one:
+
+```sh
+npm run webp-gov39 -- --year 2017 --next-batch
+```
+
+The checkpoint is `gov-ca-gov-data/gov-ca-gov-webp-gov39-2017.json`, with
+numbered reports for later batches. The same lock protects Gov39 and Gov40
+batches. Resume an interrupted batch without `--next-batch`; relocation of an
+unfinished Gov39 batch requires manual review.
+
+Only locally archived JPG, JPEG and PNG files in the selected upload year or
+themes group are candidates. The selection report records external image
+references, other local image references, missing selected images and unresolved
+stylesheets; it does not download them. Absolute live Gov.ca.gov URLs are not assumed to be Gov39
+uploads. GIFs are never converted. Original files are deleted only after a
+smaller, verified WebP exists, the original matches a Git `HEAD` blob, and
+the scanned Gov39 text files contain no remaining references. Uncommitted or
+changed originals are retained. Git `HEAD` is a local backup, not proof of a
+remote backup.
+
+The dependency scan is static and limited to Gov39: unresolved external
+stylesheets, runtime-generated references and references from other archive
+trees may be missed. Review the report and archive before running a batch;
+the runner does not guarantee every displayed image is discoverable or that
+the resulting site has been visually verified.
+
 ### Audit upload dependencies offline
 
 Create a scenario JSON file listing the pages and optional interactions to
