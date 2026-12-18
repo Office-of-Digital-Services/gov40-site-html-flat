@@ -7,10 +7,12 @@ import { promisify } from "node:util";
 import * as parse5 from "parse5";
 import { createArchivedImageRewriter, loadArchivedImages } from "./archive_image_assets.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { cssReferences, safeFile } from "./verify_uploads.mjs";
+import { cssReferences, outstandingAssetUrls, safeFile } from "./verify_uploads.mjs";
 import { rewriteCss } from "./vendor_gov_css.mjs";
 import { loadWebpReport } from "./convert_uploads_webp.mjs";
 import { processDisplayCss } from "./display_images.mjs";
+import { filterAssetsRewrittenToWebp } from "./process_uploads_webp_year.mjs";
+import { isLocalWpIncludesAsset, rewriteLocalWpIncludes } from "./local_wp_includes_assets.mjs";
 import { wpformsAnalyticsPaths } from "./flatten_gov_transform.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -432,11 +434,6 @@ function inventoryUrl(value, base) {
   return null;
 }
 
-function withHashPath(localPath, sourceHash) {
-  const extension = path.posix.extname(localPath);
-  return `${localPath.slice(0, -extension.length)}.${sourceHash.slice(0, 12)}${extension}`;
-}
-
 async function fileExists(file) {
   try {
     const info = await lstat(file);
@@ -470,20 +467,26 @@ function readAssetTable(table, type) {
 
 function parseArgs(args) {
   let limit = 100;
+  let offset = 0;
   let refreshInventory = false;
+  let retryUnavailable = false;
   let type;
   for (let index = 0; index < args.length; index++) {
     if (args[index] === "--limit" && /^\d+$/.test(args[index + 1] || "") && Number(args[index + 1]) >= 1) {
       limit = Number(args[++index]);
+    } else if (args[index] === "--offset" && /^\d+$/.test(args[index + 1] || "")) {
+      offset = Number(args[++index]);
     } else if (args[index] === "--refresh") {
       refreshInventory = true;
+    } else if (args[index] === "--retry-unavailable") {
+      retryUnavailable = true;
     } else if (args[index] === "--type" && ["css", "js"].includes(args[index + 1])) {
       type = args[++index];
     } else {
-      throw new Error("Usage: npm run vendor-assets -- [--limit POSITIVE_INTEGER] [--type css|js] [--refresh]");
+      throw new Error("Usage: npm run vendor-assets -- [--limit POSITIVE_INTEGER] [--offset NONNEGATIVE_INTEGER] [--type css|js] [--refresh] [--retry-unavailable]");
     }
   }
-  return { limit, refreshInventory, type };
+  return { limit, offset, refreshInventory, retryUnavailable, type };
 }
 
 export async function runGovAssetsBatch({
@@ -491,7 +494,9 @@ export async function runGovAssetsBatch({
   site = path.join(workRoot, "docs"),
   archive = path.resolve(workRoot, "../archive-gov-ca-gov-site/archive/gov40"),
   limit = 100,
+  offset = 0,
   refreshInventory = false,
+  retryUnavailable = false,
   type,
   progress,
   fetchRemote = downloadGovAsset,
@@ -499,6 +504,7 @@ export async function runGovAssetsBatch({
   archivedImages,
 } = {}) {
   if (!Number.isSafeInteger(limit) || limit < 1) throw new Error("Asset batch limit must be a positive integer.");
+  if (!Number.isSafeInteger(offset) || offset < 0) throw new Error("Asset batch offset must be a non-negative integer.");
   if (type !== undefined && !["css", "js"].includes(type)) throw new Error("Asset type must be css or js.");
   const rewriteImages = createArchivedImageRewriter(archivedImages ?? await loadArchivedImages(workRoot));
   const lock = path.join(workRoot, ".gov-ca-gov-assets.lock");
@@ -511,8 +517,10 @@ export async function runGovAssetsBatch({
     const batchReportFile = path.join(workRoot, "gov-ca-gov-data", "gov-ca-gov-assets-report.json");
     const batchReport = await readJson(batchReportFile, { version: 1, unavailable: [], failures: [], batches: [] });
     if (batchReport.failures === undefined) batchReport.failures = [];
+    if (batchReport.unavailableHistory === undefined) batchReport.unavailableHistory = [];
     if (batchReport.version !== 1 || !Array.isArray(batchReport.unavailable) ||
-        !Array.isArray(batchReport.failures) || !Array.isArray(batchReport.batches)) {
+        !Array.isArray(batchReport.failures) || !Array.isArray(batchReport.batches) ||
+        !Array.isArray(batchReport.unavailableHistory)) {
       throw new Error("Unsupported Gov.ca.gov asset batch report.");
     }
     const unavailableUrls = new Set(batchReport.unavailable.map(item => item.url));
@@ -543,15 +551,9 @@ export async function runGovAssetsBatch({
       assetInventory = await buildAssetInventory(site, progress);
       await writeAtomic(inventoryFile, `${JSON.stringify(assetInventory, null, 2)}\n`);
     }
-    const directPathUrls = new Map();
-    for (const asset of assetInventory.assets) {
-      const countKey = `${asset.type}\0${asset.localPath}`;
-      if (!directPathUrls.has(countKey)) directPathUrls.set(countKey, new Set());
-      directPathUrls.get(countKey).add(asset.url);
-    }
     const pending = [];
     for (const task of assetInventory.assets) {
-      if (unavailableUrls.has(task.url)) continue;
+      if (unavailableUrls.has(task.url) && !retryUnavailable) continue;
       const file = existingMappings.get(task.url);
       const record = existingRecordsByUrl.get(task.url);
       if (file && record) {
@@ -573,7 +575,7 @@ export async function runGovAssetsBatch({
       }
       pending.push(file ? { ...task, localPath: file } : task);
     }
-    const selected = pending.filter(asset => !type || asset.type === type).slice(0, limit);
+    const selected = pending.filter(asset => !type || asset.type === type).slice(offset, offset + limit);
     progress?.(`Capturing ${selected.length} of ${pending.length} pending direct assets.`);
     const downloaded = new Map();
     const externalAssets = new Set();
@@ -617,7 +619,8 @@ export async function runGovAssetsBatch({
     }
     for (let index = 0; index < queue.length; index++) {
       const url = queue[index];
-      if (downloaded.has(url) || existingMappings.has(url)) continue;
+      if (downloaded.has(url) || newlyUnavailable.has(url) ||
+          (existingMappings.has(url) && !selectedUrls.has(url))) continue;
       progress?.(`Capturing CSS dependency ${index + 1} (queue size ${queue.length}): ${url}`);
       const task = canonicalAssetUrl(url, url, "css");
       if (!task) continue;
@@ -632,7 +635,7 @@ export async function runGovAssetsBatch({
         if (redirectPattern.test(reference.url)) continue;
         const child = sourcePathFromCssReference(reference, url);
         if (child) {
-          if (unavailableUrls.has(child.url)) externalAssets.add(child.url);
+          if (unavailableUrls.has(child.url) && !retryUnavailable) externalAssets.add(child.url);
           else if (!existingMappings.has(child.url) && !downloaded.has(child.url)) queue.push(child.url);
         } else {
           const dependency = inventoryUrl(reference.url, url);
@@ -645,21 +648,20 @@ export async function runGovAssetsBatch({
     const newCssByPath = new Map();
     for (const item of downloaded.values()) {
       if (item.type !== "css") continue;
-      const key = `${item.type}\0${item.localPath}`;
-      if (!newCssByPath.has(key)) newCssByPath.set(key, []);
-      newCssByPath.get(key).push(item);
+      const sourcePath = canonicalAssetUrl(item.url, item.url, "css").localPath;
+      if (!newCssByPath.has(sourcePath)) newCssByPath.set(sourcePath, []);
+      newCssByPath.get(sourcePath).push(item);
     }
-    for (const [key, items] of newCssByPath) {
-      const [type, basePath] = key.split("\0");
-      const existingCollision = existingRecords.some(record => record.localPath === basePath &&
-        !items.some(item => aliasesForUrl(record.sourceUrl, record.localPath, type).some(alias => alias.url === item.url)));
-      const directCollision = (directPathUrls.get(key)?.size || 0) > 1;
-      const hashes = new Set(items.map(item => item.sourceSha256));
+    for (const [sourcePath, items] of newCssByPath) {
+      const previous = cssTable.stylesheets.filter(record =>
+        canonicalAssetUrl(record.sourceUrl, record.sourceUrl, "css").localPath === sourcePath);
+      const hashes = new Set([...items.map(item => item.sourceSha256), ...previous.map(record => record.sourceSha256)]);
+      const paths = new Set(previous.map(record => record.localPath));
+      if (hashes.size !== 1 || paths.size > 1) {
+        throw new Error(`CSS variants differ or have conflicting saved paths; review before localizing: ${sourcePath}`);
+      }
+      const localPath = paths.size ? [...paths][0] : sourcePath;
       for (const item of items) {
-        const isMapped = existingMappings.get(item.url) === item.localPath;
-        const localPath = isMapped ? item.localPath :
-          (existingCollision || directCollision || hashes.size > 1) ?
-          withHashPath(basePath, item.sourceSha256) : basePath;
         item.localPath = localPath;
         for (const alias of aliasesForUrl(item.url, localPath, "css")) outputPathByUrl.set(alias.url, localPath);
       }
@@ -675,11 +677,19 @@ export async function runGovAssetsBatch({
     const displayedImages = webpImages || new Set((report.images || []).map(image => image.path));
     for (const item of downloaded.values()) {
       if (item.type !== "css") continue;
-      item.outputBytes = Buffer.from(rewriteImages(processDisplayCss(
+      item.outputBytes = Buffer.from(rewriteLocalWpIncludes(rewriteImages(processDisplayCss(
         rewriteCss(item.bytes.toString("utf8"), item.url, item.localPath, outputPathByUrl),
         item.url, displayedImages,
-      ).text));
+      ).text), item.localPath));
       item.outputSha256 = hash(item.outputBytes);
+    }
+    for (const [sourcePath, items] of newCssByPath) {
+      const previous = cssTable.stylesheets.filter(record =>
+        canonicalAssetUrl(record.sourceUrl, record.sourceUrl, "css").localPath === sourcePath);
+      const hashes = new Set([...items.map(item => item.outputSha256), ...previous.map(record => record.outputSha256)]);
+      if (hashes.size !== 1) {
+        throw new Error(`Rewritten CSS variants differ; review before localizing: ${sourcePath}`);
+      }
     }
     for (const item of downloaded.values()) {
       if (item.type === "js") {
@@ -795,7 +805,13 @@ export async function runGovAssetsBatch({
       if (canonical && mappedUrls.has(canonical.url)) removeFromInventory.add(existing);
     }
     for (const existing of removeFromInventory) inventory.delete(existing);
-    for (const url of externalAssets) if (rewriteImages(url) === url) inventory.add(url);
+    const outputCss = [...downloaded.values()].filter(item => item.type === "css")
+      .map(item => item.outputBytes.toString("utf8")).join("\n");
+    const remainingAssets = filterAssetsRewrittenToWebp([...externalAssets], outputCss,
+      [...displayedImages].map(imagePath => ({ path: imagePath, displayOnly: true })));
+    for (const url of await outstandingAssetUrls(remainingAssets, path.join(archive, "wp-content/uploads"))) {
+      if (!isLocalWpIncludesAsset(url) && rewriteImages(url) === url) inventory.add(url);
+    }
     await writeAtomic(path.join(workRoot, "gov-ca-gov-external-assets.txt"),
       `${[...inventory].sort().join("\n")}\n`);
 
@@ -834,6 +850,13 @@ export async function runGovAssetsBatch({
       await writeAtomic(path.join(workRoot, "gov-ca-gov-data", "gov-ca-gov-manifest.json"),
         `${JSON.stringify(manifest, null, 2)}\n`);
     }
+    const retried = new Set([...downloaded.keys(), ...newlyUnavailable.keys()]);
+    batchReport.unavailable = batchReport.unavailable.filter(item => {
+      if (!retried.has(item.url)) return true;
+      batchReport.unavailableHistory.push({ ...item, supersededAt: new Date().toISOString(),
+        disposition: newlyUnavailable.has(item.url) ? "retried-unavailable" : "localized" });
+      return false;
+    });
     for (const item of newlyUnavailable.values()) batchReport.unavailable.push(item);
     await updateFailureStatus(batchReport, new Map([
       ...cssTable.stylesheets.map(record => [record.sourceUrl, record]),
@@ -843,6 +866,7 @@ export async function runGovAssetsBatch({
       pagesScanned: assetInventory.pagesScanned,
       directAssetsFound: assetInventory.assets.length,
       directAssetsAttempted: selected.length,
+      offset,
       directAssetsCaptured: capturedDirect.size,
       directAssetsUnavailable: newlyUnavailable.size,
       cssDependenciesCaptured: [...downloaded.values()].filter(item => item.type === "css").length -

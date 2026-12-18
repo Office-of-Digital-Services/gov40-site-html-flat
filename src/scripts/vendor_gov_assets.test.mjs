@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -39,6 +39,44 @@ test("rewrites only matched attributes to portable page-relative paths", () => {
     <style>@import "../../wp-content/css/inline.css?v=2";</style>
     <script src="https://cdn.example.com/keep.js"></script>`);
 });
+
+for (const different of [false, true]) {
+  test(`CSS query variants ${different ? "stop on different contents" : "share one file across batches"}`, async t => {
+    const workRoot = await mkdtemp(path.join(os.tmpdir(), "css-query-variants-"));
+    t.after(() => rm(workRoot, { recursive: true, force: true }));
+    const site = path.join(workRoot, "docs");
+    const archive = path.join(workRoot, "archive");
+    const html = `<link rel="stylesheet" href="https://www.gov.ca.gov/wp-content/site.css?v=1&amp;x=2#one">
+<link rel="stylesheet" href="https://www.gov.ca.gov/wp-content/site.css?v=2#two">`;
+    await mkdir(site);
+    await mkdir(archive);
+    await mkdir(path.join(workRoot, "gov-ca-gov-data"));
+    await writeFile(path.join(site, "index.html"), html);
+    await writeFile(path.join(archive, "index.html"), html);
+    await writeFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "");
+    const fetchRemote = async url =>
+      Buffer.from(different && url.endsWith("?v=2") ? "body{color:blue}" : "body{color:red}");
+    const options = { workRoot, site, archive, limit: 1, offset: different ? 0 : 1, type: "css", fetchRemote,
+      webpImages: new Set(), archivedImages: [] };
+    await runGovAssetsBatch(options);
+    const first = await readFile(path.join(site, "index.html"), "utf8");
+    assert.match(first, different ? /href="wp-content\/site\.css\?v=1&amp;x=2#one"/ :
+      /href="wp-content\/site\.css\?v=2#two"/);
+    if (different) {
+      await assert.rejects(runGovAssetsBatch(options), /CSS variants differ/);
+      assert.equal(await readFile(path.join(site, "index.html"), "utf8"), first);
+      assert.equal(await readFile(path.join(site, "wp-content/site.css"), "utf8"), "body{color:red}");
+    } else {
+      await runGovAssetsBatch({ ...options, offset: 0 });
+      const after = await readFile(path.join(site, "index.html"), "utf8");
+      assert.match(after, /href="wp-content\/site\.css\?v=1&amp;x=2#one"/);
+      assert.match(after, /href="wp-content\/site\.css\?v=2#two"/);
+      assert.equal(await readFile(path.join(archive, "index.html"), "utf8"), after);
+      assert.equal(await readFile(path.join(archive, "wp-content/site.css"), "utf8"), "body{color:red}");
+    }
+    assert.deepEqual(await readdir(path.join(site, "wp-content")), ["site.css"]);
+  });
+}
 
 test("removes only the confirmed Gov WPForms analytics scripts", () => {
   const html = `<script src="/wp-content/plugins/wpforms/assets/js/frontend/analytics.min.js?v=1"></script>
@@ -85,6 +123,8 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
     <script src="https://cdn.example.com/external.js"></script></head></html>`;
   await mkdir(path.join(site, path.dirname(pagePath)), { recursive: true });
   await mkdir(path.join(archive, path.dirname(pagePath)), { recursive: true });
+  await mkdir(path.join(archive, "wp-content/uploads"), { recursive: true });
+  await writeFile(path.join(archive, "wp-content/uploads/present.jpg"), "image");
   await mkdir(path.join(workRoot, "gov-ca-gov-data"), { recursive: true });
   await writeFile(path.join(site, pagePath), html);
   await writeFile(path.join(archive, pagePath), html);
@@ -99,15 +139,15 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
   const archivedImages = [{ sourceUrl: image, archiveUrl: archivedImage, sha256: "a".repeat(64) }];
   const sources = new Map([
     ["https://www.gov.ca.gov/wp-content/themes/site.css?ver=1",
-      `@import "parts/base.css"; .hero{background:url("/wp-content/uploads/hero.jpg?size=2#image")} .seal{background:url("${image}")}`],
-    ["https://www.gov.ca.gov/wp-content/themes/parts/base.css", ".base{color:red}"],
+      `@import "parts/base.css?v=3#section"; .hero{background:url("/wp-content/uploads/hero.jpg?size=2#image")} .seal{background:url("${image}")} .present{background:url("/wp-content/uploads/present.jpg")} .missing{background:url("/wp-content/uploads/missing.jpg")} .converted{background:url("/wp-content/uploads/2019/asset.png")} @font-face{src:url("/wp-includes/fonts/dashicons.eot?v=1#iefix")}`],
+    ["https://www.gov.ca.gov/wp-content/themes/parts/base.css?v=3", ".base{color:red}"],
     ["https://www.gov.ca.gov/wp-content/plugins/site.js?ver=2", "window.siteReady = true;"],
   ]);
   const fetchRemote = async url => {
     assert.ok(sources.has(url), `unexpected fetch: ${url}`);
     return Buffer.from(sources.get(url));
   };
-  const first = await runGovAssetsBatch({ workRoot, site, archive, limit: 10, type: "css", fetchRemote, webpImages: new Set(), archivedImages });
+  const first = await runGovAssetsBatch({ workRoot, site, archive, limit: 10, type: "css", fetchRemote, webpImages: new Set(["2019/asset.png"]), archivedImages });
   assert.equal(first.directAssetsCaptured, 1);
   assert.equal(first.cssDependenciesCaptured, 1);
   assert.equal(first.pagesRelinked, 1);
@@ -125,12 +165,19 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
   assert.match(linkedAfterSecond, /https:\/\/cdn\.example\.com\/external\.js/);
   assert.equal(await readFile(path.join(archive, pagePath), "utf8"), linkedAfterSecond);
   const css = await readFile(path.join(site, "wp-content/themes/site.css"), "utf8");
-  assert.match(css, /@import "parts\/base\.css"/);
+  assert.match(css, /@import "parts\/base\.css\?v=3#section"/);
   assert.match(css, /https:\/\/www\.archive\.gov\.ca\.gov\/archive\/gov40\/wp-content\/uploads\/hero\.jpg\?size=2#image/);
   assert.ok(css.includes(archivedImage));
   assert.equal(await readFile(path.join(archive, "wp-content/themes/site.css"), "utf8"), css);
   assert.match(await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8"),
     /https:\/\/www\.gov\.ca\.gov\/wp-content\/uploads\/hero\.jpg\?size=2#image/);
+  const inventory = await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8");
+  assert.ok(inventory.includes("https://www.gov.ca.gov/wp-content/uploads/missing.jpg"));
+  assert.ok(!inventory.includes("https://www.gov.ca.gov/wp-content/uploads/present.jpg"));
+  assert.ok(!inventory.includes("https://www.gov.ca.gov/wp-content/uploads/2019/asset.png"));
+  assert.match(css, /2019\/asset\.png\.webp/);
+  assert.ok(!inventory.includes("https://www.gov.ca.gov/wp-includes/fonts/dashicons.eot?v=1#iefix"));
+  assert.match(css, /url\("\.\.\/\.\.\/wp-includes\/fonts\/dashicons\.eot\?v=1#iefix"\)/);
   assert.ok(!(await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8")).includes(image));
 });
 
@@ -171,6 +218,17 @@ test("records unavailable assets and continues with later batches", async t => {
     /src="wp-content\/available\.js"/);
   assert.match(await readFile(path.join(site, htmlPath), "utf8"),
     /href="https:\/\/www\.gov\.ca\.gov\/wp-content\/missing\.css"/);
+  const retry = { workRoot, site, archive, limit: 1, type: "css", retryUnavailable: true,
+    fetchRemote, webpImages: new Set(), archivedImages: [] };
+  await runGovAssetsBatch(retry);
+  const retried = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-assets-report.json"), "utf8"));
+  assert.equal(retried.unavailable.length, 1);
+  assert.equal(retried.unavailableHistory[0].disposition, "retried-unavailable");
+  await runGovAssetsBatch({ ...retry, fetchRemote: async () => Buffer.from("body{color:red}") });
+  const resolved = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-assets-report.json"), "utf8"));
+  assert.equal(resolved.unavailable.length, 0);
+  assert.equal(resolved.unavailableHistory[1].disposition, "localized");
+  assert.match(await readFile(path.join(site, htmlPath), "utf8"), /href="wp-content\/missing\.css"/);
 });
 
 test("records HTTP 429 and stops before writing partial output", async t => {

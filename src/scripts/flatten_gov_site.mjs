@@ -9,6 +9,9 @@ import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
 import { flattenCapture, outputPathForUrl, transformationVersion } from "./flatten_gov_transform.mjs";
 import { loadWebpReport, rewriteWebpUrls } from "./convert_uploads_webp.mjs";
 import { processDisplayHtml } from "./display_images.mjs";
+import { outstandingAssetUrls } from "./verify_uploads.mjs";
+import { filterAssetsRewrittenToWebp } from "./process_uploads_webp_year.mjs";
+import { isLocalWpIncludesAsset, rewriteLocalWpIncludes } from "./local_wp_includes_assets.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const site = path.join(root, "docs");
@@ -333,7 +336,7 @@ async function verifyCandidate(browser, preview, sourceUrl, html, pageType) {
 async function addAssets(urls, rewriteImages) {
   const current = await readFile(assetFile, "utf8");
   const all = new Set(current.split(/\r?\n/).filter(Boolean));
-  for (const url of urls) {
+  for (const url of await outstandingAssetUrls(urls)) {
     const parsed = new URL(url);
     if (["gov.ca.gov", "www.gov.ca.gov"].includes(parsed.hostname) && rewriteImages(url) === url && !tracking.test(url) &&
         !/\/(?:caweb-core\.min|gov-manual|siteimprove)\.js(?:[?#]|$)/i.test(url)) all.add(url);
@@ -502,6 +505,7 @@ async function main() {
           }
           result.html = processDisplayHtml(safeLegacy, record.finalUrl || url, new Set(modern.map(image => image.path))).text;
         }
+        result.html = rewriteLocalWpIncludes(result.html, relative);
         const verification = await verifyCandidate(browser, preview, url, result.html, result.pageType);
         const latest = await existingBytes(outputFile);
         if ((latest === null) !== (existing === null) ||
@@ -524,7 +528,8 @@ async function main() {
         else delete record.externalDependencies;
         record.unlistedLinksForReview = result.discoveries;
         delete record.error;
-        await addAssets([...result.assets, ...verification.resources], rewriteImages);
+        const remainingAssets = filterAssetsRewrittenToWebp(result.assets, result.html, webpImages);
+        await addAssets([...remainingAssets, ...verification.resources].filter(url => !isLocalWpIncludesAsset(url)), rewriteImages);
         await saveManifest(manifest);
         console.log(`Generated ${record.outputPath}; ${result.discoveries.length} unlisted links need review.`);
       } catch (error) {

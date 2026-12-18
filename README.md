@@ -11,10 +11,14 @@ the rendered HTML pages, separate from the Eleventy source repository.
 
 - `gov-ca-gov-links.txt` — the current filtered, sorted list of Gov.ca.gov page
   URLs. It excludes URLs under `/wp-content/` and `/wp-includes/`.
-- `gov-ca-gov-external-assets.txt` — Gov.ca.gov assets referenced by archived
-  pages that have not yet been copied locally, recorded by source URL.
-  Some uploads now point to the external archive instead; nested and runtime
-  dependencies still need further inspection.
+- `gov-ca-gov-external-assets.txt` — candidate Gov.ca.gov assets still to
+  download, recorded by source URL. Locally present `wp-content` and
+  `wp-includes` assets without query strings and archive-host URLs are excluded.
+  Query-bearing URLs and unresolved candidates need review; nested and runtime
+  dependencies are incomplete. Local presence does not mean all live links
+  have been rewritten. Originals replaced by verified WebPs are omitted when
+  no remaining local reference was found; referenced or ambiguous originals
+  are retained.
 - `gov-ca-gov-data/` — generated JSON manifests, redirect and CSS mappings,
   archived-image mappings, upload verification, and WebP provenance/checkpoints.
   These records are separate from the published pages and HTTP validation results.
@@ -90,8 +94,8 @@ npm run vendor-css -- --page https://www.gov.ca.gov/
 Copied CSS is stored under `docs/wp-content/`; original downloads are retained
 under `gov-ca-gov-captures/assets/css/`. Relative
 non-CSS URLs inside stylesheets are resolved to their live absolute URLs and
-remain in the external asset inventory. External stylesheets such as Google
-Search are not copied.
+are recorded as inventory candidates unless already present locally. External
+stylesheets such as Google Search are not copied.
 
 ### Vendor linked JS and CSS in batches
 
@@ -100,7 +104,11 @@ stylesheets, follows Gov.ca.gov CSS imports, and rewrites their HTML/CSS
 references to relative local paths. It leaves third-party scripts and
 stylesheets external. CSS images, fonts, and other non-code dependencies are
 not copied; Gov.ca.gov dependencies found in stylesheets remain absolute live
-URLs and are added to the external-assets inventory.
+URLs and are added to the external-assets inventory when still outstanding.
+The six localized WordPress includes listed in
+`gov-ca-gov-data/gov-ca-gov-local-wp-includes.json` are exceptions: fonts and
+the emoji script use relative paths, while the three images use archive URLs.
+The emoji script may still load emoji images from external providers.
 
 ```sh
 npm run vendor-assets -- --limit 100
@@ -108,12 +116,30 @@ npm run vendor-assets -- --limit 100
 
 Pass `--type js` or `--type css` to select one asset type. Remote requests are
 spaced at least two seconds apart to reduce load on the source site.
+For CSS only, use the batch shortcut:
+
+```sh
+npm run vendor-css-batch -- --limit 100 --refresh
+```
+
+CSS links and imports retain their query strings and fragments when rewritten
+to relative paths. Query variants of the same source path share one local
+file. If their downloaded or rewritten contents differ, or existing mappings
+disagree, the batch stops for review rather than creating multiple versions
+or overwriting one. Existing hash-named CSS paths are reused when compatible;
+they are not renamed. The batch scans linked CSS in generated pages and CSS
+imports, not every candidate in the external-assets inventory.
+
 The first run scans the current `docs/` pages and checkpoints references in
 `gov-ca-gov-data/gov-ca-gov-assets-manifest.json`; later batches reuse that
 inventory. Pass `--refresh` to rebuild it after adding or changing generated
 pages. Repeat the command until `remainingDirectAssets` is zero. Review
 `unresolvedAssets` and `gov-ca-gov-data/gov-ca-gov-assets-report.json` for
 Gov.ca.gov assets that return 404; these stay external for manual follow-up.
+Use `--retry-unavailable` to retry previously recorded 404s; `--offset` skips
+that many eligible assets before applying `--limit`. Retried results retain
+the previous 404 records in `unavailableHistory`. Offsets apply to the current
+pending list, which can change after each batch.
 HTTP 403/429 and connection failures stop a batch and are recorded under
 `failures` as historical events. `currentFailures` lists URLs still needing
 attention; `inactiveFailures` identifies historical failures now localized or

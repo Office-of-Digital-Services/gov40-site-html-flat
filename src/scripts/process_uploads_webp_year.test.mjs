@@ -6,7 +6,7 @@ import path from "node:path";
 import os from "node:os";
 import sharp from "sharp";
 import { webpOptions } from "./convert_uploads_webp.mjs";
-import { deleteConvertedOriginal, referenceFiles, remainingOriginalReferences, rewriteBatchReferences, runYearBatch } from "./process_uploads_webp_year.mjs";
+import { createOriginalReferenceScanner, deleteConvertedOriginal, filterAssetsRewrittenToWebp, referenceFiles, remainingOriginalReferences, rewriteBatchReferences, runYearBatch } from "./process_uploads_webp_year.mjs";
 
 const metadataFile = (dir, name) => path.join(dir, "gov-ca-gov-data", name);
 
@@ -47,6 +47,20 @@ test("rewrites year references and relative CSS while retaining unresolved names
     ["2019/02/EO.jpg"]);
   assert.deepEqual(remainingOriginalReferences('const unresolved = "bear.png";', collisions),
     ["2019/06/Bear.png"]);
+  const scan = createOriginalReferenceScanner(images);
+  assert.deepEqual(scan("photo.jpg"), ["2019/01/photo.jpg"]);
+  assert.deepEqual(scan("photo.jpg.webp"), []);
+  assert.deepEqual(scan("photo.jpg"), ["2019/01/photo.jpg"]);
+});
+
+test("does not re-inventory rewritten originals unless the output still references them", () => {
+  const images = [{ path: "2019/01/photo.jpg", displayOnly: true }];
+  const original = "https://www.gov.ca.gov/wp-content/uploads/2019/01/photo.jpg?size=2";
+  const other = "https://www.gov.ca.gov/wp-content/uploads/2019/01/document.pdf";
+  const webp = '<img src="https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2019/01/photo.jpg.webp?size=2">';
+  assert.deepEqual(filterAssetsRewrittenToWebp([original, other], webp, images), [other]);
+  assert.deepEqual(filterAssetsRewrittenToWebp([original], `${webp}<meta content="${original}">`, images), [original]);
+  assert.deepEqual(filterAssetsRewrittenToWebp([original], "<img>", images), [original]);
 });
 
 test("deletes only backed-up originals with intact smaller WebPs", async t => {
@@ -162,7 +176,8 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
     outputSha256: createHash("sha256").update(uploadCss).digest("hex"),
   }] }));
   await writeFile(metadataFile(dir, "gov-ca-gov-webp.json"), JSON.stringify({ version: 1, pages: [] }));
-  await writeFile(path.join(dir, "gov-ca-gov-external-assets.txt"), "");
+  const inventory = "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2019/a.png\n";
+  await writeFile(path.join(dir, "gov-ca-gov-external-assets.txt"), inventory);
   await writeFile(metadataFile(dir, "gov-ca-gov-upload-verification.json"), "{}");
   const maxBatchBytes = webp.length + (scenario === "would-exceed" ? 1 : scenario === "single-over-remaining" ? -1 : 0);
   const options = { root: dir, uploads, backups, maxBatchBytes };
@@ -211,6 +226,7 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
   await runYearBatch("2019", { ...options, rebindUploads: scenario === "resume-relocated" });
   const first = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp-2019.json")));
   assert.equal(first.status, "paused-at-limit");
+  assert.equal(await readFile(path.join(dir, "gov-ca-gov-external-assets.txt"), "utf8"), inventory);
   if (scenario === "resume-relocated") {
     assert.equal(first.uploadsRoot, uploads);
     assert.deepEqual(first.uploadsRootHistory, ["/old/archive/uploads"]);

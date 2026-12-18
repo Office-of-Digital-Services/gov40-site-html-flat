@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { archiveUploadsRoot, cssReferences, safeFile, uploadPath } from "./verify_uploads.mjs";
-import { convertImage, imageReferences, rewriteWebpUrls, webpOptions } from "./convert_uploads_webp.mjs";
+import { convertImage, imageReferences, webpOptions } from "./convert_uploads_webp.mjs";
 import { processDisplayCss, processDisplayHtml } from "./display_images.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -202,17 +202,9 @@ export function rewriteBatchReferences(text, images, sourceUrl, isCss = false) {
     processDisplayHtml(text, sourceUrl, paths).text;
 }
 
-export function remainingOriginalReferences(text, images) {
-  if (!images.length) return [];
+export function createOriginalReferenceScanner(images) {
+  if (!images.length) return () => [];
   const paths = new Map(images.map(image => [image.path.toLowerCase(), image.path]));
-  const references = new Set();
-  for (const value of imageReferences(text)) {
-    const upload = uploadPath(value.replaceAll("&amp;", "&"), "https://www.gov.ca.gov/");
-    if (!upload) continue;
-    const original = paths.get(upload.path.toLowerCase());
-    if (original) references.add(original);
-    text = text.replaceAll(value, " ");
-  }
   const normalize = value => value.replace(/[\u202f\u00a0]/g, " ");
   const byName = new Map();
   for (const image of images) {
@@ -223,27 +215,60 @@ export function remainingOriginalReferences(text, images) {
   const escaped = [...byName.keys()].sort((a, b) => b.length - a.length)
     .map(value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const pattern = new RegExp(`(?<![\\w.-])(?:${escaped.join("|")})(?!\\.webp)`, "gi");
-  let ambiguousEncoding = false;
-  const decoded = normalize(text.replace(/(?:%[0-9a-f]{2})+/gi, value => {
-    try {
-      return decodeURIComponent(value);
-    } catch (error) {
-      if (!(error instanceof URIError)) throw error;
-      ambiguousEncoding = true;
-      return Buffer.from(value.replaceAll("%", ""), "hex").toString("utf8");
+  return text => {
+    const references = new Set();
+    for (const value of imageReferences(text)) {
+      const upload = uploadPath(value.replaceAll("&amp;", "&"), "https://www.gov.ca.gov/");
+      if (!upload) continue;
+      const original = paths.get(upload.path.toLowerCase());
+      if (original) references.add(original);
+      text = text.replaceAll(value, " ");
     }
-  })
-    .replace(/\\u([0-9a-f]{4})/gi, (_, code) => String.fromCharCode(parseInt(code, 16))));
-  for (const match of decoded.matchAll(pattern)) {
-    for (const original of byName.get(match[0].toLowerCase())) references.add(original);
-  }
-  // Invalid byte sequences may conceal non-ASCII filenames.
-  if (ambiguousEncoding) {
-    for (const image of images) {
-      if (/[^\x00-\x7f]/.test(path.posix.basename(image.path))) references.add(image.path);
+    let ambiguousEncoding = false;
+    const decoded = normalize(text.replace(/(?:%[0-9a-f]{2})+/gi, value => {
+      try {
+        return decodeURIComponent(value);
+      } catch (error) {
+        if (!(error instanceof URIError)) throw error;
+        ambiguousEncoding = true;
+        return Buffer.from(value.replaceAll("%", ""), "hex").toString("utf8");
+      }
+    })
+      .replace(/\\u([0-9a-f]{4})/gi, (_, code) => String.fromCharCode(parseInt(code, 16))));
+    for (const match of decoded.matchAll(pattern)) {
+      for (const original of byName.get(match[0].toLowerCase())) references.add(original);
+    }
+    // Invalid byte sequences may conceal non-ASCII filenames.
+    if (ambiguousEncoding) {
+      for (const image of images) {
+        if (/[^\x00-\x7f]/.test(path.posix.basename(image.path))) references.add(image.path);
+      }
+    }
+    return [...references];
+  };
+}
+
+export function remainingOriginalReferences(text, images) {
+  return createOriginalReferenceScanner(images)(text);
+}
+
+export function filterAssetsRewrittenToWebp(urls, html, images) {
+  const mapped = new Map(images.filter(image => image.displayOnly).map(image => [image.path, image]));
+  const candidates = new Map();
+  for (const url of urls) {
+    const upload = uploadPath(url, "https://www.gov.ca.gov/");
+    const image = upload && mapped.get(upload.path);
+    if (!image) continue;
+    const encoded = image.path.split("/").map(encodeURIComponent).join("/");
+    if (html.includes(`${image.path}.webp`) || html.includes(`${encoded}.webp`)) {
+      candidates.set(image.path, image);
     }
   }
-  return [...references];
+  const referenced = new Set(remainingOriginalReferences(html, [...candidates.values()]));
+  return urls.filter(url => {
+    const upload = uploadPath(url, "https://www.gov.ca.gov/");
+    return !upload || !candidates.has(upload.path) || referenced.has(upload.path);
+  });
 }
 
 export async function deleteConvertedOriginal(uploads, image, directories) {
@@ -619,8 +644,6 @@ export async function runYearBatch(year, {
         }
         return JSON.stringify(table, null, 2) + "\n";
       });
-      await metadata("gov-ca-gov-external-assets.txt", text =>
-        [...new Set([...text.split(/\r?\n/), ...rewriteWebpUrls(text, images).split(/\r?\n/)].filter(Boolean))].sort().join("\n") + "\n");
       await metadata("gov-ca-gov-upload-verification.json", text => {
         const verification = JSON.parse(text);
         verification.staleAfterWebpBatch = { year,
