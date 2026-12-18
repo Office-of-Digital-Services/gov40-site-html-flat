@@ -110,12 +110,30 @@ npm run vendor-assets -- --limit 100
 
 Pass `--type js` or `--type css` to select one asset type. Remote requests are
 spaced at least two seconds apart to reduce load on the source site.
+For CSS only, use the batch shortcut:
+
+```sh
+npm run vendor-css-batch -- --limit 100 --refresh
+```
+
+CSS links and imports retain their query strings and fragments when rewritten
+to relative paths. Query variants of the same source path share one local
+file. If their downloaded or rewritten contents differ, or existing mappings
+disagree, the batch stops for review rather than creating multiple versions
+or overwriting one. Existing hash-named CSS paths are reused when compatible;
+they are not renamed. The batch scans linked CSS in generated pages and CSS
+imports, not every candidate in the external-assets inventory.
+
 The first run scans the current `docs/` pages and checkpoints references in
 `gov-ca-gov-data/gov-ca-gov-assets-manifest.json`; later batches reuse that
 inventory. Pass `--refresh` to rebuild it after adding or changing generated
 pages. Repeat the command until `remainingDirectAssets` is zero. Review
 `unresolvedAssets` and `gov-ca-gov-data/gov-ca-gov-assets-report.json` for
 Gov.ca.gov assets that return 404; these stay external for manual follow-up.
+Use `--retry-unavailable` to retry previously recorded 404s; `--offset` skips
+that many eligible assets before applying `--limit`. Retried results retain
+the previous 404 records in `unavailableHistory`. Offsets apply to the current
+pending list, which can change after each batch.
 HTTP 403/429 and connection failures stop a batch and are recorded under
 `failures` as historical events. `currentFailures` lists URLs still needing
 attention; `inactiveFailures` identifies historical failures now localized or
