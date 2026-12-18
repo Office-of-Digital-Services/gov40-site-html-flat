@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { archiveUploadsRoot, cssReferences, safeFile, uploadPath } from "./verify_uploads.mjs";
-import { convertImage, imageReferences, rewriteWebpUrls, webpOptions } from "./convert_uploads_webp.mjs";
+import { convertImage, imageReferences, webpOptions } from "./convert_uploads_webp.mjs";
 import { processDisplayCss, processDisplayHtml } from "./display_images.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -619,8 +619,6 @@ export async function runYearBatch(year, {
         }
         return JSON.stringify(table, null, 2) + "\n";
       });
-      await metadata("gov-ca-gov-external-assets.txt", text =>
-        [...new Set([...text.split(/\r?\n/), ...rewriteWebpUrls(text, images).split(/\r?\n/)].filter(Boolean))].sort().join("\n") + "\n");
       await metadata("gov-ca-gov-upload-verification.json", text => {
         const verification = JSON.parse(text);
         verification.staleAfterWebpBatch = { year,

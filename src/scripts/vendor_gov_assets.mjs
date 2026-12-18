@@ -7,7 +7,7 @@ import { promisify } from "node:util";
 import * as parse5 from "parse5";
 import { createArchivedImageRewriter, loadArchivedImages } from "./archive_image_assets.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { cssReferences, safeFile } from "./verify_uploads.mjs";
+import { cssReferences, outstandingAssetUrls, safeFile } from "./verify_uploads.mjs";
 import { rewriteCss } from "./vendor_gov_css.mjs";
 import { loadWebpReport } from "./convert_uploads_webp.mjs";
 import { processDisplayCss } from "./display_images.mjs";
@@ -795,7 +795,9 @@ export async function runGovAssetsBatch({
       if (canonical && mappedUrls.has(canonical.url)) removeFromInventory.add(existing);
     }
     for (const existing of removeFromInventory) inventory.delete(existing);
-    for (const url of externalAssets) if (rewriteImages(url) === url) inventory.add(url);
+    for (const url of await outstandingAssetUrls(externalAssets, path.join(archive, "wp-content/uploads"))) {
+      if (rewriteImages(url) === url) inventory.add(url);
+    }
     await writeAtomic(path.join(workRoot, "gov-ca-gov-external-assets.txt"),
       `${[...inventory].sort().join("\n")}\n`);
 

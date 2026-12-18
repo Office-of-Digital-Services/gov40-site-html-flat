@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { createArchivedImageRewriter, loadArchivedImages } from "./archive_image_assets.mjs";
 import { cssQuotedImportPattern, cssUrlPattern } from "./css_patterns.mjs";
-import { cssReferences, extractDocumentReferences } from "./verify_uploads.mjs";
+import { cssReferences, extractDocumentReferences, outstandingAssetUrls } from "./verify_uploads.mjs";
 import { outputPathForUrl, rewriteUploadUrls } from "./flatten_gov_transform.mjs";
 import { loadWebpReport } from "./convert_uploads_webp.mjs";
 import { processDisplayCss } from "./display_images.mjs";
@@ -246,7 +246,7 @@ async function run(args) {
   const assetFile = path.join(root, "gov-ca-gov-external-assets.txt");
   const assets = new Set((await readFile(assetFile, "utf8")).split(/\r?\n/).filter(Boolean));
   for (const item of downloaded.values()) assets.delete(item.sourceUrl);
-  for (const url of externalAssets) if (rewriteImages(url) === url) assets.add(url);
+  for (const url of await outstandingAssetUrls(externalAssets)) if (rewriteImages(url) === url) assets.add(url);
   await writeFile(assetFile, `${[...assets].sort().join("\n")}\n`);
 
   console.log(JSON.stringify({

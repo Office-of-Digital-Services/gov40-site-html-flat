@@ -143,6 +143,25 @@ export async function safeFile(base, relative) {
   return current;
 }
 
+export async function outstandingAssetUrls(urls, uploads = archiveUploadsRoot) {
+  const result = [];
+  let checkedUploads = false;
+  for (const value of urls) {
+    const url = new URL(value);
+    if (["archive.gov.ca.gov", "www.archive.gov.ca.gov"].includes(url.hostname)) continue;
+    const upload = uploadPath(value, "https://www.gov.ca.gov/");
+    if (upload && !url.search) {
+      if (!checkedUploads) {
+        if (!(await lstat(uploads)).isDirectory()) throw new Error(`Uploads root is not a directory: ${uploads}`);
+        checkedUploads = true;
+      }
+      if (await safeFile(uploads, upload.path)) continue;
+    }
+    result.push(value);
+  }
+  return result;
+}
+
 async function sha256(file) {
   const hash = createHash("sha256");
   for await (const chunk of createReadStream(file)) hash.update(chunk);

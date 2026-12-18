@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-17T23:19:48.266Z",
+  "generatedAt": "2026-12-18T18:59:26.758Z",
   "uploadsRoot": "/Users/cartermedlin/Documents/GitHub.nosync/archive-gov-ca-gov-site/archive/gov40/wp-content/uploads",
   "scope": "Static references in generated HTML, hash-verified mapped local stylesheets, and locally available upload stylesheets; not a complete runtime or external stylesheet audit.",
   "pagesScanned": 6058,
   "matchedCount": 12436,
-  "matchedBytes": 4564103898,
+  "matchedBytes": 3843995109,
   "missingCount": 21,
-  "inventoryOnlyCount": 7894,
+  "inventoryOnlyCount": 7875,
   "externalStylesheets": [
     "https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400..700&display=swap",
     "https://fonts.googleapis.com/css?display=swap&family=Montserrat%3A300%2C400%7CRaleway%3A300%2C400%7CNoto+Sans%3A300%2C400",
@@ -6171,8 +6171,8 @@
       "sources": [
         "docs/2019/06/21/governor-newsom-releases-status-report-on-catastrophic-wildfires-climate-change-and-our-energy-future/index.html"
       ],
-      "bytes": 1599970,
-      "sha256": "a4c0bf166e53a5958826270fdc986b07e12346e7af95e8dec13168dc545ebd8c"
+      "bytes": 172715,
+      "sha256": "2285935e4f14f40fddda6142ee6098865dc4ea07fa5e86e58f8e98081416a6eb"
     },
     {
       "path": "2019/07/7.11.19-USDA-Letter.pdf",
@@ -21807,8 +21807,8 @@
         "docs/2022/02/24/first-partner-siebel-newsom-releases-report-to-expand-access-to-farm-to-school-across-california/index.html",
         "docs/about/first-partner/ca-for-all-kids/cafarm2school/index.html"
       ],
-      "bytes": 2782108,
-      "sha256": "2185ec9af62aa75f15d3fda62ba7477635fed7cdfa7e0432ba2706db940d7fe3"
+      "bytes": 1803445,
+      "sha256": "cf26ef649a8361f759a4d54c448b0f8706dbf558c1b2f3672c3fac1fc5339bf1"
     },
     {
       "path": "2022/02/IMG_0075.jpg",
@@ -26450,8 +26450,8 @@
       "sources": [
         "docs/2023/03/30/governor-newsom-signs-tribal-state-gaming-compacts-3-30-23/index.html"
       ],
-      "bytes": 12780351,
-      "sha256": "9e96635d4184e64ac6c94a9178f2fd979321e5beb9a77263d2cbccb27d9ab456"
+      "bytes": 854517,
+      "sha256": "3c0aee072dea662333676d3714db170dadfb2c2992c7a654b34f2dd6097c284b"
     },
     {
       "path": "2023/03/Refilling-Californias-Underground-Reservoirs.pdf",
@@ -26461,8 +26461,8 @@
       "sources": [
         "docs/2023/03/10/governor-newsom-issues-executive-order-to-use-floodwater-to-recharge-and-store-groundwater/index.html"
       ],
-      "bytes": 16036267,
-      "sha256": "4965e9711a0e02036bb2a47fad584fdbd9760044e0fc37ec0b27c8a04a998dd7"
+      "bytes": 12580399,
+      "sha256": "492bdd036e28e5060ccf39abe04dbe1631214d8010e43a5c6e4d3c3a210055ff"
     },
     {
       "path": "2023/03/san-diego-behavioral1.jpg",
@@ -31438,8 +31438,8 @@
         "docs/2024/03/21/work-accelerates-on-historic-transformation-of-californias-mental-health-system/index.html",
         "docs/2024/04/10/california-invests-more-than-50-million-in-youth-substance-abuse-prevention/index.html"
       ],
-      "bytes": 12229472,
-      "sha256": "1440b43382f7e93c89236fa8f2a1b0dfd83d68e07ce715c179fbf580d1a3e311"
+      "bytes": 866522,
+      "sha256": "ec184fd1dc1a69b8be3d9ea1fd0c80fed20a76babaabb413463aaf3448ca3d80"
     },
     {
       "path": "2023/10/MHSA-Signing-10.12-02.jpg",
@@ -33424,8 +33424,8 @@
         "docs/2026/08/28/governor-newsom-announces-44-million-for-tribal-stewardship-salmon-recovery-and-desert-protection-projects/index.html",
         "docs/2026/10/19/governor-newsom-announces-historic-new-ocean-protections-as-trump-pushes-offshore-drilling/index.html"
       ],
-      "bytes": 6197782,
-      "sha256": "1afcefce2050fe32dd5c203fe2c1d5ba99dcd03b82221b0dace0dbc71a4dffec"
+      "bytes": 1516636,
+      "sha256": "98b96d99ba0835c570803034d6862dbe359d4a0c3723e9edf8ac7fa9bbc116f6"
     },
     {
       "path": "2024/01/Salmon-Strategy-Release.1-e1706732741290-300x144.jpg.webp",
@@ -35229,8 +35229,8 @@
       "sources": [
         "docs/2024/04/02/governor-newsom-grants-executive-clemency-3-29-24/index.html"
       ],
-      "bytes": 45269719,
-      "sha256": "d9ecda0df2fe2bd0c04925f10371f44687c95fc51c03a00a86e745984d0ba8e4"
+      "bytes": 3303537,
+      "sha256": "59680d37ae7d617409710d57771f9736b384c8520dabd1821221fffa9a0a4dfa"
     },
     {
       "path": "2024/03/Nowruz-02-300x300.jpg.webp",
@@ -35268,8 +35268,8 @@
         "docs/2024/06/11/crime-is-down-in-oakland-state-partnership-recovers-880-stolen-vehicles/index.html",
         "docs/2024/11/08/state-extends-law-enforcement-surge-in-oakland/index.html"
       ],
-      "bytes": 6554669,
-      "sha256": "60cb19d1c88286ba4c1295777688bf362fe03d4b3df1a4cc3429a5458a148f27"
+      "bytes": 1222706,
+      "sha256": "d1f37cb6d00bbf8eea1423447cd3dc61a3a076f38b3ab394c4d99c67d0092cab"
     },
     {
       "path": "2024/03/Oakland-Strategy-Action-Plan-03-01-24.pdf",
@@ -48865,8 +48865,8 @@
       "sources": [
         "docs/2024/06/25/governor-newsom-signs-tribal-state-gaming-compact-6-25-24/index.html"
       ],
-      "bytes": 88094506,
-      "sha256": "c688f7a9698be6aea7a0182052bddd9c866e38096a4669b23776e5ed9da12398"
+      "bytes": 2460842,
+      "sha256": "0953fb817760bcc1d2c2c4c79d658d500327abb87efcf266a20324ed3a6f0053"
     },
     {
       "path": "2024/06/zev-graphic-6.6-1080x1080.jpg.webp",
@@ -55387,8 +55387,8 @@
       "sources": [
         "docs/2024/09/25/governor-newsom-requests-presidential-major-disaster-declaration-to-support-communities-recovering-from-park-and-borel-fires/index.html"
       ],
-      "bytes": 12634877,
-      "sha256": "a8fd48c69fa3c1478b0e7ded5a4d8df3e8b22750be0247bbc244ec96811b7c6d"
+      "bytes": 516156,
+      "sha256": "b4b2ae51fa5f5029fc80c8bbef5224db8337f45a49c227efc89204a849ad14b2"
     },
     {
       "path": "2024/09/BSCC-ORT-Grants-.png",
@@ -73228,8 +73228,8 @@
       "sources": [
         "docs/clemency/index.html"
       ],
-      "bytes": 121052883,
-      "sha256": "30bd78117497a03fe25f3934b3c58fba4b88ad5267c43bd6ca6993a1c74bbb39"
+      "bytes": 20282591,
+      "sha256": "f9e2bf32501d77d123ad2832fb600ffd223985f3b06b1adbc7757889a34e517c"
     },
     {
       "path": "2025/02/Annual-Executive-Report-on-Parole-2024.pdf",
@@ -89437,8 +89437,8 @@
         "docs/2026/08/19/as-school-begins-california-launches-universal-transitional-kindergarten-free-meals-for-every-student-and-historic-supports-for-kids/index.html",
         "docs/2026/10/15/california-students-academic-achievements-continue-rising-under-the-newsom-administration/index.html"
       ],
-      "bytes": 6804533,
-      "sha256": "aec8ab1801c565a6be0fb02d36d5afd5572524f0f38f03d393c2823a8631319f"
+      "bytes": 910572,
+      "sha256": "e51558b2414cf6e26205c6ab627ab36b8e4cdf01ace56b050f80d2cdefca4e0a"
     },
     {
       "path": "2025/06/Three-Party-Release_-25-26-Budget-Deal-1080x675.png.webp",
@@ -92339,8 +92339,8 @@
       "sources": [
         "docs/2025/07/14/governor-newsom-signs-tribal-state-gaming-compact-7-14-25/index.html"
       ],
-      "bytes": 8525241,
-      "sha256": "c20f971fd4c5a17e8cfbde8039b074c60c3f40897116aa3fafc3afb177428e7f"
+      "bytes": 1201957,
+      "sha256": "253a63d2ffcbf3b38b5e97726f41097e9158afa8dd12e00e7d154c351ac8caeb"
     },
     {
       "path": "2025/07/Trinity-County-Late-March-2025-Winter-Storms-SOE_ATTESTED.pdf",
@@ -94232,8 +94232,8 @@
       "sources": [
         "docs/2025/08/22/california-and-denmark-sign-new-partnership-on-climate-technology-efforts/index.html"
       ],
-      "bytes": 27179789,
-      "sha256": "b81fce4855ca227489cc9a13f7284b6c6edf6f0a5cc7dc9fd71bd9786d24901e"
+      "bytes": 6397588,
+      "sha256": "2ab6e13bf6d0eeefd87cf89fc6aec3e72de130128a2cbfbfab5a72cf66ed33c9"
     },
     {
       "path": "2025/08/goo5-1280x854.jpeg.webp",
@@ -100795,8 +100795,8 @@
       "sources": [
         "docs/2025/10/06/california-partners-with-belgium-to-boost-business-strengthen-economic-ties/index.html"
       ],
-      "bytes": 27229325,
-      "sha256": "012f0253d00ff5bb386324b73c66f23ac0a93802247a4e6d1c30a26726f61d9c"
+      "bytes": 4801027,
+      "sha256": "00a17a4cffe6422b44dd65bbd0fbff16a4a00798722a9c68f13e090f4038a78a"
     },
     {
       "path": "2025/10/Film-and-TV-Tax-Credit_1.4B.png",
@@ -121609,8 +121609,8 @@
       "sources": [
         "docs/clemency/index.html"
       ],
-      "bytes": 138063279,
-      "sha256": "fff29494a798e4e4458a718ff3afbeee22b3850e509f0bff4a00536f84bae8c5"
+      "bytes": 71714399,
+      "sha256": "dd8b5729257e68c5469700285cde62ba8066e69cc27b0106af2341214b559aef"
     },
     {
       "path": "2026/04/Annual-Executive-Report-on-Parole-2025.pdf",
@@ -148673,8 +148673,8 @@
       "sources": [
         "docs/2026/11/17/governor-newsom-announces-completion-of-major-sacramento-valley-flood-project-ahead-of-el-nino/index.html"
       ],
-      "bytes": 40770838,
-      "sha256": "46996ab11567ea2a70ec4df61b5dbe647510ab5af5710c1c641f4316744fda01"
+      "bytes": 506335,
+      "sha256": "e6d6d514a53c0a8b258199ba12bfa0b71c138ad376328ea51adba7e283d47a2a"
     },
     {
       "path": "2026/10/FMAG-Secured.jpeg",
@@ -152199,8 +152199,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 15284385,
-      "sha256": "38184a79b8b40082760c74500f2e10905b5afc0feba566032fdd4c664e047513"
+      "bytes": 1579096,
+      "sha256": "52853d9d9b5cae78fbbd984ab14de0680705330af7afef7c1c4252e152c9d73d"
     },
     {
       "path": "2026/10/Vol1_BC.pdf",
@@ -152210,8 +152210,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 34485516,
-      "sha256": "0645a4f10b269c810c321717d320f32e88f91f80c3d8ba38e771537694468e7b"
+      "bytes": 2472589,
+      "sha256": "5ac539fa94543305397f85601eb47d3473411ea993352385e68af618ec9ea007"
     },
     {
       "path": "2026/10/Vol1_DE.pdf",
@@ -152221,8 +152221,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 21641055,
-      "sha256": "96cdea74c5b26aaceb17af56a1964c9b8cc79cec554f93587d007d8df3cb4ade"
+      "bytes": 1276401,
+      "sha256": "e8e8de2c2a353a4f20bb7904f8f61a562ae22afb1c43a4dc767614b5e915aa5d"
     },
     {
       "path": "2026/10/Vol1_FH.pdf",
@@ -152232,8 +152232,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 19656259,
-      "sha256": "0b9fa1b010e675cf31cb66828caa19439df91ae134fb277fe1b299b4757f52c6"
+      "bytes": 1398923,
+      "sha256": "9cbb63ab37a9668bb112ed88941d5c997aa5df10bcb9f78e136d2cdb3c6f2791"
     },
     {
       "path": "2026/10/Vol1_IM-1.pdf",
@@ -152243,8 +152243,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 21769220,
-      "sha256": "56bcb10640fa76af7d2492a6373e76720d0c681b9956c8c27bf34a56f95b7fb8"
+      "bytes": 1861827,
+      "sha256": "b483ec7223ec35dd8c84e7fda715421da79cf08dd3dc91f51a280f8b6db1f06a"
     },
     {
       "path": "2026/10/Vol1_NP.pdf",
@@ -152254,8 +152254,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 36417700,
-      "sha256": "dd8d5155768b7ec5f00773cb31c40c35d0601a38d065b791b89462b9a1f531d8"
+      "bytes": 2194755,
+      "sha256": "9247779dab33d45ad34a3a14d2a150ca5fcadefc046c15da336f319ad5bfb730"
     },
     {
       "path": "2026/10/Vol1_RS.pdf",
@@ -152265,8 +152265,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 41106897,
-      "sha256": "617a21551935f8929ea1e4d5e85ed04f9b0bfa194cc5641173288463ddbb8bf0"
+      "bytes": 2971096,
+      "sha256": "4c20a4b8946240096d33f7ef161b97447559fa15b32fbc43e64e338128578915"
     },
     {
       "path": "2026/10/Vol1_TZ.pdf",
@@ -152276,8 +152276,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 29542477,
-      "sha256": "6d9ac618b689377f14673a1747a0543e37c551cac2f9627397bca15ccde8fdbc"
+      "bytes": 2402613,
+      "sha256": "0c8215cf25e5c4cb7f7bca583b00705744260e7c789d2e58971baadc61e99176"
     },
     {
       "path": "2026/10/Vol2_AC.pdf",
@@ -152287,8 +152287,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 6314875,
-      "sha256": "0dadf2d69591a4eca7fc9b3d11e2fb6770fe09c779006c5a489ccfbf6dfac80a"
+      "bytes": 1514277,
+      "sha256": "1eaf60f7bc691d499968be3c71af7712036378bb3378b7016beafa602a9be896"
     },
     {
       "path": "2026/10/Vol2_DH.pdf",
@@ -152298,8 +152298,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 9045152,
-      "sha256": "235f66801a70c4cfee9d30df6bd6df36da4bf05dc119c589ad2cdd8c0eb40a02"
+      "bytes": 1337229,
+      "sha256": "5c46efb5ad5fba7e35069cbdc5476ac23ed4e98b3df4dd8d784f376ff137db0b"
     },
     {
       "path": "2026/10/Vol2_IP.pdf",
@@ -152320,8 +152320,8 @@
       "sources": [
         "docs/join-the-administration/government-appointments/board-commission-appointees/index.html"
       ],
-      "bytes": 15436237,
-      "sha256": "9b0c639cd61aa3d0dca89063bc81fd2662b073378d52851211897fc9b14fe7cf"
+      "bytes": 1340742,
+      "sha256": "50eec76e7ec05524b118c89f0f10b83e7f241337b6af11b8ba1d859c1a0b7f8b"
     },
     {
       "path": "2026/11/060c43ec-3bdb-f574-4e6d-5c02c8778646-300x300.jpg.webp",
@@ -153807,8 +153807,8 @@
         "docs/2026/11/14/following-united-nations-summit-governor-newsom-brings-californias-climate-work-to-poland-launches-new-partnership/index.html",
         "docs/2026/12/04/california-deepens-its-climate-cooperation-with-mexico-through-two-new-partnerships/index.html"
       ],
-      "bytes": 28960956,
-      "sha256": "8ced8f2d5ebfd09b78ed00a9ddf41bec05c10f54ff10b97d9fdd48e1a97d7a30"
+      "bytes": 14213955,
+      "sha256": "cbda9e6a87a7d775546e355008037d052a33177867b96c04c7ea6af23059a044"
     },
     {
       "path": "2026/11/Cal-EPA-Youth-Council-1-1-1280x720.png.webp",
@@ -158220,8 +158220,8 @@
       "sources": [
         "docs/2026/12/04/california-deepens-its-climate-cooperation-with-mexico-through-two-new-partnerships/index.html"
       ],
-      "bytes": 19015542,
-      "sha256": "d3b2d964ce2723fe27bd37560ef5f3a0161c9b0b7b94fe0ef92296433193b866"
+      "bytes": 4761085,
+      "sha256": "1db5fb46bbd5c11e12625e63180756d6dfeca9b76989b241b2bf0d6e3372c850"
     },
     {
       "path": "2026/12/2026.12.03_California-SEDEMA-MOU_EN_FINAL.pdf",
@@ -158231,8 +158231,8 @@
       "sources": [
         "docs/2026/12/04/california-deepens-its-climate-cooperation-with-mexico-through-two-new-partnerships/index.html"
       ],
-      "bytes": 24109837,
-      "sha256": "5bca42668addb2e65ff43cd1032d3e292c39b75e1f2c33b64f91f2d5d469b992"
+      "bytes": 6048135,
+      "sha256": "03638f6ea6b2f4fe29e4fc8b00c43d51d4241a5566af2d97103d042d9476c67c"
     },
     {
       "path": "2026/12/3-480x600.png.webp",
@@ -159959,8 +159959,8 @@
       "sources": [
         "docs/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/index.html"
       ],
-      "bytes": 123401,
-      "sha256": "e2defb26c4f58500aad52236afe3d071c701a750aa9ca159943db3c8934856f9"
+      "bytes": 121662,
+      "sha256": "5993cc5315a34b6ce097d04c2d68746c3d1c4ab3c7e3a85850bf682aaf5fd5e4"
     },
     {
       "path": "2026/12/Pearl-harbor-26-1280x2108.jpg.webp",
@@ -200994,12 +200994,6 @@
       ]
     },
     {
-      "path": "2023/03/f299be9f-6900-df01-b2de-15cad8f34deb.jpg",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2023/03/f299be9f-6900-df01-b2de-15cad8f34deb.jpg"
-      ]
-    },
-    {
       "path": "2023/03/Image-1.jpeg",
       "urls": [
         "https://www.gov.ca.gov/wp-content/uploads/2023/03/Image-1.jpeg",
@@ -204545,12 +204539,6 @@
       "path": "2024/05/GO-social-media-share-image-300x157.jpg",
       "urls": [
         "https://www.gov.ca.gov/wp-content/uploads/2024/05/GO-social-media-share-image-300x157.jpg"
-      ]
-    },
-    {
-      "path": "2024/05/GO-social-media-share-image.jpg.webp",
-      "urls": [
-        "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2024/05/GO-social-media-share-image.jpg.webp"
       ]
     },
     {
@@ -209090,12 +209078,6 @@
       ]
     },
     {
-      "path": "2024/10/Screenshot-2024-10-24-at-9.36.13 AM-300x172.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2024/10/Screenshot-2024-10-24-at-9.36.13%E2%80%AFAM-300x172.png"
-      ]
-    },
-    {
       "path": "2024/10/screenshot-3-480x264.jpg",
       "urls": [
         "https://www.gov.ca.gov/wp-content/uploads/2024/10/screenshot-3-480x264.jpg"
@@ -209966,24 +209948,6 @@
       ]
     },
     {
-      "path": "2024/11/Screenshot-2024-11-08-at-10.06.01 AM-300x167.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2024/11/Screenshot-2024-11-08-at-10.06.01%E2%80%AFAM-300x167.png"
-      ]
-    },
-    {
-      "path": "2024/11/Screenshot-2024-11-14-at-9.39.09 AM-300x224.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2024/11/Screenshot-2024-11-14-at-9.39.09%E2%80%AFAM-300x224.png"
-      ]
-    },
-    {
-      "path": "2024/11/Screenshot-2024-11-21-at-12.34.32 PM-300x270.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2024/11/Screenshot-2024-11-21-at-12.34.32%E2%80%AFPM-300x270.png"
-      ]
-    },
-    {
       "path": "2024/11/TJ-River-Visit-300x200.jpg",
       "urls": [
         "https://www.gov.ca.gov/wp-content/uploads/2024/11/TJ-River-Visit-300x200.jpg"
@@ -210449,30 +210413,6 @@
       "path": "2024/12/Screenshot-2024-12-05-153627.png",
       "urls": [
         "https://www.gov.ca.gov/wp-content/uploads/2024/12/Screenshot-2024-12-05-153627.png"
-      ]
-    },
-    {
-      "path": "2024/12/Screenshot-2024-12-06-at-8.17.53 PM-300x157.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2024/12/Screenshot-2024-12-06-at-8.17.53%E2%80%AFPM-300x157.png"
-      ]
-    },
-    {
-      "path": "2024/12/Screenshot-2024-12-13-at-1.35.02 PM-300x150.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2024/12/Screenshot-2024-12-13-at-1.35.02%E2%80%AFPM-300x150.png"
-      ]
-    },
-    {
-      "path": "2024/12/Screenshot-2024-12-20-at-8.01.45 AM-247x300.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2024/12/Screenshot-2024-12-20-at-8.01.45%E2%80%AFAM-247x300.png"
-      ]
-    },
-    {
-      "path": "2024/12/Screenshot-2024-12-26-at-8.45.42 PM-300x168.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2024/12/Screenshot-2024-12-26-at-8.45.42%E2%80%AFPM-300x168.png"
       ]
     },
     {
@@ -211721,12 +211661,6 @@
       "path": "2025/01/sandbags-980x653.jpg",
       "urls": [
         "https://www.gov.ca.gov/wp-content/uploads/2025/01/sandbags-980x653.jpg"
-      ]
-    },
-    {
-      "path": "2025/01/Screenshot-2025-01-02-at-11.10.16 AM-300x169.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2025/01/Screenshot-2025-01-02-at-11.10.16%E2%80%AFAM-300x169.png"
       ]
     },
     {
@@ -218774,12 +218708,6 @@
       ]
     },
     {
-      "path": "2025/09/Image.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2025/09/Image.png"
-      ]
-    },
-    {
       "path": "2025/09/IMG_2213-1280x854.jpeg",
       "urls": [
         "https://www.gov.ca.gov/wp-content/uploads/2025/09/IMG_2213-1280x854.jpeg"
@@ -222149,12 +222077,6 @@
       "path": "2025/11/maxresdefault-980x551.jpg",
       "urls": [
         "https://www.gov.ca.gov/wp-content/uploads/2025/11/maxresdefault-980x551.jpg"
-      ]
-    },
-    {
-      "path": "2025/11/maxresdefault.jpg",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2025/11/maxresdefault.jpg"
       ]
     },
     {
@@ -240890,21 +240812,9 @@
       ]
     },
     {
-      "path": "2026/10/Screenshot-2026-10-20-at-1.10.24-PM.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2026/10/Screenshot-2026-10-20-at-1.10.24-PM.png"
-      ]
-    },
-    {
       "path": "2026/10/Screenshot-2026-10-20-at-10.05.53-AM-480x347.png",
       "urls": [
         "https://www.gov.ca.gov/wp-content/uploads/2026/10/Screenshot-2026-10-20-at-10.05.53-AM-480x347.png"
-      ]
-    },
-    {
-      "path": "2026/10/Screenshot-2026-10-20-at-10.05.53-AM.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2026/10/Screenshot-2026-10-20-at-10.05.53-AM.png"
       ]
     },
     {
@@ -240914,33 +240824,15 @@
       ]
     },
     {
-      "path": "2026/10/Screenshot-2026-10-20-at-10.06.41-AM.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2026/10/Screenshot-2026-10-20-at-10.06.41-AM.png"
-      ]
-    },
-    {
       "path": "2026/10/Screenshot-2026-10-20-at-10.07.09-AM-480x381.png",
       "urls": [
         "https://www.gov.ca.gov/wp-content/uploads/2026/10/Screenshot-2026-10-20-at-10.07.09-AM-480x381.png"
       ]
     },
     {
-      "path": "2026/10/Screenshot-2026-10-20-at-10.07.09-AM.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2026/10/Screenshot-2026-10-20-at-10.07.09-AM.png"
-      ]
-    },
-    {
       "path": "2026/10/Screenshot-2026-10-20-at-10.12.07-AM-480x358.png",
       "urls": [
         "https://www.gov.ca.gov/wp-content/uploads/2026/10/Screenshot-2026-10-20-at-10.12.07-AM-480x358.png"
-      ]
-    },
-    {
-      "path": "2026/10/Screenshot-2026-10-20-at-10.12.07-AM.png",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2026/10/Screenshot-2026-10-20-at-10.12.07-AM.png"
       ]
     },
     {
@@ -243869,12 +243761,6 @@
       "path": "2026/12/017be885-3b43-5862-ecb8-30b854312270-980x721.jpg",
       "urls": [
         "https://www.gov.ca.gov/wp-content/uploads/2026/12/017be885-3b43-5862-ecb8-30b854312270-980x721.jpg"
-      ]
-    },
-    {
-      "path": "2026/12/017be885-3b43-5862-ecb8-30b854312270.jpg",
-      "urls": [
-        "https://www.gov.ca.gov/wp-content/uploads/2026/12/017be885-3b43-5862-ecb8-30b854312270.jpg"
       ]
     },
     {

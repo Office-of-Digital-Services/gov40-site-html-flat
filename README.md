@@ -11,10 +11,11 @@ the rendered HTML pages, separate from the Eleventy source repository.
 
 - `gov-ca-gov-links.txt` — the current filtered, sorted list of Gov.ca.gov page
   URLs. It excludes URLs under `/wp-content/` and `/wp-includes/`.
-- `gov-ca-gov-external-assets.txt` — Gov.ca.gov assets referenced by archived
-  pages that have not yet been copied locally, recorded by source URL.
-  Some uploads now point to the external archive instead; nested and runtime
-  dependencies still need further inspection.
+- `gov-ca-gov-external-assets.txt` — candidate Gov.ca.gov assets still to
+  download, recorded by source URL. Locally present uploads without query
+  strings and archive-host URLs are excluded. Query-bearing URLs and
+  unresolved candidates need review; nested and runtime dependencies are
+  incomplete. Local presence does not mean all live links have been rewritten.
 - `gov-ca-gov-data/` — generated JSON manifests, redirect and CSS mappings,
   archived-image mappings, upload verification, and WebP provenance/checkpoints.
   These records are separate from the published pages and HTTP validation results.
@@ -90,8 +91,8 @@ npm run vendor-css -- --page https://www.gov.ca.gov/
 Copied CSS is stored under `docs/wp-content/`; original downloads are retained
 under `gov-ca-gov-captures/assets/css/`. Relative
 non-CSS URLs inside stylesheets are resolved to their live absolute URLs and
-remain in the external asset inventory. External stylesheets such as Google
-Search are not copied.
+are recorded as inventory candidates unless already present locally. External
+stylesheets such as Google Search are not copied.
 
 ### Vendor linked JS and CSS in batches
 
@@ -100,7 +101,7 @@ stylesheets, follows Gov.ca.gov CSS imports, and rewrites their HTML/CSS
 references to relative local paths. It leaves third-party scripts and
 stylesheets external. CSS images, fonts, and other non-code dependencies are
 not copied; Gov.ca.gov dependencies found in stylesheets remain absolute live
-URLs and are added to the external-assets inventory.
+URLs and are added to the external-assets inventory when still outstanding.
 
 ```sh
 npm run vendor-assets -- --limit 100

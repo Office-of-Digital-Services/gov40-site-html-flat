@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { chromium } from "playwright-core";
 import { cssUrlPattern } from "./css_patterns.mjs";
-import { cssReferences, extractDocumentReferences, run, uploadPath } from "./verify_uploads.mjs";
+import { cssReferences, extractDocumentReferences, outstandingAssetUrls, run, uploadPath } from "./verify_uploads.mjs";
 
 test("maps upload URLs without losing filename encoding or allowing separators", () => {
   assert.deepEqual(uploadPath("/wp-content/uploads/a%20b.jpg?resize=1,2#x", "https://www.gov.ca.gov/"),
@@ -17,6 +17,21 @@ test("maps upload URLs without losing filename encoding or allowing separators",
   assert.equal(uploadPath("https://example.com/wp-content/uploads/a.jpg", "https://www.gov.ca.gov/"), null);
   assert.throws(() => uploadPath("/wp-content/uploads/a%2fb.jpg", "https://www.gov.ca.gov/"), /Unsafe/);
   assert.throws(() => uploadPath("https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a%2fb.jpg", "https://www.gov.ca.gov/"), /Unsafe/);
+});
+
+test("keeps unresolved inventory candidates and excludes locally present uploads and archive URLs", async t => {
+  const uploads = await mkdtemp(path.join(os.tmpdir(), "outstanding-uploads-"));
+  t.after(() => rm(uploads, { recursive: true, force: true }));
+  await writeFile(path.join(uploads, "photo.jpg"), "image");
+  const urls = [
+    "https://www.gov.ca.gov/wp-content/uploads/photo.jpg#detail",
+    "https://www.gov.ca.gov/wp-content/uploads/photo.jpg?size=2",
+    "https://www.gov.ca.gov/wp-content/uploads/missing.jpg",
+    "https://www.gov.ca.gov/wp-content/themes/site/font.woff",
+    "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/photo.jpg.webp",
+  ];
+  assert.deepEqual(await outstandingAssetUrls(urls, uploads), urls.slice(1, 4));
+  await assert.rejects(outstandingAssetUrls([urls[0]], path.join(uploads, "missing-root")), { code: "ENOENT" });
 });
 
 test("finds responsive, lazy, document and inline CSS references", async t => {

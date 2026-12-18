@@ -9,6 +9,7 @@ import { cleanSharedScripts, sha256 } from "./flatten_gov_scripts.mjs";
 import { flattenCapture, outputPathForUrl, transformationVersion } from "./flatten_gov_transform.mjs";
 import { loadWebpReport, rewriteWebpUrls } from "./convert_uploads_webp.mjs";
 import { processDisplayHtml } from "./display_images.mjs";
+import { outstandingAssetUrls } from "./verify_uploads.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const site = path.join(root, "docs");
@@ -333,7 +334,7 @@ async function verifyCandidate(browser, preview, sourceUrl, html, pageType) {
 async function addAssets(urls, rewriteImages) {
   const current = await readFile(assetFile, "utf8");
   const all = new Set(current.split(/\r?\n/).filter(Boolean));
-  for (const url of urls) {
+  for (const url of await outstandingAssetUrls(urls)) {
     const parsed = new URL(url);
     if (["gov.ca.gov", "www.gov.ca.gov"].includes(parsed.hostname) && rewriteImages(url) === url && !tracking.test(url) &&
         !/\/(?:caweb-core\.min|gov-manual|siteimprove)\.js(?:[?#]|$)/i.test(url)) all.add(url);

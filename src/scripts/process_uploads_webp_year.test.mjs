@@ -162,7 +162,8 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
     outputSha256: createHash("sha256").update(uploadCss).digest("hex"),
   }] }));
   await writeFile(metadataFile(dir, "gov-ca-gov-webp.json"), JSON.stringify({ version: 1, pages: [] }));
-  await writeFile(path.join(dir, "gov-ca-gov-external-assets.txt"), "");
+  const inventory = "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/2019/a.png\n";
+  await writeFile(path.join(dir, "gov-ca-gov-external-assets.txt"), inventory);
   await writeFile(metadataFile(dir, "gov-ca-gov-upload-verification.json"), "{}");
   const maxBatchBytes = webp.length + (scenario === "would-exceed" ? 1 : scenario === "single-over-remaining" ? -1 : 0);
   const options = { root: dir, uploads, backups, maxBatchBytes };
@@ -211,6 +212,7 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
   await runYearBatch("2019", { ...options, rebindUploads: scenario === "resume-relocated" });
   const first = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp-2019.json")));
   assert.equal(first.status, "paused-at-limit");
+  assert.equal(await readFile(path.join(dir, "gov-ca-gov-external-assets.txt"), "utf8"), inventory);
   if (scenario === "resume-relocated") {
     assert.equal(first.uploadsRoot, uploads);
     assert.deepEqual(first.uploadsRootHistory, ["/old/archive/uploads"]);
