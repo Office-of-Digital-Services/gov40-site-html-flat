@@ -179,6 +179,21 @@ completed, size-limited batch before explicitly starting the next one:
 npm run webp-gov39 -- --year 2017 --next-batch
 ```
 
+For an explicitly approved unattended run across all upload years:
+
+```sh
+npm run webp-gov39-all
+```
+
+This automatically continues at the 1 GB per-batch checkpoints without
+reviewing or committing, so the total uncommitted changes may exceed 1 GB.
+It stops on errors or failed images; retained originals and other exceptions
+remain in each report for review. Rerunning skips completed years and resumes
+unfinished ones. It does not process `site-assets`, commit, push or deploy.
+Do not run another WebP or archive transformation concurrently. The all-years
+coordinator uses `.gov-ca-gov-webp-gov39-all.lock`; after an abrupt termination,
+check that its PID has stopped before removing a stale lock.
+
 The checkpoint is `gov-ca-gov-data/gov-ca-gov-webp-gov39-2017.json`, with
 numbered reports for later batches. The same lock protects Gov39 and Gov40
 batches. Resume an interrupted batch without `--next-batch`; relocation of an
