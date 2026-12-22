@@ -224,6 +224,45 @@ node src/scripts/verify_uploads.mjs
 See the [uploads guide](guides/uploads.md) for verification, safe WebP
 batches, and offline dependency audits.
 
+## Find duplicate binaries
+
+```sh
+npm run duplicates
+npm run --silent duplicates -- --json
+```
+
+The read-only checker scans the sibling Gov39 and Gov40 `_site/` trees
+separately. It groups files with the same size and SHA-256, including WebP
+images, and reports paths and potential savings. It ignores known text files,
+classifies other files using a sample, and stops on symlinks or unhydrated Git
+LFS pointers.
+
+To preview a consolidation plan for either archive:
+
+```sh
+npm run --silent consolidate-duplicates -- --archive gov39
+```
+
+Replace `gov39` with `gov40` as needed. After reviewing the plan, add `--apply`
+to rewrite supported local references in the new and Legacy archives (and
+`docs/` for Gov40), record mappings and page hashes, and delete verified
+duplicates. The command keeps the most-referenced path, checks tracked Git
+backups and matching copies, and stops for differing extensions or ambiguous or cross-archive
+references. It shares the WebP and asset batch locks. Captures and historical WebP reports
+remain unchanged; the mapping in `gov-ca-gov-data/gov-ca-gov-duplicate-binaries.json`
+is reapplied to regenerated pages, vendored CSS and WebP batches. A WebP batch
+reuses an existing mapped keeper rather than recreating the duplicate; it
+retains the original and reports an error if the keeper is missing, outside
+the batch root, or differs from the newly encoded image.
+
+This is a static text scan: dynamically constructed URLs, encoded references,
+and references inside binaries or external sites may be missed. Removed URLs
+are not redirected and existing direct links may break. Review the plan and
+affected pages before publishing; the command does not commit, push or deploy.
+If a run fails after rewriting files, review the worktrees, mapping and
+`.gov-ca-gov-duplicates-pending.json` checkpoint before retrying; the command
+does not automatically resume and refuses to overwrite uncommitted changes.
+
 ## Preview locally
 
 With Python 3 installed, open the VS Code Command Palette and choose

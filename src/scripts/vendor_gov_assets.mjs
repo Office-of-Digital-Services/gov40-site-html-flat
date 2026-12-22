@@ -14,6 +14,7 @@ import { processDisplayCss } from "./display_images.mjs";
 import { filterAssetsRewrittenToWebp } from "./process_uploads_webp_year.mjs";
 import { isLocalWpIncludesAsset, rewriteLocalWpIncludes } from "./local_wp_includes_assets.mjs";
 import { wpformsAnalyticsPaths } from "./flatten_gov_transform.mjs";
+import { applyDuplicateAliases, loadDuplicateAliases } from "./duplicate_binary_references.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const redirectPattern = /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i;
@@ -507,6 +508,7 @@ export async function runGovAssetsBatch({
   if (!Number.isSafeInteger(offset) || offset < 0) throw new Error("Asset batch offset must be a non-negative integer.");
   if (type !== undefined && !["css", "js"].includes(type)) throw new Error("Asset type must be css or js.");
   const rewriteImages = createArchivedImageRewriter(archivedImages ?? await loadArchivedImages(workRoot));
+  const duplicateAliases = await loadDuplicateAliases(workRoot, "gov40");
   const lock = path.join(workRoot, ".gov-ca-gov-assets.lock");
   await writeFile(lock, JSON.stringify({ pid: process.pid }) + "\n", { flag: "wx" });
   try {
@@ -677,10 +679,11 @@ export async function runGovAssetsBatch({
     const displayedImages = webpImages || new Set((report.images || []).map(image => image.path));
     for (const item of downloaded.values()) {
       if (item.type !== "css") continue;
-      item.outputBytes = Buffer.from(rewriteLocalWpIncludes(rewriteImages(processDisplayCss(
+      const output = rewriteLocalWpIncludes(rewriteImages(processDisplayCss(
         rewriteCss(item.bytes.toString("utf8"), item.url, item.localPath, outputPathByUrl),
         item.url, displayedImages,
-      ).text), item.localPath));
+      ).text), item.localPath);
+      item.outputBytes = Buffer.from(applyDuplicateAliases(output, item.localPath, "gov40", duplicateAliases));
       item.outputSha256 = hash(item.outputBytes);
     }
     for (const [sourcePath, items] of newCssByPath) {

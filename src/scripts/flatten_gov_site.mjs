@@ -12,6 +12,7 @@ import { processDisplayHtml } from "./display_images.mjs";
 import { outstandingAssetUrls } from "./verify_uploads.mjs";
 import { filterAssetsRewrittenToWebp } from "./process_uploads_webp_year.mjs";
 import { isLocalWpIncludesAsset, rewriteLocalWpIncludes } from "./local_wp_includes_assets.mjs";
+import { applyDuplicateAliases, loadDuplicateAliases } from "./duplicate_binary_references.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const site = path.join(root, "docs");
@@ -423,6 +424,7 @@ async function main() {
   const archivedImages = config.captureOnly ? [] : await loadArchivedImages(root);
   const rewriteImages = createArchivedImageRewriter(archivedImages);
   const webpReport = await loadWebpReport();
+  const duplicateAliases = config.captureOnly ? new Map() : await loadDuplicateAliases(root, "gov40");
   if (config.captureOnly) {
     selected = selectCaptureBatch(manifest, urls, config.limit);
   }
@@ -506,6 +508,8 @@ async function main() {
           result.html = processDisplayHtml(safeLegacy, record.finalUrl || url, new Set(modern.map(image => image.path))).text;
         }
         result.html = rewriteLocalWpIncludes(result.html, relative);
+        const beforeAliases = result.html;
+        result.html = applyDuplicateAliases(result.html, relative, "gov40", duplicateAliases);
         const verification = await verifyCandidate(browser, preview, url, result.html, result.pageType);
         const latest = await existingBytes(outputFile);
         if ((latest === null) !== (existing === null) ||
@@ -517,6 +521,10 @@ async function main() {
         record.outputStatus = "generated";
         record.pageType = result.pageType;
         record.transformations = [transformationVersion];
+        if (result.html !== beforeAliases) {
+          record.transformations.push("duplicate-binary-consolidation-1");
+          record.duplicateVerification = "Recorded duplicate asset mappings reapplied; visual review pending";
+        } else delete record.duplicateVerification;
         if (result.archivedImagesApplied) record.transformations.push("archive-shared-images-1");
         if (webp || result.html !== originalHtml) {
           record.transformations.push("upload-webp-1");

@@ -7,6 +7,7 @@ import { promisify } from "node:util";
 import { archiveUploadsRoot, cssReferences, safeFile, uploadPath } from "./verify_uploads.mjs";
 import { convertImage, imageReferences, webpOptions } from "./convert_uploads_webp.mjs";
 import { processDisplayCss, processDisplayHtml } from "./display_images.mjs";
+import { applyDuplicateAliases, loadDuplicateAliases } from "./duplicate_binary_references.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const execFileAsync = promisify(execFile);
@@ -28,7 +29,8 @@ function validateReport(report, year, uploadsRoot, directories, allowDifferentRo
   }
   for (const image of report.images) {
     if (!validRelativePath(image.path) || !directories.some(directory => image.path.startsWith(`${directory}/`)) ||
-        !/\.(?:jpe?g|png)$/i.test(image.path)) {
+        !/\.(?:jpe?g|png)$/i.test(image.path) ||
+        (image.webpPath !== undefined && (!validRelativePath(image.webpPath) || !/\.webp$/i.test(image.webpPath)))) {
       throw new Error(`Invalid batch image path: ${image.path}`);
     }
   }
@@ -54,7 +56,7 @@ async function verifyRelocatedBatch(report, workRoot, uploadsRoot) {
     }
     if (["writing", "converted", "blocked-references", "deleted"].includes(image.status)) {
       if (!image.webpSha256) throw new Error(`Missing recorded WebP hash: ${image.path}`);
-      const webp = await safeFile(uploadsRoot, `${image.path}.webp`);
+      const webp = await safeFile(uploadsRoot, image.webpPath || `${image.path}.webp`);
       if ((!webp && image.status !== "writing") ||
           (webp && hash(await readFile(webp)) !== image.webpSha256)) {
         throw new Error(`Relocated WebP missing or changed: ${image.path}`);
@@ -261,8 +263,9 @@ export function filterAssetsRewrittenToWebp(urls, html, images) {
     const upload = uploadPath(url, "https://www.gov.ca.gov/");
     const image = upload && mapped.get(upload.path);
     if (!image) continue;
-    const encoded = image.path.split("/").map(encodeURIComponent).join("/");
-    if (html.includes(`${image.path}.webp`) || html.includes(`${encoded}.webp`)) {
+    const webpPath = image.webpPath || `${image.path}.webp`;
+    const encoded = webpPath.split("/").map(encodeURIComponent).join("/");
+    if (html.includes(webpPath) || html.includes(encoded)) {
       candidates.set(image.path, image);
     }
   }
@@ -283,9 +286,13 @@ export async function deleteConvertedOriginal(uploads, image, directories) {
   if (!image.backupBlobHash || !(image.webpBytes < image.sourceBytes)) {
     throw new Error(`Original is not backed up or WebP is not smaller: ${image.path}`);
   }
-  const target = await safeFile(uploads, `${image.path}.webp`);
+  const webpPath = image.webpPath || `${image.path}.webp`;
+  if (!validRelativePath(webpPath) || !/\.webp$/i.test(webpPath)) {
+    throw new Error(`Unsafe WebP path: ${webpPath}`);
+  }
+  const target = await safeFile(uploads, webpPath);
   if (!target || hash(await readFile(target)) !== image.webpSha256) {
-    throw new Error(`WebP missing or changed: ${image.path}.webp`);
+    throw new Error(`WebP missing or changed: ${webpPath}`);
   }
   const source = await safeFile(uploads, image.path);
   if (!source) return;
@@ -395,6 +402,7 @@ export async function runYearBatch(year, {
     }
   }
   const metadataDirectory = path.join(workRoot, "gov-ca-gov-data");
+  const duplicateAliases = await loadDuplicateAliases(workRoot, profile);
   await mkdir(metadataDirectory, { recursive: true });
   const lock = path.join(workRoot, ".gov-ca-gov-webp.lock");
   await writeFile(lock, JSON.stringify({ pid: process.pid, year }) + "\n", { flag: "wx" });
@@ -527,7 +535,20 @@ export async function runYearBatch(year, {
         try {
           const source = await safeFile(uploadsRoot, image.path);
           if (!source) throw new Error(`Missing original: ${image.path}`);
-          await safeFile(uploadsRoot, `${image.path}.webp`);
+          const assetPrefix = siteAssets ? "" : "wp-content/uploads/";
+          const originalWebp = `${image.path}.webp`;
+          const canonical = duplicateAliases.get(`${assetPrefix}${originalWebp}`);
+          if (canonical && !canonical.startsWith(assetPrefix)) {
+            throw new Error(`Duplicate WebP keeper is outside the batch root: ${canonical}`);
+          }
+          const webpPath = canonical ? canonical.slice(assetPrefix.length) : originalWebp;
+          if (!validRelativePath(webpPath) || !/\.webp$/i.test(webpPath) ||
+              (image.webpPath && image.webpPath !== webpPath)) {
+            throw new Error(`Invalid or changed duplicate WebP keeper: ${webpPath}`);
+          }
+          const existingWebp = await safeFile(uploadsRoot, webpPath);
+          if (canonical && !existingWebp) throw new Error(`Duplicate WebP keeper missing: ${canonical}`);
+          if (canonical) image.webpPath = webpPath;
           const bytes = await readFile(source);
           const backup = backups.get(image.path);
           const blob = backup && createHash(backup.length === 64 ? "sha256" : "sha1")
@@ -536,7 +557,7 @@ export async function runYearBatch(year, {
             image.status = "not-backed-up";
             console.error(`Keeping original not matching HEAD: ${image.path}`);
           } else {
-            const result = await convertImage(source, `${source}.webp`, {
+            const result = await convertImage(source, path.join(uploadsRoot, webpPath), {
               onlySmaller: true,
               beforeCreate: async details => {
                 if (image.status === "writing") {
@@ -588,9 +609,12 @@ export async function runYearBatch(year, {
       new URL(`wp-content/uploads/${file.path}`, baseUrl).href;
     const rewrite = (text, file) => {
       if (file.scope === "deployment") return text;
-      if (file.path.endsWith(".html")) return rewriteBatchReferences(text, images, sourceUrl(file), false, resolveUpload, { galleryLinks });
-      if (file.path.endsWith(".css")) return rewriteBatchReferences(text, images, sourceUrl(file), true, resolveUpload);
-      return text;
+      if (!file.path.endsWith(".html") && !file.path.endsWith(".css")) return text;
+      let output = text;
+      if (file.path.endsWith(".html")) output = rewriteBatchReferences(text, images, sourceUrl(file), false, resolveUpload, { galleryLinks });
+      if (file.path.endsWith(".css")) output = rewriteBatchReferences(text, images, sourceUrl(file), true, resolveUpload);
+      const documentPath = file.scope === "archive" ? `wp-content/uploads/${file.path}` : file.path;
+      return applyDuplicateAliases(output, documentPath, profile, duplicateAliases);
     };
     if (report.phase === "rewriting") {
       if (!report.scannedFiles.length) {

@@ -1,0 +1,949 @@
+{
+  "version": 1,
+  "archives": {
+    "gov39": [
+      {
+        "from": "wp-content/uploads/2013/04/t17995lb0.png.webp",
+        "to": "wp-content/uploads/2013/04/t17994lb0.png.webp",
+        "sha256": "927e636c69aa06df502b7edbae37c42e1525c9c5af5aaf909776bb305e741f1b"
+      },
+      {
+        "from": "wp-content/uploads/2013/04/t17995lb1.png.webp",
+        "to": "wp-content/uploads/2013/04/t17994lb1.png.webp",
+        "sha256": "437f9344fff406749321e7129a175a3e3a0e2a614dbd8f1882583cb6eaaf2c4c"
+      },
+      {
+        "from": "wp-content/uploads/2013/04/t17996lb1.png.webp",
+        "to": "wp-content/uploads/2013/04/t17988lb0.png.webp",
+        "sha256": "20689a6cdbbe78bc3f50b593e25566fd08223c8862b665ccd0be2869ac486279"
+      },
+      {
+        "from": "wp-content/uploads/2013/04/t17996lb3.png.webp",
+        "to": "wp-content/uploads/2013/04/t17989lb0.png.webp",
+        "sha256": "b0af1b65380ef28099d3a0425e13686207f2be446b37801d43ec9b7aad31153a"
+      },
+      {
+        "from": "wp-content/uploads/2013/04/t17996lb8.png.webp",
+        "to": "wp-content/uploads/2013/04/t17990lb0.png.webp",
+        "sha256": "ff25de3b981d1942a4b44128b82ec2928a7eabd275e6b7c4e4ec074f1f68452f"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/i18623.png.webp",
+        "to": "wp-content/uploads/2014/07/i18624.png.webp",
+        "sha256": "2a154c8271540e4fb5b6f8689dad9c6575e2db27f8e61c121c2016605fb96500"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/i18626.png.webp",
+        "to": "wp-content/uploads/2014/07/i18625.png.webp",
+        "sha256": "2f05c4518024371618015c7a650058dd429c3fee00bbed519da645180d6373ad"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/i18632.png.webp",
+        "to": "wp-content/uploads/2014/07/i18631.png.webp",
+        "sha256": "7151a88c6a9b30f0d57ddb147fbae797f447a9d18c4491ce6256ee2f651bc137"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/i18634.png.webp",
+        "to": "wp-content/uploads/2014/07/i18633.png.webp",
+        "sha256": "5622c5c3b74001f4b6137569d3b92aeaa6f60204aa915c004f5f918758e34c0c"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18624lb0.png.webp",
+        "to": "wp-content/uploads/2014/07/t18623lb0.png.webp",
+        "sha256": "077372904025e08738aadc451a0a5a213085b6ad603e2c4579abf603f5ba112f"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18624lb1.png.webp",
+        "to": "wp-content/uploads/2014/07/t18623lb1.png.webp",
+        "sha256": "aecea86bcdf4066973dbef13be6df0a2fb5d4fa3e9aa84fd4114cdc8b6bb09b2"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18626lb0.png.webp",
+        "to": "wp-content/uploads/2014/07/t18625lb0.png.webp",
+        "sha256": "a93773d6d701763da86302028bd020a2f78b8104d3f61fbf513af35195304c53"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18626lb1.png.webp",
+        "to": "wp-content/uploads/2014/07/t18625lb1.png.webp",
+        "sha256": "8a96665a87b78a8a171589e877cd44727a027ef09f44c5a5c88a494b01fa0cb8"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18626lb2.png.webp",
+        "to": "wp-content/uploads/2014/07/t18625lb2.png.webp",
+        "sha256": "e6ee5467fe0ddf1735db68113c5d84e964309406704d01779499e94ac66a5341"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18626lb3.png.webp",
+        "to": "wp-content/uploads/2014/07/t18625lb3.png.webp",
+        "sha256": "969567a01e72a4815651fef75706ed3ff3e44ea1439d0fca66faf206547de8f8"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18626lb4.png.webp",
+        "to": "wp-content/uploads/2014/07/t18625lb4.png.webp",
+        "sha256": "5d9fe619c67b9346b5a7afda947d605f705924eb30c6dfad203272a3c995b642"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18626lb5.png.webp",
+        "to": "wp-content/uploads/2014/07/t18625lb5.png.webp",
+        "sha256": "6c3c39688d451e135fb0cf876002cf26533be60a4df805df22b0d1e8605a74d7"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18632lb0.png.webp",
+        "to": "wp-content/uploads/2014/07/t18631lb0.png.webp",
+        "sha256": "811bfd3bc774478d2f9193350be00ae2c6b231f79ba8e81e9b81539f87beecff"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18634lb0.png.webp",
+        "to": "wp-content/uploads/2014/07/t18633lb0.png.webp",
+        "sha256": "08786d3f6960f5a30306858574c625b14fe8d93ed5786d29f1723c8c8af1b47f"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18634lb1.png.webp",
+        "to": "wp-content/uploads/2014/07/t18633lb1.png.webp",
+        "sha256": "00fd96de5845e0efee5b247dff49e5f0a7abdc4862cbb53c27e12e87e993d90d"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18634lb2.png.webp",
+        "to": "wp-content/uploads/2014/07/t18633lb2.png.webp",
+        "sha256": "8c01b2b02b4c96a6dab7a80ffdb3539bd97a228cc2b869cf3d5c9f1ebbfe6402"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18634lb3.png.webp",
+        "to": "wp-content/uploads/2014/07/t18633lb3.png.webp",
+        "sha256": "5c6161adfbcd7f5e6c98ed5051febc88af129b14dd6baa479dcd63e3aae7899a"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18634lb4.png.webp",
+        "to": "wp-content/uploads/2014/07/t18633lb4.png.webp",
+        "sha256": "316ab92cb9c3fa7cd957a601ce922ee7213daba415ebae1997bcd51be15f59e1"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18640lb0.png.webp",
+        "to": "wp-content/uploads/2014/07/t18639lb0.png.webp",
+        "sha256": "4104b15f59f95eca8a8e3e6bf84c160921bf1427866eb23e489e26081d941aa0"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18640lb1.png.webp",
+        "to": "wp-content/uploads/2014/07/t18639lb1.png.webp",
+        "sha256": "b84e28b0b539b122c523fce2c98111ddf289878d98277c58dfe7bac38576e104"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18640lb2.png.webp",
+        "to": "wp-content/uploads/2014/07/t18639lb2.png.webp",
+        "sha256": "5f0c5bda1b3dc9bb3f1a01e7a54ab2f29b0462aac13d7a455654d8700e1c997a"
+      },
+      {
+        "from": "wp-content/uploads/2014/07/t18640lb3.png.webp",
+        "to": "wp-content/uploads/2014/07/t18639lb3.png.webp",
+        "sha256": "842d8a0e16b588901ac9a45f2580f26515a5793853c86e13df4a4197197894b1"
+      },
+      {
+        "from": "wp-content/uploads/2017/02/i19696-1.png.webp",
+        "to": "wp-content/uploads/2017/02/i19696.png.webp",
+        "sha256": "f16124b5792ff1b329044a818b695cf9e5d325762a88f5fcbff41f34c74627ad"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i17888.png.webp",
+        "to": "wp-content/uploads/2013/01/i17888.png.webp",
+        "sha256": "cefe9146b1ab9e9e130eea5687c28216ab64c2ecd4f979099ab538923fc351b5"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i17995lb0.png.webp",
+        "to": "wp-content/uploads/2017/07/i17994lb0.png.webp",
+        "sha256": "724adbe632b3c0c1306fa71b26162a3d08de30da2d3e83e4ee18411bf565c582"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i17995lb1.png.webp",
+        "to": "wp-content/uploads/2017/07/i17994lb1.png.webp",
+        "sha256": "f3023349979e48d5a97b946d7310660ceaf9901811879168722f97407b1e4403"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i17996lb1.png.webp",
+        "to": "wp-content/uploads/2017/07/i17988lb0.png.webp",
+        "sha256": "a125edad0ee8c7d9bd63f00229dece32b57cc862ab473b279b69723a2e418fa3"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i17996lb3.png.webp",
+        "to": "wp-content/uploads/2017/07/i17989lb0.png.webp",
+        "sha256": "08a52c717fee2d1af828dae4a6cd0d2495ea44a43b248388f182d26f1d8db459"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i17996lb8.png.webp",
+        "to": "wp-content/uploads/2017/07/i17990lb0.png.webp",
+        "sha256": "c34aadd885cbf53eb9ad05974aa5859746b1edbdd1de529678040f58731f5c1a"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18624lb0.png.webp",
+        "to": "wp-content/uploads/2017/07/i18623lb0.png.webp",
+        "sha256": "26b5052588e69119a215d25f43cd433e04522eba3bb191d43c3586ed199b443b"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18624lb1.png.webp",
+        "to": "wp-content/uploads/2017/07/i18623lb1.png.webp",
+        "sha256": "03ea2cf230d68d6f9e71e0a5f171e7574569c992cf79e389687338ca057ef630"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18626lb0.png.webp",
+        "to": "wp-content/uploads/2017/07/i18625lb0.png.webp",
+        "sha256": "8d4e6e5bef6ac2db04e0d9037578ae56a66fa5da54d81c07874e2806d6053dd0"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18626lb1.png.webp",
+        "to": "wp-content/uploads/2017/07/i18625lb1.png.webp",
+        "sha256": "59975a5e6aef982319640dae429c90d0466dee4e0d96d2ca094f6854335a19ad"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18626lb2.png.webp",
+        "to": "wp-content/uploads/2017/07/i18625lb2.png.webp",
+        "sha256": "7579a00ead9258aca995b15affc61dbe65a969dd52299732381711fbeabb031f"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18626lb3.png.webp",
+        "to": "wp-content/uploads/2017/07/i18625lb3.png.webp",
+        "sha256": "a22b63cc7c608583ba57e1bb938c05565531d7ad33dec0e95e9bc5cd418d724e"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18626lb4.png.webp",
+        "to": "wp-content/uploads/2017/07/i18625lb4.png.webp",
+        "sha256": "ef2164f613e2b8269f352350b8a4d5ffc46375d0f30574f396a21e73d6a0ee97"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18626lb5.png.webp",
+        "to": "wp-content/uploads/2017/07/i18625lb5.png.webp",
+        "sha256": "7e26f4080c093cfb758e836462e3f07df2f07cac359e1577a43aa55964ee0058"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18632lb0.png.webp",
+        "to": "wp-content/uploads/2017/07/i18631lb0.png.webp",
+        "sha256": "746e59ad3078c3d66752c2e4717a07ba1d66b51ab3af83fe0a135963a099455b"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18634lb0.png.webp",
+        "to": "wp-content/uploads/2017/07/i18633lb0.png.webp",
+        "sha256": "579f91856fc0a442ff3257bfa936faa9eb02d59267d81c338f3744f498be0dcc"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18634lb1.png.webp",
+        "to": "wp-content/uploads/2017/07/i18633lb1.png.webp",
+        "sha256": "852f51581599e20b16d3bbbea1243c09dfa94894b47299730bb7d09119cba96c"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18634lb2.png.webp",
+        "to": "wp-content/uploads/2017/07/i18633lb2.png.webp",
+        "sha256": "21cd755b6c7dfac7c2bffa676321b3101e61c874ef1d513a620adb6bd68e65be"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18634lb3.png.webp",
+        "to": "wp-content/uploads/2017/07/i18633lb3.png.webp",
+        "sha256": "016d97a65bf9d7d9a1803cab8c47096a069c6ab27c8f4d02d7420cec3741f5cb"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18634lb4.png.webp",
+        "to": "wp-content/uploads/2017/07/i18633lb4.png.webp",
+        "sha256": "1824806b938606dce6f982c755766a21a5c403a9ad92b36f0b98b07963baefe5"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18640lb0.png.webp",
+        "to": "wp-content/uploads/2017/07/i18639lb0.png.webp",
+        "sha256": "40e5c256bc31d4bf360cc932f9d8d0168add8a1632f3101bd6e7c2eca5561869"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18640lb1.png.webp",
+        "to": "wp-content/uploads/2017/07/i18639lb1.png.webp",
+        "sha256": "74dd4f93ec91c39abd87d092983ff32a3fbecb564814d461a9cee0a596ce520b"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18640lb2.png.webp",
+        "to": "wp-content/uploads/2017/07/i18639lb2.png.webp",
+        "sha256": "51abeca9ebaf49176c97a37341df2b6c7bf3aad9bcb07d5f69778b5541c53e8f"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18640lb3.png.webp",
+        "to": "wp-content/uploads/2017/07/i18639lb3.png.webp",
+        "sha256": "71389e393c2ac1b2b403e3f0abe9c392d8a684583c0f2467dcc6c077ad4c36d3"
+      },
+      {
+        "from": "wp-content/uploads/2017/07/i18913lb2.png.webp",
+        "to": "wp-content/uploads/2017/07/i18910lb1.png.webp",
+        "sha256": "bf620a570439b54ce7a8bb6dba69116ba9c1bdae8fe00cee10571e4b90da27c0"
+      },
+      {
+        "from": "wp-content/uploads/2017/11/i19960lb0.png.webp",
+        "to": "wp-content/uploads/2017/09/i19961lb0.png.webp",
+        "sha256": "52db509e969a2d6c8fecb11c701c16f103f4b41c99bd7cdb248fd8a5e798a9df"
+      },
+      {
+        "from": "wp-content/uploads/2017/11/t19960lb0.png.webp",
+        "to": "wp-content/uploads/2017/09/t19961lb0.png.webp",
+        "sha256": "70dd56a354e42b93b8a0b5e9a86cdad1a560f85c0328cfee8bd96bac3e8d2731"
+      }
+    ],
+    "gov40": [
+      {
+        "from": "wp-content/themes/CAWeb/src/images/system/apple-touch-icon-precomposed.png",
+        "to": "wp-content/themes/CAWeb/src/images/system/apple-touch-icon.png",
+        "sha256": "30195419a96362cd0f120c9110061b689fdcfbc7341fa7b4c7647da18f3baeca"
+      },
+      {
+        "from": "wp-content/uploads/2019/06/California-For-All_Logo_Full-Color.png.webp",
+        "to": "wp-content/uploads/2019/03/California-For-All_Logo_Full-Color.png.webp",
+        "sha256": "8bd1f37b1c2e080a3285d9ddbc4197fbf1bbc417799ed4ceba4564b57539148d"
+      },
+      {
+        "from": "wp-content/uploads/2021/07/Jackson-Teri-L.-219x300-1.jpg.webp",
+        "to": "wp-content/uploads/2019/11/Jackson-Teri-L.-219x300.jpg.webp",
+        "sha256": "bd3146cc8bba17344859349e8815d00b0ffcae74a806ced3acb3188d51f1ea19"
+      },
+      {
+        "from": "wp-content/uploads/2021/10/10.6.21-1-1024x682.jpg.webp",
+        "to": "wp-content/uploads/2025/01/intro.jpg.webp",
+        "sha256": "30a4b99cb1a470d69d4064dfbbb0932e5099054c1a24dabfb40e7b72855cc11a"
+      },
+      {
+        "from": "wp-content/uploads/2022/12/Klamath2.jpg.webp",
+        "to": "wp-content/uploads/2024/04/priorities-and-progress-image.jpg.webp",
+        "sha256": "2ce43255e3f73ebd49cceb23a12454ac76e9ca9429e5e29793457f8f9d159958"
+      },
+      {
+        "from": "wp-content/uploads/2023/02/2.15.23-mtg.jpg.webp",
+        "to": "wp-content/uploads/2025/01/meeting.jpg.webp",
+        "sha256": "bf3cb0921b83e1e7a785fe9e589b1f50947c108c14253c61c0201ed950bef18d"
+      },
+      {
+        "from": "wp-content/uploads/2023/05/CvHLogo_Navy-1.jpg",
+        "to": "wp-content/uploads/2023/05/CvHLogo_Navy.jpg",
+        "sha256": "b7be93b99d45eed2d9953a948686865d9009c053e566810f020c3251dd7708be"
+      },
+      {
+        "from": "wp-content/uploads/2023/09/375A6689.jpg.webp",
+        "to": "wp-content/uploads/2023/09/375A6689-1.jpg.webp",
+        "sha256": "ef80ca74336de9ad1658b522779d4ae57ff88727e9c7437b4da1a5e0f7a4e5a4"
+      },
+      {
+        "from": "wp-content/uploads/2023/09/California-Protects-Reproductive-Freedom_1080_1080_2.jpg",
+        "to": "wp-content/uploads/2023/11/California-Protects-Reproductive-Freedom_1080_1080_2-1.jpg",
+        "sha256": "7e0befbae7f324440149f9230ae179076a8bee3a1ce46292e62c8eda7bde14c4"
+      },
+      {
+        "from": "wp-content/uploads/2024/05/IMG_3595-scaled-1.jpeg",
+        "to": "wp-content/uploads/2024/02/IMG_3595-scaled.jpeg",
+        "sha256": "d52326668228270e3967a9f67410a72a428dd78ccb277c0e9a5427e3b1d88282"
+      },
+      {
+        "from": "wp-content/uploads/2024/06/dos-rios-tree.jpg.webp",
+        "to": "wp-content/uploads/2024/04/eda14-980x653.jpg.webp",
+        "sha256": "8aa569eb115dcd4f6fa0c328f944d5011d9f3826d7bb6e028314742d01e723f9"
+      },
+      {
+        "from": "wp-content/uploads/2024/06/ggn-at-dos-rios.jpg.webp",
+        "to": "wp-content/uploads/2024/04/eda13-980x653.jpg.webp",
+        "sha256": "7cb2c4952eab2854121a486ae2be5d57326ac7ed8b47c1f675cd27fa794593c6"
+      },
+      {
+        "from": "wp-content/uploads/2024/08/original-71026451-A7DE-4933-B0B4-C3DCE883C096-1-400x284.jpeg.webp",
+        "to": "wp-content/uploads/2024/08/original-71026451-A7DE-4933-B0B4-C3DCE883C096-400x284.jpeg.webp",
+        "sha256": "7289aa80e7097224773df0cada2686c270e7785c6a018c6c64b0a9eb046d29ee"
+      },
+      {
+        "from": "wp-content/uploads/2024/08/original-71026451-A7DE-4933-B0B4-C3DCE883C096-1.jpeg",
+        "to": "wp-content/uploads/2024/08/original-71026451-A7DE-4933-B0B4-C3DCE883C096.jpeg",
+        "sha256": "ad65e968bb0885e174379ede4b8a0c031bcf3e0483d375048f29c293383f5578"
+      },
+      {
+        "from": "wp-content/uploads/2024/08/original-71026451-A7DE-4933-B0B4-C3DCE883C096-1.jpeg.webp",
+        "to": "wp-content/uploads/2024/08/original-71026451-A7DE-4933-B0B4-C3DCE883C096.jpeg.webp",
+        "sha256": "1ebadb25164923daf84aef0563441b4ef4979153d098152fd1eff2aaf73c1b4b"
+      },
+      {
+        "from": "wp-content/uploads/2024/08/original-B1B5F517-89A3-40B8-8C7C-E58565F1F3DC-1-400x284.jpeg.webp",
+        "to": "wp-content/uploads/2024/08/original-B1B5F517-89A3-40B8-8C7C-E58565F1F3DC-400x284.jpeg.webp",
+        "sha256": "91a3a237315ec29c5fc3143376b0c6c6e5415a17f7636e0276ba1fe21a3c9e2b"
+      },
+      {
+        "from": "wp-content/uploads/2024/08/original-B1B5F517-89A3-40B8-8C7C-E58565F1F3DC-1.jpeg",
+        "to": "wp-content/uploads/2024/08/original-B1B5F517-89A3-40B8-8C7C-E58565F1F3DC.jpeg",
+        "sha256": "5cec938ac5ab4ea6db6f0c6b7b0b5ac6279062e2a827e1f82c4f412fc8e253e2"
+      },
+      {
+        "from": "wp-content/uploads/2024/08/original-B1B5F517-89A3-40B8-8C7C-E58565F1F3DC-1.jpeg.webp",
+        "to": "wp-content/uploads/2024/08/original-B1B5F517-89A3-40B8-8C7C-E58565F1F3DC.jpeg.webp",
+        "sha256": "317eb4493630333af8ae831cb6f67eeae0cc6cdb3ea22d7ac75e71bf6e9dac4d"
+      },
+      {
+        "from": "wp-content/uploads/2024/09/Gun-Safety-Factsheet.1-1280x480.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.1-1280x480.jpg.webp",
+        "sha256": "61da0c8a7c504df287c31e1fa829357837577b7d9793f0f9eb26154205172cbf"
+      },
+      {
+        "from": "wp-content/uploads/2024/09/Gun-Safety-Factsheet.1-480x180.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.1-480x180.jpg.webp",
+        "sha256": "70b22eba5954d350f3df46a33ac62768cb85ef9f4b52c0fe814616f2623a9049"
+      },
+      {
+        "from": "wp-content/uploads/2024/09/Gun-Safety-Factsheet.1-980x368.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.1-980x368.jpg.webp",
+        "sha256": "52812537ac527ac40b81b332401220aea75d855adadf53b88b58627756302fc1"
+      },
+      {
+        "from": "wp-content/uploads/2024/09/Gun-Safety-Factsheet.1.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.1.jpg.webp",
+        "sha256": "120f6bd506e1a2e9807423ca61c1f06b64c316b2f198989b78d11dc8e3785277"
+      },
+      {
+        "from": "wp-content/uploads/2024/09/Gun-Safety-Factsheet.6-1280x480.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.6-1280x480.jpg.webp",
+        "sha256": "9bb1aa91b325d137b2d445855821251fbb9e1a5395741a1fe5ad70ec3153f8c6"
+      },
+      {
+        "from": "wp-content/uploads/2024/09/Gun-Safety-Factsheet.6-480x180.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.6-480x180.jpg.webp",
+        "sha256": "e00bee801a8259fa2065acbb57fca05b54b930e530f09f8feae40e5accb212f3"
+      },
+      {
+        "from": "wp-content/uploads/2024/09/Gun-Safety-Factsheet.6-980x368.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.6-980x368.jpg.webp",
+        "sha256": "dc90d350fe2b3ab0de661059b4743bd14ceda21abbe44690af5963484c0fcecb"
+      },
+      {
+        "from": "wp-content/uploads/2024/09/Gun-Safety-Factsheet.6.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.6.jpg.webp",
+        "sha256": "5d97d693d4989f4a353286211c49d83acbb0746ea87034b3cfccf85f04f5524c"
+      },
+      {
+        "from": "wp-content/uploads/2024/11/MMIP-Numbers-7.11-480x480.jpg.webp",
+        "to": "wp-content/uploads/2024/07/MMIP-Numbers-7.11-480x480.jpg.webp",
+        "sha256": "aa6341bbf7051aa386c9aaf93b3ae5e86d101a2a6736547adcd9d87e1a188e82"
+      },
+      {
+        "from": "wp-content/uploads/2024/11/MMIP-Numbers-7.11-980x980.jpg.webp",
+        "to": "wp-content/uploads/2024/07/MMIP-Numbers-7.11-980x980.jpg.webp",
+        "sha256": "09fcc2e02fc833c7a0974312ae667f16004ca2505b9c4a5705fb866b5e9c6edc"
+      },
+      {
+        "from": "wp-content/uploads/2024/11/MMIP-Numbers-7.11.jpg.webp",
+        "to": "wp-content/uploads/2024/07/MMIP-Numbers-7.11.jpg.webp",
+        "sha256": "bdf436a896d121f332b38f80438e74812356046ded428f578124a29dca152d6a"
+      },
+      {
+        "from": "wp-content/uploads/2025/04/fp-header.png",
+        "to": "wp-content/uploads/2024/10/First-Partner-Banner-003.png",
+        "sha256": "abb1d27b5344cf663d2f6cc80be70d9fa852f35e7a07fba98676c1714fdf3803"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.1-1-1280x480.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.1-1280x480.jpg.webp",
+        "sha256": "61da0c8a7c504df287c31e1fa829357837577b7d9793f0f9eb26154205172cbf"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.1-1-480x180.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.1-480x180.jpg.webp",
+        "sha256": "70b22eba5954d350f3df46a33ac62768cb85ef9f4b52c0fe814616f2623a9049"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.1-1-980x368.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.1-980x368.jpg.webp",
+        "sha256": "52812537ac527ac40b81b332401220aea75d855adadf53b88b58627756302fc1"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.1-1.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.1.jpg.webp",
+        "sha256": "120f6bd506e1a2e9807423ca61c1f06b64c316b2f198989b78d11dc8e3785277"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.2-1-1280x480.jpg.webp",
+        "to": "wp-content/uploads/2024/09/Gun-Safety-Factsheet.2-1280x480.jpg.webp",
+        "sha256": "9c3c60b13e7f3f9453dff47fd8cae9cf4addda93dd74d818fe528e466c68037a"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.2-1-480x180.jpg.webp",
+        "to": "wp-content/uploads/2024/09/Gun-Safety-Factsheet.2-480x180.jpg.webp",
+        "sha256": "6d66af7819b5cf9f583456282c7aac429b51644846cdeedf2071493afd08d726"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.2-1-980x368.jpg.webp",
+        "to": "wp-content/uploads/2024/09/Gun-Safety-Factsheet.2-980x368.jpg.webp",
+        "sha256": "0badaa0cc5ba1a6ca8a95bcd300506202d42ba757c83c3abe3c1fce0c20ecf41"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.2-1.jpg.webp",
+        "to": "wp-content/uploads/2024/09/Gun-Safety-Factsheet.2.jpg.webp",
+        "sha256": "57939880d5e3d9fe7e7ee76bad8d53a9140c2abc73b6cef7af44465222cc0ce4"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.4-2-1280x480.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.4-1-1280x480.jpg.webp",
+        "sha256": "e8bfa434b104aba4bb85c046b262f2e8cc7e5bef2c3621f0e454566ef7d2675f"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.4-2-480x180.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.4-1-480x180.jpg.webp",
+        "sha256": "3847e7e0bea8640c0a455b48b7d4ba4b7c96b6c01ac35f8cb6ff733568aba3e8"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.4-2-980x368.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.4-1-980x368.jpg.webp",
+        "sha256": "66c58bf9696eaedd89afee129841e4e2fddfbf032d50e8206445c151abf117e0"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.4-2.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.4-1.jpg.webp",
+        "sha256": "446c0ee0aea6d062a00736d21455891f2f70aec5d2461a9d8dfa017b5c7f6d13"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.5-2-1280x480.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.5-1-1280x480.jpg.webp",
+        "sha256": "b78432a9f77f9dede3d6c73e222abf8085e4f583551cdc65f8b0b4bd96ff1df2"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.5-2-480x180.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.5-1-480x180.jpg.webp",
+        "sha256": "74de261b95854949946f35fc3f8205b71b17d216d061196881ce2d08d3b82ba9"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.5-2-980x368.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.5-1-980x368.jpg.webp",
+        "sha256": "1f653995e238f7ccc4f43e67fdd38d43b7e79519ec432ebf9e68ba15286a484e"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.5-2.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.5-1.jpg.webp",
+        "sha256": "fd1d258bd01517577ecfd270bcfa26fe38907c49626764f2308ab179c3b375af"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.6-1-1280x480.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.6-1280x480.jpg.webp",
+        "sha256": "9bb1aa91b325d137b2d445855821251fbb9e1a5395741a1fe5ad70ec3153f8c6"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.6-1-480x180.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.6-480x180.jpg.webp",
+        "sha256": "e00bee801a8259fa2065acbb57fca05b54b930e530f09f8feae40e5accb212f3"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.6-1-980x368.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.6-980x368.jpg.webp",
+        "sha256": "dc90d350fe2b3ab0de661059b4743bd14ceda21abbe44690af5963484c0fcecb"
+      },
+      {
+        "from": "wp-content/uploads/2025/06/Gun-Safety-Factsheet.6-1.jpg.webp",
+        "to": "wp-content/uploads/2024/06/Gun-Safety-Factsheet.6.jpg.webp",
+        "sha256": "5d97d693d4989f4a353286211c49d83acbb0746ea87034b3cfccf85f04f5524c"
+      },
+      {
+        "from": "wp-content/uploads/2025/08/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-1.jpg",
+        "to": "wp-content/uploads/2025/09/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-3.jpg",
+        "sha256": "8d0afa68c48e837394a9e52ec6f3fc6ad60b6aa64d78c3ec2b831cfea4c6533c"
+      },
+      {
+        "from": "wp-content/uploads/2025/08/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-2.jpg",
+        "to": "wp-content/uploads/2025/09/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-3.jpg",
+        "sha256": "8d0afa68c48e837394a9e52ec6f3fc6ad60b6aa64d78c3ec2b831cfea4c6533c"
+      },
+      {
+        "from": "wp-content/uploads/2025/08/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-3.jpg",
+        "to": "wp-content/uploads/2025/09/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-3.jpg",
+        "sha256": "8d0afa68c48e837394a9e52ec6f3fc6ad60b6aa64d78c3ec2b831cfea4c6533c"
+      },
+      {
+        "from": "wp-content/uploads/2025/08/election-rigging-response-act-1280x854.jpg.webp",
+        "to": "wp-content/uploads/2025/08/1-1280x854.jpg.webp",
+        "sha256": "47749476d314295f2a545293c5a512fb8f21d91edbcdb165674cb9a384a2c57e"
+      },
+      {
+        "from": "wp-content/uploads/2025/08/election-rigging-response-act-480x320.jpg.webp",
+        "to": "wp-content/uploads/2025/08/1-480x320.jpg.webp",
+        "sha256": "881ae24b71b13bd9439be72caa7ab6a838afcd30e33b93c909e2a7358d56ed94"
+      },
+      {
+        "from": "wp-content/uploads/2025/08/election-rigging-response-act-980x653.jpg.webp",
+        "to": "wp-content/uploads/2025/08/1-980x653.jpg.webp",
+        "sha256": "59c3005ebe12461171a368b9e89e07f85e6db90303140d394a38493872a5a139"
+      },
+      {
+        "from": "wp-content/uploads/2025/08/election-rigging-response-act-scaled.jpg.webp",
+        "to": "wp-content/uploads/2025/08/1-scaled.jpg.webp",
+        "sha256": "2d284a9dacdd078f5b05a485308c40f136299976d3bff8233201d218b782af7a"
+      },
+      {
+        "from": "wp-content/uploads/2025/08/liberation-day-chart-480x276.png.webp",
+        "to": "wp-content/uploads/2025/07/Liberation-Day-image-480x276.png.webp",
+        "sha256": "228082c0cd9df1e698bcac9123c87e8fecb2b657e9edca7a1fab51a247c30b1b"
+      },
+      {
+        "from": "wp-content/uploads/2025/08/liberation-day-chart.png.webp",
+        "to": "wp-content/uploads/2025/07/Liberation-Day-image.png.webp",
+        "sha256": "d2ddacf442df085bc38e0bedcbdbce80c8538dea658c852d0878472454a9c0e1"
+      },
+      {
+        "from": "wp-content/uploads/2025/09/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-1.jpg",
+        "to": "wp-content/uploads/2025/09/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-3.jpg",
+        "sha256": "8d0afa68c48e837394a9e52ec6f3fc6ad60b6aa64d78c3ec2b831cfea4c6533c"
+      },
+      {
+        "from": "wp-content/uploads/2025/09/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-2.jpg",
+        "to": "wp-content/uploads/2025/09/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-3.jpg",
+        "sha256": "8d0afa68c48e837394a9e52ec6f3fc6ad60b6aa64d78c3ec2b831cfea4c6533c"
+      },
+      {
+        "from": "wp-content/uploads/2025/09/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-2.jpg.webp",
+        "to": "wp-content/uploads/2024/05/B0954947-3264-40FA-A530-D8DCD4877E05-300x157.jpeg.webp",
+        "sha256": "9fe7a80ec73bec7ece8f802770540e0276c8d511ce00f32b0c569d88238a2175"
+      },
+      {
+        "from": "wp-content/uploads/2025/09/B0954947-3264-40FA-A530-D8DCD4877E05-300x157-3.jpg.webp",
+        "to": "wp-content/uploads/2024/05/B0954947-3264-40FA-A530-D8DCD4877E05-300x157.jpeg.webp",
+        "sha256": "9fe7a80ec73bec7ece8f802770540e0276c8d511ce00f32b0c569d88238a2175"
+      },
+      {
+        "from": "wp-content/uploads/2025/09/c12-scaled-1.jpg.webp",
+        "to": "wp-content/uploads/2024/04/c12-scaled.jpg.webp",
+        "sha256": "95706ee4c02534958f9fd013e9a09dede64e9dc137dd8feba5d57c8f3b1b6965"
+      },
+      {
+        "from": "wp-content/uploads/2025/09/GIF-of-Fire-Hawks-v2-7-29-25.gif",
+        "to": "wp-content/uploads/2025/07/GIF-of-Fire-Hawks-v2-7-29-25.gif",
+        "sha256": "7de61ce69e49abbd5fcd62f2491160e425ac0b0b780e8d9088cbf50e093e6eb1"
+      },
+      {
+        "from": "wp-content/uploads/2025/10/GetAttachmentThumbnail.gif",
+        "to": "wp-content/uploads/2025/07/GIF-of-Fire-Hawks-v2-7-29-25.gif",
+        "sha256": "7de61ce69e49abbd5fcd62f2491160e425ac0b0b780e8d9088cbf50e093e6eb1"
+      },
+      {
+        "from": "wp-content/uploads/2025/10/Governor-Newsom-Signs-Legislation-Phasing-Out-Ultra-Processed-Foods-from-School-Meals-PRESS-RELEASE-GIF-1.gif",
+        "to": "wp-content/uploads/2025/10/Governor-Newsom-Signs-Legislation-Phasing-Out-Ultra-Processed-Foods-from-School-Meals-PRESS-RELEASE-GIF.gif",
+        "sha256": "c037d7043e3fc662b9dc9a813452dbb9599957ba6d3e3361a1ec154c921e5614"
+      },
+      {
+        "from": "wp-content/uploads/2025/11/CHILE1-1-480x320.jpg.webp",
+        "to": "wp-content/uploads/2025/11/CHILE1-480x320.jpg.webp",
+        "sha256": "e49f4c314a7d5e22452a6cbbc3a1d98c2213ca6347449df14fcbaccea73b6260"
+      },
+      {
+        "from": "wp-content/uploads/2025/11/CHILE1-1-980x653.jpg.webp",
+        "to": "wp-content/uploads/2025/11/CHILE1-980x653.jpg.webp",
+        "sha256": "2e0538f8f6b45d87bcf01ad1afa08d152f55a4b2c4e1900e5af48c66b0b909f0"
+      },
+      {
+        "from": "wp-content/uploads/2025/11/CHILE1-1.jpg.webp",
+        "to": "wp-content/uploads/2025/11/CHILE1.jpg.webp",
+        "sha256": "8bdad39bf1dfe8f1f9c394fa542cf4c7fad96d90573827af4e6d958a9f1ce304"
+      },
+      {
+        "from": "wp-content/uploads/2025/11/Ntl-Guard-1-scaled-1.jpg.webp",
+        "to": "wp-content/uploads/2025/10/Ntl-Guard-1-scaled.jpg.webp",
+        "sha256": "e1006d7c2f94fa9f34f91158769078a3dae2f342b90c760861d27f2803228d9b"
+      },
+      {
+        "from": "wp-content/uploads/2025/11/SIZED_mi2-1-480x320.jpg.webp",
+        "to": "wp-content/uploads/2025/11/SIZED_mi2-480x320.jpg.webp",
+        "sha256": "53fff1291c863a3c24622b8367f6d93cb42b1ac2769d63890811ad96884edf91"
+      },
+      {
+        "from": "wp-content/uploads/2025/11/SIZED_mi2-1-980x653.jpg.webp",
+        "to": "wp-content/uploads/2025/11/SIZED_mi2-980x653.jpg.webp",
+        "sha256": "70fdaa30a60395c260f4896ca9cfe9496249ec4b1c6342d5d0e9480cd519db46"
+      },
+      {
+        "from": "wp-content/uploads/2025/12/Foothill-Catalog-1-480x384.png.webp",
+        "to": "wp-content/uploads/2025/12/Foothill-Catalog-480x384.png.webp",
+        "sha256": "2de282bf5be424037f2a3af9b5a6afd5fe5522a9267c3ea3ec4c4fca6f98315a"
+      },
+      {
+        "from": "wp-content/uploads/2025/12/Foothill-Catalog-1-980x784.png.webp",
+        "to": "wp-content/uploads/2025/12/Foothill-Catalog-980x784.png.webp",
+        "sha256": "09bdf75cf092f066c7131fb9c2816b8bbd6519cb66bbbe637a17841b79d7750f"
+      },
+      {
+        "from": "wp-content/uploads/2026/01/RESIZE_tnt2-1-480x320.jpg.webp",
+        "to": "wp-content/uploads/2026/01/RESIZE_tnt2-480x320.jpg.webp",
+        "sha256": "95e35554b03d7de8fbc665ec6ff68c7a276bf57e70e394b378ce1d0cee7d56a0"
+      },
+      {
+        "from": "wp-content/uploads/2026/01/RESIZE_tnt2-1-980x653.jpg.webp",
+        "to": "wp-content/uploads/2026/01/RESIZE_tnt2-980x653.jpg.webp",
+        "sha256": "665dab9a8983fe2536740c4592492ef48ad23aac1b57d0bfd870e15c6e7a125b"
+      },
+      {
+        "from": "wp-content/uploads/2026/05/6Y0A7163-scaled-1.jpg.webp",
+        "to": "wp-content/uploads/2025/11/6Y0A7163-scaled.jpg.webp",
+        "sha256": "838b5d4dc3dea9ddc42332a1b8af33a39d9ec6545769b8ccb0ba0e40415c8e96"
+      },
+      {
+        "from": "wp-content/uploads/2026/05/c7-980x653-1.jpg.webp",
+        "to": "wp-content/uploads/2025/04/c7-980x653.jpg.webp",
+        "sha256": "2b79d37265721ffb5e2dd6b72798b3a0d55623f41ce0aef68ce87c8149c8f828"
+      },
+      {
+        "from": "wp-content/uploads/2026/05/Judith-Negron--300x300.png.webp",
+        "to": "wp-content/uploads/2026/01/Judith-Negron--300x300.png.webp",
+        "sha256": "4c7446a165ce7ded57b17830fbc1d002e0b0e95e23c0487be32e949bad62af74"
+      },
+      {
+        "from": "wp-content/uploads/2026/05/Lawrence-S.-Duran-1-300x300.png.webp",
+        "to": "wp-content/uploads/2026/03/Lawrence-S.-Duran-300x300.png.webp",
+        "sha256": "7ac02f29cda4894844b31da58304f1fed57d77ccbf6892604e5f6baae227fa61"
+      },
+      {
+        "from": "wp-content/uploads/2026/07/08e445f9-521b-70ef-951e-43df8e92fe3d.gif",
+        "to": "wp-content/uploads/2026/07/CalFire.gif",
+        "sha256": "4b2cbdce29237c2355f289fdbb800cb8370cbd8e636932236d484c5d9a4e1e82"
+      },
+      {
+        "from": "wp-content/uploads/2026/07/ft9-1-480x320.jpg.webp",
+        "to": "wp-content/uploads/2026/07/ft9-480x320.jpg.webp",
+        "sha256": "9e63de6b514a5eb0d0b86b261e01a4d3cdd4600084da0707355c7559cb88e7cb"
+      },
+      {
+        "from": "wp-content/uploads/2026/07/ft9-1-980x654.jpg.webp",
+        "to": "wp-content/uploads/2026/07/ft9-980x654.jpg.webp",
+        "sha256": "ac3a8e2cfbc33170cd281de2615af616392ee1c63909d7012ed98bf199d4413c"
+      },
+      {
+        "from": "wp-content/uploads/2026/07/ft9-1.jpg.webp",
+        "to": "wp-content/uploads/2026/07/ft9.jpg.webp",
+        "sha256": "479eb6eb98398a594a0cbfd1d7a14267ab3254c91a6d936defbd1dc33ba207f3"
+      },
+      {
+        "from": "wp-content/uploads/2026/07/nal6-1-1280x854.jpeg.webp",
+        "to": "wp-content/uploads/2026/07/nal6-1280x854.jpeg.webp",
+        "sha256": "fe51a49167fc480cfbede57110b9b7657df09e488cc9bf3e36e6989f13b927de"
+      },
+      {
+        "from": "wp-content/uploads/2026/07/nal6-1-480x320.jpeg.webp",
+        "to": "wp-content/uploads/2026/07/nal6-480x320.jpeg.webp",
+        "sha256": "3e945db5edb1125b355e3a183574ba473492ae4e4effcf752c8d29cf046f28d6"
+      },
+      {
+        "from": "wp-content/uploads/2026/07/nal6-1-980x654.jpeg.webp",
+        "to": "wp-content/uploads/2026/07/nal6-980x654.jpeg.webp",
+        "sha256": "da8d51d3b9ed5d66440865384ce18d626ba97598e0d5db0c08957a095b8f2194"
+      },
+      {
+        "from": "wp-content/uploads/2026/07/nal6-1.jpeg.webp",
+        "to": "wp-content/uploads/2026/07/nal6.jpeg.webp",
+        "sha256": "75bad07be1ad2919beffdaf864920e5382b9be366742402ccce6b5f2f2e9c11d"
+      },
+      {
+        "from": "wp-content/uploads/2026/08/IMG_5845-1-480x320.jpeg.webp",
+        "to": "wp-content/uploads/2026/08/IMG_5845-480x320.jpeg.webp",
+        "sha256": "1a352e4b78f99a8b51b9e51f0bda509ee51f69c8e89c89b08cc3d6ce5f9869b4"
+      },
+      {
+        "from": "wp-content/uploads/2026/08/IMG_5845-1-980x653.jpeg.webp",
+        "to": "wp-content/uploads/2026/08/IMG_5845-980x653.jpeg.webp",
+        "sha256": "34c8f24ff8905f1db707f419a8ac9017dfaf41069215ad45d04b9e95b27208e8"
+      },
+      {
+        "from": "wp-content/uploads/2026/09/file-1-480x320.jpg.webp",
+        "to": "wp-content/uploads/2026/09/file-480x320.jpg.webp",
+        "sha256": "97f3c5dc899f75428267d9e4b6ba829658cf630032fe4042a78e6f35b5e669ff"
+      },
+      {
+        "from": "wp-content/uploads/2026/09/file-1-980x654.jpg.webp",
+        "to": "wp-content/uploads/2026/09/file-980x654.jpg.webp",
+        "sha256": "ed10516dc124723fb86a1fbbeb2ec70b7c812a3e2e246b49b95f61e47d7f981b"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/1787785307796-c7d96978-0b5b-4026-ae28-2d218667fbe6_1-480x623.jpg.webp",
+        "to": "wp-content/uploads/2026/08/1787785307796-c7d96978-0b5b-4026-ae28-2d218667fbe6_1-480x623.jpg.webp",
+        "sha256": "f94f7d36ec2cc5a1bc9cc3657e89c7c51039e54771a1b9e2d57ad85f6ee1c06c"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/1787785307796-c7d96978-0b5b-4026-ae28-2d218667fbe6_1.jpg.webp",
+        "to": "wp-content/uploads/2026/08/1787785307796-c7d96978-0b5b-4026-ae28-2d218667fbe6_1.jpg.webp",
+        "sha256": "c82c0a0c12e5ccb7001acb037e33fd2f485e6cfcd7b0f2acf8366e2b411d119b"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/375A9495-1-480x320.jpg.webp",
+        "to": "wp-content/uploads/2026/11/375A9495-480x320.jpg.webp",
+        "sha256": "123761990d057c95d3db46c296bde99ffb0fc863d74461c53590d68bfa4c1ef7"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/375A9495-1-980x653.jpg.webp",
+        "to": "wp-content/uploads/2026/11/375A9495-980x653.jpg.webp",
+        "sha256": "84a74a7ff37d83e15628faafd69caf5f6d430eea18d4115743540d39f2ff2f94"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/375A9495-1.jpg.webp",
+        "to": "wp-content/uploads/2026/11/375A9495.jpg.webp",
+        "sha256": "9c548aabf5f27fc84b02387dd529f51c54952e0350633a7f8214bc066303df48"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/bis1-480x320.jpg.webp",
+        "to": "wp-content/uploads/2026/04/bis1-480x320.jpg.webp",
+        "sha256": "d35c8c0203c96763795b01d5063bb76564f88cf89e6e8b65d0bf0d1f9b3d213c"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/bis1-980x653.jpg.webp",
+        "to": "wp-content/uploads/2026/04/bis1-980x653.jpg.webp",
+        "sha256": "5baff2034d6fc157ff49b6a09fa22255cd2b92108d1433d70948d09284479e86"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/bis1.jpg.webp",
+        "to": "wp-content/uploads/2026/04/bis1.jpg.webp",
+        "sha256": "3dad89a75f65ed8902f025067b7c9ad164dbb33509db5fda5400d9e48a71f373"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/cop7-1-480x320.jpg.webp",
+        "to": "wp-content/uploads/2026/11/cop7-480x320.jpg.webp",
+        "sha256": "b3361acebf43dfaf4abbf75a38dca38630a79d6b2ed3fe52c405f6d039e9b012"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/cop7-1-980x653.jpg.webp",
+        "to": "wp-content/uploads/2026/11/cop7-980x653.jpg.webp",
+        "sha256": "e01036459da603f6b8a4f09c0a6b64969401219c2ceb937cbdaf3c767dea57ac"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/ft4-480x319.jpg.webp",
+        "to": "wp-content/uploads/2026/07/ft4-480x319.jpg.webp",
+        "sha256": "7c0ff7c6711b696cc5d6ac05f431f9b0e2e03888fe92771b65c0ea23cbebc9c8"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/ft4-980x651.jpg.webp",
+        "to": "wp-content/uploads/2026/07/ft4-980x651.jpg.webp",
+        "sha256": "8ffe1f4f604d137876d9ecdb1f52249935ed2b585f1a8a036613b7aa510fdab5"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/ft4.jpg.webp",
+        "to": "wp-content/uploads/2026/07/ft4.jpg.webp",
+        "sha256": "c33c1d2347768ef015776b3b42a11c0f9956badbafb6985a66cb1129cb3871f3"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/ft9-480x320.jpg.webp",
+        "to": "wp-content/uploads/2026/07/ft9-480x320.jpg.webp",
+        "sha256": "9e63de6b514a5eb0d0b86b261e01a4d3cdd4600084da0707355c7559cb88e7cb"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/ft9-980x654.jpg.webp",
+        "to": "wp-content/uploads/2026/07/ft9-980x654.jpg.webp",
+        "sha256": "ac3a8e2cfbc33170cd281de2615af616392ee1c63909d7012ed98bf199d4413c"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/ft9.jpg.webp",
+        "to": "wp-content/uploads/2026/07/ft9.jpg.webp",
+        "sha256": "479eb6eb98398a594a0cbfd1d7a14267ab3254c91a6d936defbd1dc33ba207f3"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/Screenshot-2026-06-03-at-11.27.04-AM-1280x1083.png.webp",
+        "to": "wp-content/uploads/2026/06/Screenshot-2026-06-03-at-11.27.04-AM-1280x1083.png.webp",
+        "sha256": "fdcd030b00ea3b004602438eedd3e94fb2da6351c65bda99bf67287cdd6963fb"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/Screenshot-2026-06-03-at-11.27.04-AM-480x406.png.webp",
+        "to": "wp-content/uploads/2026/06/Screenshot-2026-06-03-at-11.27.04-AM-480x406.png.webp",
+        "sha256": "e5313ec4460f37cb16384186fb50ebe01e7639b1382137e5f429a09efe5bb7e9"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/Screenshot-2026-06-03-at-11.27.04-AM-980x829.png.webp",
+        "to": "wp-content/uploads/2026/06/Screenshot-2026-06-03-at-11.27.04-AM-980x829.png.webp",
+        "sha256": "5f5632b4bd7947c04680082b5a9abbe809b36553bc4d36ab8068f200d9412510"
+      },
+      {
+        "from": "wp-content/uploads/2026/11/Screenshot-2026-06-03-at-11.27.04-AM.png.webp",
+        "to": "wp-content/uploads/2026/06/Screenshot-2026-06-03-at-11.27.04-AM.png.webp",
+        "sha256": "4623adcaf93fd0236c93260112a5a53494ee194d2a5637384141e2d1fa97c667"
+      },
+      {
+        "from": "wp-content/uploads/2026/12/ea12-scaled-1.jpg.webp",
+        "to": "wp-content/uploads/2026/04/ea12-scaled.jpg.webp",
+        "sha256": "919fda3368570de4b45acaa6dd1dba01209f480c4627a058cfc8eef56e6b61f5"
+      },
+      {
+        "from": "wp-content/uploads/2026/12/ea4-480x320.jpg.webp",
+        "to": "wp-content/uploads/2026/04/ea4-480x320.jpg.webp",
+        "sha256": "e65bcf8a3708fa319ecfef11fff85f5f7bed0a08e44409a65f83649dfa82c2df"
+      },
+      {
+        "from": "wp-content/uploads/2026/12/ea4.jpg.webp",
+        "to": "wp-content/uploads/2026/04/ea4.jpg.webp",
+        "sha256": "34103952e655e7f739fcb818c3e4b319b5740a727060071a0322721bc2d37493"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/1e97fad27f95a6e4b70a6edaaad48f1f/FP_CEPP_1.png.webp",
+        "to": "wp-content/uploads/2024/04/FP_CEPP_1.png.webp",
+        "sha256": "c62d509f7c7065e6419027c9dfe02993ca1ac0b07843ecf9bcf3acc3031c3d8f"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/31616aaa6eda87fc106ac1ce6a5ef6d2/FP_CEPP_9.png.webp",
+        "to": "wp-content/uploads/2024/04/FP_CEPP_9.png.webp",
+        "sha256": "98c5e621b4ec5ddb5350db8eb1b613500d05e1622d8df1db000756af22016f95"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/39cf83a060c2743ccab520dd9ad89f63/FP_CEPP_7.png.webp",
+        "to": "wp-content/uploads/2024/04/FP_CEPP_7.png.webp",
+        "sha256": "25890afcf5040857ad17c78df7f0b0a73b40762b7a90674a1b181cc689e9eb88"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/42f50ad8970fa896b4bdec60923e798a/Screenshot-2025-11-03-155629.png.webp",
+        "to": "wp-content/uploads/2025/11/Screenshot-2025-11-03-155629.png.webp",
+        "sha256": "4367999473d7354e7d82608876e76b188814546af5e2233dc3d0a784ce61c8ff"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/4640b9d26e9406896e89978d298adb70/Screenshot-2025-11-04-103730.png.webp",
+        "to": "wp-content/uploads/2025/11/Screenshot-2025-11-04-103730.png.webp",
+        "sha256": "5a81800ea9b5472e9384f6614371ad9b49ff099a5ccbe16ec61c2632556c11e1"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/52ea1606f8685c8d37b54da4532d8f35/Screenshot-2025-11-03-155817.png.webp",
+        "to": "wp-content/uploads/2025/11/Screenshot-2025-11-03-155817.png.webp",
+        "sha256": "6a29707a1995cdb1aee60b0507666b438c810badc42571f73cc2988b251ffa17"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/98bc002f32e0e5ce62f7348d078eef9c/Screenshot-2025-11-04-103515.png.webp",
+        "to": "wp-content/uploads/2025/11/Screenshot-2025-11-04-103515.png.webp",
+        "sha256": "40fbc58e348242e5b93a8fe7e3a91c502e1620ff370e9266c3d436db71aa6cd0"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/9995da1a7879d3e8812e776e93d6b881/Screenshot-2025-10-27-170033.png.webp",
+        "to": "wp-content/uploads/2025/10/Screenshot-2025-10-27-170033.png.webp",
+        "sha256": "cd2ce7af01afa3da19493d8710389273e68388622bc1c9214978b160827de1bd"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/a2120c5b7565be8e3df12f9c1ae51106/FP_CEPP_4.png.webp",
+        "to": "wp-content/uploads/2024/04/FP_CEPP_4.png.webp",
+        "sha256": "e5bc3339430152a162036cb7d018096aef7495c1ea1d128c039cbc8f0b403bba"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/aaf3f426085745a9c9b157ba0c272d92/FP_CEPP_8.png.webp",
+        "to": "wp-content/uploads/2024/04/FP_CEPP_8.png.webp",
+        "sha256": "624f848fb08da24059d85ac995011220fa13ca73934508308cc796aabff3b21a"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/b5751a61f2d8e3b2692af3400275c5ed/Screenshot-2025-11-03-155930.png.webp",
+        "to": "wp-content/uploads/2025/11/Screenshot-2025-11-03-155930.png.webp",
+        "sha256": "ddb030eae35cde069f532ee5354c165e05a1d7829f54122740447028f5c49591"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/bf31e0699a9177ca532d17c1c03b6ec7/FP_CEPP_5.png.webp",
+        "to": "wp-content/uploads/2024/04/FP_CEPP_5.png.webp",
+        "sha256": "fda7b8b99442dd05147746456528bd8dd8a4ec87c9c68918f65b72cfabc5153e"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/d00eeea5ddcaddf3e9feb99d6262dec4/FP_CEPP_6.png.webp",
+        "to": "wp-content/uploads/2024/04/FP_CEPP_6.png.webp",
+        "sha256": "5101a8f09474bc50efb6a108c87a6cc79c6d2d102e1f3a0eba5453402c507ad1"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/d25ae0ba2eaf7a99d85898f0556b6abf/FP_CEPP_2.png.webp",
+        "to": "wp-content/uploads/2024/04/FP_CEPP_2.png.webp",
+        "sha256": "e30d244c3e318416454e24078fad0b6ead8780bbcfe961d285d858a94eab8cad"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/dd2ede7bbeba87ab28da59ffa0b0cec3/FP_CEPP_3.png.webp",
+        "to": "wp-content/uploads/2024/04/FP_CEPP_3.png.webp",
+        "sha256": "bc6f09af76d9a7fe6bffd8b8891376efa99c1b1fb9d70b024fd2336fba7419e6"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/ef977390d7a16f2737d64ff2979f9aa2/Screenshot-2025-11-04-101125.png.webp",
+        "to": "wp-content/uploads/2025/11/Screenshot-2025-11-04-101125.png.webp",
+        "sha256": "fad5c1ce2abb1c4754c39f2255f53bca3ed3cb737603a59b01d6fde1bce1f37a"
+      },
+      {
+        "from": "wp-content/uploads/slider/cache/f4457f993c7eb8a105a3aa97cde8f337/Screenshot-2025-11-03-160420.png.webp",
+        "to": "wp-content/uploads/2025/11/Screenshot-2025-11-03-160420.png.webp",
+        "sha256": "9a0e77cb8b42aecf777d942115fdb21d7cacb9a048c6d34f05a2f9bbd0589b09"
+      }
+    ]
+  }
+}
