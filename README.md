@@ -7,6 +7,15 @@ This repository continues the Gov.ca.gov archiving work started in
 `cagovportal`. It keeps the URL discovery and validation artifacts alongside
 the rendered HTML pages, separate from the Eleventy source repository.
 
+## Separate archive repositories
+
+Gov39 and Gov40 publishing now use separate repositories:
+
+- Gov39: [archive-gov39 README](/Users/cartermedlin/Documents/GitHub.nosync/archive-gov39/README.md)
+- Gov40: [archive-gov40 README](/Users/cartermedlin/Documents/GitHub.nosync/archive-gov40/README.md)
+
+Their deployable sites are in `_site/` in each repository.
+
 ## Contents
 
 - `gov-ca-gov-links.txt` — the current filtered, sorted list of Gov.ca.gov page
@@ -255,7 +264,7 @@ site's `robots.txt` or submit it to search engines.
 ## Sync the archive deployment tree
 
 The deployable archive site lives in the sibling repository at
-`../archive-gov-ca-gov-site/archive/gov40/`. After changing generated pages or
+`../archive-gov40/_site/`. After changing generated pages or
 WebP references, copy the contents of `docs/` there:
 
 ```sh

@@ -2,15 +2,15 @@ import { parse } from "parse5";
 import { cssUrlPattern } from "./css_patterns.mjs";
 import { uploadPath } from "./verify_uploads.mjs";
 
-function mapValue(value, base, paths) {
+function mapValue(value, base, paths, resolveUpload) {
   const decoded = value.replaceAll("&amp;", "&");
-  const upload = uploadPath(decoded, base);
+  const upload = resolveUpload(decoded, base);
   if (!upload || !/\.(?:jpe?g|png)$/i.test(upload.path)) return { value, path: null };
   if (!paths?.has(upload.path)) return { value, path: upload.path };
   return { value: value.replace(/\.(jpe?g|png)(?=[?#]|$)/i, ".$1.webp"), path: upload.path };
 }
 
-function mapSrcset(value, base, paths, found) {
+function mapSrcset(value, base, paths, found, resolveUpload) {
   let position = 0, output = "";
   while (position < value.length) {
     const separators = /^[\s,]*/.exec(value.slice(position))[0];
@@ -20,7 +20,7 @@ function mapSrcset(value, base, paths, found) {
     const token = /^[^\s]+/.exec(value.slice(position))[0];
     const trailing = /,+$/.exec(token)?.[0] || "";
     const candidate = token.slice(0, token.length - trailing.length);
-    const mapped = mapValue(candidate, base, paths);
+    const mapped = mapValue(candidate, base, paths, resolveUpload);
     if (mapped.path) found.add(mapped.path);
     output += mapped.value + trailing;
     position += token.length;
@@ -32,17 +32,17 @@ function mapSrcset(value, base, paths, found) {
   return output;
 }
 
-function nestedImagePaths(node, base) {
+function nestedImagePaths(node, base, resolveUpload) {
   const found = new Set();
   const walk = current => {
     if (current.tagName === "img") {
       const attrs = new Map((current.attrs || []).map(attr => [attr.name, attr.value]));
       for (const name of ["src", "data-src", "data-lazy-src"]) {
-        const item = uploadPath((attrs.get(name) || "").replaceAll("&amp;", "&"), base);
+        const item = resolveUpload((attrs.get(name) || "").replaceAll("&amp;", "&"), base);
         if (item && /\.(?:jpe?g|png)$/i.test(item.path)) found.add(item.path);
       }
       for (const name of ["srcset", "data-srcset"]) {
-        if (attrs.has(name)) mapSrcset(attrs.get(name), base, new Set(), found);
+        if (attrs.has(name)) mapSrcset(attrs.get(name), base, new Set(), found, resolveUpload);
       }
     }
     for (const child of current.childNodes || []) walk(child);
@@ -51,20 +51,24 @@ function nestedImagePaths(node, base) {
   return found;
 }
 
-export function processDisplayCss(text, base, paths = new Set()) {
+function containsImage(node) {
+  return node.tagName === "img" || (node.childNodes || []).some(containsImage);
+}
+
+export function processDisplayCss(text, base, paths = new Set(), resolveUpload = uploadPath) {
   const found = new Set();
   const rewritten = text.replace(new RegExp(cssUrlPattern, "gi"),
     (whole, double, single, bare) => {
       const value = (double ?? single ?? bare).trim();
       if (!value || value.startsWith("#") || value.startsWith("data:")) return whole;
-      const mapped = mapValue(value, base, paths);
+      const mapped = mapValue(value, base, paths, resolveUpload);
       if (mapped.path) found.add(mapped.path);
       return mapped.value === value ? whole : whole.replace(value, mapped.value);
     });
   return { text: rewritten, paths: found };
 }
 
-export function processDisplayHtml(html, sourceUrl, paths = new Set()) {
+export function processDisplayHtml(html, sourceUrl, paths = new Set(), resolveUpload = uploadPath, { galleryLinks = false } = {}) {
   const doc = parse(html, { sourceCodeLocationInfo: true });
   const found = new Set(), icons = new Set(), stylesheets = [], manifests = [];
   const replacements = [];
@@ -87,13 +91,13 @@ export function processDisplayHtml(html, sourceUrl, paths = new Set()) {
       }
     };
     const single = value => {
-      const mapped = mapValue(value, sourceUrl, paths);
+      const mapped = mapValue(value, sourceUrl, paths, resolveUpload);
       if (mapped.path) found.add(mapped.path);
       return mapped.value;
     };
-    const set = value => mapSrcset(value, sourceUrl, paths, found);
+    const set = value => mapSrcset(value, sourceUrl, paths, found, resolveUpload);
     const css = value => {
-      const result = processDisplayCss(value, sourceUrl, paths);
+      const result = processDisplayCss(value, sourceUrl, paths, resolveUpload);
       for (const item of result.paths) found.add(item);
       return result.text;
     };
@@ -106,9 +110,10 @@ export function processDisplayHtml(html, sourceUrl, paths = new Set()) {
     }
     if (tag === "video") replaceAttr("poster", single);
     if (tag === "a" && attrs.has("href")) {
-      const linked = mapValue(attrs.get("href"), sourceUrl, paths);
-      const displayed = nestedImagePaths(node, sourceUrl);
-      if (linked.path && displayed.has(linked.path)) replaceAttr("href", single);
+      const linked = mapValue(attrs.get("href"), sourceUrl, paths, resolveUpload);
+      const displayed = nestedImagePaths(node, sourceUrl, resolveUpload);
+      if (linked.path && (displayed.has(linked.path) ||
+          (galleryLinks && !attrs.has("download") && containsImage(node)))) replaceAttr("href", single);
     }
     replaceAttr("style", css);
     if (tag === "style" && node.sourceCodeLocation?.startTag && node.sourceCodeLocation?.endTag) {
@@ -120,7 +125,7 @@ export function processDisplayHtml(html, sourceUrl, paths = new Set()) {
     if (tag === "link" && attrs.has("href")) {
       const rel = (attrs.get("rel") || "").toLowerCase().split(/\s+/);
       if (rel.some(value => value === "icon" || value.startsWith("apple-touch-icon") || value === "mask-icon")) {
-        const item = uploadPath(attrs.get("href"), sourceUrl);
+        const item = resolveUpload(attrs.get("href"), sourceUrl);
         if (item) icons.add(item.path);
       }
       if (rel.includes("stylesheet")) stylesheets.push(new URL(attrs.get("href"), sourceUrl).href);

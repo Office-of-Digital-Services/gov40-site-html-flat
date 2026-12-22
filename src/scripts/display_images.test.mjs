@@ -40,6 +40,24 @@ test("rewrites displayed image URLs without changing icons, metadata, links or s
   assert.match(result.text, /background:url\('\/wp-content\/uploads\/bg\.png\.webp'\)/);
 });
 
+test("gallery mode selects full-size image links with thumbnails but preserves downloads", () => {
+  const html = `<a href="/wp-content/uploads/full.png?x=1#top"><img src="/thumb.webp"></a>
+<a href="/wp-content/uploads/download.png" download><img src="/thumb.webp"></a>
+<a href="/wp-content/uploads/document.jpg">Download original</a>
+<a href="/wp-content/uploads/animated.gif"><img src="/thumb.webp"></a>
+<meta property="og:image" content="/wp-content/uploads/full.png">`;
+  const paths = new Set(["full.png", "download.png", "document.jpg"]);
+  const base = "https://www.gov.ca.gov/";
+  assert.equal(processDisplayHtml(html, base, paths).text, html);
+  const result = processDisplayHtml(html, base, paths, undefined, { galleryLinks: true });
+  assert.deepEqual([...result.paths], ["full.png"]);
+  assert.match(result.text, /href="\/wp-content\/uploads\/full\.png\.webp\?x=1#top"/);
+  assert.match(result.text, /href="\/wp-content\/uploads\/download\.png" download/);
+  assert.match(result.text, /href="\/wp-content\/uploads\/document\.jpg">/);
+  assert.match(result.text, /href="\/wp-content\/uploads\/animated\.gif">/);
+  assert.match(result.text, /og:image" content="\/wp-content\/uploads\/full\.png"/);
+});
+
 test("discovers display images from linked local stylesheets and protects web-manifest icons", async t => {
   const root = await mkdtemp(path.join(os.tmpdir(), "webp-display-"));
   t.after(() => rm(root, { recursive: true, force: true }));

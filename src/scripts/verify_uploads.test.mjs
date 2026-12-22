@@ -81,7 +81,7 @@ test("verifies archive binaries without copying them or creating staging folders
   const dir = await mkdtemp(path.join(os.tmpdir(), "verify-archive-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const site = path.join(dir, "docs");
-  const uploads = path.join(dir, "archive-gov-ca-gov-site/archive/gov40/wp-content/uploads");
+  const uploads = path.join(dir, "archive-gov40/_site/wp-content/uploads");
   await mkdir(site);
   await mkdir(uploads, { recursive: true });
   await writeFile(path.join(site, "index.html"), `<link rel="stylesheet" href="/wp-content/uploads/style.css">
