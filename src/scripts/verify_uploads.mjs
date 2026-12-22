@@ -7,7 +7,7 @@ import { chromium } from "playwright-core";
 import { cssUrlPattern } from "./css_patterns.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-export const archiveUploadsRoot = path.resolve(root, "../archive-gov-ca-gov-site/archive/gov40/wp-content/uploads");
+export const archiveUploadsRoot = path.resolve(root, "../archive-gov40/_site/wp-content/uploads");
 const prefix = "/wp-content/uploads/";
 
 export function uploadPath(value, base) {

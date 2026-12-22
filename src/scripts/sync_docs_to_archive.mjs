@@ -24,7 +24,7 @@ async function sourceFiles(directory, prefix = "") {
 
 export async function syncDocs({
   source = path.join(root, "docs"),
-  destination = path.resolve(root, "../archive-gov-ca-gov-site/archive/gov40"),
+  destination = path.resolve(root, "../archive-gov40/_site"),
 } = {}) {
   for (const directory of [source, destination]) {
     if (!(await lstat(directory)).isDirectory()) throw new Error(`Not a regular directory: ${directory}`);

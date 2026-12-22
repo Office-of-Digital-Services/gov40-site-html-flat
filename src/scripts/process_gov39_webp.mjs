@@ -12,7 +12,7 @@ if (args.length < 2 || args[0] !== "--year" || (!/^\d{4}$/.test(args[1]) && args
   console.error("Usage: npm run webp-gov39 -- --year 2017|site-assets [--gallery] [--inspect | --next-batch]");
   process.exitCode = 1;
 } else {
-  const site = path.resolve(root, "../archive-gov-ca-gov-site/archive/gov39");
+  const site = path.resolve(root, "../archive-gov39/_site");
   const uploads = args[1] === "site-assets" ? site : path.join(site, "wp-content/uploads");
   const galleryLinks = flags.includes("--gallery");
   const operation = flags.includes("--inspect") ? inspectGov39(site, uploads, args[1], { galleryLinks }).then(selection => {

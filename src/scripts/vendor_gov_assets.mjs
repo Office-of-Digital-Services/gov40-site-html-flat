@@ -492,7 +492,7 @@ function parseArgs(args) {
 export async function runGovAssetsBatch({
   workRoot = root,
   site = path.join(workRoot, "docs"),
-  archive = path.resolve(workRoot, "../archive-gov-ca-gov-site/archive/gov40"),
+  archive = path.resolve(workRoot, "../archive-gov40/_site"),
   limit = 100,
   offset = 0,
   refreshInventory = false,

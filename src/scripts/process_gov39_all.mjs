@@ -38,7 +38,7 @@ function runChild(year, nextBatch, galleryLinks) {
 
 export async function runAllGov39Years({
   workRoot = root,
-  uploads = path.resolve(root, "../archive-gov-ca-gov-site/archive/gov39/wp-content/uploads"),
+  uploads = path.resolve(root, "../archive-gov39/_site/wp-content/uploads"),
   runBatch = runChild, galleryLinks = false,
 } = {}) {
   const lock = path.join(workRoot, ".gov-ca-gov-webp-gov39-all.lock");

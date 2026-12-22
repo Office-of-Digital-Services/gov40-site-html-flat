@@ -260,7 +260,7 @@ export async function main(args) {
     options[name] = args[++i];
   }
   if (!options["--scenario"] || !options["--output"]) {
-    throw new Error("Use --scenario FILE --output FILE [--cache-manifest FILE]. Uploads are read from the sibling archive-gov-ca-gov-site repository.");
+    throw new Error("Use --scenario FILE --output FILE [--cache-manifest FILE]. Uploads are read from the sibling archive-gov40 repository.");
   }
   try {
     await lstat(options["--output"]);
