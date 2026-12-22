@@ -14,6 +14,7 @@ import { loadWebpReport } from "./convert_uploads_webp.mjs";
 import { processDisplayCss } from "./display_images.mjs";
 import { filterAssetsRewrittenToWebp } from "./process_uploads_webp_year.mjs";
 import { isLocalWpIncludesAsset, rewriteLocalWpIncludes } from "./local_wp_includes_assets.mjs";
+import { applyDuplicateAliases, loadDuplicateAliases } from "./duplicate_binary_references.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const execFileAsync = promisify(execFile);
@@ -149,6 +150,7 @@ async function readCssAssetTable(file) {
 async function run(args) {
   const pageUrl = parseArgs(args);
   const rewriteImages = createArchivedImageRewriter(await loadArchivedImages(root));
+  const duplicateAliases = await loadDuplicateAliases(root, "gov40");
   const listedPages = new Set((await readFile(path.join(root, "gov-ca-gov-links.txt"), "utf8"))
     .split(/\r?\n/).filter(Boolean));
   if (!listedPages.has(pageUrl)) throw new Error(`Page is not in gov-ca-gov-links.txt: ${pageUrl}`);
@@ -220,9 +222,10 @@ async function run(args) {
   for (const item of downloaded.values()) {
     const originalFile = path.join(root, item.originalPath);
     const outputFile = path.join(root, "docs", item.localPath);
-    const rewritten = Buffer.from(rewriteLocalWpIncludes(rewriteImages(processDisplayCss(
+    const output = rewriteLocalWpIncludes(rewriteImages(processDisplayCss(
       rewriteCss(item.text, item.sourceUrl, item.localPath, localByUrl), item.sourceUrl,
-      new Set((webpReport.images || []).map(image => image.path))).text), item.localPath));
+      new Set((webpReport.images || []).map(image => image.path))).text), item.localPath);
+    const rewritten = Buffer.from(applyDuplicateAliases(output, item.localPath, "gov40", duplicateAliases));
     await writeUnchanged(originalFile, item.bytes);
     await writeUnchanged(outputFile, rewritten);
     stylesheetOutputs.push(rewritten.toString("utf8"));

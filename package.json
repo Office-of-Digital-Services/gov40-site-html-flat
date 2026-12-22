@@ -11,6 +11,8 @@
     "webp-year": "node src/scripts/process_uploads_webp_year.mjs",
     "webp-gov39": "node src/scripts/process_gov39_webp.mjs",
     "webp-gov39-all": "node src/scripts/process_gov39_all.mjs",
+    "duplicates": "node src/scripts/find_duplicate_binaries.mjs",
+    "consolidate-duplicates": "node src/scripts/consolidate_duplicate_binaries.mjs",
     "sitemap": "node src/scripts/generate_sitemaps.mjs",
     "sync-archive": "node src/scripts/sync_docs_to_archive.mjs",
     "test": "node --test src/scripts/*.test.mjs"

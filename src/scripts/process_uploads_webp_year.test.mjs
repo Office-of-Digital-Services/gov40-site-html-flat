@@ -61,6 +61,8 @@ test("does not re-inventory rewritten originals unless the output still referenc
   assert.deepEqual(filterAssetsRewrittenToWebp([original, other], webp, images), [other]);
   assert.deepEqual(filterAssetsRewrittenToWebp([original], `${webp}<meta content="${original}">`, images), [original]);
   assert.deepEqual(filterAssetsRewrittenToWebp([original], "<img>", images), [original]);
+  assert.deepEqual(filterAssetsRewrittenToWebp([original], '<img src="/wp-content/uploads/2019/02/keeper.webp">',
+    [{ ...images[0], webpPath: "2019/02/keeper.webp" }]), []);
 });
 
 test("deletes only backed-up originals with intact smaller WebPs", async t => {
@@ -153,6 +155,50 @@ test("Gov39 batch rewrites local display references and retains protected origin
   assert.ok(report.displaySelection.externalImages.includes("https://external.example/photo.jpg"));
   assert.ok(report.displaySelection.externalImages.includes("https://www.gov.ca.gov/wp-content/uploads/2017/01/display.png"));
 });
+
+for (const mismatch of [false, true]) {
+  test(`Gov39 batch ${mismatch ? "rejects a changed" : "reuses the"} duplicate WebP keeper`, async t => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "webp-gov39-keeper-"));
+    t.after(() => rm(dir, { recursive: true, force: true }));
+    const site = path.join(dir, "archive/gov39");
+    const uploads = path.join(site, "wp-content/uploads");
+    await mkdir(path.join(uploads, "2017/01"), { recursive: true });
+    await mkdir(path.join(dir, "gov-ca-gov-data"));
+    const png = await sharp({ create: { width: 120, height: 100, channels: 3, background: "red" } }).png().toBuffer();
+    const webp = await sharp(png).webp(webpOptions).toBuffer();
+    const blob = createHash("sha1").update(`blob ${png.length}\0`).update(png).digest("hex");
+    await writeFile(path.join(uploads, "2017/01/photo.png"), png);
+    await writeFile(path.join(uploads, "2017/01/keeper.webp"), mismatch ? "changed" : webp);
+    await writeFile(path.join(site, "index.html"), '<img src="wp-content/uploads/2017/01/photo.png">');
+    await writeFile(metadataFile(dir, "gov-ca-gov-duplicate-binaries.json"), JSON.stringify({
+      version: 1, archives: { gov39: [{
+        from: "wp-content/uploads/2017/01/photo.png.webp",
+        to: "wp-content/uploads/2017/01/keeper.webp",
+        sha256: createHash("sha256").update(webp).digest("hex"),
+      }] },
+    }));
+    const previousExitCode = process.exitCode;
+    await runYearBatch("2017", { profile: "gov39", root: dir, uploads,
+      backups: new Map([["2017/01/photo.png", blob]]) });
+    if (mismatch) {
+      assert.equal(process.exitCode, 1);
+      process.exitCode = previousExitCode;
+    }
+    await assert.rejects(readFile(path.join(uploads, "2017/01/photo.png.webp")), { code: "ENOENT" });
+    const report = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp-gov39-2017.json")));
+    const image = report.images.find(item => item.path === "2017/01/photo.png");
+    if (mismatch) {
+      assert.equal(image.status, "failed");
+      assert.match(image.error, /Refusing to overwrite a different WebP/);
+      assert.deepEqual(await readFile(path.join(uploads, "2017/01/photo.png")), png);
+    } else {
+      assert.equal(image.status, "deleted");
+      assert.match(await readFile(path.join(site, "index.html"), "utf8"), /2017\/01\/keeper\.webp/);
+      await assert.rejects(readFile(path.join(uploads, "2017/01/photo.png")), { code: "ENOENT" });
+      assert.deepEqual(await readFile(path.join(uploads, "2017/01/keeper.webp")), webp);
+    }
+  });
+}
 
 test("Gov39 site-assets batch processes displayed theme images without touching upload images or icons", async t => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "webp-gov39-themes-"));
