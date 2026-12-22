@@ -183,6 +183,39 @@ test("Gov39 site-assets batch processes displayed theme images without touching 
   assert.equal(report.images.find(image => image.path.endsWith("icon.png")).status, "protected-icon");
 });
 
+test("Gov39 gallery batch converts linked full-size images while preserving metadata and downloads", async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "webp-gov39-gallery-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const site = path.join(dir, "archive/gov39"), uploads = path.join(site, "wp-content/uploads");
+  await mkdir(path.join(uploads, "2017/07"), { recursive: true });
+  const png = await sharp({ create: { width: 120, height: 100, channels: 3, background: "red" } }).png().toBuffer();
+  const blob = createHash("sha1").update(`blob ${png.length}\0`).update(png).digest("hex");
+  const backups = new Map();
+  for (const name of ["full.png", "shared.png", "download.png"]) {
+    const relative = `2017/07/${name}`;
+    await writeFile(path.join(uploads, relative), png);
+    backups.set(relative, blob);
+  }
+  await writeFile(path.join(site, "index.html"), [
+    '<a class="gallery-item" href="wp-content/uploads/2017/07/full.png?x=1#top"><img src="thumb.webp"></a>',
+    '<a href="wp-content/uploads/2017/07/shared.png"><img src="thumb.webp"></a>',
+    '<meta property="og:image" content="wp-content/uploads/2017/07/shared.png">',
+    '<a download href="wp-content/uploads/2017/07/download.png"><img src="thumb.webp"></a>',
+  ].join("\n"));
+  await runYearBatch("2017", { profile: "gov39", galleryLinks: true, root: dir, uploads, backups });
+  const html = await readFile(path.join(site, "index.html"), "utf8");
+  assert.match(html, /full\.png\.webp\?x=1#top/);
+  assert.match(html, /href="wp-content\/uploads\/2017\/07\/shared\.png\.webp"/);
+  assert.match(html, /content="wp-content\/uploads\/2017\/07\/shared\.png"/);
+  assert.match(html, /href="wp-content\/uploads\/2017\/07\/download\.png"/);
+  await assert.rejects(readFile(path.join(uploads, "2017/07/full.png")), { code: "ENOENT" });
+  assert.deepEqual(await readFile(path.join(uploads, "2017/07/shared.png")), png);
+  assert.deepEqual(await readFile(path.join(uploads, "2017/07/download.png")), png);
+  const report = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp-gov39-gallery-2017.json")));
+  assert.equal(report.selectionPolicy, "display-and-gallery-images-1");
+  assert.equal(report.images.find(image => image.path.endsWith("shared.png")).status, "blocked-references");
+});
+
 test("refuses to relocate an unfinished checkpoint when a scanned archive file changed", async t => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "webp-rebind-"));
   t.after(() => rm(dir, { recursive: true, force: true }));

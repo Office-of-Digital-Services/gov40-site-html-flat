@@ -54,3 +54,15 @@ test("stops if a resumed batch does not advance its checkpoint", async t => {
       status: "paused-at-limit", summary: { failed: 0 } }));
   await assert.rejects(runAllGov39Years({ workRoot: root, uploads, runBatch: async () => {} }), /no checkpoint progress/);
 });
+
+test("gallery runs use separate checkpoints and pass the mode to batches", async t => {
+  const { root, uploads } = await fixture(t);
+  const calls = [];
+  const runBatch = async (year, next, gallery) => {
+    calls.push([year, next, gallery]);
+    await writeFile(path.join(root, "gov-ca-gov-data", `gov-ca-gov-webp-gov39-gallery-${year}.json`),
+      JSON.stringify({ profile: "gov39", year, phase: "complete", status: "completed", summary: { failed: 0 } }));
+  };
+  await runAllGov39Years({ workRoot: root, uploads, runBatch, galleryLinks: true });
+  assert.deepEqual(calls, [["2011", false, true], ["2012", false, true]]);
+});

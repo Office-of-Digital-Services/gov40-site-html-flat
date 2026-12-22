@@ -109,7 +109,7 @@ export async function referenceFiles(site = path.join(root, "docs"), uploads = a
 }
 
 export async function collectDisplayedImages(site, uploads, cssTable, {
-  baseUrl = "https://www.gov.ca.gov/", resolveUpload = uploadPath,
+  baseUrl = "https://www.gov.ca.gov/", resolveUpload = uploadPath, galleryLinks = false,
 } = {}) {
   const found = new Set(), icons = new Set(), queue = new Set(), manifests = new Set(), unresolved = new Set();
   const siteBase = new URL(baseUrl);
@@ -126,7 +126,7 @@ export async function collectDisplayedImages(site, uploads, cssTable, {
     if (!file.endsWith(".html")) continue;
     const relative = path.relative(site, file).split(path.sep).join("/");
     const url = new URL(relative.replace(/(^|\/)index\.html$/, "$1"), baseUrl).href;
-    const result = processDisplayHtml(await readFile(file, "utf8"), url, new Set(), resolveUpload);
+    const result = processDisplayHtml(await readFile(file, "utf8"), url, new Set(), resolveUpload, { galleryLinks });
     for (const item of result.paths) found.add(item);
     for (const item of result.icons) icons.add(item);
     for (const item of result.stylesheets) queue.add(item);
@@ -197,11 +197,11 @@ async function atomicWrite(file, content, expectedHash) {
   }
 }
 
-export function rewriteBatchReferences(text, images, sourceUrl, isCss = false, resolveUpload = uploadPath) {
+export function rewriteBatchReferences(text, images, sourceUrl, isCss = false, resolveUpload = uploadPath, { galleryLinks = false } = {}) {
   const paths = new Set(images.map(image => image.path));
   if (!sourceUrl) throw new Error("A source URL is required for display-image rewriting.");
   return isCss ? processDisplayCss(text, sourceUrl, paths, resolveUpload).text :
-    processDisplayHtml(text, sourceUrl, paths, resolveUpload).text;
+    processDisplayHtml(text, sourceUrl, paths, resolveUpload, { galleryLinks }).text;
 }
 
 export function createOriginalReferenceScanner(images) {
@@ -342,7 +342,7 @@ export function createGov39UploadResolver(externalImages = new Set(), otherLocal
   };
 }
 
-export async function inspectGov39(site, uploads, year) {
+export async function inspectGov39(site, uploads, year, { galleryLinks = false } = {}) {
   const siteAssets = year === "site-assets";
   if (!/^\d{4}$/.test(year) && !siteAssets) throw new Error("Gov39 inspection requires an upload year or site-assets.");
   const directory = siteAssets ? "wp-content/themes" : year;
@@ -350,7 +350,7 @@ export async function inspectGov39(site, uploads, year) {
   const externalImages = new Set(), otherLocalImages = new Set();
   const baseUrl = "https://www.archive.gov.ca.gov/archive/gov39/";
   const selection = await collectDisplayedImages(site, uploads, { stylesheets: [] }, {
-    baseUrl, resolveUpload: createGov39UploadResolver(externalImages, otherLocalImages, siteAssets),
+    baseUrl, resolveUpload: createGov39UploadResolver(externalImages, otherLocalImages, siteAssets), galleryLinks,
   });
   selection.externalImages = [...externalImages].sort();
   selection.otherLocalImages = [...otherLocalImages].sort();
@@ -364,12 +364,15 @@ export async function inspectGov39(site, uploads, year) {
 export async function runYearBatch(year, {
   nextBatch = false, root: workRoot = root, uploads: uploadsRoot = archiveUploadsRoot,
   maxBatchBytes = batchByteLimit, backups: backupOverride, directories: directoryOverride,
-  rebindUploads = false, profile = "gov40",
+  rebindUploads = false, profile = "gov40", galleryLinks = false,
 } = {}) {
   if (!["gov39", "gov40"].includes(profile)) throw new Error(`Unsupported archive profile: ${profile}`);
+  if (galleryLinks && profile !== "gov39") throw new Error("Gallery batches are supported only for Gov39.");
   if (profile === "gov39" && rebindUploads) throw new Error("Gov39 batch relocation requires manual review.");
   const gov39 = profile === "gov39";
   const siteAssets = gov39 && year === "site-assets";
+  if (galleryLinks && siteAssets) throw new Error("Gallery batches require an uploads year.");
+  const selectionPolicy = galleryLinks ? "display-and-gallery-images-1" : "display-images-1";
   const siteRoot = gov39 ? (siteAssets ? uploadsRoot : path.resolve(uploadsRoot, "../..")) : path.join(workRoot, "docs");
   const baseUrl = gov39 ? "https://www.archive.gov.ca.gov/archive/gov39/" : "https://www.gov.ca.gov/";
   const resolveUpload = gov39 ? createGov39UploadResolver(new Set(), new Set(), siteAssets) : uploadPath;
@@ -400,7 +403,7 @@ export async function runYearBatch(year, {
   let reportFile;
   const save = async () => atomicWrite(reportFile, JSON.stringify(report, null, 2) + "\n");
   try {
-    const prefix = `gov-ca-gov-webp-${gov39 ? "gov39-" : ""}${year}`;
+    const prefix = `gov-ca-gov-webp-${gov39 ? "gov39-" : ""}${galleryLinks ? "gallery-" : ""}${year}`;
     const names = await readdir(metadataDirectory);
     const numbered = names.map(name => new RegExp(`^${prefix}-batch-(\\d{4})\\.json$`).exec(name))
       .filter(Boolean).map(match => Number(match[1]));
@@ -411,6 +414,7 @@ export async function runYearBatch(year, {
       const previous = JSON.parse(await readFile(reportFile, "utf8"));
       validateReport(previous, year, uploadsRoot, directories, rebindUploads);
       if ((previous.profile || "gov40") !== profile) throw new Error("Batch archive profile differs.");
+      if (previous.selectionPolicy !== selectionPolicy) throw new Error("Batch selection policy differs.");
       if (previous.phase !== "complete" || previous.status !== "paused-at-limit" ||
           !previous.images.some(image => image.status === "pending")) {
         throw new Error("No completed, paused batch with pending images; resume it without --next-batch.");
@@ -426,7 +430,7 @@ export async function runYearBatch(year, {
         files: [], scannedFiles: [], metadata: {}, limitations: previous.limitations,
         previousBatch: `gov-ca-gov-data/${path.basename(batchNumber === 1 ? `${prefix}.json` :
           `${prefix}-batch-${String(batchNumber).padStart(4, "0")}.json`)}`,
-        selectionPolicy: "display-images-1",
+        selectionPolicy,
       };
       if (previous.uploadsRoot !== uploadsRoot) report.previousUploadsRoot = previous.uploadsRoot;
       await writeFile(reportFile, JSON.stringify(report, null, 2) + "\n", { flag: "wx" });
@@ -438,7 +442,7 @@ export async function runYearBatch(year, {
       report = {
         version: 1, year, profile, batchNumber: 1, startedAt: new Date().toISOString(), directories, uploadsRoot,
         maxBatchBytes,
-        selectionPolicy: "display-images-1",
+        selectionPolicy,
         options: webpOptions, phase: "converting", status: "running", images: [],
         files: [], scannedFiles: [], metadata: {},
         limitations: [
@@ -465,7 +469,7 @@ export async function runYearBatch(year, {
       console.log(`Batch already complete: ${reportFile}`);
       return;
     }
-    if (report.selectionPolicy !== "display-images-1") {
+    if (report.selectionPolicy !== selectionPolicy) {
       throw new Error("Unfinished batch predates display-image safeguards; review before resuming.");
     }
     if (report.maxBatchBytes === undefined &&
@@ -500,7 +504,7 @@ export async function runYearBatch(year, {
           throw new Error("Cannot resume converted images without a recorded display-image selection.");
         }
         const css = gov39 ? null : JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-css-assets.json"), "utf8"));
-        report.displaySelection = gov39 ? await inspectGov39(siteRoot, uploadsRoot, year) :
+        report.displaySelection = gov39 ? await inspectGov39(siteRoot, uploadsRoot, year, { galleryLinks }) :
           await collectDisplayedImages(siteRoot, uploadsRoot, css, { baseUrl, resolveUpload });
         const displayed = new Set(report.displaySelection.paths);
         const icons = new Set(report.displaySelection.icons);
@@ -584,7 +588,7 @@ export async function runYearBatch(year, {
       new URL(`wp-content/uploads/${file.path}`, baseUrl).href;
     const rewrite = (text, file) => {
       if (file.scope === "deployment") return text;
-      if (file.path.endsWith(".html")) return rewriteBatchReferences(text, images, sourceUrl(file), false, resolveUpload);
+      if (file.path.endsWith(".html")) return rewriteBatchReferences(text, images, sourceUrl(file), false, resolveUpload, { galleryLinks });
       if (file.path.endsWith(".css")) return rewriteBatchReferences(text, images, sourceUrl(file), true, resolveUpload);
       return text;
     };

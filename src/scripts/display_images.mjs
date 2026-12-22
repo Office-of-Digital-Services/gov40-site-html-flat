@@ -51,6 +51,10 @@ function nestedImagePaths(node, base, resolveUpload) {
   return found;
 }
 
+function containsImage(node) {
+  return node.tagName === "img" || (node.childNodes || []).some(containsImage);
+}
+
 export function processDisplayCss(text, base, paths = new Set(), resolveUpload = uploadPath) {
   const found = new Set();
   const rewritten = text.replace(new RegExp(cssUrlPattern, "gi"),
@@ -64,7 +68,7 @@ export function processDisplayCss(text, base, paths = new Set(), resolveUpload =
   return { text: rewritten, paths: found };
 }
 
-export function processDisplayHtml(html, sourceUrl, paths = new Set(), resolveUpload = uploadPath) {
+export function processDisplayHtml(html, sourceUrl, paths = new Set(), resolveUpload = uploadPath, { galleryLinks = false } = {}) {
   const doc = parse(html, { sourceCodeLocationInfo: true });
   const found = new Set(), icons = new Set(), stylesheets = [], manifests = [];
   const replacements = [];
@@ -108,7 +112,8 @@ export function processDisplayHtml(html, sourceUrl, paths = new Set(), resolveUp
     if (tag === "a" && attrs.has("href")) {
       const linked = mapValue(attrs.get("href"), sourceUrl, paths, resolveUpload);
       const displayed = nestedImagePaths(node, sourceUrl, resolveUpload);
-      if (linked.path && displayed.has(linked.path)) replaceAttr("href", single);
+      if (linked.path && (displayed.has(linked.path) ||
+          (galleryLinks && !attrs.has("download") && containsImage(node)))) replaceAttr("href", single);
     }
     replaceAttr("style", css);
     if (tag === "style" && node.sourceCodeLocation?.startTag && node.sourceCodeLocation?.endTag) {

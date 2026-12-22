@@ -172,6 +172,19 @@ For displayed images under `wp-content/themes/`, use `--year site-assets`
 instead. Icons remain protected. Other local image locations are reported for
 review rather than assumed to be safe to convert.
 
+For full-size JPG/PNG targets linked from thumbnails, use `--gallery`:
+
+```sh
+npm run webp-gov39 -- --year 2017 --gallery --inspect
+npm run webp-gov39 -- --year 2017 --gallery
+```
+
+Only image links containing an image are included; links with a `download`
+attribute and text-only download links are left alone. Metadata and other
+non-display references are not rewritten. Gallery reports use a separate
+`gov-ca-gov-webp-gov39-gallery-` prefix; add `--gallery --next-batch` when
+continuing a paused gallery batch.
+
 Review and commit/push a
 completed, size-limited batch before explicitly starting the next one:
 
@@ -185,6 +198,7 @@ For an explicitly approved unattended run across all upload years:
 npm run webp-gov39-all
 ```
 
+Add `-- --gallery` to run the gallery selection across all upload years.
 This automatically continues at the 1 GB per-batch checkpoints without
 reviewing or committing, so the total uncommitted changes may exceed 1 GB.
 It stops on errors or failed images; retained originals and other exceptions

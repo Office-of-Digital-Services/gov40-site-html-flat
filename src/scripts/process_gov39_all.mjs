@@ -5,9 +5,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
-async function latestReport(workRoot, year) {
+async function latestReport(workRoot, year, galleryLinks) {
   const directory = path.join(workRoot, "gov-ca-gov-data");
-  const prefix = `gov-ca-gov-webp-gov39-${year}`;
+  const prefix = `gov-ca-gov-webp-gov39-${galleryLinks ? "gallery-" : ""}${year}`;
   const names = await readdir(directory);
   const numbered = names.map(name => new RegExp(`^${prefix}-batch-(\\d{4})\\.json$`).exec(name))
     .filter(Boolean).map(match => Number(match[1]));
@@ -22,11 +22,11 @@ async function latestReport(workRoot, year) {
   }
 }
 
-function runChild(year, nextBatch) {
+function runChild(year, nextBatch, galleryLinks) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [
       path.join(root, "src/scripts/process_gov39_webp.mjs"),
-      "--year", year, ...(nextBatch ? ["--next-batch"] : []),
+      "--year", year, ...(nextBatch ? ["--next-batch"] : []), ...(galleryLinks ? ["--gallery"] : []),
     ], { cwd: root, stdio: "inherit" });
     child.once("error", reject);
     child.once("exit", (code, signal) => {
@@ -39,7 +39,7 @@ function runChild(year, nextBatch) {
 export async function runAllGov39Years({
   workRoot = root,
   uploads = path.resolve(root, "../archive-gov-ca-gov-site/archive/gov39/wp-content/uploads"),
-  runBatch = runChild,
+  runBatch = runChild, galleryLinks = false,
 } = {}) {
   const lock = path.join(workRoot, ".gov-ca-gov-webp-gov39-all.lock");
   await writeFile(lock, `${JSON.stringify({ pid: process.pid })}\n`, { flag: "wx" });
@@ -51,7 +51,7 @@ export async function runAllGov39Years({
     if (!years.length) throw new Error("No Gov39 upload year directories found.");
     for (const year of years) {
       for (;;) {
-        const report = await latestReport(workRoot, year);
+        const report = await latestReport(workRoot, year, galleryLinks);
         if (report && (report.profile !== "gov39" || report.year !== year ||
             typeof report.phase !== "string" || typeof report.status !== "string")) {
           throw new Error(`Invalid Gov39 ${year} checkpoint; review before continuing.`);
@@ -70,8 +70,8 @@ export async function runAllGov39Years({
           }
         }
         console.log(`Gov39 ${year}: ${report?.status === "paused-at-limit" ? "continuing next batch" : "starting or resuming"}.`);
-        await runBatch(year, report?.status === "paused-at-limit");
-        const updated = await latestReport(workRoot, year);
+        await runBatch(year, report?.status === "paused-at-limit", galleryLinks);
+        const updated = await latestReport(workRoot, year, galleryLinks);
         if (!updated || (updated.phase !== "complete" && updated.status !== "failed")) {
           throw new Error(`Gov39 ${year} did not finish its batch; review its report.`);
         }
@@ -91,11 +91,11 @@ export async function runAllGov39Years({
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  if (process.argv.length !== 2) {
-    console.error("Usage: npm run webp-gov39-all");
+  if (process.argv.length > 3 || (process.argv.length === 3 && process.argv[2] !== "--gallery")) {
+    console.error("Usage: npm run webp-gov39-all -- [--gallery]");
     process.exitCode = 1;
   } else {
-    runAllGov39Years().catch(error => {
+    runAllGov39Years({ galleryLinks: process.argv[2] === "--gallery" }).catch(error => {
       console.error(error.message);
       process.exitCode = 1;
     });
