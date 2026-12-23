@@ -89,13 +89,11 @@ async function main(args) {
     { name: "legacy", directory: path.resolve(root, `../archive-gov-ca-gov-site/archive/${archive}`),
       repository: path.resolve(root, "../archive-gov-ca-gov-site"), archive },
   ];
-  if (archive === "gov40") scopes.push({ name: "docs", directory: path.join(root, "docs"), repository: root, archive });
   const other = archive === "gov39" ? "gov40" : "gov39";
   const crossScopes = [
     { name: `${other}-site`, directory: path.resolve(root, `../archive-${other}/_site`), archive: other },
     { name: `${other}-legacy`, directory: path.resolve(root, `../archive-gov-ca-gov-site/archive/${other}`), archive: other },
   ];
-  if (other === "gov40") crossScopes.push({ name: "docs", directory: path.join(root, "docs"), archive: other });
   const acquired = [];
   try {
     if (args.includes("--apply")) {

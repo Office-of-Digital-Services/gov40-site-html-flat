@@ -181,6 +181,33 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
   assert.ok(!(await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8")).includes(image));
 });
 
+test("vendors into the primary archive only after checking the recorded page hash", async t => {
+  const workRoot = await mkdtemp(path.join(os.tmpdir(), "vendor-primary-"));
+  t.after(() => rm(workRoot, { recursive: true, force: true }));
+  const site = path.join(workRoot, "site");
+  await mkdir(path.join(site, "wp-content/uploads"), { recursive: true });
+  await mkdir(path.join(workRoot, "gov-ca-gov-data"));
+  const html = '<link rel="stylesheet" href="https://www.gov.ca.gov/wp-content/themes/site.css">';
+  await writeFile(path.join(site, "index.html"), html);
+  const manifestFile = path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-manifest.json");
+  const manifest = { pages: [{ outputPath: "docs/index.html", outputSha256: "wrong", transformations: [] }] };
+  await writeFile(manifestFile, JSON.stringify(manifest));
+  await writeFile(path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-css-assets.json"),
+    JSON.stringify({ version: 1, stylesheets: [] }));
+  await writeFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "");
+  const options = { workRoot, site, archive: site, fetchRemote: async () => Buffer.from("body{color:red}"),
+    webpImages: new Set(), archivedImages: [] };
+  await assert.rejects(runGovAssetsBatch(options), /unrecorded or changed/);
+  assert.equal(await readFile(path.join(site, "index.html"), "utf8"), html);
+  manifest.pages[0].outputSha256 = createHash("sha256").update(html).digest("hex");
+  await writeFile(manifestFile, JSON.stringify(manifest));
+  await runGovAssetsBatch(options);
+  const updated = await readFile(path.join(site, "index.html"), "utf8");
+  assert.match(updated, /href="wp-content\/themes\/site\.css"/);
+  const saved = JSON.parse(await readFile(manifestFile, "utf8"));
+  assert.equal(saved.pages[0].outputSha256, createHash("sha256").update(updated).digest("hex"));
+});
+
 test("records unavailable assets and continues with later batches", async t => {
   const workRoot = await mkdtemp(path.join(os.tmpdir(), "vendor-gov-assets-404-"));
   t.after(() => rm(workRoot, { recursive: true, force: true }));

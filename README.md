@@ -4,8 +4,8 @@ Repository:
 [https://github.com/Office-of-Digital-Services/gov40-site-html-flat](https://github.com/Office-of-Digital-Services/gov40-site-html-flat)
 
 This repository continues the Gov.ca.gov archiving work started in
-`cagovportal`. It keeps the URL discovery and validation artifacts alongside
-the rendered HTML pages, separate from the Eleventy source repository.
+`cagovportal`. It keeps URL discovery, validation, and original captures
+separate from the deployable archive repositories.
 
 ## Separate archive repositories
 
@@ -14,7 +14,9 @@ Gov39 and Gov40 publishing now use separate repositories:
 - Gov39: [archive-gov39 README](/Users/cartermedlin/Documents/GitHub.nosync/archive-gov39/README.md)
 - Gov40: [archive-gov40 README](/Users/cartermedlin/Documents/GitHub.nosync/archive-gov40/README.md)
 
-Their deployable sites are in `_site/` in each repository.
+Their deployable sites are in `_site/` in each repository. Gov40 output is
+generated directly in `../archive-gov40/_site/`, then synchronized to the
+Legacy Archive at `../archive-gov-ca-gov-site/archive/gov40/`.
 
 ## Contents
 
@@ -34,9 +36,6 @@ Their deployable sites are in `_site/` in each repository.
 - `gov-ca-gov-validation/` — resumable validation results and URL lists grouped
   by HTTP status. `results.json` retains redirect destinations and final
   statuses.
-- `docs/` — generated HTML and cleaned shared scripts, kept here for quick
-  GitHub Pages publishing. Copy its contents into the archive deployment tree
-  as described below. The archive is incomplete.
 - `gov-ca-gov-captures/` — original rendered captures,
   kept separate from the rewritten site. These are not ready-to-serve pages
   and can contain the source site's production tracking code.
@@ -100,7 +99,7 @@ links. The page must already be generated. For example:
 npm run vendor-css -- --page https://www.gov.ca.gov/
 ```
 
-Copied CSS is stored under `docs/wp-content/`; original downloads are retained
+Copied CSS is stored under `../archive-gov40/_site/wp-content/`; original downloads are retained
 under `gov-ca-gov-captures/assets/css/`. Relative
 non-CSS URLs inside stylesheets are resolved to their live absolute URLs and
 are recorded as inventory candidates unless already present locally. External
@@ -139,7 +138,7 @@ or overwriting one. Existing hash-named CSS paths are reused when compatible;
 they are not renamed. The batch scans linked CSS in generated pages and CSS
 imports, not every candidate in the external-assets inventory.
 
-The first run scans the current `docs/` pages and checkpoints references in
+The first run scans the current Gov40 archive pages and checkpoints references in
 `gov-ca-gov-data/gov-ca-gov-assets-manifest.json`; later batches reuse that
 inventory. Pass `--refresh` to rebuild it after adding or changing generated
 pages. Repeat the command until `remainingDirectAssets` is zero. Review
@@ -154,10 +153,8 @@ HTTP 403/429 and connection failures stop a batch and are recorded under
 attention; `inactiveFailures` identifies historical failures now localized or
 recorded as unavailable. These summaries are refreshed on the next batch; old
 batch summaries remain historical. Each batch preserves
-the original downloads under `gov-ca-gov-captures/assets/`, writes transformed
-assets under `docs/wp-content/`, and copies the exact same asset and HTML
-output bytes to the matching paths in the archive repository. The archive is
-checked before replacement, and conflicting edits stop the batch. CSS/script
+the original downloads under `gov-ca-gov-captures/assets/` and writes transformed
+assets and HTML to the primary Gov40 archive. Conflicting edits stop the batch. CSS/script
 mappings are recorded for later page generation.
 Review the changed pages and assets before publishing. The batch covers direct
 HTML links and CSS imports; it does not discover JavaScript runtime-loaded
@@ -244,8 +241,8 @@ npm run --silent consolidate-duplicates -- --archive gov39
 ```
 
 Replace `gov39` with `gov40` as needed. After reviewing the plan, add `--apply`
-to rewrite supported local references in the new and Legacy archives (and
-`docs/` for Gov40), record mappings and page hashes, and delete verified
+to rewrite supported local references in the new and Legacy archives,
+record mappings and page hashes, and delete verified
 duplicates. The command keeps the most-referenced path, checks tracked Git
 backups and matching copies, and stops for differing extensions or ambiguous or cross-archive
 references. It shares the WebP and asset batch locks. Captures and historical WebP reports
@@ -267,7 +264,7 @@ does not automatically resume and refuses to overwrite uncommitted changes.
 
 With Python 3 installed, open the VS Code Command Palette and choose
 **Tasks: Run Task**, then **Serve Gov.ca.gov flat site**. The server serves
-`docs/` at [http://localhost:8000](http://localhost:8000). Stop it
+`../archive-gov40/_site/` at [http://localhost:8000](http://localhost:8000). Stop it
 from the VS Code terminal with Ctrl+C.
 
 You can also press F5 and select **Preview Gov.ca.gov flat site** under
@@ -276,7 +273,7 @@ You can also press F5 and select **Preview Gov.ca.gov flat site** under
 The same preview can be started from a terminal:
 
 ```sh
-python3 -m http.server 8000 --directory docs
+python3 -m http.server 8000 --directory ../archive-gov40/_site
 ```
 
 ## Generate the sitemap
@@ -291,47 +288,37 @@ excluding pages marked `noindex` for robots or Googlebot and pages whose
 canonical URL points elsewhere. Pending pages are not included. It does not
 add modification dates or verify deployed URLs.
 
-The output is `docs/sitemap.xml`. If the site exceeds 50,000 URLs or 50 MiB
-per sitemap, the same file becomes an index of numbered sitemaps in `docs/`.
+The output is `../archive-gov40/_site/sitemap.xml`. If the site exceeds 50,000 URLs or 50 MiB
+per sitemap, the same file becomes an index of numbered sitemaps in that directory.
 Generated sitemap files are managed by the command; do not edit them manually.
 If a later run reports stale numbered files, review and remove those files
-from both repositories separately; the archive sync does not prune files.
+from the primary archive; the next sync removes them from the Legacy Archive.
 After syncing and publishing, advertise
 `https://www.archive.gov.ca.gov/archive/gov40/sitemap.xml` in the archive
 site's `robots.txt` or submit it to search engines.
 
 ## Sync the archive deployment tree
 
-The deployable archive site lives in the sibling repository at
-`../archive-gov40/_site/`. After changing generated pages or
-WebP references, copy the contents of `docs/` there:
+The primary archive site lives at `../archive-gov40/_site/`. After reviewing
+changes there, mirror it to `../archive-gov-ca-gov-site/archive/gov40/`:
 
 ```sh
+npm run sync-archive -- --dry-run
 npm run sync-archive
 ```
 
-This is a non-destructive overlay, not a pruning mirror. Matching files are
-updated, but destination-only files remain, especially the archive's binary
-`wp-content/uploads/`. It does not create a nested `docs/` directory, delete
-archive-only pages, or touch other archive versions. The command rejects
-symlink conflicts and verifies every copied file's SHA-256 against an unchanged
-source snapshot. It makes no remote requests and does not commit, push or deploy.
-Review and publish the changes from the archive repository.
+This is a **mirror**: destination-only files, including binaries, are deleted.
+The dry run lists files that would be added, changed, or deleted, plus
+destination-only directories that may be removed if empty, without writing.
+The command stops if an existing file to update or delete has uncommitted
+changes or is not tracked by Git. It excludes local `.DS_Store` metadata,
+rejects symlinks, and verifies source and destination SHA-256 hashes after
+syncing. It does not touch Gov39, make remote requests, commit, push or deploy.
+Review changes in both archive repositories before publishing.
 
-## Publish with GitHub Pages
-
-The archive is currently deployed at
-[https://office-of-digital-services.github.io/gov40-site-html-flat/](https://office-of-digital-services.github.io/gov40-site-html-flat/).
-
-In the repository's **Settings → Pages**, set **Build and deployment → Source**
-to **GitHub Actions**. The Pages workflow publishes `docs/` on
-pushes to `main` and can also be started manually from the **Actions** tab.
-It publishes only the generated site, not the original captures.
-
-The deployed archive is a public static site. Listed pages not yet captured
-will be unavailable, and forms and other dynamic features may require services
-that GitHub Pages does not provide. Some retained functionality and assets
-still depend on external sites.
+Existing manifest and checkpoint `docs/...` paths are historical output
+identifiers, not paths to a folder in this repository. They now resolve against
+the primary Gov40 site; historical reports and original captures stay intact.
 
 ## Flattening rules
 

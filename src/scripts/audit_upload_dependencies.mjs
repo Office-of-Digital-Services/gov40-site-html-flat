@@ -278,7 +278,7 @@ export async function main(args) {
   const urls = [...previous.externalStylesheets,
     ...previous.matched.filter(item => /\.css$/i.test(item.path)).flatMap(item => item.urls)];
   const stylesheets = await inspectStylesheets(urls, cache, uploads);
-  const runs = await auditPages({ site: path.join(root, "docs"),
+  const runs = await auditPages({ site: path.resolve(root, "../archive-gov40/_site"),
     uploads, cache, scenario });
   const report = {
     generatedAt: new Date().toISOString(), uploadsRoot: uploads, scenario,

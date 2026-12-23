@@ -2,9 +2,9 @@
 
 ## Project
 
-This repository is building a flat HTML archive of Gov.ca.gov. Keep the
-generated flat HTML in `docs/` in the repository. The archive is
-incomplete. Read `README.md` for the repository
+This repository is building a flat HTML archive of Gov.ca.gov. Generate Gov40
+output in the sibling `archive-gov40/_site/` tree and sync it to the Legacy
+Archive as described in `README.md`. The archive is incomplete. Read `README.md` for the repository
 layout, link-rewriting rules, validation commands, and local preview.
 
 Use the browser to inspect rendered source pages and verify interactions where

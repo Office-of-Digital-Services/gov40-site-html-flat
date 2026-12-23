@@ -11,7 +11,7 @@
         "http.server",
         "8000",
         "--directory",
-        "${workspaceFolder}/docs"
+        "${workspaceFolder}/../archive-gov40/_site"
       ],
       "isBackground": true,
       "problemMatcher": {

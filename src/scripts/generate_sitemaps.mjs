@@ -136,7 +136,7 @@ async function writeGenerated(site, file, content) {
 
 export async function generateSitemaps({
   manifestFile = path.join(root, "gov-ca-gov-data/gov-ca-gov-manifest.json"),
-  site = path.join(root, "docs"),
+  site = path.resolve(root, "../archive-gov40/_site"),
 } = {}) {
   const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
   const result = await collectSitemapUrls(manifest, site);
