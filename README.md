@@ -327,8 +327,8 @@ asset inventories, and redirect handling.
 
 ## Archive status
 
-The current allowlist contains 6100 URLs. The manifest records 6042 generated
-pages, 6062 captures, and 49 recorded page-processing errors. Ten contest-gallery
+The current allowlist contains 6117 URLs. The manifest records 6059 generated
+pages, 6079 captures, and 49 recorded page-processing errors. Ten contest-gallery
 pages have captures but no output: their rendered DOM loses interactive plugin
 initialization data, so replaying those captures fails. `/feed/` remains
 uncaptured because it serves RSS rather than HTML and needs a separate archival

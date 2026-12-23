@@ -365,3 +365,21 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
     "https://www.gov.ca.gov/unlisted-other",
   ]);
 });
+
+test("rewrites explicitly mapped page redirects only to allowlisted pages", async t => {
+  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const redirects = [{ sourceUrl: "https://www.gov.ca.gov/old/", targetUrl: "https://www.gov.ca.gov/new/" }];
+  const html = `<a class="skip-link" href="#main-content">Skip</a><header>
+    <button class="nav-toggle"></button><div class="navigation"></div>
+    <form><button id="close_search"></button><input id="search-box"></form>
+    </header><a href="/old/">Moved</a><a href="/old/#section">Section</a>`;
+  const result = await flattenCapture(page, html, "https://www.gov.ca.gov/article/", ["/new/"], redirects);
+  const hrefs = await page.evaluate(value => [...new DOMParser().parseFromString(value, "text/html").querySelectorAll('a[href^="../"], a[href^="https://www.gov.ca.gov/old/"]')]
+    .map(anchor => anchor.getAttribute("href")), result.html);
+  assert.deepEqual(hrefs, ["../new/", "https://www.gov.ca.gov/old/#section"]);
+  assert.deepEqual(result.linkedPaths, ["/new/"]);
+  await assert.rejects(flattenCapture(page, html, "https://www.gov.ca.gov/article/", [], redirects),
+    /Redirect target is not an allowlisted page/);
+});

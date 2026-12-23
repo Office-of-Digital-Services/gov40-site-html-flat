@@ -2,6 +2,22 @@
   "version": 1,
   "linkRedirects": [
     {
+      "sourceUrl": "https://www.gov.ca.gov/ca-for-all-kids/",
+      "targetUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-kids/"
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/cakidsread/",
+      "targetUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-kids/cakidsread/"
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/equal-pay/",
+      "targetUrl": "https://www.gov.ca.gov/about/first-partner/ca-for-all-women/equal-pay/"
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/first-partner/",
+      "targetUrl": "https://www.gov.ca.gov/about/first-partner/"
+    },
+    {
       "sourceUrl": "https://www.gov.ca.gov/safety-and-accountability-for-californias-energy-future-status-update/",
       "targetUrl": "https://www.gov.ca.gov/wp-content/uploads/2019/06/Strike-Force-Progress-Report-6-21-19.pdf"
     }
