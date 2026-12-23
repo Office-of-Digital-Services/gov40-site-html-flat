@@ -2,6 +2,10 @@
   "name": "gov40-site-html-flat",
   "private": true,
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Office-of-Digital-Services/gov40-site-html-flat.git"
+  },
   "scripts": {
     "flatten": "node src/scripts/flatten_gov_site.mjs",
     "vendor-css": "node src/scripts/vendor_gov_css.mjs",
