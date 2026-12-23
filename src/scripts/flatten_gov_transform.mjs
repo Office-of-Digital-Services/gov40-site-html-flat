@@ -228,7 +228,16 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
       if (!isHttp(url) || !isGov(url)) continue;
       const redirectTarget = redirectBySource.get(url.href);
       if (redirectTarget) {
-        anchor.setAttribute("href", assetUrl(redirectTarget));
+        const target = new URL(redirectTarget);
+        if (assetPath(target.pathname)) {
+          anchor.setAttribute("href", assetUrl(redirectTarget));
+        } else {
+          if (!allowed.has(target.pathname) || target.search || target.hash) {
+            throw new Error(`Redirect target is not an allowlisted page: ${redirectTarget}`);
+          }
+          linkedPaths.add(target.pathname);
+          anchor.setAttribute("href", relativePage(target.pathname));
+        }
         continue;
       }
       const lastSegment = url.pathname.slice(url.pathname.lastIndexOf("/") + 1);

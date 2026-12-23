@@ -149,18 +149,12 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-5",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "title": "About Gavin Newsom | Governor of California",
       "observedResourceOrigins": [
         "https://77584.global.siteimproveanalytics.io",
@@ -178,7 +172,7 @@
         "https://www.gov.ca.gov",
         "https://www.gstatic.com"
       ],
-      "outputSha256": "755abc6825e7e0167fca9834e95e65f146dc6cfcb0c053bfd897c1f49fb475ac",
+      "outputSha256": "c2c2dc38267329d896685bd3a5b7d0fb7ab646ee9a667a48233db775007a145e",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
         "//www.googletagmanager.com",
@@ -196,12 +190,10 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/first-partner/"
-      ],
+      "unlistedLinksForReview": [],
       "pageType": "page",
-      "webpVerification": "Offline 2026 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/about/cabinet/",
@@ -2524,24 +2516,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-5",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "upload-webp-display-audit-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/sample-page/",
       "captureDate": "2026-12-10T22:35:30.677Z",
       "captureSha256": "323c96f4566009fd4b7ced8bd315448711f3cf536c37d1ffa0d27032b02dbd65",
       "title": "Office of California Governor Gavin Newsom",
-      "outputSha256": "20a06fdf4759bd74ecbb597ff33bcd8d40c48d383d84e54e02375140ee130644",
+      "outputSha256": "46710a8ca6789c1eab8837d575f3108b468f01914ed7174e3a8a8ae603d12363",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -2560,11 +2545,10 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/appointments/",
-        "https://www.gov.ca.gov/first-partner/"
+        "https://www.gov.ca.gov/appointments/"
       ],
-      "webpVerification": "Offline 2026 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/serp/",
@@ -81217,24 +81201,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "upload-webp-display-audit-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2021/03/24/adobe-mattel-twitter-among-new-companies-to-sign-california-equal-pay-pledge-on-equal-pay-day/",
       "captureDate": "2026-12-11T02:16:11.975Z",
       "captureSha256": "b02a86efeacd7f6d39132a33f4d26716fbac27990dfc4ddca13e9608af6f6913",
       "title": "Adobe, Mattel, Twitter Among New Companies to Sign California Equal Pay Pledge on Equal Pay Day | Governor of California",
-      "outputSha256": "c27e7f55f59626b21ccd09db94f482ecfe4f3dd6c18e58a890099173f80bdb13",
+      "outputSha256": "d0c638cc0177f07659e05ef0eeb7045ba7239e65abaeebf2d327e7eaf49d0b39",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -81252,11 +81229,9 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/equal-pay/"
-      ],
-      "webpVerification": "Offline 2024 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "unlistedLinksForReview": [],
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2021/03/24/governor-newsom-announces-appointments-3-24-21/",
@@ -86468,23 +86443,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2021/05/26/first-partner-jennifer-siebel-newsom-launches-summer-book-club-with-california-state-library-and-first-5/",
       "captureDate": "2026-12-11T02:22:09.018Z",
       "captureSha256": "7d83caa19ad65f0420ec5a4657c6891d0423d971cbf24fdb85f391c9db918141",
       "title": "First Partner Jennifer Siebel Newsom Launches Summer Book Club with California State Library and First 5 | Governor of California",
-      "outputSha256": "bb3629aff0db4c2712dad888ec213df4efc1275043db8fe9286e08bf3a2686a6",
+      "outputSha256": "dcea975c9cb70df9d8914eb39d1476fb9e15825de6a3c3f9731f0edafa02e19e",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -86502,11 +86471,9 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/cakidsread/"
-      ],
-      "webpVerification": "Offline 2024 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "unlistedLinksForReview": [],
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2021/05/26/governor-newsom-announces-appointments-5-26-21/",
@@ -88476,23 +88443,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2021/06/16/california-roars-back-governor-newsom-launches-new-advisory-council-on-physical-fitness-and-mental-well-being-with-co-chairs-first-partner-jennifer-siebel-newsom-and-10-time-pro-bowler-ronnie-lott/",
       "captureDate": "2026-12-11T02:24:15.558Z",
       "captureSha256": "1a267754609798f6bd505a270a0182253a010fd94d7918217dc395c74a22cd95",
       "title": "California Roars Back: Governor Newsom Launches New Advisory Council on Physical Fitness and Mental Well-Being with Co-Chairs First Partner Jennifer Siebel Newsom and 10-Time Pro Bowler Ronnie Lott | Governor of California",
-      "outputSha256": "cfbfb7f2d8f321d9a8c6d028cb0ae3fbc02e68454c0d18c040bc85a263182bc9",
+      "outputSha256": "c52b79d5b22b062bd591f4d46f9738d51387e18ee55956ac478b3f6cd64bcf75",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -88510,11 +88471,9 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/ca-for-all-kids/"
-      ],
-      "webpVerification": "Offline 2024 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "unlistedLinksForReview": [],
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2021/06/16/governor-newsom-announces-appointments-6-16-21/",
@@ -91963,23 +91922,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2021/07/22/outdoor-access-for-all-california-establishes-new-pilot-programs-to-expand-youth-access-to-state-parks/",
       "captureDate": "2026-12-11T02:27:56.382Z",
       "captureSha256": "ffeafcd862d9fb18b64548b9189671cebe547096099d9a85ddebff66f3956820",
       "title": "Outdoor Access for All: California Establishes New Pilot Programs to Expand Youth Access to State Parks | Governor of California",
-      "outputSha256": "517f13a6f76a6da00b956eafca47c91a5487e63cdd1ff0decacfcae22cec98e8",
+      "outputSha256": "318cee6807ff0533e7e82c09d265f7ebaca3bd9068bdc9584484c751bac17f6e",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -91997,11 +91950,9 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/ca-for-all-kids/"
-      ],
-      "webpVerification": "Offline 2024 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "unlistedLinksForReview": [],
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2021/07/23/governor-newsom-proclaims-state-of-emergency-in-plumas-butte-lassen-and-alpine-counties-due-to-fires/",
@@ -98138,23 +98089,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2021/09/30/fourth-graders-and-their-families-invited-to-explore-19-state-parks-for-free/",
       "captureDate": "2026-12-11T02:34:24.985Z",
       "captureSha256": "756b6aa5dc839e8a6b10da26bcc3e7003fa09e0003863f9068619126d8c9c8ff",
       "title": "Fourth Graders and Their Families Invited to Explore 19 State Parks for Free | Governor of California",
-      "outputSha256": "6e81b8e98d434a07d00325193e9d3223b33ec177c03dfbebfa454bf6a08d56a8",
+      "outputSha256": "a4f80f70a2977be313e7b5374613443a4660670b875d879bcd8247cae12bd8b6",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -98172,11 +98117,9 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/ca-for-all-kids/"
-      ],
-      "webpVerification": "Offline 2024 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "unlistedLinksForReview": [],
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2021/09/30/governor-newsom-signs-legislation-9-30-21/",
@@ -107827,23 +107770,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2022/01/27/california-signs-equal-pay-pledge-highlights-investments-and-actions-to-advance-pay-and-gender-equity/",
       "captureDate": "2026-12-11T02:44:53.142Z",
       "captureSha256": "e8db8ad47e72c7f3e78b1fdd9f877296aa1db9cae023d42f85207ec67d1bd754",
       "title": "California Signs Equal Pay Pledge, Highlights Investments and Actions to Advance Pay and Gender Equity | Governor of California",
-      "outputSha256": "30f3ac1d759d91b56eca669eb3d4f4ae4002e9bfaa4daa8f4374716ce11c9d1a",
+      "outputSha256": "f61e7333e6478e56dcbb64a310dbba9542d8162b4e0dd5c925362bba1d45ba7d",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -107861,11 +107798,9 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/equal-pay/"
-      ],
-      "webpVerification": "Offline 2024 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "unlistedLinksForReview": [],
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2022/01/27/governor-newsom-announces-appointments-1-27-22/",
@@ -138888,23 +138823,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2023/02/08/gofundme-and-classy-become-latest-companies-to-sign-equal-pay-pledge-championed-by-california-first-partner-jennifer-siebel-newsom/",
       "captureDate": "2026-12-11T03:17:54.991Z",
       "captureSha256": "1ebd18b20eb86a0ad6c61b269f1f60154ead3ed1116d6ae502a03d95fb5ac2b8",
       "title": "GoFundMe and Classy Become Latest Companies to Sign Equal Pay Pledge Championed by California First Partner Jennifer Siebel Newsom | Governor of California",
-      "outputSha256": "f1e52c3b9c67200361ab4a2a7b7a429a9c7329a040ab0f9293a178a94ff13783",
+      "outputSha256": "0e65188faa42a19cb545e035fdcf929a9ab036650e6f07d3b8364503a233dc72",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -138923,11 +138852,10 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/ca-for-all-women/",
-        "https://www.gov.ca.gov/equal-pay/"
+        "https://www.gov.ca.gov/ca-for-all-women/"
       ],
-      "webpVerification": "Offline 2024 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2023/02/09/california-takes-down-coordinated-multi-state-retail-theft-crime-ring/",
@@ -148781,23 +148709,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2023/06/07/as-other-states-ban-books-first-partner-siebel-newsoms-summer-book-club-encourages-california-youth-to-read-a-variety-of-diverse-stories/",
       "captureDate": "2026-12-11T03:28:26.537Z",
       "captureSha256": "a2192d944cf50cd5dd6b8dfb671217ae760aa949556bbbafb2c9c1ca5ccf01c1",
       "title": "As Other States Ban Books, First Partner Siebel Newsom’s Summer Book Club Encourages California Youth to Read a Variety of Diverse Stories | Governor of California",
-      "outputSha256": "050f4da1b86fd02248577a5ade75c245c61ae1630d5c6d44f40f4ec78c3be72d",
+      "outputSha256": "3808b9effc84ca14b7de97bdfe0d61cb37c62ab57fde5f3354c8a2bb12ddd89d",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -148816,12 +148738,10 @@
         "script:inline-tracking"
       ],
       "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/ca-for-all-kids/",
-        "https://www.gov.ca.gov/cakidsread",
-        "https://www.gov.ca.gov/cakidsread/"
+        "https://www.gov.ca.gov/cakidsread"
       ],
-      "webpVerification": "Offline 2024 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2023/06/07/governor-newsom-issues-statement-on-violence-at-glendale-school-board-meeting/",
@@ -177175,24 +177095,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "upload-webp-display-audit-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2024/05/07/first-partner-youth-mental-health-roundtable/",
       "captureDate": "2026-12-11T03:59:04.573Z",
       "captureSha256": "364636cb26b201e8783321430292cbf24a5d0930cec7f71dcc402b58cfc4f0d2",
       "title": "Marking Mental Health Awareness Month, First Partner Siebel Newsom Highlighted California’s Youth Mental Health Resources at a Los Angeles High School | Governor of California",
-      "outputSha256": "0fa5aba66a81768da7d77ddb79b572ce0a1bece1bef43dbf1a216afd51563aea",
+      "outputSha256": "ce403a2a085a073e8bbe4d01178d2008fab1657202f3cc949a4808304da7095b",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -177210,11 +177123,9 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/ca-for-all-kids/"
-      ],
-      "webpVerification": "Offline 2024 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "unlistedLinksForReview": [],
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2024/05/07/governor-newsom-sponsors-legislation-to-expand-local-governments-responsibility-to-plan-for-the-housing-needs-of-people-experiencing-and-at-risk-of-homelessness/",
@@ -180068,23 +179979,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2024/06/10/first-partner-siebel-newsom-kicks-off-summer-with-annual-summer-book-club/",
       "captureDate": "2026-12-11T04:02:16.255Z",
       "captureSha256": "a3feb6a1244ba73d8fd8aa71f491556ff695d0944eab3d78187ae5652c9e7bfa",
       "title": "First Partner Siebel Newsom kicks off summer with Annual Summer Book Club | Governor of California",
-      "outputSha256": "13cb97b3c74b55cacd0532343e94f39c2c95d11b25a3a30c2f88ee3a1a03d431",
+      "outputSha256": "4e1b1ae5d4f65314f290322afe779cf7145ee7e9caee09a5b602cefe6de10679",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -180102,12 +180007,9 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/ca-for-all-kids/",
-        "https://www.gov.ca.gov/cakidsread/"
-      ],
-      "webpVerification": "Offline 2024 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "unlistedLinksForReview": [],
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2024/06/10/la-primera-pareja-siebel-newsom-lanza-el-club-de-lectura-para-el-verano/",
@@ -180118,23 +180020,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "vendor-gov-assets-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/2024/06/10/la-primera-pareja-siebel-newsom-lanza-el-club-de-lectura-para-el-verano/",
       "captureDate": "2026-12-11T04:02:19.390Z",
       "captureSha256": "3e518c56eaf398d5d7c1b22d5280021743cf985b3379d21dd21720dcf4c0fd71",
       "title": "La Primera Pareja Siebel Newsom lanza el club de lectura para el verano | Governor of California",
-      "outputSha256": "fd4c9ffeb040090a30e223b66199c3156804032434ab4ac39d02ed4542b274ca",
+      "outputSha256": "143f821e9df2bb7484d3e89b9225e97d11523b8e9c5d85aee08fb7709ea38bd9",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -180152,11 +180048,9 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/ca-for-all-kids/"
-      ],
-      "webpVerification": "Offline 2024 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "unlistedLinksForReview": [],
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/2024/06/11/crime-is-down-in-oakland-state-partnership-recovers-880-stolen-vehicles/",
@@ -284637,25 +284531,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "upload-webp-display-audit-1",
-        "vendor-gov-assets-1",
-        "remove-wpforms-analytics-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/newsroom/page/37/",
       "captureDate": "2026-12-11T06:02:46.658Z",
       "captureSha256": "3e88facb668680741a7ed4c958d2f4eb2ff11e544d5dab38a0ce4ec45b2259f7",
       "title": "News | Governor of California",
-      "outputSha256": "f3625f46401ed9e2a23e366fee12b3815221668d10a7ca0ffd70ec347655b288",
+      "outputSha256": "68b35dff82b5d2f0bc6f23f5571424dd1b429a89088659285d11a1241572f4d6",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -284675,11 +284561,9 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/newsroom/page/38/"
-      ],
-      "webpVerification": "Offline 2026 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "unlistedLinksForReview": [],
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/newsroom/page/39/",
@@ -284690,25 +284574,17 @@
       "headerVariant": null,
       "footerVariant": null,
       "transformations": [
-        "pilot-7",
-        "ca-gov-https-1",
-        "preserve-protocol-relative-href-1",
-        "upload-archive-url-1",
-        "upload-webp-1",
-        "upload-webp-display-audit-1",
-        "vendor-gov-assets-1",
-        "remove-wpforms-analytics-1",
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
         "archive-shared-images-1",
-        "archive-canonical-metadata-1",
-        "local-wp-includes-assets-1",
-        "duplicate-binary-consolidation-1"
+        "upload-webp-1"
       ],
-      "verification": "automatic checks passed; visual and page-specific review pending; ca.gov HTTPS normalization: visual review pending; protocol-relative header restoration: visual review pending; upload archive URL replacement: not verified",
+      "verification": "automatic checks passed; visual and page-specific review pending",
       "finalUrl": "https://www.gov.ca.gov/newsroom/page/39/",
       "captureDate": "2026-12-11T06:02:51.024Z",
       "captureSha256": "3397f54b0f509ec29ee3cb1a8163102cca04c7ec219c1dd90a4adee160eba021",
       "title": "News | Governor of California",
-      "outputSha256": "4d8886b119be32175d9bb5daf5a27d76e1988ec0f5243acf8f2a4ddcef98f8e6",
+      "outputSha256": "70f1f42b09467e992a4fe06ef7aaacd38ed885ba560e1ab07d9fa1d85cb23922",
       "pageType": "page",
       "removedTracking": [
         "//siteimproveanalytics.com/js/siteanalyze_77584.js",
@@ -284728,11 +284604,9 @@
         "noscript:inline-tracking",
         "script:inline-tracking"
       ],
-      "unlistedLinksForReview": [
-        "https://www.gov.ca.gov/newsroom/page/38/"
-      ],
-      "webpVerification": "Offline 2026 batch: local decode and smaller sizes checked; remote targets not verified",
-      "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+      "unlistedLinksForReview": [],
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending"
     },
     {
       "sourceUrl": "https://www.gov.ca.gov/newsroom/page/4/",
@@ -288859,9 +288733,53 @@
       ],
       "unlistedLinksForReview": [],
       "duplicateVerification": "Local SHA-256-identical assets checked; visual and page-specific review pending"
+    },
+    {
+      "sourceUrl": "https://www.gov.ca.gov/newsroom/page/38/",
+      "capturePath": "gov-ca-gov-captures/newsroom/page/38/index.html",
+      "outputPath": "docs/newsroom/page/38/index.html",
+      "captureStatus": "captured",
+      "outputStatus": "generated",
+      "headerVariant": null,
+      "footerVariant": null,
+      "transformations": [
+        "pilot-19",
+        "duplicate-binary-consolidation-1",
+        "archive-shared-images-1",
+        "upload-webp-1",
+        "vendor-gov-assets-1"
+      ],
+      "verification": "automatic checks passed; visual and page-specific review pending",
+      "finalUrl": "https://www.gov.ca.gov/newsroom/page/38/",
+      "captureDate": "2026-12-23T17:14:39.354Z",
+      "captureSha256": "d897053bfa80c8b5bd432b1d188cd1d90789ad2a39219d9555fbf2bd25760799",
+      "title": "News | Governor of California",
+      "outputSha256": "56294e817add28937d30cb2eb1713fae1241304e4e73a22c4772fc64ec4f59a0",
+      "pageType": "page",
+      "duplicateVerification": "Recorded duplicate asset mappings reapplied; visual review pending",
+      "webpVerification": "Recorded local WebP mappings reapplied; remote targets not verified",
+      "removedTracking": [
+        "//siteimproveanalytics.com/js/siteanalyze_77584.js",
+        "//www.googletagmanager.com",
+        "google-translate:gaTrack",
+        "https://www.googletagmanager.com/gtag/js?id=G-2G5GML7PQ6&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=G-Y7T2KCM7P1&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-2&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-28&ver=1.13.5",
+        "https://www.googletagmanager.com/gtag/js?id=UA-3419582-47&ver=1.13.5",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TP25MN7&ver=1.13.5",
+        "https://www.googletagmanager.com/ns.html?id=GTM-TP25MN7",
+        "https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/js/frontend/analytics.min.js?ver=2.0.5.3",
+        "https://www.gov.ca.gov/wp-content/plugins/wpforms/assets/pro/js/frontend/analytics-pro.min.js?ver=2.0.5.3",
+        "https://www.gov.ca.gov/wp-content/uploads/caweb-ext/js/siteimprove.js?ver=1.13.5",
+        "noscript:inline-tracking",
+        "script:inline-tracking"
+      ],
+      "unlistedLinksForReview": []
     }
   ],
-  "batchStatus": "6058 of 6107 recorded pages generated; review pending",
+  "batchStatus": "6059 of 6108 recorded pages generated; review pending",
   "sharedScripts": [
     {
       "capturePath": "gov-ca-gov-captures/assets/caweb-core.min.js",

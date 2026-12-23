@@ -49,10 +49,13 @@ target. Add confirmed new pages to the sorted, deduplicated page list; retain
 the redirect records for future checks. Redirect records alone do not add
 unlisted sources to the allowlist.
 
-For a confirmed redirect from a page link to an asset that should be rewritten
-during regeneration, add an exact `sourceUrl`/`targetUrl` entry to
+For a confirmed redirect from a page link to an asset or an already archived,
+allowlisted page that should be rewritten during regeneration, add an exact
+`sourceUrl`/`targetUrl` entry to
 `gov-ca-gov-data/gov-ca-gov-redirects.json`. The runner applies only these
-explicit mappings; HTTP validation results alone do not rewrite links.
+explicit mappings; HTTP validation results alone do not rewrite links. Page
+targets must be allowlisted and have no query or fragment. The source must
+match exactly, including any query or fragment.
 
 Record Gov.ca.gov asset source URLs that have not been archived in
 `gov-ca-gov-external-assets.txt` for eventual copying. Resolve relative asset references against their source

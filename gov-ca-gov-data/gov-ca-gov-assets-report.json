@@ -1376,6 +1376,38 @@
       "failedAssets": 0,
       "externalGovDependenciesRecorded": 0,
       "completedAt": "2026-12-18T21:50:44.403Z"
+    },
+    {
+      "pagesScanned": 6058,
+      "directAssetsFound": 93,
+      "directAssetsAttempted": 0,
+      "offset": 0,
+      "directAssetsCaptured": 0,
+      "directAssetsUnavailable": 0,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 0,
+      "pagesRelinked": 0,
+      "remainingDirectAssets": 0,
+      "unresolvedAssets": 93,
+      "failedAssets": 0,
+      "externalGovDependenciesRecorded": 0,
+      "completedAt": "2026-12-23T17:08:52.664Z"
+    },
+    {
+      "pagesScanned": 6059,
+      "directAssetsFound": 94,
+      "directAssetsAttempted": 1,
+      "offset": 0,
+      "directAssetsCaptured": 1,
+      "directAssetsUnavailable": 0,
+      "cssDependenciesCaptured": 0,
+      "totalFilesCaptured": 1,
+      "pagesRelinked": 1,
+      "remainingDirectAssets": 0,
+      "unresolvedAssets": 93,
+      "failedAssets": 0,
+      "externalGovDependenciesRecorded": 0,
+      "completedAt": "2026-12-23T17:21:31.398Z"
     }
   ],
   "failures": [
