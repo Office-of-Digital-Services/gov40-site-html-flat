@@ -87,10 +87,7 @@ test("refuses a reference file edited after planning", async t => {
 test("updates Gov40 generated copies and their provenance", async t => {
   const { work, scopes } = await fixture(t);
   for (const scope of scopes) scope.archive = "gov40";
-  const docs = path.join(work, "docs");
-  await mkdir(docs);
   const html = await readFile(path.join(scopes[0].directory, "index.html"));
-  await writeFile(path.join(docs, "index.html"), html);
   const sha256 = createHash("sha256").update(html).digest("hex");
   const metadata = path.join(work, "gov-ca-gov-data");
   for (const [file, value] of Object.entries({
@@ -103,12 +100,11 @@ test("updates Gov40 generated copies and their provenance", async t => {
   execFileSync("git", ["-C", work, "add", "."]);
   execFileSync("git", ["-C", work, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
     "commit", "-q", "-m", "Fixture\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"]);
-  scopes.push({ name: "docs", directory: docs, repository: work, archive: "gov40" });
   const groups = (await findDuplicateBinaries(scopes[0].directory)).groups;
   const plan = await planConsolidation("gov40", scopes, groups);
   const result = await applyConsolidation(work, "gov40", scopes, plan);
-  assert.equal(result.rewrittenFiles, 3);
-  const output = await readFile(path.join(docs, "index.html"));
+  assert.equal(result.rewrittenFiles, 2);
+  const output = await readFile(path.join(scopes[0].directory, "index.html"));
   const outputHash = createHash("sha256").update(output).digest("hex");
   const manifest = JSON.parse(await readFile(path.join(metadata, "gov-ca-gov-manifest.json"), "utf8"));
   const webp = JSON.parse(await readFile(path.join(metadata, "gov-ca-gov-webp.json"), "utf8"));

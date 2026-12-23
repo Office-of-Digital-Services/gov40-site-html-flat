@@ -6,7 +6,7 @@
       "type": "msedge",
       "request": "launch",
       "url": "http://localhost:8000",
-      "webRoot": "${workspaceFolder}/docs",
+      "webRoot": "${workspaceFolder}/../archive-gov40/_site",
       "preLaunchTask": "Serve Gov.ca.gov flat site"
     }
   ]

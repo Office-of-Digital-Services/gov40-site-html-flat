@@ -14,7 +14,7 @@
     "duplicates": "node src/scripts/find_duplicate_binaries.mjs",
     "consolidate-duplicates": "node src/scripts/consolidate_duplicate_binaries.mjs",
     "sitemap": "node src/scripts/generate_sitemaps.mjs",
-    "sync-archive": "node src/scripts/sync_docs_to_archive.mjs",
+    "sync-archive": "node src/scripts/sync_gov40_to_legacy.mjs",
     "test": "node --test src/scripts/*.test.mjs"
   },
   "devDependencies": {

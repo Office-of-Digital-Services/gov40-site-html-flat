@@ -2,8 +2,8 @@
 
 ## Verify archived upload files
 
-The sibling repository `../archive-gov-ca-gov-site/` is the expected binary
-source. Uploads are read from its `archive/gov40/wp-content/uploads/` directory;
+The sibling repository `../archive-gov40/` is the expected binary
+source. Uploads are read from its `_site/wp-content/uploads/` directory;
 keep that checkout next to this repository. Run the following after generating
 or updating pages:
 
@@ -45,7 +45,7 @@ disabled and force enabled. EXIF orientation is applied; dimensions,
 transparency, frame counts and decoding are checked locally. Fully opaque
 alpha channels may be omitted by the WebP encoder. Outputs use
 collision-safe names such as `photo.jpg.webp` in
-`archive/gov40/wp-content/uploads/`. Original captures are untouched.
+`../archive-gov40/_site/wp-content/uploads/`. Original captures are untouched.
 `gov-ca-gov-data/gov-ca-gov-webp.json` records image hashes, sizes and mapping
 provenance.
 Regeneration reapplies display-only mappings to display references; it refuses
@@ -117,14 +117,10 @@ different bytes. PDF, SVG, GIF, existing WebP and other upload types are not
 deleted.
 Never convert animated GIFs into WebP.
 
-The runner updates display references in generated HTML and local CSS only.
-For each changed file in `docs/`, it also updates the matching HTML or CSS
-file in `archive/gov40/` in the archive repository. The archive copy must
-already exist and match the original `docs/` file; a missing or different
-copy stops the batch for review before either copy is rewritten. Any WebPs
-already created are retained in the checkpoint for resumption. Interrupted
-updates can be resumed even if only one copy was written. An unfinished batch
-created before these archive-copy safeguards must be reviewed before resuming.
+The runner updates display references in generated HTML and local CSS in the
+primary Gov40 archive. Sync the reviewed result to the Legacy Archive using
+`npm run sync-archive`. Any WebPs already created are retained in the checkpoint
+for resumption. Review unfinished batches created before this output move.
 Icon links, social metadata, downloadable links, scripts, and other non-display
 references are not rewritten. If an image is used both on-page and elsewhere,
 the displayed reference can use WebP while the original is retained for the
@@ -154,8 +150,8 @@ to the current Copilot session and stop if the session shuts down.
 
 The Gov39 runner uses the same encoder, 1 GB batch limit, resumable checkpoints,
 Git-backup checks, display-only rewriting and conservative deletion safeguards.
-It operates directly on the sibling archive repository's `archive/gov39/`
-tree; it does not change `docs/` or the Gov40 reports. For example:
+It operates directly on the sibling `archive-gov39/_site/`
+tree; it does not change Gov40 output or reports. For example:
 
 ```sh
 npm run webp-gov39 -- --year 2017

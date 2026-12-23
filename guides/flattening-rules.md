@@ -32,7 +32,7 @@ later.
   Gov.ca.gov canonicalization above. Preserve protocol-relative `href` values;
   other protocol-relative references are converted.
 - For a listed page, use a relative route to the matching page under
-  `docs/`. Map `/` to `index.html` and `/section/page/` to
+  the primary Gov40 `_site/` tree. Map `/` to `index.html` and `/section/page/` to
   `section/page/index.html`; omit `index.html` from links. Preserve the
   original query string and fragment in the rewritten link.
 - If a Gov.ca.gov page link is not in the list, keep it as an absolute URL on

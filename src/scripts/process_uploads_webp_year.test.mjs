@@ -284,7 +284,7 @@ test("refuses to relocate an unfinished checkpoint when a scanned archive file c
   const file = metadataFile(dir, "gov-ca-gov-webp-2019.json");
   await writeFile(file, JSON.stringify(report));
   await assert.rejects(runYearBatch("2019", {
-    root: dir, uploads, maxBatchBytes: 100, backups: new Map(), rebindUploads: true,
+    root: dir, site: path.join(dir, "docs"), uploads, maxBatchBytes: 100, backups: new Map(), rebindUploads: true,
   }), /Relocated reference file changed/);
   assert.deepEqual(JSON.parse(await readFile(file, "utf8")), report);
 });
@@ -348,7 +348,7 @@ test(`caps new WebPs and requires an explicit next batch: ${scenario}`, async t 
   await writeFile(path.join(dir, "gov-ca-gov-external-assets.txt"), inventory);
   await writeFile(metadataFile(dir, "gov-ca-gov-upload-verification.json"), "{}");
   const maxBatchBytes = webp.length + (scenario === "would-exceed" ? 1 : scenario === "single-over-remaining" ? -1 : 0);
-  const options = { root: dir, uploads, backups, maxBatchBytes };
+  const options = { root: dir, site: path.join(dir, "docs"), uploads, backups, maxBatchBytes };
   if (["resume-reservation", "resume-relocated"].includes(scenario)) {
     await writeFile(path.join(uploads, "2019/b.png.webp"), webp);
     const details = {
@@ -506,7 +506,7 @@ test("converts slider folders together, rewrites image wrappers, and keeps origi
   await writeFile(path.join(dir, "gov-ca-gov-external-assets.txt"), "");
   await writeFile(metadataFile(dir, "gov-ca-gov-upload-verification.json"), "{}");
 
-  await runYearBatch("slider-assets", { root: dir, uploads, backups });
+  await runYearBatch("slider-assets", { root: dir, site: path.join(dir, "docs"), uploads, backups });
   const report = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp-slider-assets.json")));
   const updated = await readFile(path.join(dir, "docs/index.html"), "utf8");
   const mapping = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-webp.json")));
@@ -521,4 +521,37 @@ test("converts slider folders together, rewrites image wrappers, and keeps origi
   assert.deepEqual(mapping.batchReports, ["gov-ca-gov-data/gov-ca-gov-webp-slider-assets.json"]);
   await assert.rejects(readFile(path.join(uploads, "slider/cache/photo.jpg")), { code: "ENOENT" });
   assert.deepEqual(await readFile(path.join(uploads, "slider4/banner.png")), png);
+});
+
+test("updates the primary Gov40 archive directly without a separate docs copy", async t => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "webp-primary-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const site = path.join(dir, "archive"), uploads = path.join(site, "wp-content/uploads");
+  await mkdir(path.join(uploads, "2019/01"), { recursive: true });
+  await mkdir(path.join(dir, "gov-ca-gov-data"));
+  const png = await sharp({ create: { width: 120, height: 100, channels: 3, background: "red" } }).png().toBuffer();
+  await writeFile(path.join(uploads, "2019/01/photo.png"), png);
+  await writeFile(path.join(uploads, "2019/01/other.png"), png);
+  const html = '<img src="/wp-content/uploads/2019/01/photo.png"><img src="/wp-content/uploads/2019/01/other.png">';
+  await writeFile(path.join(site, "index.html"), html);
+  const archiveOnly = '<img src="/wp-content/uploads/2019/01/other.png">';
+  await writeFile(path.join(site, "unrecorded.html"), archiveOnly);
+  await writeFile(metadataFile(dir, "gov-ca-gov-manifest.json"), JSON.stringify({ pages: [{
+    sourceUrl: "https://www.gov.ca.gov/", outputPath: "docs/index.html",
+    outputSha256: createHash("sha256").update(html).digest("hex"), transformations: [],
+  }] }));
+  await writeFile(metadataFile(dir, "gov-ca-gov-css-assets.json"), JSON.stringify({ stylesheets: [] }));
+  await writeFile(metadataFile(dir, "gov-ca-gov-webp.json"), JSON.stringify({ version: 1, pages: [] }));
+  await writeFile(metadataFile(dir, "gov-ca-gov-upload-verification.json"), "{}");
+  await writeFile(path.join(dir, "gov-ca-gov-external-assets.txt"), "");
+  const blob = createHash("sha1").update(`blob ${png.length}\0`).update(png).digest("hex");
+  await runYearBatch("2019", { root: dir, uploads,
+    backups: new Map([["2019/01/photo.png", blob], ["2019/01/other.png", blob]]) });
+  const updated = await readFile(path.join(site, "index.html"), "utf8");
+  assert.match(updated, /photo\.png\.webp/);
+  await assert.rejects(readFile(path.join(uploads, "2019/01/photo.png")), { code: "ENOENT" });
+  assert.deepEqual(await readFile(path.join(uploads, "2019/01/other.png")), png);
+  assert.equal(await readFile(path.join(site, "unrecorded.html"), "utf8"), archiveOnly);
+  const manifest = JSON.parse(await readFile(metadataFile(dir, "gov-ca-gov-manifest.json"), "utf8"));
+  assert.equal(manifest.pages[0].outputSha256, createHash("sha256").update(updated).digest("hex"));
 });

@@ -41,7 +41,7 @@ function validateReport(report, year, uploadsRoot, directories, allowDifferentRo
   }
 }
 
-async function verifyRelocatedBatch(report, workRoot, uploadsRoot) {
+async function verifyRelocatedBatch(report, siteRoot, uploadsRoot) {
   for (const image of report.images) {
     if (["writing", "converted", "blocked-references", "deleted", "not-smaller"].includes(image.status) &&
         !image.sourceSha256) {
@@ -65,14 +65,14 @@ async function verifyRelocatedBatch(report, workRoot, uploadsRoot) {
   }
   if (!report.scannedFiles.length) return;
   const deploymentRoot = path.resolve(uploadsRoot, "../..");
-  const current = await referenceFiles(path.join(workRoot, "docs"), uploadsRoot, deploymentRoot);
+  const current = await referenceFiles(siteRoot, uploadsRoot, deploymentRoot);
   const expected = new Set(report.scannedFiles.map(file => `${file.scope}/${file.path}`));
   if (current.length !== expected.size || current.some(file => !expected.has(`${file.scope}/${file.path}`))) {
     throw new Error("Relocated reference files differ from the checkpoint.");
   }
   const changed = new Map(report.files.map(file => [`${file.scope}/${file.path}`, file]));
   for (const file of report.scannedFiles) {
-    const root = file.scope === "docs" ? path.join(workRoot, "docs") :
+    const root = file.scope === "docs" ? siteRoot :
       file.scope === "deployment" ? deploymentRoot : uploadsRoot;
     const target = await safeFile(root, file.path);
     if (!target) throw new Error(`Relocated reference file missing: ${file.path}`);
@@ -99,7 +99,7 @@ async function listFiles(directory, excludedDirectory = null) {
   return files.sort();
 }
 
-export async function referenceFiles(site = path.join(root, "docs"), uploads = archiveUploadsRoot, deployment = null) {
+export async function referenceFiles(site = path.resolve(root, "../archive-gov40/_site"), uploads = archiveUploadsRoot, deployment = null) {
   return [
     ...(await listFiles(site)).filter(file => textExtension.test(file))
       .map(file => ({ scope: "docs", path: path.relative(site, file).split(path.sep).join("/") })),
@@ -370,6 +370,7 @@ export async function inspectGov39(site, uploads, year, { galleryLinks = false }
 
 export async function runYearBatch(year, {
   nextBatch = false, root: workRoot = root, uploads: uploadsRoot = archiveUploadsRoot,
+  site: siteOverride,
   maxBatchBytes = batchByteLimit, backups: backupOverride, directories: directoryOverride,
   rebindUploads = false, profile = "gov40", galleryLinks = false,
 } = {}) {
@@ -380,7 +381,8 @@ export async function runYearBatch(year, {
   const siteAssets = gov39 && year === "site-assets";
   if (galleryLinks && siteAssets) throw new Error("Gallery batches require an uploads year.");
   const selectionPolicy = galleryLinks ? "display-and-gallery-images-1" : "display-images-1";
-  const siteRoot = gov39 ? (siteAssets ? uploadsRoot : path.resolve(uploadsRoot, "../..")) : path.join(workRoot, "docs");
+  const siteRoot = gov39 ? (siteAssets ? uploadsRoot : path.resolve(uploadsRoot, "../..")) :
+    (siteOverride || path.resolve(uploadsRoot, "../.."));
   const baseUrl = gov39 ? "https://www.archive.gov.ca.gov/archive/gov39/" : "https://www.gov.ca.gov/";
   const resolveUpload = gov39 ? createGov39UploadResolver(new Set(), new Set(), siteAssets) : uploadPath;
   const listReferences = async deployment => gov39 ?
@@ -494,7 +496,7 @@ export async function runYearBatch(year, {
       throw new Error("Invalid or over-limit batch byte accounting; review before resuming.");
     }
     if (report.uploadsRoot !== uploadsRoot) {
-      await verifyRelocatedBatch(report, workRoot, uploadsRoot);
+      await verifyRelocatedBatch(report, siteRoot, uploadsRoot);
       report.uploadsRootHistory = [...(report.uploadsRootHistory || []), report.uploadsRoot];
       report.uploadsRoot = uploadsRoot;
     }
@@ -603,6 +605,9 @@ export async function runYearBatch(year, {
       file.scope === "deployment" ? deploymentRoot : uploadsRoot, file.path);
     const cssTable = gov39 ? { stylesheets: [] } :
       JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-css-assets.json"), "utf8"));
+    const manifest = gov39 ? { pages: [] } :
+      JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-manifest.json"), "utf8"));
+    const records = new Map(manifest.pages.map(page => [page.outputPath, page]));
     const sourceUrl = file => file.scope === "docs" ?
       (file.path.endsWith(".css") ? cssTable.stylesheets.find(item => item.localPath === file.path)?.sourceUrl : null) ||
         new URL(file.path.replace(/(^|\/)index\.html$/, "$1"), baseUrl).href :
@@ -610,6 +615,8 @@ export async function runYearBatch(year, {
     const rewrite = (text, file) => {
       if (file.scope === "deployment") return text;
       if (!file.path.endsWith(".html") && !file.path.endsWith(".css")) return text;
+      if (!gov39 && file.scope === "docs" && file.path.endsWith(".html") &&
+          !records.has(`docs/${file.path}`)) return text;
       let output = text;
       if (file.path.endsWith(".html")) output = rewriteBatchReferences(text, images, sourceUrl(file), false, resolveUpload, { galleryLinks });
       if (file.path.endsWith(".css")) output = rewriteBatchReferences(text, images, sourceUrl(file), true, resolveUpload);
@@ -620,9 +627,6 @@ export async function runYearBatch(year, {
       if (!report.scannedFiles.length) {
         const inputs = await listReferences(deploymentRoot);
         const scannedFiles = [], files = [];
-        const manifest = gov39 ? { pages: [] } :
-          JSON.parse(await readFile(path.join(metadataDirectory, "gov-ca-gov-manifest.json"), "utf8"));
-        const records = new Map(manifest.pages.map(page => [page.outputPath, page]));
         for (const input of inputs) {
           const text = await readFile(resolveFile(input), "utf8");
           const rewritten = rewrite(text, input);
@@ -672,7 +676,7 @@ export async function runYearBatch(year, {
         }
         const rewritten = hash(text) === file.afterSha256 ? text : rewrite(text, file);
         if (hash(rewritten) !== file.afterSha256) throw new Error(`Rewrite plan changed: ${target}`);
-        if (!gov39 && file.scope === "docs") {
+        if (!gov39 && file.scope === "docs" && path.resolve(siteRoot) !== path.resolve(deploymentRoot)) {
           const archive = await safeFile(deploymentRoot, file.path);
           if (!archive) throw new Error(`Archive copy missing: ${file.path}`);
           const archiveHash = hash(await readFile(archive));

@@ -17,6 +17,7 @@ import { isLocalWpIncludesAsset, rewriteLocalWpIncludes } from "./local_wp_inclu
 import { applyDuplicateAliases, loadDuplicateAliases } from "./duplicate_binary_references.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const site = path.resolve(root, "../archive-gov40/_site");
 const execFileAsync = promisify(execFile);
 const redirectPattern = /(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com|siteimproveanalytics\.(?:com|io)|doubleclick\.net|analytics\.mailmunch\.co|facebook\.com\/tr(?:[/?]|$))/i;
 
@@ -154,7 +155,7 @@ async function run(args) {
   const listedPages = new Set((await readFile(path.join(root, "gov-ca-gov-links.txt"), "utf8"))
     .split(/\r?\n/).filter(Boolean));
   if (!listedPages.has(pageUrl)) throw new Error(`Page is not in gov-ca-gov-links.txt: ${pageUrl}`);
-  const htmlPath = path.join(root, "docs", outputPathForUrl(pageUrl));
+  const htmlPath = path.join(site, outputPathForUrl(pageUrl));
   const html = await readFile(htmlPath, "utf8");
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   let startingStylesheets;
@@ -221,7 +222,7 @@ async function run(args) {
   let totalBytes = 0;
   for (const item of downloaded.values()) {
     const originalFile = path.join(root, item.originalPath);
-    const outputFile = path.join(root, "docs", item.localPath);
+    const outputFile = path.join(site, item.localPath);
     const output = rewriteLocalWpIncludes(rewriteImages(processDisplayCss(
       rewriteCss(item.text, item.sourceUrl, item.localPath, localByUrl), item.sourceUrl,
       new Set((webpReport.images || []).map(image => image.path))).text), item.localPath);
@@ -266,7 +267,7 @@ async function run(args) {
     downloadedStylesheets: stylesheets.length,
     totalBytes,
     externalGovAssetsFoundInCss: externalAssets.size,
-    localRoot: "docs/wp-content/",
+    localRoot: "../archive-gov40/_site/wp-content/",
   }, null, 2));
 }
 

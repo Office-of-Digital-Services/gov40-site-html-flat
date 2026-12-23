@@ -15,7 +15,7 @@ import { isLocalWpIncludesAsset, rewriteLocalWpIncludes } from "./local_wp_inclu
 import { applyDuplicateAliases, loadDuplicateAliases } from "./duplicate_binary_references.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const site = path.join(root, "docs");
+const site = path.resolve(root, "../archive-gov40/_site");
 const metadata = path.join(root, "gov-ca-gov-data");
 const manifestFile = path.join(metadata, "gov-ca-gov-manifest.json");
 const assetFile = path.join(root, "gov-ca-gov-external-assets.txt");

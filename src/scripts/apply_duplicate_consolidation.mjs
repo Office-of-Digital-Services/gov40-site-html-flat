@@ -81,7 +81,7 @@ function updatedMetadata(workRoot, archive, plan, beforeMap, input) {
   table.archives[archive] = [...aliases.values()].sort((a, b) => a.from.localeCompare(b.from, "en"));
   const output = [{ path: path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-duplicate-binaries.json"),
     before: beforeMap, after: Buffer.from(JSON.stringify(table, null, 2) + "\n") }];
-  const changedDocs = plan.files.filter(file => file.scope === "docs");
+  const changedDocs = plan.files.filter(file => file.scope === "site");
   if (archive !== "gov40") return output;
   const files = new Map(changedDocs.map(file => [`docs/${file.path}`, file]));
   const manifest = JSON.parse(input.manifest.toString("utf8"));
@@ -89,7 +89,8 @@ function updatedMetadata(workRoot, archive, plan, beforeMap, input) {
   for (const [name, file] of files) {
     if (!name.endsWith(".html")) continue;
     const page = pages.get(name);
-    if (!page || page.outputSha256 !== file.beforeSha256 || !Array.isArray(page.transformations)) {
+    if (!page) continue;
+    if (page.outputSha256 !== file.beforeSha256 || !Array.isArray(page.transformations)) {
       throw new Error(`Generated page differs from its manifest: ${name}`);
     }
     page.outputSha256 = file.afterSha256;
@@ -186,7 +187,6 @@ export async function applyConsolidation(workRoot, archive, scopes, plan, { cros
     for (const scope of scopes) {
       const old = await safeFile(scope.directory, entry.from);
       const keep = await safeFile(scope.directory, entry.to);
-      if (scope.name === "docs" && !old) continue;
       if (!old || !keep || digest(await readFile(old)) !== entry.sha256 || digest(await readFile(keep)) !== entry.sha256) {
         throw new Error(`Duplicate or keeper missing or changed: ${scope.name}/${entry.from}`);
       }

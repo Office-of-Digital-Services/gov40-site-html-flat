@@ -492,8 +492,8 @@ function parseArgs(args) {
 
 export async function runGovAssetsBatch({
   workRoot = root,
-  site = path.join(workRoot, "docs"),
-  archive = path.resolve(workRoot, "../archive-gov40/_site"),
+  site = path.resolve(workRoot, "../archive-gov40/_site"),
+  archive = site,
   limit = 100,
   offset = 0,
   refreshInventory = false,
@@ -703,6 +703,7 @@ export async function runGovAssetsBatch({
 
     const manifest = await readJson(path.join(workRoot, "gov-ca-gov-data", "gov-ca-gov-manifest.json"), { pages: [] });
     if (!Array.isArray(manifest.pages)) throw new Error("Invalid Gov.ca.gov page manifest.");
+    const recordsByOutput = new Map(manifest.pages.map(record => [record.outputPath, record]));
     const plannedPaths = new Set([...downloaded.values()].map(item => item.localPath));
     const effectiveMappings = new Map();
     for (const [url, localPath] of outputPathByUrl) {
@@ -732,6 +733,10 @@ export async function runGovAssetsBatch({
       const original = await readFile(file, "utf8");
       const updated = rewriteHtmlAssets(original, relative, sourceUrlForPage(relative), mappings);
       if (updated !== original) {
+        if (path.resolve(site) === path.resolve(archive) &&
+            recordsByOutput.get(`docs/${relative}`)?.outputSha256 !== hash(Buffer.from(original))) {
+          throw new Error(`Generated page is unrecorded or changed; refusing to overwrite: ${relative}`);
+        }
         const archiveFile = path.join(archive, relative);
         let existingArchive;
         try {
@@ -818,7 +823,6 @@ export async function runGovAssetsBatch({
     await writeAtomic(path.join(workRoot, "gov-ca-gov-external-assets.txt"),
       `${[...inventory].sort().join("\n")}\n`);
 
-    const recordsByOutput = new Map(manifest.pages.map(record => [record.outputPath, record]));
     for (const update of pageUpdates) {
       const record = recordsByOutput.get(`docs/${update.relative}`);
       if (record) {
