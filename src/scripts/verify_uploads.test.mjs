@@ -11,11 +11,14 @@ import { cssReferences, extractDocumentReferences, outstandingAssetUrls, run, up
 test("maps upload URLs without losing filename encoding or allowing separators", () => {
   assert.deepEqual(uploadPath("/wp-content/uploads/a%20b.jpg?resize=1,2#x", "https://www.gov.ca.gov/"),
     { path: "a b.jpg", url: "https://www.gov.ca.gov/wp-content/uploads/a%20b.jpg?resize=1,2#x" });
+  assert.deepEqual(uploadPath("https://www.gov40.archive.gov.ca.gov/wp-content/uploads/a%20b.jpg?resize=1,2#x", "https://www.gov.ca.gov/"),
+    { path: "a b.jpg", url: "https://www.gov40.archive.gov.ca.gov/wp-content/uploads/a%20b.jpg?resize=1,2#x" });
   assert.deepEqual(uploadPath("https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a%20b.jpg?resize=1,2#x", "https://www.gov.ca.gov/"),
     { path: "a b.jpg", url: "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a%20b.jpg?resize=1,2#x" });
   assert.equal(uploadPath("https://www.archive.gov.ca.gov/wp-content/uploads/a.jpg", "https://www.gov.ca.gov/"), null);
   assert.equal(uploadPath("https://example.com/wp-content/uploads/a.jpg", "https://www.gov.ca.gov/"), null);
   assert.throws(() => uploadPath("/wp-content/uploads/a%2fb.jpg", "https://www.gov.ca.gov/"), /Unsafe/);
+  assert.throws(() => uploadPath("https://www.gov40.archive.gov.ca.gov/wp-content/uploads/a%2fb.jpg", "https://www.gov.ca.gov/"), /Unsafe/);
   assert.throws(() => uploadPath("https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a%2fb.jpg", "https://www.gov.ca.gov/"), /Unsafe/);
 });
 
@@ -32,7 +35,7 @@ test("keeps unresolved inventory candidates and excludes locally present assets 
     "https://www.gov.ca.gov/wp-content/uploads/photo.jpg?size=2",
     "https://www.gov.ca.gov/wp-content/uploads/missing.jpg",
     "https://www.gov.ca.gov/wp-content/themes/site/font.woff",
-    "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/photo.jpg.webp",
+    "https://www.gov40.archive.gov.ca.gov/wp-content/uploads/photo.jpg.webp",
     "https://www.gov.ca.gov/wp-includes/images/icon.png",
   ];
   assert.deepEqual(await outstandingAssetUrls(urls, uploads), urls.slice(1, 4));
@@ -85,7 +88,7 @@ test("verifies archive binaries without copying them or creating staging folders
   await mkdir(site);
   await mkdir(uploads, { recursive: true });
   await writeFile(path.join(site, "index.html"), `<link rel="stylesheet" href="/wp-content/uploads/style.css">
-    <img src="https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/photo.jpg.webp">
+    <img src="https://www.gov40.archive.gov.ca.gov/wp-content/uploads/photo.jpg.webp">
     <img src="/wp-content/uploads/missing.png">`);
   const image = Buffer.from("local archive image");
   await writeFile(path.join(uploads, "photo.jpg.webp"), image);

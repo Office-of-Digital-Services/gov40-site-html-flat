@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createArchivedImageRewriter } from "./archive_image_assets.mjs";
 
 const sourceUrl = "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress//build/fonts/share-facebook.svg";
-const archiveUrl = "https://www.archive.gov.ca.gov/archive/gov40/wp-content/plugins/design-system-wordpress/build/fonts/share-facebook.svg";
+const archiveUrl = "https://www.gov40.archive.gov.ca.gov/wp-content/plugins/design-system-wordpress/build/fonts/share-facebook.svg";
 const image = { sourceUrl, archiveUrl, sha256: "a".repeat(64) };
 
 test("rewrites only recorded image paths and preserves suffixes", () => {

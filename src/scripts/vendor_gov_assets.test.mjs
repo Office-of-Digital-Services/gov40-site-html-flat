@@ -8,13 +8,13 @@ import { AssetResponseError, canonicalAssetUrl, discoverHtmlAssets, removeWpform
 
 test("discovers Gov and archive JS/CSS links but leaves third-party references alone", () => {
   const html = `<base href="https://www.gov.ca.gov/news/"><link rel="stylesheet" href="//gov.ca.gov/wp-content/theme.css?v=1">
-    <script src="https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a11y.js"></script>
+    <script src="https://www.gov40.archive.gov.ca.gov/wp-content/uploads/a11y.js"></script>
     <script src="https://cdn.example.com/plugin.js"></script><script src="../assets/local.js"></script>
     <style>@import url("/wp-content/inline.css?v=3");</style>`;
   const assets = discoverHtmlAssets(html, "https://www.gov.ca.gov/news/story/");
   assert.deepEqual(assets.map(({ type, url, localPath }) => ({ type, url, localPath })), [
     { type: "css", url: "https://www.gov.ca.gov/wp-content/theme.css?v=1", localPath: "wp-content/theme.css" },
-    { type: "js", url: "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a11y.js", localPath: "wp-content/uploads/a11y.js" },
+    { type: "js", url: "https://www.gov40.archive.gov.ca.gov/wp-content/uploads/a11y.js", localPath: "wp-content/uploads/a11y.js" },
     { type: "css", url: "https://www.gov.ca.gov/wp-content/inline.css?v=3", localPath: "wp-content/inline.css" },
   ]);
   const inventoryAssets = discoverHtmlAssets(html, "https://www.gov.ca.gov/news/story/", {
@@ -28,15 +28,15 @@ test("discovers Gov and archive JS/CSS links but leaves third-party references a
     "https://www.gov.ca.gov/", "js").localPath, "wp-content/themes/module/module.js");
 });
 
-test("rewrites only matched attributes to portable page-relative paths", () => {
+test("rewrites matched attributes to root-relative paths", () => {
   const html = `<link rel=stylesheet href="https://www.gov.ca.gov/wp-content/css/site.css?v=1&amp;x=2#top">
     <style>@import "https://www.gov.ca.gov/wp-content/css/inline.css?v=2";</style>
     <script src="https://cdn.example.com/keep.js"></script>`;
   const assets = discoverHtmlAssets(html, "https://www.gov.ca.gov/a/b/");
-  assert.equal(rewriteHtmlAssets(html, "a/b/index.html", "https://www.gov.ca.gov/a/b/",
+  assert.equal(rewriteHtmlAssets(html, "https://www.gov.ca.gov/a/b/",
     new Map(assets.map(asset => [asset.url, asset.localPath]))),
-  `<link rel=stylesheet href="../../wp-content/css/site.css?v=1&amp;x=2#top">
-    <style>@import "../../wp-content/css/inline.css?v=2";</style>
+  `<link rel=stylesheet href="/wp-content/css/site.css?v=1&amp;x=2#top">
+    <style>@import "/wp-content/css/inline.css?v=2";</style>
     <script src="https://cdn.example.com/keep.js"></script>`);
 });
 
@@ -60,8 +60,8 @@ for (const different of [false, true]) {
       webpImages: new Set(), archivedImages: [] };
     await runGovAssetsBatch(options);
     const first = await readFile(path.join(site, "index.html"), "utf8");
-    assert.match(first, different ? /href="wp-content\/site\.css\?v=1&amp;x=2#one"/ :
-      /href="wp-content\/site\.css\?v=2#two"/);
+    assert.match(first, different ? /href="\/wp-content\/site\.css\?v=1&amp;x=2#one"/ :
+      /href="\/wp-content\/site\.css\?v=2#two"/);
     if (different) {
       await assert.rejects(runGovAssetsBatch(options), /CSS variants differ/);
       assert.equal(await readFile(path.join(site, "index.html"), "utf8"), first);
@@ -69,8 +69,8 @@ for (const different of [false, true]) {
     } else {
       await runGovAssetsBatch({ ...options, offset: 0 });
       const after = await readFile(path.join(site, "index.html"), "utf8");
-      assert.match(after, /href="wp-content\/site\.css\?v=1&amp;x=2#one"/);
-      assert.match(after, /href="wp-content\/site\.css\?v=2#two"/);
+      assert.match(after, /href="\/wp-content\/site\.css\?v=1&amp;x=2#one"/);
+      assert.match(after, /href="\/wp-content\/site\.css\?v=2#two"/);
       assert.equal(await readFile(path.join(archive, "index.html"), "utf8"), after);
       assert.equal(await readFile(path.join(archive, "wp-content/site.css"), "utf8"), "body{color:red}");
     }
@@ -112,7 +112,7 @@ test("classifies historical failures without masking missing or changed copies",
   ]);
 });
 
-test("captures CSS dependency trees and JS in repeatable batches and mirrors relative links", async t => {
+test("captures CSS dependency trees and JS in repeatable batches and mirrors root-relative links", async t => {
   const workRoot = await mkdtemp(path.join(os.tmpdir(), "vendor-gov-assets-"));
   t.after(() => rm(workRoot, { recursive: true, force: true }));
   const site = path.join(workRoot, "docs");
@@ -135,7 +135,7 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
   await writeFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "");
 
   const image = "https://www.gov.ca.gov/wp-content/plugins/design-system-wordpress/build/fonts/gov-seal.svg";
-  const archivedImage = "https://www.archive.gov.ca.gov/archive/gov40/wp-content/plugins/design-system-wordpress/build/fonts/gov-seal.svg";
+  const archivedImage = "https://www.gov40.archive.gov.ca.gov/wp-content/plugins/design-system-wordpress/build/fonts/gov-seal.svg";
   const archivedImages = [{ sourceUrl: image, archiveUrl: archivedImage, sha256: "a".repeat(64) }];
   const sources = new Map([
     ["https://www.gov.ca.gov/wp-content/themes/site.css?ver=1",
@@ -153,7 +153,7 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
   assert.equal(first.pagesRelinked, 1);
   assert.equal(first.remainingDirectAssets, 1);
   const linkedAfterFirst = await readFile(path.join(site, pagePath), "utf8");
-  assert.match(linkedAfterFirst, /href="\.\.\/\.\.\/wp-content\/themes\/site\.css\?ver=1"/);
+  assert.match(linkedAfterFirst, /href="\/wp-content\/themes\/site\.css\?ver=1"/);
   assert.match(linkedAfterFirst, /src="https:\/\/www\.gov\.ca\.gov\/wp-content\/plugins\/site\.js\?ver=2"/);
   assert.equal(await readFile(path.join(archive, pagePath), "utf8"), linkedAfterFirst);
 
@@ -161,12 +161,12 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
   assert.equal(second.directAssetsCaptured, 1);
   assert.equal(second.remainingDirectAssets, 0);
   const linkedAfterSecond = await readFile(path.join(site, pagePath), "utf8");
-  assert.match(linkedAfterSecond, /src="\.\.\/\.\.\/wp-content\/plugins\/site\.js\?ver=2"/);
+  assert.match(linkedAfterSecond, /src="\/wp-content\/plugins\/site\.js\?ver=2"/);
   assert.match(linkedAfterSecond, /https:\/\/cdn\.example\.com\/external\.js/);
   assert.equal(await readFile(path.join(archive, pagePath), "utf8"), linkedAfterSecond);
   const css = await readFile(path.join(site, "wp-content/themes/site.css"), "utf8");
-  assert.match(css, /@import "parts\/base\.css\?v=3#section"/);
-  assert.match(css, /https:\/\/www\.archive\.gov\.ca\.gov\/archive\/gov40\/wp-content\/uploads\/hero\.jpg\?size=2#image/);
+  assert.match(css, /@import "\/wp-content\/themes\/parts\/base\.css\?v=3#section"/);
+  assert.match(css, /https:\/\/www\.gov40\.archive\.gov\.ca\.gov\/wp-content\/uploads\/hero\.jpg\?size=2#image/);
   assert.ok(css.includes(archivedImage));
   assert.equal(await readFile(path.join(archive, "wp-content/themes/site.css"), "utf8"), css);
   assert.match(await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8"),
@@ -177,7 +177,7 @@ test("captures CSS dependency trees and JS in repeatable batches and mirrors rel
   assert.ok(!inventory.includes("https://www.gov.ca.gov/wp-content/uploads/2019/asset.png"));
   assert.match(css, /2019\/asset\.png\.webp/);
   assert.ok(!inventory.includes("https://www.gov.ca.gov/wp-includes/fonts/dashicons.eot?v=1#iefix"));
-  assert.match(css, /url\("\.\.\/\.\.\/wp-includes\/fonts\/dashicons\.eot\?v=1#iefix"\)/);
+  assert.match(css, /url\("\/wp-includes\/fonts\/dashicons\.eot\?v=1#iefix"\)/);
   assert.ok(!(await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8")).includes(image));
 });
 
@@ -203,7 +203,7 @@ test("vendors into the primary archive only after checking the recorded page has
   await writeFile(manifestFile, JSON.stringify(manifest));
   await runGovAssetsBatch(options);
   const updated = await readFile(path.join(site, "index.html"), "utf8");
-  assert.match(updated, /href="wp-content\/themes\/site\.css"/);
+  assert.match(updated, /href="\/wp-content\/themes\/site\.css"/);
   const saved = JSON.parse(await readFile(manifestFile, "utf8"));
   assert.equal(saved.pages[0].outputSha256, createHash("sha256").update(updated).digest("hex"));
 });
@@ -242,7 +242,7 @@ test("records unavailable assets and continues with later batches", async t => {
   assert.match(await readFile(path.join(workRoot, "gov-ca-gov-external-assets.txt"), "utf8"),
     /https:\/\/www\.gov\.ca\.gov\/wp-content\/missing\.css/);
   assert.match(await readFile(path.join(site, htmlPath), "utf8"),
-    /src="wp-content\/available\.js"/);
+    /src="\/wp-content\/available\.js"/);
   assert.match(await readFile(path.join(site, htmlPath), "utf8"),
     /href="https:\/\/www\.gov\.ca\.gov\/wp-content\/missing\.css"/);
   const retry = { workRoot, site, archive, limit: 1, type: "css", retryUnavailable: true,
@@ -255,7 +255,7 @@ test("records unavailable assets and continues with later batches", async t => {
   const resolved = JSON.parse(await readFile(path.join(workRoot, "gov-ca-gov-data/gov-ca-gov-assets-report.json"), "utf8"));
   assert.equal(resolved.unavailable.length, 0);
   assert.equal(resolved.unavailableHistory[1].disposition, "localized");
-  assert.match(await readFile(path.join(site, htmlPath), "utf8"), /href="wp-content\/missing\.css"/);
+  assert.match(await readFile(path.join(site, htmlPath), "utf8"), /href="\/wp-content\/missing\.css"/);
 });
 
 test("records HTTP 429 and stops before writing partial output", async t => {

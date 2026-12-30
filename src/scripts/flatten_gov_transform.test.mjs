@@ -83,10 +83,10 @@ test("maps paths safely", () => {
 
 test("rewrites the exact upload URL prefix without changing the suffix", () => {
   assert.equal(rewriteUploadUrls('https://www.gov.ca.gov/wp-content/uploads/a%20b.jpg?q=1#x //www.gov.ca.gov/wp-content/uploads/a.jpg'),
-    'https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a%20b.jpg?q=1#x //www.gov.ca.gov/wp-content/uploads/a.jpg');
+    'https://www.gov40.archive.gov.ca.gov/wp-content/uploads/a%20b.jpg?q=1#x //www.gov.ca.gov/wp-content/uploads/a.jpg');
 });
 
-test("rewrites copied CSS imports relatively and resolves other Gov assets live", () => {
+test("rewrites copied CSS imports to root-relative paths and resolves other Gov assets live", () => {
   const text = '@import "base.css?ver=2"; @font-face{src:url("fonts/CaGov.woff")} .image{background:url("/wp-content/uploads/a.png?q=1#x")}';
   const localByUrl = new Map([
     ["https://www.gov.ca.gov/wp-content/themes/CAWeb/build/base.css?ver=2",
@@ -94,17 +94,16 @@ test("rewrites copied CSS imports relatively and resolves other Gov assets live"
   ]);
   assert.equal(rewriteCss(text,
     "https://www.gov.ca.gov/wp-content/themes/CAWeb/build/style.css",
-    "wp-content/themes/CAWeb/build/style.css",
     localByUrl),
-  '@import "base.css?ver=2"; @font-face{src:url("https://www.gov.ca.gov/wp-content/themes/CAWeb/build/fonts/CaGov.woff")} .image{background:url("https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/a.png?q=1#x")}');
+  '@import "/wp-content/themes/CAWeb/build/base.css?ver=2"; @font-face{src:url("https://www.gov.ca.gov/wp-content/themes/CAWeb/build/fonts/CaGov.woff")} .image{background:url("https://www.gov40.archive.gov.ca.gov/wp-content/uploads/a.png?q=1#x")}');
 });
 
 test("preserves SVG data URLs containing escaped quotes", () => {
   const css = String.raw`.icon{background:url("data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 0\"/></svg>")}`;
-  assert.equal(rewriteCss(css, "https://www.gov.ca.gov/style.css", "style.css", new Map()), css);
+  assert.equal(rewriteCss(css, "https://www.gov.ca.gov/style.css", new Map()), css);
 });
 
-test("rewrites mapped scripts to relative links in generated pages", async t => {
+test("rewrites mapped scripts to root-relative links in generated pages", async t => {
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -114,8 +113,8 @@ test("rewrites mapped scripts to relative links in generated pages", async t => 
     <div class="navigation"></div><input id="search-box"><button id="close_search"></button></header></body></html>`;
   const result = await flattenCapture(page, source, "https://www.gov.ca.gov/2026/example/",
     ["/2026/example/"], [], [], [{ sourceUrl: scriptUrl, localPath: "wp-content/plugins/site.js" }]);
-  assert.equal((result.html.match(/src="\.\.\/\.\.\/wp-content\/plugins\/site\.js\?ver=2"/g) || []).length, 1);
-  assert.equal((result.html.match(/href="\.\.\/\.\.\/wp-content\/plugins\/site\.js\?ver=2"/g) || []).length, 1);
+  assert.equal((result.html.match(/src="\/wp-content\/plugins\/site\.js\?ver=2"/g) || []).length, 1);
+  assert.equal((result.html.match(/href="\/wp-content\/plugins\/site\.js\?ver=2"/g) || []).length, 1);
 });
 
 test("recognizes WordPress embeds without requiring a site header", async t => {
@@ -131,8 +130,8 @@ test("recognizes WordPress embeds without requiring a site header", async t => {
     <img src="/wp-content/uploads/a.jpg?q=1#x"></body></html>`;
   const result = await flattenCapture(page, source, "https://www.gov.ca.gov/contact/embed/", ["/contact/"]);
   assert.equal(result.pageType, "wordpress-embed");
-  assert.match(result.html, /href="\.\.\/"/);
-  assert.match(result.html, /https:\/\/www\.archive\.gov\.ca\.gov\/archive\/gov40\/wp-content\/uploads\/a\.jpg\?q=1#x/);
+  assert.match(result.html, /href="\/contact\/"/);
+  assert.match(result.html, /https:\/\/www\.gov40\.archive\.gov\.ca\.gov\/wp-content\/uploads\/a\.jpg\?q=1#x/);
   assert.doesNotMatch(result.html, /<script src="[^"]*wp-emoji-release/);
   await assert.rejects(
     flattenCapture(page, source, "https://www.gov.ca.gov/contact/", ["/contact/"]),
@@ -181,9 +180,9 @@ test("turns Divi AJAX pagination into ordinary links", async t => {
   }, result.html);
   assert.equal(actual.pagedClass, "other");
   assert.equal(actual.pagenaviClass, "");
-  assert.equal(actual.nextHref, "./?et_blog");
+  assert.equal(actual.nextHref, "/newsroom/?et_blog");
   assert.equal(actual.unpagedClass, "et_pb_ajax_pagination_container");
-  assert.equal(actual.href, "page/2/?et_blog#stories");
+  assert.equal(actual.href, "/newsroom/page/2/?et_blog#stories");
 });
 
 test("rewrites listed pages and live asset URLs while removing tracking", async t => {
@@ -194,7 +193,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   const redirectTarget = "https://www.gov.ca.gov/wp-content/uploads/2019/06/Strike-Force-Progress-Report-6-21-19.pdf";
   const localCssUrl = "https://www.gov.ca.gov/wp-content/et-cache/test.css?ver=1#top";
   const sharedImage = "https://www.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon.png";
-  const archivedImage = "https://www.archive.gov.ca.gov/archive/gov40/wp-content/themes/CAWeb/src/images/system/apple-touch-icon.png";
+  const archivedImage = "https://www.gov40.archive.gov.ca.gov/wp-content/themes/CAWeb/src/images/system/apple-touch-icon.png";
   const source = `<!doctype html><html><head>
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="dns-prefetch" href="//alert.cdt.ca.gov">
@@ -301,9 +300,9 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
       yearScript: [...parsed.scripts].some(script => script.textContent.includes("document.write")),
     };
   }, result.html);
-  assert.equal(doc.local, "../?q=1#top");
-  assert.equal(doc.noSlash, "../../translate/?q=hello#top");
-  assert.equal(doc.dottedParent, "../../version.2/page/");
+  assert.equal(doc.local, "/about/?q=1#top");
+  assert.equal(doc.noSlash, "/translate/?q=hello#top");
+  assert.equal(doc.dottedParent, "/version.2/page/");
   assert.equal(doc.fileExtension, "https://www.gov.ca.gov/other.html");
   assert.equal(doc.unknownNoSlash, "https://www.gov.ca.gov/unlisted");
   assert.equal(doc.externalNoSlash, "https://example.com/translate");
@@ -311,10 +310,10 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.equal(doc.redirect, rewriteUploadUrls(redirectTarget));
   assert.equal(doc.pdf, "https://www.gov.ca.gov/wp-content/doc.pdf");
   assert.equal(doc.pdfTitle, "https://www.gov.ca.gov/wp-content/doc.pdf");
-  assert.equal(doc.canonical, "https://www.archive.gov.ca.gov/archive/gov40/about/cabinet/");
-  assert.equal(doc.ogUrl, "https://www.archive.gov.ca.gov/archive/gov40/about/cabinet/?q=1#top");
+  assert.equal(doc.canonical, "https://www.gov40.archive.gov.ca.gov/about/cabinet/");
+  assert.equal(doc.ogUrl, "https://www.gov40.archive.gov.ca.gov/about/cabinet/?q=1#top");
   assert.deepEqual(doc.otherCanonicals, [
-    "https://www.archive.gov.ca.gov/archive/gov40/about/?a=1#top",
+    "https://www.gov40.archive.gov.ca.gov/about/?a=1#top",
     "https://example.com/other/",
   ]);
   assert.equal(doc.otherOgUrl, "https://example.com/other/");
@@ -323,11 +322,11 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.equal(doc.thirdPartyQuery, "https://example.com/?next=http://gov.ca.gov/path");
   assert.equal(doc.state, "https://ready.ca.gov/page?q=1#top");
   assert.equal(doc.stateRelative, "//ready.ca.gov/page?q=1#top");
-  assert.equal(doc.govRelativeLocal, "../../translate/?q=2#top");
+  assert.equal(doc.govRelativeLocal, "/translate/?q=2#top");
   assert.equal(doc.govRelativeUnlisted, "//gov.ca.gov/unlisted-other?q=3#top");
   assert.equal(doc.govRelativeAsset, "//gov.ca.gov/wp-content/doc.pdf?q=4#top");
-  assert.equal(doc.stylesheetRelative, "../../wp-content/theme.css?v=2#top");
-  assert.equal(doc.localCss, "../../wp-content/et-cache/test.css?ver=1#top");
+  assert.equal(doc.stylesheetRelative, "/wp-content/theme.css?v=2#top");
+  assert.equal(doc.localCss, "/wp-content/et-cache/test.css?ver=1#top");
   assert.equal(doc.rootState, "https://ca.gov/path");
   assert.equal(doc.stateQuery, "https://agency.ca.gov/?next=http://other.ca.gov/path");
   assert.equal(doc.notState, "http://agency.ca.gov.example/path");
@@ -339,7 +338,7 @@ test("rewrites listed pages and live asset URLs while removing tracking", async 
   assert.equal(doc.image, "https://www.gov.ca.gov/wp-content/a.png");
   assert.equal(doc.srcset, "https://www.gov.ca.gov/wp-content/a.png?resize=1280,960 1x, https://www.gov.ca.gov/wp-content/b.png 2x, https://images.example.ca.gov/c.png 3x");
   assert.equal(doc.video, "https://www.youtube-nocookie.com/embed/example?rel=0#video");
-  assert.equal(doc.core, "../../assets/caweb-core.min.js");
+  assert.equal(doc.core, "/assets/caweb-core.min.js");
   assert.match(doc.style, /https:\/\/www\.gov\.ca\.gov\/wp-content\/a\.png\?x=1#y/);
   assert.match(doc.style, /@import "https:\/\/www\.gov\.ca\.gov\/wp-content\/theme\.css\?v=1#top"/);
   assert.match(doc.style, /https:\/\/images\.example\.ca\.gov\/a\.png\?x=1#y/);
@@ -376,9 +375,9 @@ test("rewrites explicitly mapped page redirects only to allowlisted pages", asyn
     <form><button id="close_search"></button><input id="search-box"></form>
     </header><a href="/old/">Moved</a><a href="/old/#section">Section</a>`;
   const result = await flattenCapture(page, html, "https://www.gov.ca.gov/article/", ["/new/"], redirects);
-  const hrefs = await page.evaluate(value => [...new DOMParser().parseFromString(value, "text/html").querySelectorAll('a[href^="../"], a[href^="https://www.gov.ca.gov/old/"]')]
+  const hrefs = await page.evaluate(value => [...new DOMParser().parseFromString(value, "text/html").querySelectorAll('a[href^="/new/"], a[href^="https://www.gov.ca.gov/old/"]')]
     .map(anchor => anchor.getAttribute("href")), result.html);
-  assert.deepEqual(hrefs, ["../new/", "https://www.gov.ca.gov/old/#section"]);
+  assert.deepEqual(hrefs, ["/new/", "https://www.gov.ca.gov/old/#section"]);
   assert.deepEqual(result.linkedPaths, ["/new/"]);
   await assert.rejects(flattenCapture(page, html, "https://www.gov.ca.gov/article/", [], redirects),
     /Redirect target is not an allowlisted page/);

@@ -19,8 +19,10 @@ export function uploadPath(value, base) {
   }
   if (!["http:", "https:"].includes(url.protocol)) return null;
   const isGov = ["gov.ca.gov", "www.gov.ca.gov"].includes(url.hostname);
-  const isArchive = url.hostname === "www.archive.gov.ca.gov";
-  const uploadPrefix = isGov ? prefix : isArchive ? `/archive/gov40${prefix}` : null;
+  const isLegacyArchive = ["archive.gov.ca.gov", "www.archive.gov.ca.gov"].includes(url.hostname);
+  const isGov40Archive = ["gov40.archive.gov.ca.gov", "www.gov40.archive.gov.ca.gov"].includes(url.hostname);
+  const uploadPrefix = isGov ? prefix : isGov40Archive ? prefix :
+    isLegacyArchive ? `/archive/gov40${prefix}` : null;
   if (!uploadPrefix || !url.pathname.startsWith(uploadPrefix)) return null;
   const segments = url.pathname.slice(uploadPrefix.length).split("/");
   try {
@@ -150,7 +152,8 @@ export async function outstandingAssetUrls(urls, uploads = archiveUploadsRoot) {
   let checkedUploads = false;
   for (const value of urls) {
     const url = new URL(value);
-    if (["archive.gov.ca.gov", "www.archive.gov.ca.gov"].includes(url.hostname)) continue;
+    if (["archive.gov.ca.gov", "www.archive.gov.ca.gov",
+      "gov40.archive.gov.ca.gov", "www.gov40.archive.gov.ca.gov"].includes(url.hostname)) continue;
     if (["http:", "https:"].includes(url.protocol) &&
         ["gov.ca.gov", "www.gov.ca.gov"].includes(url.hostname) &&
         /^\/(?:wp-content|wp-includes)\//.test(url.pathname) && !url.search) {

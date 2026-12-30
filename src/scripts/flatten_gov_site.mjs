@@ -507,7 +507,7 @@ async function main() {
           }
           result.html = processDisplayHtml(safeLegacy, record.finalUrl || url, new Set(modern.map(image => image.path))).text;
         }
-        result.html = rewriteLocalWpIncludes(result.html, relative);
+        result.html = rewriteLocalWpIncludes(result.html);
         const beforeAliases = result.html;
         result.html = applyDuplicateAliases(result.html, relative, "gov40", duplicateAliases);
         const verification = await verifyCandidate(browser, preview, url, result.html, result.pageType);

@@ -1,7 +1,5 @@
-import path from "node:path";
-
 const source = "https://www.gov.ca.gov/";
-const archive = "https://www.archive.gov.ca.gov/archive/gov40/";
+const archive = "https://www.gov40.archive.gov.ca.gov/";
 const localPaths = [
   "wp-includes/fonts/dashicons.eot",
   "wp-includes/fonts/dashicons.ttf",
@@ -17,11 +15,11 @@ const pattern = new RegExp(
   `https://www\\.gov\\.ca\\.gov/(?:${[...paths].map(value =>
     value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?=$|[?#\\s"'<>),;])`, "g");
 
-export function rewriteLocalWpIncludes(text, outputPath) {
+export function rewriteLocalWpIncludes(text) {
   return text.replace(pattern, url => {
     const asset = url.slice(source.length);
     if (archivePaths.includes(asset)) return `${archive}${asset}`;
-    return path.posix.relative(path.posix.dirname(outputPath), asset);
+    return `/${asset}`;
   });
 }
 

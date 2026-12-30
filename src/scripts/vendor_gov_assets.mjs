@@ -66,8 +66,16 @@ function govHost(hostname) {
   return hostname === "gov.ca.gov" || hostname === "www.gov.ca.gov";
 }
 
-function archiveHost(hostname) {
+function legacyArchiveHost(hostname) {
   return hostname === "archive.gov.ca.gov" || hostname === "www.archive.gov.ca.gov";
+}
+
+function gov40ArchiveHost(hostname) {
+  return hostname === "gov40.archive.gov.ca.gov" || hostname === "www.gov40.archive.gov.ca.gov";
+}
+
+function archiveHost(hostname) {
+  return legacyArchiveHost(hostname) || gov40ArchiveHost(hostname);
 }
 
 export function removeWpformsAnalytics(html, sourceUrl) {
@@ -98,7 +106,8 @@ export function removeWpformsAnalytics(html, sourceUrl) {
 function normalizeHost(url) {
   url.protocol = "https:";
   if (govHost(url.hostname)) url.hostname = "www.gov.ca.gov";
-  if (archiveHost(url.hostname)) url.hostname = "www.archive.gov.ca.gov";
+  if (legacyArchiveHost(url.hostname)) url.hostname = "www.archive.gov.ca.gov";
+  if (gov40ArchiveHost(url.hostname)) url.hostname = "www.gov40.archive.gov.ca.gov";
   return url;
 }
 
@@ -108,10 +117,13 @@ function localAssetPath(value, type) {
   if (govHost(url.hostname)) {
     if (!/^\/wp-(?:content|includes)\//.test(url.pathname)) return null;
     pathname = url.pathname;
-  } else if (archiveHost(url.hostname)) {
+  } else if (legacyArchiveHost(url.hostname)) {
     const prefix = "/archive/gov40/wp-content/uploads/";
     if (!url.pathname.startsWith(prefix)) return null;
     pathname = url.pathname.slice("/archive/gov40".length);
+  } else if (gov40ArchiveHost(url.hostname)) {
+    if (!url.pathname.startsWith("/wp-content/uploads/")) return null;
+    pathname = url.pathname;
   } else {
     return null;
   }
@@ -226,18 +238,17 @@ function replaceAttribute(source, location, value) {
   return `${match[1]}${quote}${escapeAttribute(value)}${quote}`;
 }
 
-function relativeAssetUrl(pagePath, assetPath, sourceUrl) {
-  const relative = path.posix.relative(path.posix.dirname(pagePath), assetPath)
-    .split("/").map(segment => segment === ".." ? segment : encodeURIComponent(segment)).join("/");
+function rootAssetUrl(assetPath, sourceUrl) {
+  const rootPath = `/${assetPath.split("/").map(encodeURIComponent).join("/")}`;
   const original = new URL(sourceUrl);
-  return `${relative}${original.search}`;
+  return `${rootPath}${original.search}`;
 }
 
-export function rewriteHtmlAssets(html, pagePath, sourceUrl, mappings) {
+export function rewriteHtmlAssets(html, sourceUrl, mappings) {
   const replacements = discoverHtmlAssets(html, sourceUrl).flatMap(asset => {
     const localPath = mappings.get(asset.url);
     if (!localPath) return [];
-    const value = relativeAssetUrl(pagePath, localPath, asset.url) + asset.fragment;
+    const value = rootAssetUrl(localPath, asset.url) + asset.fragment;
     return [{
       start: asset.location.startOffset,
       end: asset.location.endOffset,
@@ -302,12 +313,15 @@ function sourceUrlForPage(relative) {
 function aliasesForUrl(value, localPath, type) {
   const url = new URL(value);
   const aliases = new Set([normalizeHost(url).href]);
-  const archivePrefix = "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/";
+  const archivePrefix = "https://www.gov40.archive.gov.ca.gov/wp-content/uploads/";
+  const legacyArchivePrefix = "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/";
   const govPrefix = "https://www.gov.ca.gov/wp-content/uploads/";
-  if (url.pathname.startsWith("/wp-content/uploads/")) {
+  if (govHost(url.hostname) && url.pathname.startsWith("/wp-content/uploads/")) {
     aliases.add(normalizeHost(new URL(url.href.replace(govPrefix, archivePrefix))).href);
   } else if (url.href.startsWith(archivePrefix)) {
     aliases.add(normalizeHost(new URL(url.href.replace(archivePrefix, govPrefix))).href);
+  } else if (url.href.startsWith(legacyArchivePrefix)) {
+    aliases.add(normalizeHost(new URL(url.href.replace(legacyArchivePrefix, govPrefix))).href);
   }
   return [...aliases].map(alias => {
     const canonical = canonicalAssetUrl(alias, alias, type);
@@ -428,9 +442,11 @@ function inventoryUrl(value, base) {
     return null;
   }
   if (govHost(url.hostname)) return url.href;
-  const archivePrefix = "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/";
-  if (archiveHost(url.hostname) && url.href.startsWith(archivePrefix)) {
-    return url.href.replace(archivePrefix, "https://www.gov.ca.gov/wp-content/uploads/");
+  const archivePrefix = "https://www.gov40.archive.gov.ca.gov/wp-content/uploads/";
+  const legacyArchivePrefix = "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/";
+  if (url.href.startsWith(archivePrefix)) return url.href.replace(archivePrefix, "https://www.gov.ca.gov/wp-content/uploads/");
+  if (url.href.startsWith(legacyArchivePrefix)) {
+    return url.href.replace(legacyArchivePrefix, "https://www.gov.ca.gov/wp-content/uploads/");
   }
   return null;
 }
@@ -680,9 +696,9 @@ export async function runGovAssetsBatch({
     for (const item of downloaded.values()) {
       if (item.type !== "css") continue;
       const output = rewriteLocalWpIncludes(rewriteImages(processDisplayCss(
-        rewriteCss(item.bytes.toString("utf8"), item.url, item.localPath, outputPathByUrl),
+        rewriteCss(item.bytes.toString("utf8"), item.url, outputPathByUrl),
         item.url, displayedImages,
-      ).text), item.localPath);
+      ).text));
       item.outputBytes = Buffer.from(applyDuplicateAliases(output, item.localPath, "gov40", duplicateAliases));
       item.outputSha256 = hash(item.outputBytes);
     }
@@ -731,7 +747,7 @@ export async function runGovAssetsBatch({
       }
       const file = path.join(site, relative);
       const original = await readFile(file, "utf8");
-      const updated = rewriteHtmlAssets(original, relative, sourceUrlForPage(relative), mappings);
+      const updated = rewriteHtmlAssets(original, sourceUrlForPage(relative), mappings);
       if (updated !== original) {
         if (path.resolve(site) === path.resolve(archive) &&
             recordsByOutput.get(`docs/${relative}`)?.outputSha256 !== hash(Buffer.from(original))) {
@@ -840,7 +856,7 @@ export async function runGovAssetsBatch({
       if (originalHash !== update.originalSha256) {
         throw new Error(`Page changed after preflight; refusing to overwrite: ${sourceFile}`);
       }
-      const updated = rewriteHtmlAssets(original.toString("utf8"), update.relative, sourceUrl, mappings);
+      const updated = rewriteHtmlAssets(original.toString("utf8"), sourceUrl, mappings);
       const bytes = Buffer.from(updated);
       if (hash(bytes) !== update.updatedSha256) {
         throw new Error(`Page output changed after preflight; refusing to overwrite: ${sourceFile}`);
