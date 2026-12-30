@@ -11,7 +11,7 @@ export function createArchivedImageRewriter(images) {
         source.search || source.hash ||
         !/^\/wp-content\/(?:themes\/CAWeb\/src\/images\/system\/|plugins\/design-system-wordpress\/)/.test(pathname) ||
         !/\.(?:png|svg)$/i.test(pathname) ||
-        target.href !== `https://www.archive.gov.ca.gov/archive/gov40${pathname}` ||
+        target.href !== new URL(pathname, "https://www.gov40.archive.gov.ca.gov/").href ||
         !/^[a-f0-9]{64}$/.test(image.sha256) || targets.has(image.sourceUrl)) {
       throw new Error(`Invalid archived image mapping: ${image.sourceUrl}`);
     }

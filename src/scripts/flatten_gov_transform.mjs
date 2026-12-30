@@ -2,7 +2,8 @@ import path from "node:path";
 import { createArchivedImageRewriter } from "./archive_image_assets.mjs";
 import { cssQuotedImportPattern, cssUrlPattern } from "./css_patterns.mjs";
 
-export const transformationVersion = "pilot-19";
+export const transformationVersion = "pilot-22";
+export const archiveCanonicalBase = "https://www.gov40.archive.gov.ca.gov/";
 
 export const wpformsAnalyticsPaths = [
   "/wp-content/plugins/wpforms/assets/js/frontend/analytics.min.js",
@@ -12,7 +13,7 @@ export const wpformsAnalyticsPaths = [
 export function rewriteUploadUrls(value) {
   return value.replaceAll(
     "https://www.gov.ca.gov/wp-content/uploads/",
-    "https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/",
+    `${archiveCanonicalBase}wp-content/uploads/`,
   );
 }
 
@@ -33,8 +34,7 @@ export function outputPathForUrl(url) {
 
 export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRedirects = [], localStylesheets = [], localScripts = [], archivedImages = []) {
   const outputPath = outputPathForUrl(sourceUrl);
-  const outputDirectory = path.posix.dirname(outputPath);
-  const localScript = name => path.posix.relative(outputDirectory, `assets/${name}`);
+  const localScript = name => `/assets/${name}`;
   const localStylesheetEntries = localStylesheets.map(stylesheet => {
     if (typeof stylesheet?.sourceUrl !== "string" || typeof stylesheet?.localPath !== "string" ||
         stylesheet.localPath.startsWith("/") || stylesheet.localPath.includes("\\") ||
@@ -43,7 +43,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
     }
     return {
       sourceUrl: stylesheet.sourceUrl,
-      relativePath: path.posix.relative(outputDirectory, stylesheet.localPath),
+      rootPath: `/${stylesheet.localPath}`,
     };
   });
   const localScriptEntries = localScripts.map(script => {
@@ -54,13 +54,13 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
     }
     return {
       sourceUrl: script.sourceUrl,
-      relativePath: path.posix.relative(outputDirectory, script.localPath),
+      rootPath: `/${script.localPath}`,
     };
   });
 
   const result = await page.evaluate(({ html, sourceUrl, allowedPaths, linkRedirects,
     localStylesheets, localScripts, coreScript, manualScript, wpformsAnalyticsPaths,
-    cssUrlPattern, cssQuotedImportPattern }) => {
+    cssUrlPattern, cssQuotedImportPattern, archiveCanonicalBase }) => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const originalBase = doc.querySelector("base[href]");
     if (originalBase?.hasAttribute("target")) {
@@ -70,13 +70,16 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
     originalBase?.remove();
     const allowed = new Set(allowedPaths);
     const sourcePath = new URL(sourceUrl).pathname;
-    const sourceSegments = sourcePath.split("/").filter(Boolean);
     const removed = new Set();
     const externalDependencies = new Set();
     const assets = new Set();
     const discoveries = new Set();
     const linkedPaths = new Set();
     const isGov = url => ["gov.ca.gov", "www.gov.ca.gov"].includes(url.hostname);
+    const isArchive = url => [
+      "archive.gov.ca.gov", "www.archive.gov.ca.gov",
+      "gov40.archive.gov.ca.gov", "www.gov40.archive.gov.ca.gov",
+    ].includes(url.hostname);
     const isHttp = url => ["http:", "https:"].includes(url.protocol);
     const normalizeStateUrl = value => value
       .replace(/^(?:http:)?\/\/(?=(?:[a-z0-9-]+\.)*ca\.gov(?=[:/?#]|$))/i, "https://")
@@ -103,40 +106,34 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
     const localStylesheetBySource = new Map();
     for (const stylesheet of localStylesheets) {
       if (typeof stylesheet?.sourceUrl !== "string" ||
-          typeof stylesheet?.relativePath !== "string" ||
-          stylesheet.relativePath.startsWith("/") ||
-          stylesheet.relativePath.includes("\\") ||
+          typeof stylesheet?.rootPath !== "string" ||
+          !stylesheet.rootPath.startsWith("/") || stylesheet.rootPath.startsWith("//") ||
+          stylesheet.rootPath.includes("\\") ||
           localStylesheetBySource.has(new URL(stylesheet.sourceUrl).href)) {
         throw new Error("Invalid or duplicate local stylesheet entry.");
       }
       const source = new URL(stylesheet.sourceUrl);
-      if (!isHttp(source) || (!isGov(source) && source.hostname !== "www.archive.gov.ca.gov") ||
-          !/\.css$/i.test(stylesheet.relativePath)) {
+      if (!isHttp(source) || (!isGov(source) && !isArchive(source)) ||
+          !/\.css$/i.test(stylesheet.rootPath)) {
         throw new Error("Local stylesheet source must be a Gov.ca.gov CSS URL.");
       }
-      localStylesheetBySource.set(source.href, stylesheet.relativePath);
+      localStylesheetBySource.set(source.href, stylesheet.rootPath);
     }
     const localScriptBySource = new Map();
     for (const script of localScripts) {
-      if (typeof script?.sourceUrl !== "string" || typeof script?.relativePath !== "string" ||
-          script.relativePath.startsWith("/") || script.relativePath.includes("\\") ||
+      if (typeof script?.sourceUrl !== "string" || typeof script?.rootPath !== "string" ||
+          !script.rootPath.startsWith("/") || script.rootPath.startsWith("//") ||
+          script.rootPath.includes("\\") ||
           localScriptBySource.has(new URL(script.sourceUrl).href)) {
         throw new Error("Invalid or duplicate local script entry.");
       }
       const source = new URL(script.sourceUrl);
-      if (!isHttp(source) || (!isGov(source) && source.hostname !== "www.archive.gov.ca.gov")) {
+      if (!isHttp(source) || (!isGov(source) && !isArchive(source))) {
         throw new Error("Local script source must be a Gov.ca.gov URL.");
       }
-      localScriptBySource.set(source.href, script.relativePath);
+      localScriptBySource.set(source.href, script.rootPath);
     }
-    const relativePage = pathname => {
-      const target = pathname.split("/").filter(Boolean);
-      let common = 0;
-      while (common < sourceSegments.length && common < target.length &&
-             sourceSegments[common] === target[common]) common++;
-      const parts = [...Array(sourceSegments.length - common).fill(".."), ...target.slice(common)];
-      return parts.length ? `${parts.join("/")}/` : "./";
-    };
+    const rootPage = pathname => `/${pathname.split("/").filter(Boolean).join("/")}${pathname === "/" ? "" : "/"}`;
     const assetUrl = (value, record = true) => {
       if (!value || value.startsWith("#")) return value;
       const url = new URL(value, base);
@@ -151,9 +148,10 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
       if (isGov(source)) {
         source.protocol = "https:";
         source.hostname = "www.gov.ca.gov";
-      } else if (source.hostname === "archive.gov.ca.gov") {
+      } else if (isArchive(source)) {
         source.protocol = "https:";
-        source.hostname = "www.archive.gov.ca.gov";
+        source.hostname = source.hostname.includes("gov40.archive.gov.ca.gov") ?
+          "www.gov40.archive.gov.ca.gov" : "www.archive.gov.ca.gov";
       } else {
         return null;
       }
@@ -167,9 +165,10 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
       if (isGov(source)) {
         source.protocol = "https:";
         source.hostname = "www.gov.ca.gov";
-      } else if (source.hostname === "archive.gov.ca.gov") {
+      } else if (isArchive(source)) {
         source.protocol = "https:";
-        source.hostname = "www.archive.gov.ca.gov";
+        source.hostname = source.hostname.includes("gov40.archive.gov.ca.gov") ?
+          "www.gov40.archive.gov.ca.gov" : "www.archive.gov.ca.gov";
       } else {
         return null;
       }
@@ -236,7 +235,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
             throw new Error(`Redirect target is not an allowlisted page: ${redirectTarget}`);
           }
           linkedPaths.add(target.pathname);
-          anchor.setAttribute("href", relativePage(target.pathname));
+          anchor.setAttribute("href", rootPage(target.pathname));
         }
         continue;
       }
@@ -250,7 +249,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
         if (!value.startsWith("//")) anchor.setAttribute("href", resolved);
       } else if (listedPath) {
         linkedPaths.add(listedPath);
-        anchor.setAttribute("href", relativePage(listedPath) + url.search + url.hash);
+        anchor.setAttribute("href", rootPage(listedPath) + url.search + url.hash);
       } else {
         url.protocol = "https:";
         url.hostname = "www.gov.ca.gov";
@@ -398,7 +397,8 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
       if (!attribute || !element.getAttribute(attribute)) continue;
       const url = new URL(element.getAttribute(attribute), base);
       if (isHttp(url) && isGov(url)) {
-        element.setAttribute(attribute, `https://www.archive.gov.ca.gov/archive/gov40${url.pathname}${url.search}${url.hash}`);
+        element.setAttribute(attribute, new URL(
+          `${url.pathname}${url.search}${url.hash}`, archiveCanonicalBase).href);
       }
     }
 
@@ -470,7 +470,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }, { html, sourceUrl, allowedPaths, linkRedirects,
     localStylesheets: localStylesheetEntries, localScripts: localScriptEntries,
-    wpformsAnalyticsPaths, cssUrlPattern, cssQuotedImportPattern,
+    wpformsAnalyticsPaths, cssUrlPattern, cssQuotedImportPattern, archiveCanonicalBase,
     coreScript: localScript("caweb-core.min.js"),
     manualScript: localScript("gov-manual.js") });
   result.html = rewriteUploadUrls(result.html);

@@ -17,6 +17,9 @@ Gov39 and Gov40 publishing now use separate repositories:
 Their deployable sites are in `_site/` in each repository. Gov40 output is
 generated directly in `../archive-gov40/_site/`, then synchronized to the
 Legacy Archive at `../archive-gov-ca-gov-site/archive/gov40/`.
+The Gov40 production canonical domain is
+`https://www.gov40.archive.gov.ca.gov/`; generated page metadata and sitemap
+URLs use this domain.
 
 ## Contents
 
@@ -294,8 +297,8 @@ Generated sitemap files are managed by the command; do not edit them manually.
 If a later run reports stale numbered files, review and remove those files
 from the primary archive; the next sync removes them from the Legacy Archive.
 After syncing and publishing, advertise
-`https://www.archive.gov.ca.gov/archive/gov40/sitemap.xml` in the archive
-site's `robots.txt` or submit it to search engines.
+`https://www.gov40.archive.gov.ca.gov/sitemap.xml` in the archive site's
+`robots.txt` or submit it to search engines.
 
 ## Sync the archive deployment tree
 

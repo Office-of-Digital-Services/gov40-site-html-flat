@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { buildSitemaps, generateSitemaps } from "./generate_sitemaps.mjs";
 
-const archive = "https://www.archive.gov.ca.gov/archive/gov40/";
+const archive = "https://www.gov40.archive.gov.ca.gov/";
 const digest = value => createHash("sha256").update(value).digest("hex");
 
 test("generates one sitemap and splits at the 50,000 URL limit", () => {

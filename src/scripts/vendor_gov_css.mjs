@@ -106,7 +106,7 @@ async function writeUnchanged(file, bytes) {
   }
 }
 
-function safeLocalStylesheetUrl(value, sourceUrl, sourceLocalPath, localByUrl) {
+function safeLocalStylesheetUrl(value, sourceUrl, localByUrl) {
   if (!value || value.startsWith("#") || value.startsWith("data:")) return value;
   const url = new URL(value, sourceUrl);
   if (url.hostname === "gov.ca.gov" || url.hostname === "www.gov.ca.gov") {
@@ -117,12 +117,12 @@ function safeLocalStylesheetUrl(value, sourceUrl, sourceLocalPath, localByUrl) {
   url.hash = "";
   const localPath = localByUrl.get(url.href);
   if (!localPath) return rewriteUploadUrls(`${url.href}${fragment}`);
-  const relative = path.posix.relative(path.posix.dirname(sourceLocalPath), localPath);
-  return `${relative}${url.search}${fragment}`;
+  const rootPath = `/${localPath.split("/").map(encodeURIComponent).join("/")}`;
+  return `${rootPath}${url.search}${fragment}`;
 }
 
-export function rewriteCss(text, sourceUrl, sourceLocalPath, localByUrl) {
-  const rewrite = value => safeLocalStylesheetUrl(value, sourceUrl, sourceLocalPath, localByUrl);
+export function rewriteCss(text, sourceUrl, localByUrl) {
+  const rewrite = value => safeLocalStylesheetUrl(value, sourceUrl, localByUrl);
   return text
     .replace(new RegExp(cssUrlPattern, "gi"), (whole, doubleQuoted, singleQuoted, unquoted) => {
       const value = (doubleQuoted ?? singleQuoted ?? unquoted).trim();
@@ -224,8 +224,8 @@ async function run(args) {
     const originalFile = path.join(root, item.originalPath);
     const outputFile = path.join(site, item.localPath);
     const output = rewriteLocalWpIncludes(rewriteImages(processDisplayCss(
-      rewriteCss(item.text, item.sourceUrl, item.localPath, localByUrl), item.sourceUrl,
-      new Set((webpReport.images || []).map(image => image.path))).text), item.localPath);
+      rewriteCss(item.text, item.sourceUrl, localByUrl), item.sourceUrl,
+      new Set((webpReport.images || []).map(image => image.path))).text));
     const rewritten = Buffer.from(applyDuplicateAliases(output, item.localPath, "gov40", duplicateAliases));
     await writeUnchanged(originalFile, item.bytes);
     await writeUnchanged(outputFile, rewritten);

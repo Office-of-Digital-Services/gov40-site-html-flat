@@ -17,10 +17,10 @@ later.
   paths, query strings, and fragments, except for protocol-relative `href`
   values. Listed page links still become local routes.
 - Rewrite Gov.ca.gov canonical link and Open Graph `og:url` metadata to
-  absolute `https://www.archive.gov.ca.gov/archive/gov40/` URLs, preserving
-  paths, query strings, and fragments. Never make these metadata URLs relative.
+  absolute `https://www.gov40.archive.gov.ca.gov/` URLs, preserving paths,
+  query strings, and fragments. Never make these metadata URLs relative.
 - Replace the exact `https://www.gov.ca.gov/wp-content/uploads/` prefix in
-  generated output with `https://www.archive.gov.ca.gov/archive/gov40/wp-content/uploads/`.
+  generated output with `https://www.gov40.archive.gov.ca.gov/wp-content/uploads/`.
   This replacement does not verify that the archive target exists.
 - Rewrite only the recorded shared images in
   `gov-ca-gov-data/gov-ca-gov-archived-images.json` to their full archive URLs.
