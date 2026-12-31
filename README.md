@@ -15,8 +15,8 @@ Gov39 and Gov40 publishing now use separate repositories:
 - Gov40: [archive-gov40 README](/Users/cartermedlin/Documents/GitHub.nosync/archive-gov40/README.md)
 
 Their deployable sites are in `_site/` in each repository. Gov40 output is
-generated directly in `../archive-gov40/_site/`, then synchronized to the
-Legacy Archive at `../archive-gov-ca-gov-site/archive/gov40/`.
+generated directly in `../archive-gov40/_site/`; its former Legacy Archive
+destination is no longer used.
 The Gov40 production canonical domain is
 `https://www.gov40.archive.gov.ca.gov/`; generated page metadata and sitemap
 URLs use this domain.
@@ -243,8 +243,9 @@ To preview a consolidation plan for either archive:
 npm run --silent consolidate-duplicates -- --archive gov39
 ```
 
-Replace `gov39` with `gov40` as needed. After reviewing the plan, add `--apply`
-to rewrite supported local references in the new and Legacy archives,
+Replace `gov39` with `gov40` as needed. The `--apply` mode still expects both
+the new and Legacy archives and needs updating before it can be used without
+the removed Legacy Archive. It is designed to rewrite supported local references,
 record mappings and page hashes, and delete verified
 duplicates. The command keeps the most-referenced path, checks tracked Git
 backups and matching copies, and stops for differing extensions or ambiguous or cross-archive
@@ -295,29 +296,15 @@ The output is `../archive-gov40/_site/sitemap.xml`. If the site exceeds 50,000 U
 per sitemap, the same file becomes an index of numbered sitemaps in that directory.
 Generated sitemap files are managed by the command; do not edit them manually.
 If a later run reports stale numbered files, review and remove those files
-from the primary archive; the next sync removes them from the Legacy Archive.
-After syncing and publishing, advertise
+from the primary archive.
+After publishing, advertise
 `https://www.gov40.archive.gov.ca.gov/sitemap.xml` in the archive site's
 `robots.txt` or submit it to search engines.
 
-## Sync the archive deployment tree
+## Archive deployment tree
 
-The primary archive site lives at `../archive-gov40/_site/`. After reviewing
-changes there, mirror it to `../archive-gov-ca-gov-site/archive/gov40/`:
-
-```sh
-npm run sync-archive -- --dry-run
-npm run sync-archive
-```
-
-This is a **mirror**: destination-only files, including binaries, are deleted.
-The dry run lists files that would be added, changed, or deleted, plus
-destination-only directories that may be removed if empty, without writing.
-The command stops if an existing file to update or delete has uncommitted
-changes or is not tracked by Git. It excludes local `.DS_Store` metadata,
-rejects symlinks, and verifies source and destination SHA-256 hashes after
-syncing. It does not touch Gov39, make remote requests, commit, push or deploy.
-Review changes in both archive repositories before publishing.
+The primary Gov40 archive site lives at `../archive-gov40/_site/`. The former
+Legacy Archive destination has been removed; do not run `sync-archive`.
 
 Existing manifest and checkpoint `docs/...` paths are historical output
 identifiers, not paths to a folder in this repository. They now resolve against

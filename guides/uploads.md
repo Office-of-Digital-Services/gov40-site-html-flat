@@ -118,8 +118,7 @@ deleted.
 Never convert animated GIFs into WebP.
 
 The runner updates display references in generated HTML and local CSS in the
-primary Gov40 archive. Sync the reviewed result to the Legacy Archive using
-`npm run sync-archive`. Any WebPs already created are retained in the checkpoint
+primary Gov40 archive. Any WebPs already created are retained in the checkpoint
 for resumption. Review unfinished batches created before this output move.
 Icon links, social metadata, downloadable links, scripts, and other non-display
 references are not rewritten. If an image is used both on-page and elsewhere,
