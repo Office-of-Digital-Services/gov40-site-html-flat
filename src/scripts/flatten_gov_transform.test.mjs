@@ -117,6 +117,49 @@ test("rewrites mapped scripts to root-relative links in generated pages", async 
   assert.equal((result.html.match(/href="\/wp-content\/plugins\/site\.js\?ver=2"/g) || []).length, 1);
 });
 
+test("localizes listed date dropdown options and omits the retired CAWeb stylesheet", async t => {
+  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const css = "https://www.gov.ca.gov/wp-content/themes/CAWeb/style.css?ver=4.27.9";
+  const source = `<html><head><link rel="stylesheet" href="${css}">
+    <link rel="stylesheet" href="https://www.gov.ca.gov/wp-content/themes/CAWeb/style.css?ver=future"></head><body>
+    <header><button class="nav-toggle"></button><div class="navigation"></div>
+    <input id="search-box"><button id="close_search"></button></header>
+    <select name="archive-dropdown"><option value="">Select</option>
+    <option value="https://www.gov.ca.gov/2019/01/?a=1#top">January</option>
+    <option value="https://www.gov.ca.gov/2019/02/">February</option></select></body></html>`;
+  const stylesheets = [{ sourceUrl: css, localPath: "wp-content/themes/CAWeb/style.css",
+    sourceSha256: "0c214d9f0f04e6fe183ae7c22eae24db04f35ef1489581c08668374576c20e86" }];
+  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/2019/", ["/2019/01/"], [], stylesheets);
+  const actual = await page.evaluate(html => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    return { stylesheets: [...doc.querySelectorAll('link[rel="stylesheet"]')].map(link => link.getAttribute("href")),
+      values: [...doc.querySelectorAll("option")].map(option => option.value) };
+  }, result.html);
+  assert.deepEqual(actual.stylesheets, ["https://www.gov.ca.gov/wp-content/themes/CAWeb/style.css?ver=future"]);
+  assert.deepEqual(actual.values, ["", "/2019/01/?a=1#top", "https://www.gov.ca.gov/2019/02/"]);
+});
+
+test("localizes listed date pagination metadata without changing canonicals", async t => {
+  const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const source = `<html><head>
+    <link rel="next" href="https://www.gov.ca.gov/2019/page/2/?a=1#top">
+    <link rel="prev" href="https://www.gov.ca.gov/2019/page/3/">
+    <link rel="canonical prev" href="https://www.gov.ca.gov/2019/">
+    </head><body><header><button class="nav-toggle"></button><div class="navigation"></div>
+    <input id="search-box"><button id="close_search"></button></header></body></html>`;
+  const result = await flattenCapture(page, source, "https://www.gov.ca.gov/2019/",
+    ["/2019/", "/2019/page/2/"]);
+  const hrefs = await page.evaluate(html =>
+    [...new DOMParser().parseFromString(html, "text/html").querySelectorAll("link")]
+      .map(link => link.getAttribute("href")), result.html);
+  assert.deepEqual(hrefs, ["/2019/page/2/?a=1#top", "https://www.gov.ca.gov/2019/page/3/",
+    "https://www.gov40.archive.gov.ca.gov/2019/"]);
+});
+
 test("recognizes WordPress embeds without requiring a site header", async t => {
   const browser = await chromium.launch({ channel: process.env.FLATTEN_BROWSER_CHANNEL || "msedge", headless: true });
   t.after(() => browser.close());

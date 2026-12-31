@@ -5,8 +5,10 @@ List membership decides whether a link becomes local, even when that page has
 not yet been captured; links may therefore point to pages that will be added
 later.
 
-- Rewrite listed page links in `<a href>` only. Do not make asset references
-  such as stylesheet, script, image, or font URLs local until they are copied.
+- Rewrite listed page links in `<a href>` and archive dropdown option values.
+  On date archives, rewrite listed date links in `rel="next"` and `rel="prev"`
+  metadata too. Do not make asset references such as stylesheet, script, image,
+  or font URLs local until they are copied.
 - Match `gov.ca.gov` and `www.gov.ca.gov` URLs by path, treating HTTP and HTTPS
   as the same site and ignoring query strings and fragments for the lookup.
   If an extensionless path has no trailing slash and is not an exact match,
@@ -31,7 +33,7 @@ later.
   retaining their hostnames, paths, query strings, and fragments except for the
   Gov.ca.gov canonicalization above. Preserve protocol-relative `href` values;
   other protocol-relative references are converted.
-- For a listed page, use a relative route to the matching page under
+- For a listed page, use a root-relative route to the matching page under
   the primary Gov40 `_site/` tree. Map `/` to `index.html` and `/section/page/` to
   `section/page/index.html`; omit `index.html` from links. Preserve the
   original query string and fragment in the rewritten link.
@@ -42,6 +44,8 @@ later.
 - Leave links to non-California domains and non-HTTP schemes unchanged.
 - Divi AJAX pagination controls become ordinary links; their query strings and
   fragments are preserved.
+- Omit the hash-pinned, metadata-only CAWeb theme stylesheet that was removed
+  from the archive; retain other stylesheet versions for review.
 
 When flattening reveals an unlisted Gov.ca.gov HTML page, check the redirect
 records in `gov-ca-gov-validation/results.json` and investigate its final

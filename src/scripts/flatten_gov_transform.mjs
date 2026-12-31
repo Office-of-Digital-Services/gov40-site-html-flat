@@ -2,7 +2,7 @@ import path from "node:path";
 import { createArchivedImageRewriter } from "./archive_image_assets.mjs";
 import { cssQuotedImportPattern, cssUrlPattern } from "./css_patterns.mjs";
 
-export const transformationVersion = "pilot-22";
+export const transformationVersion = "pilot-24";
 export const archiveCanonicalBase = "https://www.gov40.archive.gov.ca.gov/";
 
 export const wpformsAnalyticsPaths = [
@@ -44,6 +44,7 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
     return {
       sourceUrl: stylesheet.sourceUrl,
       rootPath: `/${stylesheet.localPath}`,
+      sourceSha256: stylesheet.sourceSha256,
     };
   });
   const localScriptEntries = localScripts.map(script => {
@@ -118,6 +119,20 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
         throw new Error("Local stylesheet source must be a Gov.ca.gov CSS URL.");
       }
       localStylesheetBySource.set(source.href, stylesheet.rootPath);
+    }
+    const retiredCawebStyles = new Set(localStylesheets.filter(stylesheet =>
+      new URL(stylesheet.sourceUrl).pathname === "/wp-content/themes/CAWeb/style.css" &&
+      stylesheet.sourceSha256 === "0c214d9f0f04e6fe183ae7c22eae24db04f35ef1489581c08668374576c20e86")
+      .map(stylesheet => new URL(stylesheet.sourceUrl).href));
+    if (retiredCawebStyles.size) {
+      for (const link of doc.querySelectorAll('link[rel~="stylesheet"][href]')) {
+        const url = new URL(link.getAttribute("href"), base);
+        if (!isGov(url)) continue;
+        url.protocol = "https:";
+        url.hostname = "www.gov.ca.gov";
+        url.hash = "";
+        if (retiredCawebStyles.has(url.href)) link.remove();
+      }
     }
     const localScriptBySource = new Map();
     for (const script of localScripts) {
@@ -258,6 +273,15 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
       }
     }
 
+    for (const option of doc.querySelectorAll('select[name="archive-dropdown"] option[value]')) {
+      const value = option.getAttribute("value");
+      if (!value) continue;
+      const url = new URL(value, base);
+      if (isHttp(url) && isGov(url) && allowed.has(url.pathname)) {
+        option.setAttribute("value", rootPage(url.pathname) + url.search + url.hash);
+      }
+    }
+
     for (const element of doc.querySelectorAll("[src], [poster], [data-src], [data-lazy-src], link[href], object[data]")) {
       for (const attribute of ["src", "poster", "data-src", "data-lazy-src", "href", "data"]) {
         if (!element.hasAttribute(attribute) || (attribute === "href" && element.tagName !== "LINK") ||
@@ -295,6 +319,18 @@ export async function flattenCapture(page, html, sourceUrl, allowedPaths, linkRe
             (rel.includes("preload") && ["script", "style", "image", "font", "audio", "video"].includes(element.getAttribute("as")));
           const resolved = assetUrl(value, isAssetLink);
           if (attribute !== "href" || !value.startsWith("//")) element.setAttribute(attribute, resolved);
+        }
+      }
+    }
+
+    const dateArchivePath = /^\/20\d\d\/(?:\d{2}\/)?(?:page\/\d+\/)?$/;
+    if (dateArchivePath.test(sourcePath)) {
+      for (const link of doc.querySelectorAll("link[href]")) {
+        const rel = (link.getAttribute("rel") || "").toLowerCase().split(/\s+/);
+        if (rel.includes("canonical") || !rel.some(value => value === "next" || value === "prev")) continue;
+        const url = new URL(link.getAttribute("href"), base);
+        if (isHttp(url) && isGov(url) && dateArchivePath.test(url.pathname) && allowed.has(url.pathname)) {
+          link.setAttribute("href", rootPage(url.pathname) + url.search + url.hash);
         }
       }
     }
